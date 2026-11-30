@@ -84,7 +84,8 @@ export function GridCardActivitiesPreview({
             const referenceType = reference?.type ?? "other";
             const { dateLabel, dateValue } = getActivityDateMeta(activity);
             const activityTypeLabel = getActivityTypeLabel(
-              activity.activityType
+              activity.activityType,
+              { finishedAt: activity.finishedAt }
             );
             const ActivityIcon = getActivityTypeIcon(activity.activityType);
             const ReferenceIcon = getActivityReferenceIcon(referenceType);

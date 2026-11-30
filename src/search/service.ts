@@ -262,7 +262,9 @@ function getSearchPreviewItem(
   }
 
   const activityHref = activityRoute(item.data) || activitiesRoute();
-  const activityTypeLabel = getActivityTypeLabel(item.data.activityType);
+  const activityTypeLabel = getActivityTypeLabel(item.data.activityType, {
+    finishedAt: item.data.finishedAt,
+  });
   const referenceTitle =
     typeof item.data.reference === "object" && item.data.reference?.title
       ? item.data.reference.title

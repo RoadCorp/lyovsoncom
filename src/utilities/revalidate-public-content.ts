@@ -1,4 +1,5 @@
 import { revalidatePath, revalidateTag } from "next/cache";
+import type { CollectionSlug, PayloadRequest } from "payload";
 import { legacyActivityPath } from "@/utilities/routes";
 
 export type PublicCollection = "posts" | "activities" | "projects";
@@ -162,4 +163,45 @@ export function revalidatePublicDependencies() {
   ]) {
     revalidateTag(tag, "max");
   }
+}
+
+/**
+ * When a write passes `select` (as `@payloadcms/plugin-mcp` does with
+ * `{ id: true }` when `returning` is omitted), Payload runs `afterRead` with
+ * that projection before `afterChange`, stripping fields revalidation relies
+ * on (`_status`, `visibility`, `slug`, dates, relations, etc.).
+ *
+ * Re-read at `depth: 0` inside the same transaction so hooks see the saved
+ * fields without changing the projected `doc` returned to the caller.
+ */
+export async function resolveFullDocForRevalidation<
+  T extends { id?: number | string | null },
+>({
+  collection,
+  doc,
+  req,
+  select,
+  trash = false,
+}: {
+  collection: CollectionSlug;
+  doc: T;
+  req: PayloadRequest;
+  select: unknown;
+  trash?: boolean;
+}): Promise<T> {
+  if (!select || doc.id === undefined || doc.id === null) {
+    return doc;
+  }
+
+  const fullDoc = await req.payload.findByID({
+    collection,
+    depth: 0,
+    disableErrors: true,
+    id: doc.id,
+    overrideAccess: true,
+    req,
+    ...(trash ? { trash: true } : {}),
+  });
+
+  return (fullDoc as T | null) ?? doc;
 }

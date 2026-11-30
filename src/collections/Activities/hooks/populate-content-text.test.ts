@@ -66,4 +66,25 @@ describe("activity content_text", () => {
     const { result } = run({ data: { reference: null } });
     expect((await result).content_text).toBeNull();
   });
+
+  it("uses present tense when finishedAt is missing or cleared", async () => {
+    const inProgress = await run({
+      data: {
+        activityType: "play",
+        finishedAt: null,
+        reference: { id: 87, title: "Grand Theft Auto VI" },
+      },
+      originalDoc: { finishedAt: "2026-11-29T00:00:00.000Z" },
+    }).result;
+    expect(inProgress.content_text).toBe("Playing Grand Theft Auto VI");
+
+    const finished = await run({
+      data: {
+        activityType: "play",
+        finishedAt: "2026-11-30T00:00:00.000Z",
+        reference: { id: 87, title: "Grand Theft Auto VI" },
+      },
+    }).result;
+    expect(finished.content_text).toBe("Played Grand Theft Auto VI");
+  });
 });

@@ -62,8 +62,11 @@ export function getActivityTypeIcon(
   return activityTypeIcons[activityType] ?? LinkIcon;
 }
 
-export function getActivityTypeLabel(activityType: Activity["activityType"]) {
-  return getSharedActivityTypeLabel(activityType);
+export function getActivityTypeLabel(
+  activityType: Activity["activityType"],
+  options?: { finishedAt?: string | null }
+) {
+  return getSharedActivityTypeLabel(activityType, options);
 }
 
 export function getActivityDateMeta(activity: Activity) {

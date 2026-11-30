@@ -15,7 +15,13 @@ export const draftSaveGuard: CollectionBeforeOperationHook = ({
   operation,
   req,
 }) => {
-  if (!((operation === "create" || operation === "update") && args.draft)) {
+  if (operation !== "create" && operation !== "update") {
+    return args;
+  }
+
+  if (!args.draft) {
+    // Clear any stale draftSave marker if a request is reused across writes.
+    req.context.draftSave = undefined;
     return args;
   }
 
@@ -24,7 +30,9 @@ export const draftSaveGuard: CollectionBeforeOperationHook = ({
     data._status = "draft";
   }
 
-  if (data?._status !== "published") {
+  if (data?._status === "published") {
+    req.context.draftSave = undefined;
+  } else {
     req.context.draftSave = true;
   }
 

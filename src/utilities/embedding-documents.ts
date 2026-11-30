@@ -48,7 +48,7 @@ export function describeEmbeddableDoc(
     const path = activityRoute(activity);
     return {
       title: reference?.title
-        ? `${getActivityTypeLabel(activity.activityType)} ${reference.title}`
+        ? `${getActivityTypeLabel(activity.activityType, { finishedAt: activity.finishedAt })} ${reference.title}`
         : "Activity",
       url: absoluteUrl(path ?? activitiesRoute()),
       content: activity.notes,

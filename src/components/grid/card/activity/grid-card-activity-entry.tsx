@@ -54,7 +54,9 @@ export function GridCardActivityEntry({
   className?: string;
 }) {
   const ActivityIcon = getActivityTypeIcon(activity.activityType);
-  const activityLabel = getActivityTypeLabel(activity.activityType);
+  const activityLabel = getActivityTypeLabel(activity.activityType, {
+    finishedAt: activity.finishedAt,
+  });
   const participants = dedupeRelationItemsById(activity.participants);
   const finishDateParts = getFinishDateParts(activity);
   const { dateLabel, dateValue } = getActivityDateMeta(activity);

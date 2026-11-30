@@ -5,6 +5,7 @@ import type {
 import type { PublicCollection } from "@/utilities/revalidate-public-content";
 import {
   isDraftOnlySave,
+  resolveFullDocForRevalidation,
   revalidatePublicContent,
 } from "@/utilities/revalidate-public-content";
 
@@ -15,12 +16,31 @@ export const revalidateContentHooks = (collection: PublicCollection) => {
     previousDoc,
     context,
     req,
+    select,
   }) => {
-    // Draft saves and autosaves don't change the published page.
-    if (!(context?.skipRevalidation || isDraftOnlySave(req, doc))) {
-      revalidatePublicContent(collection, doc, previousDoc);
+    if (context?.skipRevalidation || req?.context?.draftSave === true) {
+      return doc;
     }
-    return doc;
+
+    const revalidate = (resolvedDoc: typeof doc) => {
+      // Draft saves and autosaves don't change the published page.
+      if (!isDraftOnlySave(req, resolvedDoc)) {
+        revalidatePublicContent(collection, resolvedDoc, previousDoc);
+      }
+      return doc;
+    };
+
+    if (!select) {
+      return revalidate(doc);
+    }
+
+    return resolveFullDocForRevalidation({
+      collection,
+      doc,
+      req,
+      select,
+      trash: true,
+    }).then(revalidate);
   };
 
   const afterDelete: CollectionAfterDeleteHook = ({ doc, context }) => {
