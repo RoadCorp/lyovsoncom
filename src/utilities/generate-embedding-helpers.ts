@@ -54,7 +54,9 @@ export function buildActivityEmbeddingText(activity: Activity): string {
     ? activity.reference
     : null;
 
-  const activityLabel = getActivityTypeLabel(activity.activityType);
+  const activityLabel = getActivityTypeLabel(activity.activityType, {
+    finishedAt: activity.finishedAt,
+  });
   const referenceType = referenceObj?.type
     ? REFERENCE_TYPE_LABELS[referenceObj.type] || referenceObj.type
     : null;

@@ -1,5 +1,6 @@
 import { revalidatePath, revalidateTag } from "next/cache";
 import { beforeEach, describe, expect, it, it as test, vi } from "vitest";
+import { revalidateContentHooks } from "@/collections/hooks/revalidate-content";
 import { revalidatePost } from "@/collections/Posts/hooks/revalidate-post";
 import { revalidateProject } from "@/collections/Projects/hooks";
 import {
@@ -152,6 +153,113 @@ describe("draft and autosave saves", () => {
     expect(isDraftOnlySave({ query: { draft: "true" } }, published)).toBe(
       false
     );
+  });
+});
+
+describe("projected writes (MCP select: { id: true })", () => {
+  const { afterChange: revalidateActivity } =
+    revalidateContentHooks("activities");
+
+  it("revalidates on create when Payload strips unselected fields from doc", async () => {
+    const fullActivity = { id: 31, ...activity };
+    const findByID = vi.fn().mockResolvedValue(fullActivity);
+    const req = { context: {}, payload: { findByID }, query: {} };
+    const projectedDoc = { id: 31 };
+
+    const returned = await revalidateActivity({
+      context: {},
+      doc: projectedDoc,
+      operation: "create",
+      previousDoc: {},
+      req,
+      select: { id: true },
+    } as never);
+
+    expect(returned).toBe(projectedDoc);
+    expect(findByID).toHaveBeenCalledWith({
+      collection: "activities",
+      depth: 0,
+      disableErrors: true,
+      id: 31,
+      overrideAccess: true,
+      req,
+      trash: true,
+    });
+    expect(revalidateTag).toHaveBeenCalledWith("activities", { expire: 0 });
+    expect(revalidateTag).toHaveBeenCalledWith("homepage", { expire: 0 });
+    expect(revalidateTag).toHaveBeenCalledWith("activity-09-06-26/a-slug", {
+      expire: 0,
+    });
+    expect(revalidatePath).toHaveBeenCalledWith("/");
+    expect(revalidatePath).toHaveBeenCalledWith("/activities");
+  });
+
+  it("skips lookup and revalidation for MCP draft creates", async () => {
+    const findByID = vi.fn();
+    const req = {
+      context: { draftSave: true },
+      payload: { findByID },
+      query: {},
+    };
+    const projectedDoc = { id: 32 };
+
+    const returned = await revalidateActivity({
+      context: {},
+      doc: projectedDoc,
+      operation: "create",
+      previousDoc: {},
+      req,
+      select: { id: true },
+    } as never);
+
+    expect(returned).toBe(projectedDoc);
+    expect(findByID).not.toHaveBeenCalled();
+    expect(revalidateTag).not.toHaveBeenCalled();
+  });
+
+  it("does not misclassify an unchanged MCP update as a withdrawal", async () => {
+    const fullActivity = { id: 31, ...activity };
+    const findByID = vi.fn().mockResolvedValue(fullActivity);
+    const req = { context: {}, payload: { findByID }, query: {} };
+
+    await revalidateActivity({
+      context: {},
+      doc: { id: 31 },
+      operation: "update",
+      previousDoc: fullActivity,
+      req,
+      select: { id: true },
+    } as never);
+
+    expect(revalidateTag).toHaveBeenCalledWith("activities", "activities");
+    expect(revalidatePath).not.toHaveBeenCalledWith("/feed.xml");
+  });
+
+  it("revalidates projected project creates", async () => {
+    const fullProject = {
+      _status: "published",
+      id: 7,
+      name: "Avenews",
+      slug: "avenews",
+    };
+    const findByID = vi.fn().mockResolvedValue(fullProject);
+    const req = { context: {}, payload: { findByID }, query: {} };
+    const projectedDoc = { id: 7 };
+
+    const returned = await revalidateProject({
+      context: {},
+      doc: projectedDoc,
+      operation: "create",
+      previousDoc: {},
+      req,
+      select: { id: true },
+    } as never);
+
+    expect(returned).toBe(projectedDoc);
+    expect(revalidateTag).toHaveBeenCalledWith("projects", { expire: 0 });
+    expect(revalidateTag).toHaveBeenCalledWith("project-avenews", {
+      expire: 0,
+    });
   });
 });
 

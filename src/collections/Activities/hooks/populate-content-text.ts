@@ -62,13 +62,15 @@ export const populateContentTextHook: CollectionBeforeChangeHook = async ({
   // Partial updates only carry changed fields; fall back to the stored doc.
   const reference = data.reference ?? originalDoc?.reference;
   const activityType = data.activityType ?? originalDoc?.activityType;
+  const finishedAt =
+    "finishedAt" in data ? data.finishedAt : originalDoc?.finishedAt;
   const notes = data.notes ?? originalDoc?.notes;
 
   const parts: string[] = [];
 
   const referenceTitle = await getReferenceTitle(reference, req);
   if (referenceTitle) {
-    const label = getActivityTypeLabel(activityType);
+    const label = getActivityTypeLabel(activityType, { finishedAt });
     parts.push(`${label} ${referenceTitle}`);
   }
 

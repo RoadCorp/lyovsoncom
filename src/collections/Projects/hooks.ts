@@ -7,6 +7,7 @@ import type { Project } from "@/payload-types";
 import { getRelationId } from "@/utilities/relations";
 import {
   isDraftOnlySave,
+  resolveFullDocForRevalidation,
   revalidatePublicContent,
 } from "@/utilities/revalidate-public-content";
 
@@ -68,12 +69,31 @@ export const revalidateProject: CollectionAfterChangeHook<Project> = ({
   doc,
   previousDoc,
   req,
+  select,
 }) => {
-  // Draft saves and autosaves don't change the published project.
-  if (!(context?.skipRevalidation || isDraftOnlySave(req, doc))) {
-    revalidateProjectOutput(doc, previousDoc);
+  if (context?.skipRevalidation || req?.context?.draftSave === true) {
+    return doc;
   }
-  return doc;
+
+  const revalidate = (resolvedDoc: Project) => {
+    // Draft saves and autosaves don't change the published project.
+    if (!isDraftOnlySave(req, resolvedDoc)) {
+      revalidateProjectOutput(resolvedDoc, previousDoc);
+    }
+    return doc;
+  };
+
+  if (!select) {
+    return revalidate(doc);
+  }
+
+  return resolveFullDocForRevalidation({
+    collection: "projects",
+    doc,
+    req,
+    select,
+    trash: true,
+  }).then(revalidate);
 };
 
 export const revalidateDeletedProject: CollectionAfterDeleteHook<Project> = ({

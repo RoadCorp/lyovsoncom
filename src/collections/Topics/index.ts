@@ -5,6 +5,7 @@ import { lyovsonOrAgent } from "@/access/agents";
 import { anyone } from "@/access/anyone";
 import { seoField } from "@/fields/seo";
 import { slugField } from "@/fields/slug";
+import { resolveFullDocForRevalidation } from "@/utilities/revalidate-public-content";
 
 export const Topics: CollectionConfig = {
   slug: "topics",
@@ -88,20 +89,40 @@ export const Topics: CollectionConfig = {
       },
     ],
     afterChange: [
-      ({ context, doc, req }) => {
+      ({ context, doc, req, select }) => {
         if (context?.skipRevalidation) {
-          return;
+          return doc;
         }
-        req.payload.logger.info(`Updating cache for topic: ${doc.slug}`);
+        const revalidate = (resolvedDoc: typeof doc) => {
+          req.payload.logger.info(
+            `Updating cache for topic: ${resolvedDoc.slug}`
+          );
 
-        // Revalidate topic-related cache tags
-        revalidateTag("topics", { expire: 0 });
-        revalidateTag(`topic-${doc.slug}`, { expire: 0 });
-        revalidateTag("posts", { expire: 0 }); // Posts may reference this topic
-        revalidateTag("sitemap", { expire: 0 });
+          // Revalidate topic-related cache tags
+          revalidateTag("topics", { expire: 0 });
+          if (resolvedDoc.slug) {
+            revalidateTag(`topic-${resolvedDoc.slug}`, { expire: 0 });
+          }
+          revalidateTag("posts", { expire: 0 }); // Posts may reference this topic
+          revalidateTag("sitemap", { expire: 0 });
 
-        // Revalidate topic path
-        revalidatePath(`/topics/${doc.slug}`);
+          // Revalidate topic path
+          if (resolvedDoc.slug) {
+            revalidatePath(`/topics/${resolvedDoc.slug}`);
+          }
+          return doc;
+        };
+
+        if (!select) {
+          return revalidate(doc);
+        }
+
+        return resolveFullDocForRevalidation({
+          collection: "topics",
+          doc,
+          req,
+          select,
+        }).then(revalidate);
       },
     ],
     afterDelete: [

@@ -51,4 +51,17 @@ describe("draft save guard", () => {
     expect(data._status).toBe("published");
     expect(context.draftSave).toBeUndefined();
   });
+
+  it("clears a stale draftSave flag on a subsequent publish using the same req", () => {
+    const req = {
+      context: { draftSave: true },
+      user: { collection: "agents" },
+    } as unknown as HookArgs["req"];
+    draftSaveGuard({
+      args: { data: { _status: "published" }, draft: false, req },
+      operation: "update",
+      req,
+    } as unknown as HookArgs);
+    expect(req.context.draftSave).toBeUndefined();
+  });
 });

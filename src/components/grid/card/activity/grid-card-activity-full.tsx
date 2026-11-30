@@ -98,7 +98,9 @@ export const GridCardActivityFull = ({
     referenceObj?.title ?? UNKNOWN_ACTIVITY_REFERENCE_TITLE;
   const referenceImage = getActivityReferenceImage(referenceObj);
   const { dateLabel, dateValue } = getActivityDateMeta(activity);
-  const activityTypeLabel = getActivityTypeLabel(activityType);
+  const activityTypeLabel = getActivityTypeLabel(activityType, {
+    finishedAt: activity.finishedAt,
+  });
   const ActivityIcon = getActivityTypeIcon(activityType);
   const participants = getUniqueParticipants(activity);
 

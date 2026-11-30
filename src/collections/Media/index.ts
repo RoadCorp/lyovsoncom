@@ -4,6 +4,7 @@ import { anyone } from "@/access/anyone";
 import { captionEditor } from "@/fields/default-lexical";
 import {
   hasPublicChanges,
+  resolveFullDocForRevalidation,
   revalidatePublicDependencies,
 } from "@/utilities/revalidate-public-content";
 
@@ -42,17 +43,29 @@ export const Media: CollectionConfig = {
   ],
   hooks: {
     afterChange: [
-      ({ context, doc, operation, previousDoc }) => {
+      ({ context, doc, operation, previousDoc, req, select }) => {
         // A new upload isn't rendered until content links to it.
-        if (
-          context?.skipRevalidation ||
-          operation === "create" ||
-          !hasPublicChanges(doc, previousDoc)
-        ) {
+        if (context?.skipRevalidation || operation === "create") {
           return doc;
         }
-        revalidatePublicDependencies();
-        return doc;
+        const revalidate = (resolvedDoc: typeof doc) => {
+          if (!hasPublicChanges(resolvedDoc, previousDoc)) {
+            return doc;
+          }
+          revalidatePublicDependencies();
+          return doc;
+        };
+
+        if (!select) {
+          return revalidate(doc);
+        }
+
+        return resolveFullDocForRevalidation({
+          collection: "media",
+          doc,
+          req,
+          select,
+        }).then(revalidate);
       },
     ],
     afterDelete: [

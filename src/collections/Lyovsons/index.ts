@@ -4,6 +4,7 @@ import { authenticated } from "@/access/authenticated";
 import { bioEditorConfig } from "@/fields/lexical-configs";
 import {
   hasPublicChanges,
+  resolveFullDocForRevalidation,
   revalidatePublicDependencies,
 } from "@/utilities/revalidate-public-content";
 
@@ -165,25 +166,43 @@ export const Lyovsons: CollectionConfig = {
   ],
   hooks: {
     afterChange: [
-      ({ context, doc, previousDoc, req }) => {
-        // Password resets and other auth changes never render publicly.
-        if (
-          context?.skipRevalidation ||
-          !(
-            doc.username &&
-            hasPublicChanges(doc, previousDoc, PRIVATE_AUTH_FIELDS)
-          )
-        ) {
-          return;
+      ({ context, doc, previousDoc, req, select }) => {
+        if (context?.skipRevalidation) {
+          return doc;
         }
-        req.payload.logger.info(`Updating cache for author: ${doc.username}`);
+        const revalidate = (resolvedDoc: typeof doc) => {
+          // Password resets and other auth changes never render publicly.
+          if (
+            !(
+              resolvedDoc.username &&
+              hasPublicChanges(resolvedDoc, previousDoc, PRIVATE_AUTH_FIELDS)
+            )
+          ) {
+            return doc;
+          }
+          req.payload.logger.info(
+            `Updating cache for author: ${resolvedDoc.username}`
+          );
 
-        // Author names and avatars are populated across the site.
-        revalidatePublicDependencies();
-        revalidateTag(`lyovson-${doc.username}`, { expire: 0 });
+          // Author names and avatars are populated across the site.
+          revalidatePublicDependencies();
+          revalidateTag(`lyovson-${resolvedDoc.username}`, { expire: 0 });
 
-        // Revalidate author page path
-        revalidatePath(`/${doc.username}`);
+          // Revalidate author page path
+          revalidatePath(`/${resolvedDoc.username}`);
+          return doc;
+        };
+
+        if (!select) {
+          return revalidate(doc);
+        }
+
+        return resolveFullDocForRevalidation({
+          collection: "lyovsons",
+          doc,
+          req,
+          select,
+        }).then(revalidate);
       },
     ],
     afterDelete: [

@@ -5,6 +5,7 @@ import { slugField } from "@/fields/slug";
 import type { Reference } from "@/payload-types";
 import {
   hasPublicChanges,
+  resolveFullDocForRevalidation,
   revalidatePublicDependencies,
 } from "@/utilities/revalidate-public-content";
 import { relationFields } from "./fields/relations";
@@ -151,18 +152,36 @@ export const References: CollectionConfig = {
   ],
   hooks: {
     afterChange: [
-      ({ context, doc, operation, previousDoc }) => {
-        // A new reference isn't rendered until something links to it, which
-        // it does itself when it credits, joins or adapts another one.
-        if (
-          context?.skipRevalidation ||
-          (operation === "create" && !linksToOthers(doc)) ||
-          !hasPublicChanges(doc, previousDoc)
-        ) {
+      ({ context, doc, operation, previousDoc, req, select }) => {
+        if (context?.skipRevalidation) {
           return doc;
         }
-        revalidatePublicDependencies();
-        return doc;
+        const revalidate = (resolvedDoc: Reference) => {
+          // A new reference isn't rendered until something links to it, which
+          // it does itself when it credits, joins or adapts another one.
+          if (
+            (operation === "create" && !linksToOthers(resolvedDoc)) ||
+            !hasPublicChanges(
+              resolvedDoc as unknown as Record<string, unknown>,
+              previousDoc as unknown as Record<string, unknown>
+            )
+          ) {
+            return doc;
+          }
+          revalidatePublicDependencies();
+          return doc;
+        };
+
+        if (!select) {
+          return revalidate(doc);
+        }
+
+        return resolveFullDocForRevalidation({
+          collection: "references",
+          doc,
+          req,
+          select,
+        }).then(revalidate);
       },
     ],
     afterDelete: [
