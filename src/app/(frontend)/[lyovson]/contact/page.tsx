@@ -6,7 +6,7 @@ import { GridCard, GridCardSection } from "@/components/grid";
 import { CornerKnots, FleuronRule } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
-import { PUBLIC_CONTACT_EMAIL } from "@/utilities/site-config";
+import { getLyovsonContactEmail } from "@/utilities/site-config";
 import { SOCIAL_ICON_MAP } from "@/utilities/social-icons";
 import {
   buildLyovsonMetadata,
@@ -29,6 +29,7 @@ async function PageContent({ params }: PageProps) {
     return notFound();
   }
 
+  const contactEmail = getLyovsonContactEmail(user.username || username);
   const contactLinks = (user.socialLinks || []).slice(0, MAX_CONTACT_LINKS);
 
   return (
@@ -54,10 +55,10 @@ async function PageContent({ params }: PageProps) {
             <li>
               <Link
                 className="ui-inline-action ui-focus-ring ui-interactive text-sm"
-                href={`mailto:${PUBLIC_CONTACT_EMAIL}`}
+                href={`mailto:${contactEmail}`}
               >
                 <Mail aria-hidden="true" className="h-5 w-5" />
-                <span>{PUBLIC_CONTACT_EMAIL}</span>
+                <span>{contactEmail}</span>
               </Link>
             </li>
 
