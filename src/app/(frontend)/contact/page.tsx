@@ -46,7 +46,10 @@ import {
   DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
   DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
 } from "@/utilities/seo-metadata";
-import { PUBLIC_CONTACT_EMAIL } from "@/utilities/site-config";
+import {
+  getLyovsonContactEmail,
+  PUBLIC_CONTACT_EMAIL,
+} from "@/utilities/site-config";
 import { SOCIAL_ICON_MAP } from "@/utilities/social-icons";
 
 export const prefetch = "partial";
@@ -54,6 +57,7 @@ export const prefetch = "partial";
 const MAX_SOCIAL_LINKS = 3;
 
 function PersonContactCard({ profile }: { profile: PublicProfile }) {
+  const contactEmail = getLyovsonContactEmail(profile.username);
   const socialLinks = (profile.socialLinks || []).slice(0, MAX_SOCIAL_LINKS);
 
   return (
@@ -73,6 +77,15 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
         </div>
 
         <ul className="relative z-1 flex flex-col gap-2">
+          <li>
+            <a
+              className="ui-inline-action ui-focus-ring ui-interactive text-sm"
+              href={`mailto:${contactEmail}`}
+            >
+              <Mail aria-hidden="true" className="h-4 w-4" />
+              <span>{contactEmail}</span>
+            </a>
+          </li>
           {socialLinks.map((link) => {
             const iconConfig = SOCIAL_ICON_MAP[link.platform];
             if (!iconConfig) {

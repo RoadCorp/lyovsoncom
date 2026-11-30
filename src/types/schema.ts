@@ -44,6 +44,7 @@ export type OrganizationSchema = BaseSchema & {
   sameAs?: string[];
   description?: string;
   email?: string;
+  member?: PersonSchema[];
 };
 
 // The site a case study is about (nested, so no @context).

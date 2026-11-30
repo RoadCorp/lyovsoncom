@@ -1,6 +1,6 @@
 import type { Lyovson, Media } from "@/payload-types";
 import { absoluteUrl } from "./routes";
-import { getKnownAuthor } from "./site-config";
+import { getKnownAuthor, getKnownLyovsonContactEmail } from "./site-config";
 
 type PersonRecord =
   | Pick<Lyovson, "avatar" | "name" | "quote" | "socialLinks" | "username">
@@ -50,6 +50,7 @@ export function getLyovsonPersonInput(person: PersonRecord) {
   return {
     name: getLyovsonDisplayName(person, username),
     username,
+    email: getKnownLyovsonContactEmail(username),
     avatarUrl: getLyovsonAvatarUrl(person),
     bio: person?.quote || undefined,
     sameAs: getLyovsonSameAs(person),
@@ -68,6 +69,7 @@ export function getPersonInputFromUsername(
   return {
     name: knownAuthor.name,
     username,
+    email: knownAuthor.email,
     sameAs: [...knownAuthor.sameAs],
   };
 }

@@ -35,6 +35,34 @@ function escapeRegExp(value: string) {
 
 export const PUBLIC_CONTACT_EMAIL = "hello@lyovson.com";
 
+export const LYOVSON_CONTACT_EMAILS = {
+  rafa: "rafa@lyovson.com",
+  jess: "jess@lyovson.com",
+} as const;
+
+export type KnownLyovsonUsername = keyof typeof LYOVSON_CONTACT_EMAILS;
+
+export function getKnownLyovsonContactEmail(
+  username: string | null | undefined
+): string | undefined {
+  if (!username) {
+    return undefined;
+  }
+
+  const normalized = username.trim().toLowerCase();
+  if (normalized in LYOVSON_CONTACT_EMAILS) {
+    return LYOVSON_CONTACT_EMAILS[normalized as KnownLyovsonUsername];
+  }
+
+  return undefined;
+}
+
+export function getLyovsonContactEmail(
+  username: string | null | undefined
+): string {
+  return getKnownLyovsonContactEmail(username) ?? PUBLIC_CONTACT_EMAIL;
+}
+
 export const siteConfig = {
   canonicalOrigin: DEFAULT_CANONICAL_ORIGIN,
   contactEmail: PUBLIC_CONTACT_EMAIL,
@@ -48,11 +76,13 @@ export const siteConfig = {
     {
       name: "Rafa Lyóvson",
       username: "rafa",
+      email: LYOVSON_CONTACT_EMAILS.rafa,
       sameAs: ["https://x.com/rafalyovson", "https://github.com/rafalyovson"],
     },
     {
       name: "Jess Lyóvson",
       username: "jess",
+      email: LYOVSON_CONTACT_EMAILS.jess,
       sameAs: [],
     },
   ],
@@ -101,6 +131,7 @@ export function getSiteEntityAuthorData() {
   return siteConfig.authors.map((author) => ({
     name: author.name,
     username: author.username,
+    email: author.email,
     sameAs: [...author.sameAs],
   }));
 }

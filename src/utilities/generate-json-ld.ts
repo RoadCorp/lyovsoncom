@@ -23,12 +23,24 @@ import type {
 import { absoluteUrl, lyovsonRoute } from "./routes";
 import {
   getCanonicalSiteOrigin,
+  getKnownLyovsonContactEmail,
   getSiteEntityAuthorData,
+  PUBLIC_CONTACT_EMAIL,
   siteConfig,
 } from "./site-config";
 
 const DEFAULT_IMAGE_HEIGHT = 630;
 const DEFAULT_IMAGE_WIDTH = 1200;
+
+const siteMemberSchemas: PersonSchema[] = getSiteEntityAuthorData().map(
+  (author) =>
+    generatePersonSchema({
+      name: author.name,
+      username: author.username,
+      email: author.email,
+      sameAs: author.sameAs,
+    })
+);
 
 /**
  * Organization data (reused across schemas)
@@ -39,6 +51,7 @@ const organizationData: OrganizationSchema = {
   "@type": "Organization",
   name: siteConfig.name,
   url: getCanonicalSiteOrigin(),
+  email: PUBLIC_CONTACT_EMAIL,
   logo: {
     "@type": "ImageObject",
     url: absoluteUrl(siteConfig.logoPath),
@@ -46,6 +59,7 @@ const organizationData: OrganizationSchema = {
     height: 512,
   },
   sameAs: getSiteEntityAuthorData().flatMap((author) => author.sameAs),
+  member: siteMemberSchemas,
   description:
     "Website and blog of Rafa and Jess Lyóvson featuring writing, projects, and research.",
 };
@@ -64,13 +78,7 @@ const websiteData: WebSiteSchema = {
     "query-input": "required name=search_term_string",
   },
   publisher: organizationData,
-  author: getSiteEntityAuthorData().map((author) =>
-    generatePersonSchema({
-      name: author.name,
-      username: author.username,
-      sameAs: author.sameAs,
-    })
-  ),
+  author: siteMemberSchemas,
 };
 
 /**
@@ -207,6 +215,7 @@ export function generateArticleSchema(data: ArticleDataParams): ArticleSchema {
 interface PersonDataParams {
   avatarUrl?: string;
   bio?: string;
+  email?: string;
   expertise?: string[];
   jobTitle?: string;
   name: string;
@@ -246,6 +255,7 @@ export function generatePersonSchema(data: PersonDataParams): PersonSchema {
     "@type": "Person",
     name: data.name,
     url: absoluteUrl(lyovsonRoute(data.username)),
+    email: data.email ?? getKnownLyovsonContactEmail(data.username),
     image: data.avatarUrl,
     jobTitle: data.jobTitle,
     description: data.bio,

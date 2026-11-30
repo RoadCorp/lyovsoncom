@@ -1,3 +1,4 @@
+import { Mail } from "lucide-react";
 import Image from "next/image";
 import { ViewTransition } from "react";
 import { GridCard } from "@/components/grid/card";
@@ -8,6 +9,7 @@ import { CornerKnots, FleuronRule } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/payload-types";
 import type { PublicProfile } from "@/utilities/get-lyovson-profile";
+import { getKnownLyovsonContactEmail } from "@/utilities/site-config";
 import { SOCIAL_ICON_MAP } from "@/utilities/social-icons";
 
 const MAX_SOCIAL_LINKS = 3;
@@ -36,6 +38,7 @@ export const GridCardUser = ({ user, className }: Props) => {
 
   const userName = user?.name || "User";
   const userQuote = user?.quote || "";
+  const contactEmail = getKnownLyovsonContactEmail(user?.username);
   const socialLinks = user?.socialLinks?.slice(0, MAX_SOCIAL_LINKS) || [];
 
   const gridPositions = [
@@ -90,6 +93,17 @@ export const GridCardUser = ({ user, className }: Props) => {
                   {userQuote}
                 </p>
               </>
+            ) : null}
+            {contactEmail ? (
+              <div className="flex justify-center pt-1">
+                <a
+                  className="ui-meta-link ui-focus-ring type-eyebrow inline-flex items-center gap-1.5"
+                  href={`mailto:${contactEmail}`}
+                >
+                  <Mail aria-hidden="true" className="h-3.5 w-3.5" />
+                  <span>{contactEmail}</span>
+                </a>
+              </div>
             ) : null}
           </div>
         </GridCardSection>
