@@ -90,6 +90,10 @@ export const Activities: CollectionConfig = {
       type: "relationship",
       relationTo: "lyovsons",
       hasMany: true,
+      // Drafts may leave it empty; publishing needs at least one participant
+      // so a stale version with empty participants cannot silently wipe live
+      // participants on a partial update (same Jan 2026 burst as Posts.authors).
+      required: true,
       defaultValue: ({ user }) => {
         const id = actingLyovsonId(user);
         return id ? [id] : [];

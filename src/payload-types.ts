@@ -962,7 +962,7 @@ export interface Activity {
   /**
    * Who participated in this activity?
    */
-  participants?: (number | Lyovson)[] | null;
+  participants: (number | Lyovson)[];
   /**
    * When did you start?
    */
