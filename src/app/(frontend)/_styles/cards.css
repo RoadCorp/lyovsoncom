@@ -34,6 +34,14 @@
     -webkit-line-clamp: 2;
   }
 
+  /* Keep a person's chosen monospace voice (e.g. /rafa) across card titles
+     and headings instead of reverting them to display serif. */
+  .font-mono .card-title,
+  .font-mono .surface-title-stage :is(h1, h2),
+  .font-mono .content-prose :is(h2, h3, h4) {
+    font-family: var(--font-mono);
+  }
+
   .surface-title-stage .card-title,
   .surface-title-stage :is(h1, h2, h3) {
     color: color-mix(in oklab, var(--text-1) 94%, var(--accent-rail) 6%);
