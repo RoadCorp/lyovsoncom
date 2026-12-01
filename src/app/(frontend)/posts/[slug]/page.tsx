@@ -205,7 +205,7 @@ async function PostPageContent({ params: paramsPromise }: Args) {
         >
           <GridCardSection className="[container-type:inline-size] p-6">
             <RichText
-              className={cn("h-full", isArticle && "content-prose--article")}
+              className={cn(isArticle && "content-prose--article")}
               content={post.content}
               enableGutter={false}
               enableProse={true}
