@@ -9,7 +9,7 @@ type Props = {
 
 export function QuoteBlock({ className, quote, attribution }: Props) {
   return (
-    <div className={cn("content-block", className)}>
+    <div className={cn("content-block content-block--text", className)}>
       <figure
         className="surface-panel surface-quote ornament-braid-rail mt-0 mb-0 rounded-lg py-3 ps-7 pe-4 sm:py-4 sm:ps-8 sm:pe-5"
         dir="auto"
@@ -17,7 +17,7 @@ export function QuoteBlock({ className, quote, attribution }: Props) {
         <blockquote className="m-0">
           <span
             aria-hidden="true"
-            className="quote-block-mark mb-2 block text-xl leading-none opacity-70"
+            className="quote-block-mark font-display float-start me-2 text-2xl leading-none"
           >
             &ldquo;
           </span>

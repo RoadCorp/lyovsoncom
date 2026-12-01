@@ -108,15 +108,15 @@
     text-overflow: ellipsis;
   }
 
-  /* Title and dek take the caption's spare height, centred between the
-     label line and the byline, so a short entry breathes instead of
-     leaving a gap. */
+  /* Title and dek take the caption's spare height, set from its top, so
+     titles share a line across a row of cards as entries on a contents
+     page do; the spare height falls above the byline. */
   .card-caption-body {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 0.25rem;
-    justify-content: center;
+    justify-content: flex-start;
     min-height: 0;
   }
 
@@ -452,6 +452,28 @@
   @media (width < 840px) {
     .site-nav--compact .nav-close-seal {
       display: none;
+    }
+  }
+
+  /* The search field's own clear button (Blink and WebKit draw a blue
+     glyph): redrawn as a muted × in the palette, inked on hover. */
+  @supports (mask-image: url("data:image/svg+xml,%3Csvg/%3E")) {
+    .nav-search-input::-webkit-search-cancel-button {
+      width: 0.875rem;
+      height: 0.875rem;
+      appearance: none;
+      cursor: pointer;
+      background-color: var(--fg-muted);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
+
+    @media (hover: hover) {
+      .nav-search-input::-webkit-search-cancel-button:hover {
+        background-color: var(--fg-heading);
+      }
     }
   }
 

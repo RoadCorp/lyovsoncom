@@ -41,6 +41,7 @@ export const SearchInput = ({
         <Input
           aria-busy={isPending}
           autoComplete="off"
+          className="nav-search-input"
           disabled={!ready}
           id="nav-search"
           maxLength={500}
