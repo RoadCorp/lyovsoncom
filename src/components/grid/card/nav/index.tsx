@@ -24,7 +24,7 @@ import {
 } from "@/utilities/routes";
 import { revealTheme } from "@/utilities/theme-reveal";
 import { CompactBar } from "./compact-bar";
-import { HeroMode } from "./hero-mode";
+import { CompactHeroLinks, HeroMode } from "./hero-mode";
 import { MenuMode } from "./menu-mode";
 import { SearchMode } from "./search-mode";
 import type { ResolvedTheme } from "./theme-utils";
@@ -267,7 +267,7 @@ function Navigation({
       restoreMenuFocusRef.current = false;
       focusFirstVisible(
         renderMode === "menu"
-          ? ["#nav-first-link"]
+          ? ["#nav-compact-first-link", "#nav-first-link"]
           : ["#nav-menu-trigger", "#nav-compact-trigger"]
       );
     }
@@ -412,35 +412,41 @@ function Navigation({
             open={renderMode !== "hero"}
           />
         ) : null}
-        <div className="site-nav-panel" id={NAV_PANEL_ID}>
-          {
+        <div className="site-nav-drawer" id={NAV_PANEL_ID}>
+          {compact && renderMode === "menu" ? (
+            <CompactHeroLinks routeContext={routeContext} />
+          ) : null}
+          <div className="site-nav-panel">
             {
-              hero: (
-                <HeroMode
-                  disabled={!(interactive && ready)}
-                  logoHref={baseRoute}
-                  routeContext={routeContext}
-                  setMenuMode={changeMenuMode}
-                />
-              ),
-              menu: (
-                <MenuMode
-                  openSearch={openSearch}
-                  routeContext={routeContext}
-                  setMenuMode={changeMenuMode}
-                />
-              ),
-              search: (
-                <SearchMode
-                  isPending={isSubmitting}
-                  onClose={closeSearch}
-                  onSubmit={handleSearchSubmit}
-                  query={query}
-                  setQuery={setQuery}
-                />
-              ),
-            }[renderMode]
-          }
+              {
+                hero: (
+                  <HeroMode
+                    disabled={!(interactive && ready)}
+                    logoHref={baseRoute}
+                    routeContext={routeContext}
+                    setMenuMode={changeMenuMode}
+                  />
+                ),
+                menu: (
+                  <MenuMode
+                    compact={compact}
+                    openSearch={openSearch}
+                    routeContext={routeContext}
+                    setMenuMode={changeMenuMode}
+                  />
+                ),
+                search: (
+                  <SearchMode
+                    isPending={isSubmitting}
+                    onClose={closeSearch}
+                    onSubmit={handleSearchSubmit}
+                    query={query}
+                    setQuery={setQuery}
+                  />
+                ),
+              }[renderMode]
+            }
+          </div>
         </div>
       </GridCard>
     </ViewTransition>

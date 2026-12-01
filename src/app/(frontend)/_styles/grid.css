@@ -57,8 +57,21 @@
   /* The nav's tiles sit in a panel that repeats the card's 3×3 grid. On an
      inner page below g2 the nav folds to a bar (crest, title and a menu
      toggle), so the page's own title reaches the first screen; the toggle
-     opens the tile panel beneath the bar. */
+     opens the hero links and the tile panel beneath the bar. */
   .site-nav-bar {
+    display: none;
+  }
+
+  /* The toggle's region: the tile panel and, on a compact nav below g2,
+     the row of hero links above it. */
+  .site-nav-drawer {
+    display: grid;
+    grid-template-rows: minmax(0, 1fr);
+    grid-row: 1 / -1;
+    grid-column: 1 / -1;
+  }
+
+  .site-nav-people {
     display: none;
   }
 
@@ -66,8 +79,6 @@
     display: grid;
     grid-template-rows: repeat(3, minmax(0, 1fr));
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-row: 1 / -1;
-    grid-column: 1 / -1;
     gap: var(--grid-section-gap);
   }
 
@@ -84,15 +95,26 @@
       gap: var(--grid-section-gap);
     }
 
-    .site-nav--compact .site-nav-panel {
+    .site-nav--compact .site-nav-drawer {
       display: none;
       grid-row: auto;
       grid-column: auto;
+    }
+
+    .site-nav--compact[data-open] .site-nav-drawer {
+      display: flex;
+      flex-direction: column;
+      gap: var(--grid-section-gap);
+    }
+
+    .site-nav--compact .site-nav-panel {
       aspect-ratio: 1 / 1;
     }
 
-    .site-nav--compact[data-open] .site-nav-panel {
+    .site-nav--compact .site-nav-people {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--grid-section-gap);
     }
   }
 

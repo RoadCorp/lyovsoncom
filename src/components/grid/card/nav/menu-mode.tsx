@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { ViewTransition } from "react";
 import { EternityKnot } from "@/components/ornaments";
+import { cn } from "@/lib/utils";
 import {
   aboutRoute,
   activitiesRoute,
@@ -78,10 +79,13 @@ function getMenuLinks(routeContext: NavRouteContext): MenuLink[] {
 }
 
 export const MenuMode = ({
+  compact = false,
   openSearch,
   routeContext,
   setMenuMode,
 }: {
+  /** Below g2 the compact bar's toggle closes the grid, so Close gives way to a wider Search. */
+  compact?: boolean;
   openSearch: () => void;
   routeContext: NavRouteContext;
   setMenuMode: (menuMode: ManualMenuMode) => void;
@@ -153,7 +157,10 @@ export const MenuMode = ({
         </GridCardNavItem>
       ))}
       <GridCardNavItem
-        className="surface-nav-tile col-start-1 col-end-2 row-start-3 row-end-4"
+        className={cn(
+          "surface-nav-tile col-start-1 col-end-2 row-start-3 row-end-4",
+          compact && "max-g2:col-end-3"
+        )}
         id="nav-search-trigger"
         onClick={openSearch}
         shortcut="/"
@@ -176,7 +183,10 @@ export const MenuMode = ({
         share="vt-control"
       >
         <GridCardNavItem
-          className="surface-nav-tile col-start-2 col-end-3 row-start-3 row-end-4"
+          className={cn(
+            "surface-nav-tile col-start-2 col-end-3 row-start-3 row-end-4",
+            compact && "max-g2:hidden"
+          )}
           onClick={() => setMenuMode("hero")}
           shortcut="M"
           variant="button"

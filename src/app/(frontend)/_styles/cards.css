@@ -213,6 +213,17 @@
     gap: 0.25rem;
   }
 
+  /* The compact nav's hero links: a row of tiles as tall as the bar, icon
+     beside label. */
+  .site-nav-people > .surface-panel {
+    min-height: 4rem;
+  }
+
+  .site-nav-people .nav-tile-content {
+    flex-direction: row;
+    gap: 0.75rem;
+  }
+
   .surface-emphasis {
     background: var(--surface-emphasis);
     border-color: color-mix(

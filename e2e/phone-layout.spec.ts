@@ -62,12 +62,14 @@ test("the compact nav opens, closes on Escape and returns focus", async ({
   await page.goto(post);
   const toggle = page.getByRole("button", { name: "Menu", exact: true });
   const posts = page.getByRole("link", { name: "Posts", exact: true });
+  const rafa = page.getByRole("link", { name: "Rafa", exact: true });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(posts).toBeHidden();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  await expect(posts).toBeVisible();
   // Opening moves focus to the panel's first link; Escape brings it back.
-  await expect(posts).toBeFocused();
+  await expect(rafa).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
   await expect(toggle).toBeFocused();
@@ -160,5 +162,23 @@ test("a nav link fills its whole tile", async ({ page }) => {
       Math.abs((linkBox?.[key] ?? 0) - (tileBox?.[key] ?? 0)),
       key
     ).toBeLessThanOrEqual(1);
+  }
+});
+
+test("the open compact nav reaches home and both people", async ({ page }) => {
+  const [post] = await postHrefs(page);
+  for (const route of [post, "/projects", "/rafa/bio", "/jess/contact"]) {
+    await page.goto(route);
+    const toggle = page.getByRole("button", { name: "Menu", exact: true });
+    await toggle.click();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    const nav = page.getByRole("navigation", { name: "Main navigation" });
+    // The crest counts: on a person's pages it leads to that person's page.
+    for (const href of ["/", "/rafa", "/jess"]) {
+      const visible = await nav
+        .locator(`a[href="${href}"]`)
+        .evaluateAll((links) => links.some((link) => link.checkVisibility()));
+      expect(visible, `${route} → ${href}`).toBe(true);
+    }
   }
 });

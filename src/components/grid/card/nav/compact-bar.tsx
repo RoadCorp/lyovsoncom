@@ -6,7 +6,8 @@ import { NAV_PANEL_ID } from "./types";
 
 /**
  * The nav on an inner page below g2: the crest and title, and a toggle that
- * opens the full tile grid beneath. Hidden from g2 (grid.css).
+ * opens HeroMode's links and the full tile grid beneath. Hidden from g2
+ * (grid.css).
  */
 export const CompactBar = ({
   disabled,
