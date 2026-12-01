@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: Args): Promise<Metadata> {
 
 export default function Page(props: Args) {
   return (
-    <PublicPageBoundary>
+    <PublicPageBoundary skeleton="listing">
       <PageContent {...props} />
     </PublicPageBoundary>
   );

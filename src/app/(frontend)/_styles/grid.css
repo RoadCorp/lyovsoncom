@@ -41,6 +41,15 @@
     aspect-ratio: auto;
   }
 
+  /* An archive card (GridCardCaptioned): the picture across the top two
+     thirds and the caption beneath. The caption keeps its third while its
+     lines fit and takes what it needs on a narrow phone, so the card holds
+     its square and pictures line up along a row. */
+  .grid-card--captioned {
+    grid-template-rows: minmax(0, 2fr) minmax(min-content, 1fr);
+    grid-template-columns: minmax(0, 1fr);
+  }
+
   .grid-card--activities-rail {
     --grid-internal-rows: 9;
     align-self: start;

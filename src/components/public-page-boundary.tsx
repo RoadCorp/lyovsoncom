@@ -7,11 +7,13 @@ import {
 } from "@/components/grid/skeleton/detail-skeletons";
 import { LoadingTransition } from "@/components/loading-transition";
 
-export type PublicPageSkeleton = "archive" | "post" | "reference";
+export type PublicPageSkeleton = "archive" | "listing" | "post" | "reference";
 
 const SKELETONS: Record<PublicPageSkeleton, () => ReactNode> = {
   reference: ReferenceDetailSkeleton,
   archive: () => <SkeletonGrid />,
+  // A listing that opens on its lead spread.
+  listing: () => <SkeletonGrid lead={true} />,
   post: PostDetailSkeleton,
 };
 

@@ -635,18 +635,9 @@
     .surface-card {
       --grid-frame-padding: 0.5rem;
       --grid-section-gap: 0.5rem;
-      --grid-rail-padding-block: 0.3125rem;
-      --grid-rail-padding-inline: 0.375rem;
-      --grid-meta-gap: 0.25rem;
-      --grid-topic-gap: 0.25rem;
       --grid-topic-pill-min-height: 1.5rem;
       --grid-topic-pill-padding-block: 0.125rem;
       --grid-topic-pill-padding-inline: 0.25rem;
-    }
-
-    .card-meta-stack svg[aria-hidden="true"] {
-      width: 1rem;
-      height: 1rem;
     }
 
     .surface-nav-tile > svg {

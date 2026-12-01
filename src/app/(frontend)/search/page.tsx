@@ -1,6 +1,6 @@
 import type { Metadata } from "next/types";
 import { Suspense } from "react";
-import { SkeletonCard } from "@/components/grid";
+import { SkeletonGrid } from "@/components/grid";
 import { LoadingTransition } from "@/components/loading-transition";
 import { SearchPageContent } from "@/search/page-content";
 import { normalizeSearchQuery } from "@/search/query";
@@ -21,7 +21,7 @@ export default function SuspendedSearchPage({
     <Suspense
       fallback={
         <LoadingTransition>
-          <SkeletonCard />
+          <SkeletonGrid count={3} lead={true} />
         </LoadingTransition>
       }
     >
