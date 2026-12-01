@@ -261,6 +261,27 @@
     background: var(--surface-well);
   }
 
+  /* A plate (--plate in globals.css): the burgundy ground with ivory
+     titles, gold labels and gold marks. The text roles, gilt, marks, crest
+     and focus ring are remapped inside it, so whatever sits on a plate
+     keeps its contrast; in high contrast, forced colours and print the
+     plate tokens fall back to the page's own. */
+  .surface-plate {
+    --fg-heading: var(--plate-ink);
+    --fg-body: var(--plate-ink);
+    --fg-muted: var(--plate-muted);
+    --fg-label: var(--plate-gilt);
+    --foreground: var(--plate-ink);
+    --gilt: var(--plate-gilt);
+    --ornament-gilt: var(--plate-gilt);
+    --ornament-ink: var(--plate-gilt);
+    --crest-ink: var(--plate-ink);
+    --line-strong: var(--plate-gilt);
+    --ring: var(--plate-gilt);
+    background: var(--plate);
+    border-color: var(--plate-line);
+  }
+
   .surface-nav-tile {
     background: var(--surface-well);
   }

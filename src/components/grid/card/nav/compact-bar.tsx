@@ -34,7 +34,7 @@ export const CompactBar = ({
 }) => (
   <div className="site-nav-bar">
     <AppLink
-      className="site-nav-bar-home surface-panel surface-nav-stage ui-crest-link"
+      className="site-nav-bar-home surface-panel surface-nav-stage surface-plate ui-crest-link"
       href={logoHref}
       pendingHintClassName="absolute top-1 left-1/2 -translate-x-1/2"
       prefetch={null}

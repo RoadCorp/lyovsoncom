@@ -7,7 +7,7 @@ export const SiteTitleSection = ({ href }: { href: string }) => {
   return (
     <GridCardSection
       className={
-        "surface-nav-stage col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col"
+        "surface-nav-stage surface-plate col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col"
       }
       flush={true}
     >

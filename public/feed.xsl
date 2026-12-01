@@ -15,14 +15,14 @@
             --surface: #f8f5ee;
             --ink: #301619;
             --muted: #695651;
-            --accent: #67212e;
+            --accent: #732031;
             --gold: #7f5c15;
-            --line: rgba(103, 33, 46, 0.24);
+            --line: rgba(115, 32, 49, 0.24);
           }
           @media (prefers-color-scheme: dark) {
             :root {
-              --bg: #19090b;
-              --surface: #251113;
+              --bg: #21090c;
+              --surface: #2e1115;
               --ink: #ece5d9;
               --muted: #b1a199;
               --accent: #ddbbb8;

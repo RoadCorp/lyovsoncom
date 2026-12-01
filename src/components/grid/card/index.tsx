@@ -93,7 +93,7 @@ export const GridCard = <T extends ElementType = "div">({
     >
       {crest ? <CrestFrame /> : null}
       {frameLabel ? (
-        <div className="surface-card-legend">
+        <div className="surface-card-legend surface-plate">
           <Lozenge className="ornament-gilt" size={6} />
           <span className="min-w-0 truncate">{frameLabel}</span>
           <Lozenge className="ornament-gilt" size={6} />
