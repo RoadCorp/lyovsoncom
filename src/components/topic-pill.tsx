@@ -38,35 +38,25 @@ interface TopicLinkData {
 }
 
 interface TopicPillListProps {
-  /** Where the "+N" pill leads (the item's page); plain text when omitted. */
-  allTopicsHref?: string;
   /** Used in link labels: "View posts about …". */
   itemLabel: "posts";
-  /** `stack` fills a card's topic well; `inline` sits in a row of text. */
-  layout?: "inline" | "stack";
-  /** A card's topic well fits three pills at the minimum touch-target size. */
+  /** Pills shown before the rest fold into "+N". */
   max?: number;
   topics: TopicLinkData[];
 }
 
 const DEFAULT_MAX_TOPICS = 3;
 
+/** A row of topic pills, as a hero's byline sets them. */
 export function TopicPillList({
-  allTopicsHref,
   itemLabel,
-  layout = "stack",
   max = DEFAULT_MAX_TOPICS,
   topics,
 }: TopicPillListProps) {
-  const linkClassName = cn(
-    "rounded-full",
-    layout === "stack" ? "w-full" : "shrink-0"
-  );
-  const pillClassName = layout === "stack" ? undefined : "w-auto";
   const linkable = topics.filter(
     (topic): topic is TopicLinkData & { slug: string } => Boolean(topic.slug)
   );
-  // Leave room for the "+N" pill instead of clipping a fourth topic.
+  // Leave room for the "+N" pill instead of clipping the last topic.
   const visible = linkable.length > max ? linkable.slice(0, max - 1) : linkable;
   const hiddenCount = linkable.length - visible.length;
 
@@ -75,28 +65,18 @@ export function TopicPillList({
       {visible.map((topic) => (
         <AppLink
           aria-label={`View ${itemLabel} about ${topic.name}`}
-          className={linkClassName}
+          className="shrink-0 rounded-full"
           href={topicRoute(topic.slug)}
           key={topic.id}
           prefetch={false}
         >
-          <TopicPill className={pillClassName} color={topic.color}>
+          <TopicPill className="w-auto" color={topic.color}>
             {topic.name}
           </TopicPill>
         </AppLink>
       ))}
-      {hiddenCount > 0 && allTopicsHref ? (
-        <AppLink
-          aria-label={`${hiddenCount} more topics`}
-          className={linkClassName}
-          href={allTopicsHref}
-          prefetch={false}
-        >
-          <TopicPill className={pillClassName}>+{hiddenCount}</TopicPill>
-        </AppLink>
-      ) : null}
-      {hiddenCount > 0 && !allTopicsHref ? (
-        <TopicPill className={pillClassName}>
+      {hiddenCount > 0 ? (
+        <TopicPill className="w-auto">
           <span aria-hidden="true">+{hiddenCount}</span>
           <span className="sr-only">
             Also about{" "}

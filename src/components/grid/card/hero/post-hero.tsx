@@ -126,12 +126,7 @@ export function PostHeroFooter({
       </p>
       {topics.length > 0 ? (
         <div className="flex flex-wrap gap-1.5">
-          <TopicPillList
-            itemLabel="posts"
-            layout="inline"
-            max={4}
-            topics={topics}
-          />
+          <TopicPillList itemLabel="posts" max={4} topics={topics} />
         </div>
       ) : null}
     </footer>

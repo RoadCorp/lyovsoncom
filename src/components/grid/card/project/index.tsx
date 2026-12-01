@@ -1,25 +1,21 @@
-import {
-  BriefcaseBusiness,
-  Building2,
-  Calendar,
-  ExternalLink,
-} from "lucide-react";
+import { BriefcaseBusiness, ExternalLink } from "lucide-react";
 import { ViewTransition } from "react";
 import { GridCard } from "@/components/grid/card";
+import {
+  CardByline,
+  CardInitialPlate,
+  GridCardCaptioned,
+} from "@/components/grid/card/caption";
 import { HeroStage } from "@/components/grid/card/hero/hero-stage";
 import { GridCardLead, leadTitleProps } from "@/components/grid/card/lead";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
-import {
-  CARD_COVER_IMAGE_SIZE,
-  CARD_FULL_IMAGE_SIZE,
-} from "@/components/Media/image-sizes";
+import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { Lozenge } from "@/components/ornaments";
 import { TechPill } from "@/components/tech-pill";
-import { TopicPill } from "@/components/topic-pill";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/payload-types";
@@ -36,72 +32,16 @@ import {
   getProjectTitleTransitionName,
 } from "@/utilities/view-transitions";
 
-// A card's rail fits three pills, like a post card's topics.
-const MAX_CARD_STACK = 3;
-
-/** Top of the stack and the project's years and client, like a post's rail. */
-function ProjectCardRail({
-  client,
-  stack,
-  years,
-}: {
-  client?: string | null;
-  stack: string[];
-  years: string | null;
-}) {
-  // Leave room for the "+N" pill instead of clipping a fourth entry.
-  const visible =
-    stack.length > MAX_CARD_STACK ? stack.slice(0, MAX_CARD_STACK - 1) : stack;
-  const hidden = stack.length - visible.length;
-
-  return (
-    <>
-      <GridCardSection className="surface-rail-panel card-rail-stack card-topic-stack col-start-3 col-end-4 row-start-1 row-end-2">
-        {visible.map((item) => (
-          <TechPill className="w-full" key={item} name={item} />
-        ))}
-        {hidden > 0 ? (
-          <TopicPill>
-            <span aria-hidden="true">+{hidden}</span>
-            <span className="sr-only">
-              Also built with {stack.slice(visible.length).join(", ")}
-            </span>
-          </TopicPill>
-        ) : null}
-      </GridCardSection>
-      <GridCardSection className="surface-rail-panel card-rail-stack card-meta-stack col-start-3 col-end-4 row-start-2 row-end-3">
-        {years ? (
-          <div className="tone-muted flex flex-col items-center gap-1 text-center">
-            <Calendar aria-hidden="true" className="h-4 w-4 shrink-0" />
-            {/* A range reads as one figure: never broken at its dash. The
-                icon sits above it, so the whole cell width carries it. */}
-            <span className="text-label whitespace-nowrap">{years}</span>
-          </div>
-        ) : null}
-        {client ? (
-          <div className="tone-muted flex flex-col items-center gap-1 text-center">
-            <Building2 aria-hidden="true" className="h-4 w-4 shrink-0" />
-            <span className="text-label line-clamp-2 leading-tight">
-              {client}
-            </span>
-          </div>
-        ) : null}
-      </GridCardSection>
-    </>
-  );
-}
+// A byline line holds the client and the top of the stack.
+const CARD_STACK = 3;
 
 /**
- * Portfolio work shows its screenshot whole on a mat (on the card and its
- * hero alike, so the shared-media transition never crops mid-way); a writing
- * series fills its frame with cover art.
+ * Portfolio work shows its screenshot whole on a mat (on the card, the lead
+ * and the hero alike, so the shared-media transition never crops mid-way);
+ * a writing series fills its frame with cover art.
  */
-function hasProjectRail(project: ProjectCardData) {
-  const stack = project.stack?.filter(Boolean) ?? [];
-  return (
-    project.kind !== "series" &&
-    (stack.length > 0 || Boolean(formatProjectYears(project)))
-  );
+function showsScreenshot(project: Pick<ProjectCardData, "kind">) {
+  return project.kind !== "series";
 }
 
 /**
@@ -147,40 +87,6 @@ function ProjectPicture({
         {...(priority ? { priority } : {})}
       />
     </ViewTransition>
-  );
-}
-
-/** The card's picture panel, or a bookplate when the project has none. */
-function ProjectCardMedia({
-  hasRail,
-  image,
-  loading,
-  placement,
-  priority,
-  slug,
-}: {
-  hasRail: boolean;
-  image: ProjectCardData["image"];
-  loading?: "lazy" | "eager";
-  placement: string;
-  priority?: boolean;
-  slug: string;
-}) {
-  return (
-    <GridCardSection className={placement} flush={true}>
-      {image && typeof image === "object" ? (
-        <ProjectPicture
-          image={image}
-          loading={loading}
-          mounted={hasRail}
-          priority={priority}
-          size={hasRail ? CARD_COVER_IMAGE_SIZE : CARD_FULL_IMAGE_SIZE}
-          slug={slug}
-        />
-      ) : (
-        <MediaFallback icon={BriefcaseBusiness} label="Project" />
-      )}
-    </GridCardSection>
   );
 }
 
@@ -248,7 +154,7 @@ function GridCardProjectLead({
           >
             <ProjectPicture
               image={image}
-              mounted={hasProjectRail(project)}
+              mounted={showsScreenshot(project)}
               priority={priority}
               size={CARD_FULL_IMAGE_SIZE}
               slug={slug}
@@ -293,7 +199,7 @@ export const GridCardProject = ({
   loading,
   priority,
 }: GridCardProjectProps) => {
-  const { name, slug } = project;
+  const { client, description, image, name, slug } = project;
   if (!slug) {
     return null;
   }
@@ -304,12 +210,6 @@ export const GridCardProject = ({
   // A series has no site of its own to name, so it names what it is.
   const eyebrow =
     project.kind === "series" ? "Writing series" : getProjectHost(project.url);
-  // Portfolio work gets the post card's rail; a writing series keeps the
-  // full-width image.
-  const hasRail = hasProjectRail(project);
-  const mediaPlacement = hasRail
-    ? "col-start-1 col-end-3 row-start-1 row-end-3"
-    : "col-start-1 col-end-4 row-start-1 row-end-3";
 
   if (lead) {
     return (
@@ -327,48 +227,62 @@ export const GridCardProject = ({
       name={getArchiveCardTransitionName("project", project.id)}
       {...frontendViewTransitionClasses.archiveCard}
     >
-      <IntentLink
-        aria-label={`View ${name} project`}
-        className="group ui-interactive"
-        href={projectHref}
-        transitionTypes={[transitionTypes.drillIn]}
-      >
-        <GridCard as="article" className={className}>
-          <ProjectCardMedia
-            hasRail={hasRail}
-            image={project.image}
-            loading={loading}
-            placement={mediaPlacement}
-            priority={priority}
-            slug={slug}
+      <GridCardCaptioned
+        byline={
+          <CardByline
+            client={client}
+            items={stack
+              .slice(0, CARD_STACK)
+              .map((item) => ({ key: item, label: item }))}
           />
-
-          {hasRail ? (
-            <ProjectCardRail
-              client={project.client}
-              stack={stack}
-              years={years}
-            />
-          ) : null}
-
-          <GridCardSection className="surface-title-stage col-start-1 col-end-4 row-start-3 row-end-4 flex h-full flex-col items-center justify-center gap-1.5 pt-5">
-            {eyebrow ? (
-              <span className="card-eyebrow type-eyebrow">{eyebrow}</span>
-            ) : null}
+        }
+        className={className}
+        dek={description}
+        eyebrow={
+          eyebrow ? <span className="card-eyebrow">{eyebrow}</span> : null
+        }
+        media={
+          image && typeof image === "object" ? (
+            // Pointer shortcut only: the title link is the card's one tab stop.
+            <IntentLink
+              aria-hidden="true"
+              className="group block h-full overflow-hidden rounded-lg"
+              href={projectHref}
+              tabIndex={-1}
+              transitionTypes={[transitionTypes.drillIn]}
+            >
+              <ProjectPicture
+                image={image}
+                loading={loading}
+                mounted={showsScreenshot(project)}
+                priority={priority}
+                size={CARD_FULL_IMAGE_SIZE}
+                slug={slug}
+              />
+            </IntentLink>
+          ) : (
+            <CardInitialPlate title={name} />
+          )
+        }
+        title={
+          <IntentLink
+            aria-label={`View ${name} project`}
+            className="card-caption-title group"
+            href={projectHref}
+            transitionTypes={[transitionTypes.drillIn]}
+          >
             <ViewTransition
               name={getProjectTitleTransitionName(slug)}
               {...frontendViewTransitionClasses.sharedTitle}
             >
-              <h2 className="card-title ui-drawn-title tone-heading text-center text-lg">
+              <h2 className="card-title ui-drawn-title tone-heading text-lg">
                 {name}
               </h2>
             </ViewTransition>
-            {!hasRail && years ? (
-              <p className="card-eyebrow type-eyebrow">{years}</p>
-            ) : null}
-          </GridCardSection>
-        </GridCard>
-      </IntentLink>
+          </IntentLink>
+        }
+        when={years}
+      />
     </ViewTransition>
   );
 };
@@ -443,7 +357,7 @@ export const GridCardProjectHero = ({
       <GridCard className={className} crest={true} slot="hero">
         <ProjectHeroMedia
           image={image}
-          mounted={hasProjectRail(project)}
+          mounted={showsScreenshot(project)}
           slug={slug}
         />
 

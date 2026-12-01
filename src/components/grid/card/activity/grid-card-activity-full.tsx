@@ -1,15 +1,14 @@
-import { Calendar, PenTool } from "lucide-react";
 import { ViewTransition } from "react";
-import { AppLink } from "@/components/app-link";
-import { CardDate } from "@/components/card-date";
-import { GridCard } from "@/components/grid/card";
-import { GridCardSection } from "@/components/grid/card/section";
+import {
+  CardByline,
+  CardInitialPlate,
+  GridCardCaptioned,
+} from "@/components/grid/card/caption";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
-import { CARD_COVER_IMAGE_SIZE } from "@/components/Media/image-sizes";
-import { MediaFallback } from "@/components/Media/media-fallback";
-import { ActivitySeal } from "@/components/ornaments";
+import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import type { Activity } from "@/payload-types";
+import { formatShortDate } from "@/utilities/date";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
 import {
   activityRoute,
@@ -24,9 +23,7 @@ import {
 import {
   getActivityDateMeta,
   getActivityReference,
-  getActivityReferenceIcon,
   getActivityReferenceImage,
-  getActivityTypeIcon,
   getActivityTypeLabel,
   UNKNOWN_ACTIVITY_REFERENCE_TITLE,
 } from "./shared";
@@ -47,7 +44,7 @@ interface ParticipantLinkData {
 }
 
 export function getUniqueParticipants(
-  activity: Activity
+  activity: Pick<Activity, "participants">
 ): ParticipantLinkData[] {
   if (
     !(Array.isArray(activity.participants) && activity.participants.length > 0)
@@ -83,6 +80,35 @@ export function getUniqueParticipants(
   return [...uniqueParticipants.values()];
 }
 
+/**
+ * The card's one line under the title: what the first participant wrote
+ * about it, else the work's maker and year ("Bill Bryson · 2003").
+ */
+function getActivityDek(
+  activity: Pick<Activity, "participants" | "reviews">,
+  reference: { creator?: string | null; year?: number | null } | null
+): string | null {
+  const [first] = getUniqueParticipants(activity);
+  const note = first
+    ? activity.reviews
+        ?.find((review) => {
+          const author =
+            typeof review.lyovson === "object"
+              ? review.lyovson?.id
+              : review.lyovson;
+          return author === first.id && review.note?.trim();
+        })
+        ?.note?.trim()
+    : null;
+  if (note) {
+    return note;
+  }
+  const made = [reference?.creator?.trim(), reference?.year]
+    .filter(Boolean)
+    .join(" · ");
+  return made || null;
+}
+
 export const GridCardActivityFull = ({
   activity,
   className,
@@ -105,19 +131,26 @@ export const GridCardActivityFull = ({
   const activityTypeLabel = getActivityTypeLabel(activityType, {
     finishedAt: activity.finishedAt,
   });
-  const ActivityIcon = getActivityTypeIcon(activityType);
-  const participants = getUniqueParticipants(activity);
-
-  const iconClassName = "tone-heading h-5 w-5";
+  const people = getUniqueParticipants(activity).map((participant) => ({
+    firstName: getLyovsonFirstName(participant.name) || participant.username,
+    href: lyovsonRoute(participant.username),
+    id: participant.id,
+    name: participant.name,
+  }));
 
   return (
-    <GridCard as="article" className={className}>
-      {referenceImage ? (
-        <GridCardSection
-          className="col-start-1 col-end-3 row-start-1 row-end-4"
-          flush={true}
-        >
-          {/* Pointer shortcut only: the title link is the card's one tab stop. */}
+    <GridCardCaptioned
+      byline={<CardByline people={people} />}
+      className={className}
+      dek={getActivityDek(activity, referenceObj)}
+      eyebrow={
+        <span className="card-eyebrow" data-activity-type={activityType}>
+          {activityTypeLabel}
+        </span>
+      }
+      media={
+        referenceImage ? (
+          // Pointer shortcut only: the title link is the card's one tab stop.
           <IntentLink
             aria-hidden="true"
             className="group block h-full overflow-hidden rounded-lg"
@@ -133,35 +166,28 @@ export const GridCardActivityFull = ({
               }
               {...frontendViewTransitionClasses.sharedMedia}
             >
+              {/* Covers are portrait, square or wide: mounted whole on the
+                  mat, never cropped, as on the lead and the hero. */}
               <Media
-                className="media-frame flex h-full items-center justify-center"
+                className="media-frame media-frame--mounted flex h-full items-center justify-center"
                 credit={true}
-                imgClassName="h-full w-full object-cover"
-                pictureClassName="h-full w-full"
+                imgClassName="h-auto max-h-full w-auto max-w-full object-contain"
+                pictureClassName="flex h-full w-full items-center justify-center"
                 resource={referenceImage}
-                size={CARD_COVER_IMAGE_SIZE}
+                size={CARD_FULL_IMAGE_SIZE}
                 {...(loading ? { loading } : {})}
                 {...(priority ? { priority } : {})}
               />
             </ViewTransition>
           </IntentLink>
-        </GridCardSection>
-      ) : (
-        <GridCardSection
-          className="col-start-1 col-end-3 row-start-1 row-end-4"
-          flush={true}
-        >
-          <MediaFallback
-            icon={getActivityReferenceIcon(referenceObj?.type ?? "other")}
-            label={activityTypeLabel}
-          />
-        </GridCardSection>
-      )}
-
-      <GridCardSection className="surface-title-stage col-start-3 col-end-4 row-start-1 row-end-2 flex h-full flex-col justify-center">
+        ) : (
+          <CardInitialPlate title={referenceTitle} />
+        )
+      }
+      title={
         <IntentLink
           aria-label={`${activityTypeLabel} ${referenceTitle}`}
-          className="group block"
+          className="card-caption-title group"
           href={activityHref}
           transitionTypes={[transitionTypes.drillIn]}
         >
@@ -171,59 +197,17 @@ export const GridCardActivityFull = ({
             }
             {...frontendViewTransitionClasses.sharedTitle}
           >
-            <h2 className="card-title ui-drawn-title tone-heading text-center text-base">
+            <h2 className="card-title ui-drawn-title tone-heading text-lg">
               {referenceTitle}
             </h2>
           </ViewTransition>
         </IntentLink>
-      </GridCardSection>
-
-      <GridCardSection className="surface-rail-panel card-rail-stack card-meta-stack col-start-3 col-end-4 row-start-2 row-end-3">
-        {participants.map((participant) => (
-          <AppLink
-            aria-label={`View ${participant.name}'s profile`}
-            className="ui-meta-link"
-            href={lyovsonRoute(participant.username)}
-            key={participant.id}
-            prefetch={false}
-          >
-            <PenTool aria-hidden="true" className="h-5 w-5" />
-            <span className="text-xs font-medium">
-              {getLyovsonFirstName(participant.name)}
-            </span>
-          </AppLink>
-        ))}
-
-        <div className="tone-muted flex items-center gap-2 text-xs">
-          <Calendar aria-hidden="true" className="h-5 w-5" />
-          <CardDate dateTime={dateValue} value={dateValue} />
-        </div>
-      </GridCardSection>
-
-      <GridCardSection
-        className="activity-seal-panel col-start-3 col-end-4 row-start-3 row-end-4 flex h-full flex-col items-center justify-center p-2"
-        data-activity-type={activityType}
-      >
-        <IntentLink
-          aria-hidden="true"
-          className="group flex h-full w-full flex-col items-center justify-center"
-          href={activityHref}
-          tabIndex={-1}
-          transitionTypes={[transitionTypes.drillIn]}
-        >
-          <ActivitySeal
-            activityType={activityType}
-            icon={
-              <ActivityIcon
-                aria-hidden="true"
-                className={iconClassName}
-                data-activity-type={activityType}
-              />
-            }
-            label={activityTypeLabel}
-          />
-        </IntentLink>
-      </GridCardSection>
-    </GridCard>
+      }
+      when={
+        dateValue ? (
+          <time dateTime={dateValue}>{formatShortDate(dateValue)}</time>
+        ) : null
+      }
+    />
   );
 };

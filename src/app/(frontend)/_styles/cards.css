@@ -58,6 +58,116 @@
     -webkit-line-clamp: 2;
   }
 
+  /* An archive card's caption, set as a contents page sets an entry: a
+     label line, the title, an italic dek and the byline, on the card's own
+     paper beneath the picture. */
+  .card-caption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    min-width: 0;
+    padding: 0.125rem 0.25rem 0;
+  }
+
+  .card-caption-label {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    justify-content: space-between;
+    min-width: 0;
+    white-space: nowrap;
+  }
+
+  .card-caption-eyebrow {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* Title and dek take the caption's spare height, centred between the
+     label line and the byline, so a short entry breathes instead of
+     leaving a gap. */
+  .card-caption-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.25rem;
+    justify-content: center;
+    min-height: 0;
+  }
+
+  .card-caption-title {
+    display: block;
+    border-radius: calc(var(--radius) - 6px);
+  }
+
+  .card-caption .card-title {
+    -webkit-line-clamp: 2;
+    overflow-wrap: normal;
+  }
+
+  .card-dek {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--fg-muted);
+  }
+
+  .card-dek-word {
+    display: inline-block;
+  }
+
+  /* One line: an item that doesn't fit wraps onto a second line, which is
+     clipped, so a byline loses whole topics, never half a word. */
+  .card-byline {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    max-height: 1lh;
+    overflow: clip;
+  }
+
+  .card-byline-item {
+    white-space: nowrap;
+  }
+
+  /* The gilt lozenge between the names and what the item is filed under. */
+  .card-byline-sep {
+    flex-shrink: 0;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    margin-inline: 0.5rem;
+    background: var(--gilt);
+    rotate: 45deg;
+  }
+
+  .card-byline-link {
+    color: var(--fg-body);
+    text-decoration: underline transparent;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    transition:
+      color var(--duration-settle) var(--ease-settle),
+      text-decoration-color var(--duration-settle) var(--ease-settle);
+  }
+
+  @media (hover: hover) {
+    .card-byline-link:hover {
+      color: var(--fg-heading);
+      text-decoration-color: var(--gilt);
+    }
+  }
+
+  /* A picture's stand-in: the title's initial as an essay's woodcut. */
+  .card-initial-plate .woodcut-initial {
+    --initial-size: clamp(4rem, 22cqi, 5.5rem);
+  }
+
   /* Keep a person's chosen monospace voice (e.g. /rafa) across card titles
      and headings instead of reverting them to display serif. */
   .font-mono :is(.card-title, h1, h2, h3, h4) {
@@ -83,11 +193,6 @@
   /* A lead set as type alone centres its byline and topics too. */
   .lead-typeset .hero-footer > * {
     justify-content: center;
-  }
-
-  /* A stage with no eyebrow (activities) has room for a third title line. */
-  .surface-title-stage > a > .card-title:only-child {
-    -webkit-line-clamp: 3;
   }
 
   /* A hero's eyebrow run (HeroEyebrow): every item leads with a lozenge,
@@ -348,37 +453,6 @@
       box-shadow var(--duration-settle) var(--ease-settle),
       color var(--duration-settle) var(--ease-settle),
       scale var(--duration-settle) var(--ease-settle);
-  }
-
-  .card-rail-stack {
-    display: flex;
-    flex-direction: column;
-    gap: var(--grid-rail-gap);
-    justify-content: center;
-    min-height: 0;
-  }
-
-  .surface-panel.card-rail-stack {
-    padding: var(--grid-rail-padding-block) var(--grid-rail-padding-inline);
-  }
-
-  .card-topic-stack {
-    gap: var(--grid-topic-gap);
-    align-items: stretch;
-  }
-
-  .card-meta-stack {
-    gap: var(--grid-meta-gap);
-    justify-content: center;
-  }
-
-  .card-meta-stack > :is(.ui-meta-link, .tone-muted) {
-    min-width: 0;
-    line-height: 1.15;
-  }
-
-  .card-meta-stack > .tone-muted {
-    gap: 0.45rem;
   }
 
   .topic-pill,
@@ -704,8 +778,7 @@
 
   @media (hover: hover) {
     /* Bordered surfaces: the border darkens. Item cards answer when their
-       title or image link is hovered; the project card is one link around
-       the whole card. */
+       title or image link is hovered. */
     .ui-interactive:is(
         .surface-card,
         .surface-block,
@@ -716,6 +789,7 @@
     .ui-interactive:hover > :is(.surface-card, .surface-row),
     article.surface-card:not(.grid-card--crest):has(
         .surface-title-stage a:hover,
+        .card-caption-title:hover,
         a[aria-hidden="true"]:hover
       ) {
       border-color: var(--line-strong);
@@ -745,6 +819,7 @@
   .ui-interactive:not(:disabled):active,
   article.surface-card:has(
     .surface-title-stage a:active,
+    .card-caption-title:active,
     a[aria-hidden="true"]:active
   ) {
     transition-duration: var(--duration-fast);
@@ -754,6 +829,7 @@
   .ui-interactive:active > .surface-card,
   article.surface-card:has(
     .surface-title-stage a:active,
+    .card-caption-title:active,
     a[aria-hidden="true"]:active
   ) {
     box-shadow: var(--shadow-card-press);
@@ -767,6 +843,7 @@
     .ui-interactive:not(:disabled):active,
     article.surface-card:has(
         .surface-title-stage a:active,
+        .card-caption-title:active,
         a[aria-hidden="true"]:active
       ) {
       scale: var(--press-scale);
@@ -940,7 +1017,11 @@
 
   @media (hover: hover) {
     .group:hover .media-frame img,
-    article.surface-card:has(.surface-title-stage a:hover) .media-frame img {
+    article.surface-card:has(
+        :is(.surface-title-stage a, .card-caption-title):hover
+      )
+      .media-frame
+      img {
       filter: none;
     }
   }
@@ -952,7 +1033,11 @@
     }
 
     .group:hover .media-frame img,
-    article.surface-card:has(.surface-title-stage a:hover) .media-frame img {
+    article.surface-card:has(
+        :is(.surface-title-stage a, .card-caption-title):hover
+      )
+      .media-frame
+      img {
       scale: 1.02;
     }
 

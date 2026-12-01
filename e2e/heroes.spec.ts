@@ -266,18 +266,3 @@ test("every ledger label is legible", async ({ page }) => {
     expect(failures, theme).toEqual([]);
   }
 });
-
-test("a lone topic joins the byline's rail panel", async ({ page }) => {
-  await page.goto("/posts");
-  const stranded = await page
-    .locator("main article .surface-rail-panel")
-    .evaluateAll(
-      (panels) =>
-        panels.filter(
-          (panel) =>
-            panel.querySelectorAll(".topic-pill").length === 1 &&
-            panel.querySelectorAll(".ui-meta-link").length === 0
-        ).length
-    );
-  expect(stranded).toBe(0);
-});

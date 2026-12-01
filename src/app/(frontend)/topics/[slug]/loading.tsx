@@ -4,7 +4,7 @@ import { LoadingTransition } from "@/components/loading-transition";
 export default function Loading() {
   return (
     <LoadingTransition>
-      <SkeletonGrid count={4} />
+      <SkeletonGrid count={4} lead={true} />
     </LoadingTransition>
   );
 }
