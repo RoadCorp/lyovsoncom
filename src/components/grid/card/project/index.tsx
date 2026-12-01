@@ -369,20 +369,18 @@ export const GridCardProjectHero = ({
           {/* Set as the post and reference heroes are: the eyebrow, then
               the title at the hero's fluid size, then the standfirst. */}
           <div className="flex h-full flex-col gap-4">
-            {project.role || years ? (
-              <HeroEyebrow>
-                {project.role ? (
-                  <span className="card-eyebrow" key="role">
-                    {project.role}
-                  </span>
-                ) : null}
-                {years ? (
-                  <span className="tone-muted" key="years">
-                    {years}
-                  </span>
-                ) : null}
-              </HeroEyebrow>
-            ) : null}
+            {/* What it is and when, as a reference's type and year; the
+                role, often a long list, is in the Project card beside. */}
+            <HeroEyebrow>
+              <span className="card-eyebrow" key="kind">
+                {project.kind === "series" ? "Series" : "Project"}
+              </span>
+              {years ? (
+                <span className="tone-muted" key="years">
+                  {years}
+                </span>
+              ) : null}
+            </HeroEyebrow>
             <div className="flex flex-1 flex-col justify-center gap-3">
               <ViewTransition
                 name={getProjectTitleTransitionName(slug)}

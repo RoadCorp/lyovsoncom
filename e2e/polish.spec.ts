@@ -91,7 +91,17 @@ test("the project hero is set like the post and reference heroes", async ({
     "start"
   );
   await expect(title).toHaveClass(HERO_TITLE);
-  await expect(page.locator(`${HERO} .eyebrow-list`)).toBeVisible();
+  const eyebrow = page.locator(`${HERO} .eyebrow-list`);
+  await expect(eyebrow).toBeVisible();
+  // Nothing in it is cut off at the stage's edge.
+  expect(
+    await eyebrow.evaluate(
+      (list) =>
+        [...list.querySelectorAll(".eyebrow-list-item")].filter(
+          (item) => item.scrollWidth > item.clientWidth + 1
+        ).length
+    )
+  ).toBe(0);
 });
 
 test("print keeps the masthead and drops the nav's buttons", async ({
