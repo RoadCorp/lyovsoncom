@@ -106,3 +106,26 @@ test("print keeps the masthead and drops the nav's buttons", async ({
     await expect(tile).toBeHidden();
   }
 });
+
+test("topic index cards share the topics evenly, at one pitch", async ({
+  page,
+}) => {
+  await page.setViewportSize(DESKTOP);
+  await page.goto("/topics");
+  const cards = page.locator("main .topic-index");
+  await expect(cards.first()).toBeVisible();
+  const counts = await cards.evaluateAll((lists) =>
+    lists.map((list) => list.children.length)
+  );
+  expect(Math.max(...counts) - Math.min(...counts)).toBeLessThanOrEqual(1);
+  // Entries sit a quarter of a card apart in every card.
+  const pitches = await cards.evaluateAll((lists) =>
+    lists.flatMap((list) => {
+      const tops = [...list.children].map(
+        (entry) => entry.getBoundingClientRect().top
+      );
+      return tops.slice(1).map((top, index) => top - (tops[index] ?? 0));
+    })
+  );
+  expect(Math.max(...pitches) - Math.min(...pitches)).toBeLessThan(1);
+});

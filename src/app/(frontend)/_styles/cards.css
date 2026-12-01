@@ -810,11 +810,14 @@
   /* The topics as a book's index (GridCardTopicIndex): the name in the
      display face, a dotted leader to the count, the newest post beneath in
      italic; the entries share the card's height evenly. */
+  /* Each entry keeps a quarter of the card, a full card's pitch, and a
+     card of fewer entries sets them as a centred group at that pitch
+     rather than spreading them apart. */
   .topic-index {
-    display: flex;
+    display: grid;
     flex: 1;
-    flex-direction: column;
-    justify-content: space-evenly;
+    grid-auto-rows: calc(100% / 4);
+    align-content: center;
     min-width: 0;
   }
 
@@ -822,6 +825,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
+    justify-content: center;
     min-width: 0;
   }
 
