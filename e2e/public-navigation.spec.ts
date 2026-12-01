@@ -282,14 +282,21 @@ test("the colophon's actions share the label's capitals", async ({ page }) => {
   expect(
     await copy.evaluate((button) => getComputedStyle(button).textTransform)
   ).toBe("uppercase");
-  // The share links say where they go, once, and that they open a tab.
-  for (const name of ["Share on X", "LinkedIn"]) {
+  // Where the system share sheet exists (Safari) one button opens it;
+  // elsewhere the share links say where they go and that they open a tab.
+  if (await page.evaluate(() => typeof navigator.share === "function")) {
     await expect(
-      page.getByRole("link", {
-        name: `${name} (opens in a new tab)`,
-        exact: true,
-      })
+      page.getByRole("button", { name: "Share…", exact: true })
     ).toBeVisible();
+  } else {
+    for (const name of ["Share on X", "LinkedIn"]) {
+      await expect(
+        page.getByRole("link", {
+          name: `${name} (opens in a new tab)`,
+          exact: true,
+        })
+      ).toBeVisible();
+    }
   }
   await expect(
     page.getByRole("link", { name: "Subscribe", exact: true })

@@ -34,7 +34,9 @@ function tokenColour(page: Page, token: string) {
 /** Focus the first match and read its outline: one solid ring, 2px+. */
 async function focusRing(page: Page, selector: string) {
   const target = page.locator(selector).first();
-  await expect(target, selector).toBeAttached();
+  // Visible, not just attached: streamed markup waits in a hidden container
+  // until React swaps it in, and nothing there can take focus.
+  await expect(target, selector).toBeVisible();
   await target.evaluate((element: HTMLElement) =>
     element.focus({ focusVisible: true } as FocusOptions)
   );
