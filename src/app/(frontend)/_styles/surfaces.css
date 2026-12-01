@@ -1,6 +1,6 @@
 @layer components {
   /* The page plane: flat paper (or night) with a visible grain, multiplied
-     into paper by day and screened onto aubergine by night. */
+     into paper by day and screened onto burgundy-black by night. */
   .site-backdrop {
     position: fixed;
     background: var(--background);

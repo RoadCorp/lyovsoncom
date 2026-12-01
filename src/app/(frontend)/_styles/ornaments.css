@@ -1,7 +1,7 @@
 @layer components {
   /* Woodcut marks drawn from the crest (src/components/ornaments): solid
      ink with lines cut out, at one stroke scale (--mark-stroke). Ink marks
-     take --ornament-ink (aubergine ink by day, gilt by night); illumination
+     take --ornament-ink (merlot by day, gilt by night); illumination
      takes --ornament-gilt in both themes. No opacity tiers. */
   .ornament-glyph {
     display: inline-block;
@@ -277,6 +277,28 @@
   .pagination-current.surface-emphasis {
     border-color: transparent;
     box-shadow: inset 0 0 0 var(--mark-stroke) var(--ornament-ink);
+  }
+
+  /* The crest (Logo): the crest image as a mask over --crest-ink. Forced
+     colours would repaint the fill as Canvas and hide it, so the crest keeps
+     its fill (the forced-colours block sets --crest-ink to CanvasText), and
+     print keeps it although it drops backgrounds. Without masks the crest is
+     left out rather than drawn as a solid square; its label still names it. */
+  @supports (mask-image: url("data:image/svg+xml,%3Csvg/%3E")) {
+    .crest-mark {
+      forced-color-adjust: none;
+      background-color: var(--crest-ink);
+      mask-image: var(--crest-mask);
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
+  }
+
+  @supports (print-color-adjust: exact) {
+    .crest-mark {
+      print-color-adjust: exact;
+    }
   }
 
   /* The pending-navigation lozenge. */

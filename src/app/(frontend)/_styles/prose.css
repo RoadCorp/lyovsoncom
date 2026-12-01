@@ -387,7 +387,7 @@
 
   /* The site's one link: ink text on a 1px gilt underline that thickens
      on hover. A visited link turns its text and underline to the muted
-     aubergine of --fg-link-visited. */
+     burgundy of --fg-link-visited. */
   .content-prose a:not(.prose-heading-anchor),
   .content-link {
     color: var(--fg-heading);

@@ -5,15 +5,15 @@ import { oklchToHex } from "./oklch";
 // tokens in src/app/(frontend)/globals.css; contrast.test.ts enforces it.
 export const palette = {
   light: {
-    "--paper": "oklch(0.905 0.04 75)",
-    "--foam": "oklch(0.958 0.02 85)",
-    "--wave-blue": "oklch(0.45 0.075 350)",
+    "--paper": "oklch(0.925 0.015 82)",
+    "--foam": "oklch(0.97 0.009 86)",
+    "--burgundy": "oklch(0.36 0.1 13)",
   },
   dark: {
-    "--background": "oklch(0.15 0.02 315)",
-    "--foam": "oklch(0.917 0.028 89)",
-    "--cedar-gold": "oklch(0.76 0.07 72)",
-    "--river-blue": "oklch(0.79 0.05 5)",
+    "--background": "oklch(0.165 0.03 13)",
+    "--foam": "oklch(0.925 0.018 84)",
+    "--gold": "oklch(0.78 0.1 84)",
+    "--blush": "oklch(0.82 0.04 22)",
   },
 } as const;
 

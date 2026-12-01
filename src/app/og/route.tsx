@@ -24,13 +24,13 @@ const { dark, light } = palette;
 const OG_COLOURS = {
   background: oklchToHex(dark["--background"]),
   text: oklchToHex(light["--foam"]),
-  gilt: oklchToHex(dark["--cedar-gold"]),
-  mauve: oklchToHex(dark["--river-blue"]),
-  glowMauve: oklchToRgba(light["--wave-blue"], 0.36),
-  glowGilt: oklchToRgba(dark["--cedar-gold"], 0.16),
-  frame: oklchToRgba(dark["--cedar-gold"], 0.32),
-  frameInner: oklchToRgba(dark["--cedar-gold"], 0.14),
-  rule: oklchToRgba(dark["--cedar-gold"], 0.28),
+  gilt: oklchToHex(dark["--gold"]),
+  blush: oklchToHex(dark["--blush"]),
+  glowBurgundy: oklchToRgba(light["--burgundy"], 0.4),
+  glowGilt: oklchToRgba(dark["--gold"], 0.16),
+  frame: oklchToRgba(dark["--gold"], 0.32),
+  frameInner: oklchToRgba(dark["--gold"], 0.14),
+  rule: oklchToRgba(dark["--gold"], 0.28),
 } as const;
 
 let cachedAssetsPromise: Promise<OgAssets> | null = null;
@@ -134,7 +134,7 @@ export async function GET(request: Request) {
         display: "flex",
         position: "relative",
         backgroundColor: OG_COLOURS.background,
-        backgroundImage: `radial-gradient(circle at 22% 18%, ${OG_COLOURS.glowMauve}, transparent 56%), radial-gradient(circle at 84% 82%, ${OG_COLOURS.glowGilt}, transparent 52%)`,
+        backgroundImage: `radial-gradient(circle at 22% 18%, ${OG_COLOURS.glowBurgundy}, transparent 56%), radial-gradient(circle at 84% 82%, ${OG_COLOURS.glowGilt}, transparent 52%)`,
         color: OG_COLOURS.text,
         padding: "56px 68px",
         fontFamily: "Newsreader",
@@ -278,7 +278,7 @@ export async function GET(request: Request) {
               fontFamily: "IBM Plex Mono",
               fontSize: 19,
               letterSpacing: "0.08em",
-              color: OG_COLOURS.mauve,
+              color: OG_COLOURS.blush,
             }}
           >
             {meta}
