@@ -169,7 +169,8 @@ export function Pagination({
                 positionClass,
                 "group relative flex h-full w-full items-center justify-center text-lg",
                 isNumeric && "font-semibold",
-                cell.disabled && !cell.isCurrent && "opacity-45"
+                cell.disabled && !cell.isCurrent && "opacity-45",
+                !(cell.disabled || cell.isCurrent) && "ui-interactive"
               )}
               key={cell.key}
             >

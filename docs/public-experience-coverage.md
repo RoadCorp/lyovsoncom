@@ -140,7 +140,6 @@ Unused template components and UI primitives were removed during the September 6
 | `src/components/grid/skeleton/profile-skeleton.tsx`                  | C06     | server-compatible; dimensioned profile fallback |
 | `src/components/optional-error-boundary.tsx`                         | C06     | client                                          |
 | `src/components/Pagination/index.tsx`                                | C05     | server-compatible / helper                      |
-| `src/components/placeholder-page-card.tsx`                           | C06     | server-compatible / helper                      |
 | `src/components/RichText/index.tsx`                                  | C09     | server-compatible / helper                      |
 | `src/components/RichText/node-format.tsx`                            | C09     | server-compatible / helper                      |
 | `src/components/RichText/serialize.tsx`                              | C09     | server-compatible / helper                      |
@@ -164,7 +163,6 @@ Unused template components and UI primitives were removed during the September 6
 | `src/components/grid/card/nav/search-mode.tsx`                       | C04     | server-compatible / helper                      |
 | `src/components/grid/card/nav/site-title-section.tsx`                | C04     | server-compatible / helper                      |
 | `src/components/grid/card/nav/theme-switcher.tsx`                    | C04     | client                                          |
-| `src/components/grid/card/not-found/index.tsx`                       | C06     | server-compatible / helper                      |
 | `src/components/grid/card/post/grid-card-post-full.tsx`              | C03     | server-compatible / helper                      |
 | `src/components/grid/card/post/index.tsx`                            | C03     | server-compatible / helper                      |
 | `src/components/grid/card/project/index.tsx`                         | C03     | server-compatible / helper                      |
