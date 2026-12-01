@@ -304,8 +304,11 @@
     margin-top: 0.75rem;
   }
 
-  .content-prose ul {
-    list-style: none;
+  /* Bulleted lists are pointed with the crest's solid diamond. A real
+     list marker prints and follows forced colours on its own. */
+  .content-prose ul,
+  .docs-shell ul:not(.list-inside) {
+    list-style-type: "\25C6\2002";
   }
 
   .content-prose ol {
@@ -314,25 +317,6 @@
 
   .content-prose li + li {
     margin-top: 0.35rem;
-  }
-
-  /* Bulleted lists are pointed with the crest's solid diamond. */
-  .content-prose ul > li,
-  .docs-shell ul:not(.list-inside) > li {
-    position: relative;
-    list-style: none;
-  }
-
-  .content-prose ul > li::before,
-  .docs-shell ul:not(.list-inside) > li::before {
-    position: absolute;
-    inset-inline-start: -1.1rem;
-    top: calc(0.5lh - 3.5px);
-    width: 7px;
-    height: 7px;
-    content: "";
-    background: var(--ornament-gilt);
-    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
 
   .content-prose > blockquote {
@@ -501,6 +485,12 @@
     color: var(--ornament-gilt);
   }
 
+  /* The diamond marker at label size matches the crest's small jewel. */
+  .content-prose ul > li::marker,
+  .docs-shell ul:not(.list-inside) > li::marker {
+    font-size: var(--text-label);
+  }
+
   .surface-docs-panel {
     background: var(--surface-well);
     border-color: color-mix(
@@ -567,13 +557,6 @@
     .ornament-braid-rail::before,
     .content-prose > blockquote::before {
       display: none !important;
-    }
-
-    /* Marks drawn as backgrounds would be painted over by Canvas. */
-    .content-prose ul > li::before,
-    .docs-shell ul:not(.list-inside) > li::before {
-      forced-color-adjust: none;
-      background: CanvasText;
     }
 
     .media-play-icon {
