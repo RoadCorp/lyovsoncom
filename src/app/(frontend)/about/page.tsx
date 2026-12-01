@@ -1,16 +1,6 @@
-import {
-  ArrowRight,
-  BookOpen,
-  BriefcaseBusiness,
-  Compass,
-  FileText,
-  Mail,
-  Radio,
-  ShieldCheck,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { AppLink } from "@/components/app-link";
 import { FeedLinksGrid } from "@/components/feed-links-grid";
 import {
   GRID_HERO_PANELS,
@@ -20,6 +10,7 @@ import {
 } from "@/components/grid";
 import { IntentLink } from "@/components/intent-link";
 import { JsonLd } from "@/components/json-ld";
+import { LinkLine } from "@/components/link-line";
 import { Lozenge, MonogramPlate } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { cn } from "@/lib/utils";
@@ -63,64 +54,60 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
 
   return (
     <GridCard frameLabel={profile.name}>
-      <GridCardSection className="surface-title-stage relative col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3 text-center">
-        <div className="flex flex-col items-center gap-3">
+      <GridCardSection className="surface-title-stage col-span-full row-span-full flex flex-col items-center justify-between gap-4 text-center">
+        <div className="flex flex-1 flex-col items-center justify-center gap-3">
           {avatarMedia?.url ? (
-            <div className="media-frame h-16 w-16 overflow-hidden rounded-full">
+            <div className="media-frame h-20 w-20 overflow-hidden rounded-full">
               <Image
-                alt={profile.name}
+                alt=""
                 className="h-full w-full object-cover"
-                height={64}
+                height={80}
                 src={avatarMedia.url}
-                width={64}
+                width={80}
               />
             </div>
           ) : null}
           <IntentLink
-            className="card-title ui-drawn-title tone-heading text-lg"
+            className="card-title ui-drawn-title tone-heading text-xl"
             href={lyovsonRoute(profile.username)}
             transitionTypes={[transitionTypes.section]}
           >
             {profile.name}
           </IntentLink>
           {profile.quote ? (
-            <p className="tone-muted line-clamp-2 max-w-[26ch] text-xs leading-relaxed">
-              {profile.quote}
-            </p>
+            <p className="card-dek max-w-[28ch] text-pretty">{profile.quote}</p>
           ) : null}
         </div>
-      </GridCardSection>
 
-      <GridCardSection
-        className="surface-rail-panel col-start-1 col-end-4 row-start-3 row-end-4 grid grid-cols-3 gap-2 p-2.5"
-        flush={true}
-      >
-        <AppLink
-          className="surface-row ui-interactive type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
-          href={lyovsonBioRoute(profile.username)}
-          prefetch={false}
-        >
-          <BookOpen aria-hidden="true" className="h-4 w-4" />
-          <span>Bio</span>
-        </AppLink>
-        <AppLink
-          className="surface-row ui-interactive type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
-          href={lyovsonPostsRoute(profile.username)}
-          prefetch={false}
-        >
-          <FileText aria-hidden="true" className="h-4 w-4" />
-          <span>Posts</span>
-        </AppLink>
-        <AppLink
-          className="surface-row ui-interactive type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
-          href={lyovsonActivitiesRoute(profile.username)}
-          prefetch={false}
-        >
-          <Radio aria-hidden="true" className="h-4 w-4" />
-          <span>Logs</span>
-        </AppLink>
+        <div className="hero-footer w-full pt-3">
+          <LinkLine
+            label={`${profile.name}'s pages`}
+            links={[
+              { href: lyovsonBioRoute(profile.username), text: "Bio" },
+              { href: lyovsonPostsRoute(profile.username), text: "Posts" },
+              {
+                href: lyovsonActivitiesRoute(profile.username),
+                text: "Activities",
+              },
+            ]}
+          />
+        </div>
       </GridCardSection>
     </GridCard>
+  );
+}
+
+/** A count over its label, as a register's tally sets it. */
+function Tally({ items }: { items: { label: string; value: number }[] }) {
+  return (
+    <dl className="tally tally--counts">
+      {items.map((item) => (
+        <div className="tally-item" key={item.label}>
+          <dt className="type-eyebrow tone-muted">{item.label}</dt>
+          <dd className="tally-value">{item.value}</dd>
+        </div>
+      ))}
+    </dl>
   );
 }
 
@@ -176,39 +163,16 @@ async function AboutPageContent() {
               </p>
             </div>
 
-            <div className="hero-footer flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
-              <AppLink
-                className="ui-meta-link type-eyebrow"
-                href={postsRoute()}
-                prefetch={false}
-              >
-                <FileText aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>Posts</span>
-              </AppLink>
-              <AppLink
-                className="ui-meta-link type-eyebrow"
-                href={activitiesRoute()}
-                prefetch={false}
-              >
-                <Radio aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>Activities</span>
-              </AppLink>
-              <AppLink
-                className="ui-meta-link type-eyebrow"
-                href={projectsRoute()}
-                prefetch={false}
-              >
-                <BriefcaseBusiness aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>Projects</span>
-              </AppLink>
-              <AppLink
-                className="ui-meta-link type-eyebrow"
-                href={nowRoute()}
-                prefetch={false}
-              >
-                <Compass aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>Now</span>
-              </AppLink>
+            <div className="hero-footer pt-3">
+              <LinkLine
+                label="Sections"
+                links={[
+                  { href: postsRoute(), text: "Posts" },
+                  { href: activitiesRoute(), text: "Activities" },
+                  { href: projectsRoute(), text: "Projects" },
+                  { href: nowRoute(), text: "Now" },
+                ]}
+              />
             </div>
           </div>
         </HeroStage>
@@ -220,26 +184,13 @@ async function AboutPageContent() {
       <GridCard frameLabel="Archive">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 text-center">
           <div className="flex flex-1 flex-col items-center justify-center gap-3">
-            <div className="grid w-full grid-cols-3 gap-2">
-              <div className="surface-row flex flex-col items-center gap-1 py-3">
-                <span className="tone-heading font-serif text-xl leading-none font-semibold">
-                  {postCount.totalDocs}
-                </span>
-                <span className="type-eyebrow tone-muted">Posts</span>
-              </div>
-              <div className="surface-row flex flex-col items-center gap-1 py-3">
-                <span className="tone-heading font-serif text-xl leading-none font-semibold">
-                  {activityCount.totalDocs}
-                </span>
-                <span className="type-eyebrow tone-muted">Logs</span>
-              </div>
-              <div className="surface-row flex flex-col items-center gap-1 py-3">
-                <span className="tone-heading font-serif text-xl leading-none font-semibold">
-                  {projectCount}
-                </span>
-                <span className="type-eyebrow tone-muted">Projects</span>
-              </div>
-            </div>
+            <Tally
+              items={[
+                { label: "Posts", value: postCount.totalDocs },
+                { label: "Activities", value: activityCount.totalDocs },
+                { label: "Projects", value: projectCount },
+              ]}
+            />
 
             <Lozenge className="ornament-gilt mx-auto block" size={6} />
 
@@ -249,7 +200,7 @@ async function AboutPageContent() {
             </p>
           </div>
 
-          <div className="border-border/60 flex items-center justify-center border-t pt-3">
+          <div className="hero-footer flex items-center justify-center pt-3">
             <IntentLink
               className="ui-meta-link type-eyebrow"
               href={nowRoute()}
@@ -273,57 +224,36 @@ async function AboutPageContent() {
 
           <div className="space-y-2">
             <h2 className="type-eyebrow card-eyebrow">Keyboard Shortcuts</h2>
-            <dl className="tone-muted grid grid-cols-3 gap-2 text-xs">
-              <div className="surface-row flex flex-col items-center gap-1 py-2">
-                <dt>
-                  <kbd className="text-foreground font-mono font-semibold">
-                    /
-                  </kbd>
-                </dt>
-                <dd>Search</dd>
-              </div>
-              <div className="surface-row flex flex-col items-center gap-1 py-2">
-                <dt>
-                  <kbd className="text-foreground font-mono font-semibold">
-                    M
-                  </kbd>
-                </dt>
-                <dd>Menu</dd>
-              </div>
-              <div className="surface-row flex flex-col items-center gap-1 py-2">
-                <dt>
-                  <kbd className="text-foreground font-mono font-semibold">
-                    T
-                  </kbd>
-                </dt>
-                <dd>Theme</dd>
-              </div>
+            <dl className="tally">
+              {[
+                ["/", "Search"],
+                ["M", "Menu"],
+                ["T", "Theme"],
+              ].map(([key, action]) => (
+                <div className="tally-item" key={key}>
+                  <dt>
+                    <kbd className="kbd-key">{key}</kbd>
+                  </dt>
+                  <dd className="tone-muted text-xs">{action}</dd>
+                </div>
+              ))}
             </dl>
           </div>
 
-          <div className="border-border/60 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
-            <AppLink
-              className="ui-meta-link type-eyebrow"
-              href={contactRoute()}
-              prefetch={false}
-            >
-              <Mail aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Contact</span>
-            </AppLink>
-            <AppLink
-              className="ui-meta-link type-eyebrow"
-              href={privacyPolicyRoute()}
-              prefetch={false}
-            >
-              <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Privacy Policy</span>
-            </AppLink>
+          <div className="hero-footer pt-3">
+            <LinkLine
+              label="Site"
+              links={[
+                { href: contactRoute(), text: "Contact" },
+                { href: privacyPolicyRoute(), text: "Privacy Policy" },
+              ]}
+            />
           </div>
         </GridCardSection>
       </GridCard>
 
       <GridCard frameLabel="Typography & Craft">
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-6">
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Type Specimen</h2>
             <p className="tone-heading font-serif text-lg font-semibold">
@@ -351,7 +281,7 @@ async function AboutPageContent() {
       </GridCard>
 
       <GridCard frameLabel="Credits">
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-6">
           {/* TMDB's terms require attribution with its notice and logo. */}
           <div className="space-y-3">
             <h2 className="type-eyebrow card-eyebrow">Media Metadata</h2>
@@ -386,7 +316,7 @@ async function AboutPageContent() {
 
 export default function AboutPage() {
   return (
-    <PublicPageBoundary>
+    <PublicPageBoundary skeleton="page">
       <AboutPageContent />
     </PublicPageBoundary>
   );

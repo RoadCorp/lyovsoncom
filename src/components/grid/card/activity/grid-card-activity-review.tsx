@@ -1,4 +1,4 @@
-import { Quote, Star, StarHalf, User } from "lucide-react";
+import { Quote, Star, StarHalf } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
@@ -29,8 +29,9 @@ function buildStarKeys(prefix: string, count: number): string[] {
 }
 
 // Ten points on five stars (with halves): two rows of five used to show
-// 5/10 as a full first row, which read as five out of five.
-function renderRating(rating: number) {
+// 5/10 as a full first row, which read as five out of five. Stacked at the
+// centre of a review with no note, in a line in its signature otherwise.
+function renderRating(rating: number, stacked: boolean) {
   const fullStars = Math.floor(rating / POINTS_PER_STAR);
   const halfStars = rating % POINTS_PER_STAR === 0 ? 0 : 1;
   const emptyStars = STAR_COUNT - fullStars - halfStars;
@@ -38,17 +39,26 @@ function renderRating(rating: number) {
   return (
     <div
       aria-label={`${rating} out of ${RATING_MAX}`}
-      className="flex flex-col items-center gap-1.5"
+      className={cn(
+        "flex items-center",
+        stacked ? "flex-col gap-1.5" : "gap-2.5"
+      )}
       role="img"
     >
-      {/* Numeric rating */}
       <div className="flex items-baseline gap-0.5">
-        <span className="review-score-value font-serif text-xl leading-none font-semibold tabular-nums">
+        <span
+          className={cn(
+            "review-score-value font-serif leading-none font-semibold tabular-nums",
+            stacked ? "text-2xl" : "text-lg"
+          )}
+        >
           {rating}
         </span>
         <span className="tone-muted text-xs">/{RATING_MAX}</span>
       </div>
-      <Lozenge className="ornament-gilt mx-auto block" size={6} />
+      {stacked ? (
+        <Lozenge className="ornament-gilt mx-auto block" size={6} />
+      ) : null}
       <div className="flex items-center justify-center gap-0.5">
         {buildStarKeys("full", fullStars).map((starKey) => (
           <Star
@@ -85,8 +95,9 @@ export function GridCardActivityReview({
       : null;
 
   const name = lyovson?.name || "Unknown";
+  const firstName = getLyovsonFirstName(name);
   const username = lyovson?.username;
-  const hasNote = review.note && review.note.trim().length > 0;
+  const hasNote = Boolean(review.note && review.note.trim().length > 0);
   const rating: number | null =
     typeof review.rating === "number" ? review.rating : null;
 
@@ -96,86 +107,68 @@ export function GridCardActivityReview({
     ? noteText.slice(0, REVIEW_EXCERPT_MAX_CHARS).trimEnd()
     : noteText;
 
+  // A review is a quotation signed by its reviewer: the note on the well,
+  // the signature and the score beneath it on the card's paper.
   return (
-    <GridCard className={className}>
-      {/* Top section - Note (styled as quote) */}
+    <GridCard
+      aria-label={`${firstName}'s review`}
+      as="article"
+      className={cn("grid-card--review", className)}
+    >
       <GridCardSection
         className={cn(
-          "review-note-panel col-start-1 col-end-4 row-start-1 row-end-3 flex h-full flex-col overflow-hidden",
+          "review-note-panel flex h-full flex-col overflow-hidden",
           hasNote && "ornament-braid-rail"
         )}
         flush={true}
       >
         {hasNote ? (
-          <div className="relative flex h-full flex-col justify-start py-5 ps-7 pe-5">
-            {/* Opening quote mark */}
+          <blockquote className="relative flex h-full flex-col justify-start py-5 ps-7 pe-5">
             <Quote
               aria-hidden="true"
               className="review-quote-mark absolute top-4 left-6 h-4 w-4 rotate-180 opacity-60"
             />
-            <p
-              className={cn(
-                "review-note-copy overflow-hidden ps-6 pe-2 text-left font-serif text-base text-pretty break-words not-italic",
-                "whitespace-pre-line"
-              )}
-            >
+            <p className="review-note-copy overflow-hidden ps-6 pe-2 text-left font-serif text-base text-pretty break-words whitespace-pre-line not-italic">
               {excerpt}
             </p>
 
-            {isTruncated && (
+            {isTruncated ? (
               <>
                 <div className="content-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 h-14" />
                 <span className="tone-muted pointer-events-none absolute right-6 bottom-4 text-xs">
                   ...
                 </span>
               </>
+            ) : null}
+          </blockquote>
+        ) : (
+          <div className="flex h-full flex-col items-center justify-center gap-3 px-6 py-6">
+            {rating === null ? (
+              <p className="review-note-empty text-sm italic">No note</p>
+            ) : (
+              renderRating(rating, true)
             )}
           </div>
-        ) : (
-          <div className="relative isolate flex h-full flex-col items-center justify-center gap-2.5 px-6 py-6">
-            <p className="review-note-empty text-sm italic">No note</p>
-          </div>
         )}
       </GridCardSection>
 
-      {/* Bottom section - Left: User, Right: Rating */}
-      <GridCardSection
-        className={
-          "surface-rail-panel col-start-1 col-end-2 row-start-3 row-end-4 flex h-full flex-col items-center justify-center gap-1"
-        }
-      >
-        {username ? (
-          <AppLink
-            className="group flex flex-col items-center gap-1"
-            href={lyovsonRoute(username)}
-            prefetch={false}
-          >
-            <User aria-hidden="true" className="tone-heading h-5 w-5" />
-            <span className="tone-muted text-xs capitalize">
-              {getLyovsonFirstName(name)}
-            </span>
-          </AppLink>
-        ) : (
-          <div className="flex flex-col items-center gap-1">
-            <User aria-hidden="true" className="tone-heading h-5 w-5" />
-            <span className="tone-muted text-xs capitalize">
-              {getLyovsonFirstName(name)}
-            </span>
-          </div>
-        )}
-      </GridCardSection>
-
-      <GridCardSection
-        className={
-          "review-score-panel col-start-2 col-end-4 row-start-3 row-end-4 flex h-full flex-col items-center justify-center"
-        }
-      >
-        {rating === null ? (
-          <p className="review-note-empty text-sm italic">No rating</p>
-        ) : (
-          <div>{renderRating(rating)}</div>
-        )}
-      </GridCardSection>
+      <footer className="review-signature">
+        <p className="review-signature-name">
+          <span aria-hidden="true">— </span>
+          {username ? (
+            <AppLink
+              className="card-byline-link"
+              href={lyovsonRoute(username)}
+              prefetch={false}
+            >
+              {firstName}
+            </AppLink>
+          ) : (
+            firstName
+          )}
+        </p>
+        {hasNote && rating !== null ? renderRating(rating, false) : null}
+      </footer>
     </GridCard>
   );
 }

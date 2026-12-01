@@ -20,6 +20,10 @@
      interface, labels and metadata (Armenian from Noto, which Plex lacks);
      Plex Mono code. The faces come from fonts.ts. */
   --font-sans: var(--font-armenian), var(--font-plex-sans);
+  /* fonts.ts joins Newsreader's roman and italic into one family by
+     declaring its name, so the role names that family first; next/font's
+     variable then supplies the metric-matched fallback. */
+  --font-serif: "Newsreader", var(--font-newsreader);
   --font-display: var(--font-serif);
 
   --radius: 0.75rem;
@@ -378,6 +382,7 @@
     --fg-label: var(--foreground);
     --fg-link: var(--foreground);
     --fg-link-visited: var(--foreground);
+    --accent-link: var(--foreground);
     --gilt: var(--foreground);
     --ornament-ink: var(--foreground);
     --ornament-accent: var(--foreground);
@@ -435,6 +440,7 @@
     --fg-label: CanvasText;
     --fg-link: LinkText;
     --fg-link-visited: VisitedText;
+    --accent-link: LinkText;
     --gilt: CanvasText;
     --ornament-ink: CanvasText;
     --ornament-accent: CanvasText;
@@ -484,6 +490,7 @@
     --fg-label: black;
     --fg-link: black;
     --fg-link-visited: black;
+    --accent-link: black;
     --gilt: black;
     --ornament-ink: black;
     --ornament-accent: black;
@@ -550,9 +557,11 @@
      x-height reads larger than Newsreader's at the same size. */
   --text-code: 0.84em;
 
-  /* One tracking, for uppercase labels; everything else is set solid. */
+  /* Uppercase labels are tracked out; a monospace display line (a
+     person's mono voice) is drawn in a little; everything else is solid. */
   --tracking-*: initial;
   --tracking-label: 0.16em;
+  --tracking-tight: -0.03em;
 }
 
 /* The hero title's size, which needs the title's length, so it is set where
@@ -658,10 +667,12 @@
   /* Focus: one gilt outline, 2px at a 3px offset, for every focusable
      thing. An outline follows the element's corners and survives forced
      colours, where the browser maps it to a system colour. Links without
-     corners of their own get a soft radius for it. */
+     corners of their own get a soft radius for it. A link that fills a
+     clipping panel (.fill-link) turns the offset inward, so the panel
+     doesn't cut its ring away. */
   :focus-visible {
     outline: 2px solid var(--ring);
-    outline-offset: 3px;
+    outline-offset: var(--ring-offset, 3px);
   }
 
   a:focus-visible {
@@ -710,8 +721,8 @@
   /* Plex Mono ships upright only, so prose in the monospace voice keeps
      synthetic italics for emphasis, quotes and captions. */
   :where(
-    .font-mono .content-prose,
-    .font-mono .content-prose :is(h1, h2, h3, h4)
+    .voice-mono .content-prose,
+    .voice-mono .content-prose :is(h1, h2, h3, h4)
   ) {
     font-synthesis: initial;
   }

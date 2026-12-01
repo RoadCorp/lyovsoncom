@@ -10,8 +10,11 @@ export default function OfflinePage() {
     <GridCardEmptyState
       crest={true}
       description="Previously visited pages may still be available. Reconnect and refresh when you are ready."
+      eyebrow="Offline"
+      slot="wideTop"
       title="You are offline"
       titleAs="h1"
+      variant="content"
     >
       <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
         <Link

@@ -34,6 +34,11 @@ export const GRID_SLOTS = {
   lead: "grid-slot-lead",
   activitiesRailBelowLead: "grid-slot-activities-rail-below-lead",
   activitiesPaginationBelowLead: "grid-slot-activities-pagination-below-lead",
+  docTitle: "grid-slot-doc-title",
+  docRail: "grid-slot-doc-rail",
+  docBody: "grid-slot-doc-body",
+  profilePlate: "grid-slot-profile-plate",
+  profileBody: "grid-slot-profile-body",
 } as const;
 
 export type GridSlot = keyof typeof GRID_SLOTS;
@@ -200,6 +205,40 @@ export const GRID_SLOT_GEOMETRY: Record<
     g2: { colStart: 1, colEnd: 2, rowStart: 6, rowEnd: 7 },
     g3: { colStart: 1, colEnd: 2, rowStart: 5, rowEnd: 6 },
     g4: { colStart: 1, colEnd: 2, rowStart: 5, rowEnd: 6 },
+  },
+  // A document page (the privacy and crawler policies): its title plate
+  // beside the nav, its contents under the nav, its text beside them.
+  docTitle: {
+    g1: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
+    g2: { colStart: 2, colEnd: 3, rowStart: 1, rowEnd: 2 },
+    g3: { colStart: 2, colEnd: 4, rowStart: 1, rowEnd: 2 },
+    g4: { colStart: 2, colEnd: 4, rowStart: 1, rowEnd: 2 },
+  },
+  docRail: {
+    g1: { colStart: 1, colEnd: 2, rowStart: 3, rowEnd: 4 },
+    g2: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
+    g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
+    g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
+  },
+  docBody: {
+    g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 5 },
+    g2: { colStart: 2, colEnd: 3, rowStart: 2, rowEnd: 3 },
+    g3: { colStart: 2, colEnd: 4, rowStart: 2, rowEnd: 3 },
+    g4: { colStart: 2, colEnd: 4, rowStart: 2, rowEnd: 3 },
+  },
+  // A profile's bio or contact page: the page's title plate under the nav
+  // (under the hero on a phone), the text beside it.
+  profilePlate: {
+    g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 5 },
+    g2: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
+    g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
+    g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
+  },
+  profileBody: {
+    g1: { colStart: 1, colEnd: 2, rowStart: 5, rowEnd: 6 },
+    g2: { colStart: 1, colEnd: 3, rowStart: 3, rowEnd: 4 },
+    g3: { colStart: 2, colEnd: 4, rowStart: 2, rowEnd: 3 },
+    g4: { colStart: 2, colEnd: 4, rowStart: 2, rowEnd: 3 },
   },
   referenceFirstEntry: {
     g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 5 },

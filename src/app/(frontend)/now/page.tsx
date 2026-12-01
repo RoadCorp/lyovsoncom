@@ -1,4 +1,4 @@
-import { ArrowRight, Compass, FileText } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 import { ActivitiesArchive } from "@/components/ActivitiesArchive";
 import {
@@ -93,10 +93,6 @@ async function NowPageContent() {
         <GridCardSection className="surface-title-stage g3:col-start-1 g3:col-end-5 g3:row-start-1 g3:row-end-4 col-start-1 col-end-4 row-start-1 row-end-5">
           <div className="flex h-full flex-col justify-between gap-4">
             <p className="type-eyebrow flex items-center gap-2">
-              <Compass
-                aria-hidden="true"
-                className="ornament-gilt h-3.5 w-3.5"
-              />
               <span className="card-eyebrow">Now</span>
               <Lozenge className="ornament-gilt" size={6} />
               <span className="tone-muted">Living Ledger</span>
@@ -171,10 +167,6 @@ async function NowPageContent() {
                   flush={true}
                 >
                   <p className="type-eyebrow flex items-center gap-2">
-                    <FileText
-                      aria-hidden="true"
-                      className="ornament-gilt h-3 w-3 shrink-0"
-                    />
                     <span
                       className="card-eyebrow"
                       data-post-type={post.type || "article"}
@@ -218,7 +210,7 @@ async function NowPageContent() {
 
 export default function NowPage() {
   return (
-    <PublicPageBoundary>
+    <PublicPageBoundary skeleton="page">
       <NowPageContent />
     </PublicPageBoundary>
   );

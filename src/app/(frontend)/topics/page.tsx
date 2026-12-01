@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { AppLink } from "@/components/app-link";
-import { GridCard, GridCardSection } from "@/components/grid";
+import { GridCardArchiveTitle } from "@/components/grid";
+import {
+  GridCardTopicIndex,
+  TOPIC_INDEX_ENTRIES_PER_CARD,
+} from "@/components/grid/card/topic-index";
 import { JsonLd } from "@/components/json-ld";
-import { Lozenge } from "@/components/ornaments";
-import { TopicTag } from "@/components/topic-tag";
 import {
   generateBreadcrumbSchema,
   generateCollectionPageSchema,
 } from "@/utilities/generate-json-ld";
+import type { TopicIndexEntry } from "@/utilities/get-topic";
 import { getTopicIndex } from "@/utilities/get-topic";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import {
@@ -44,41 +46,29 @@ export default async function TopicsPage() {
     { name: "Topics", url: absoluteUrl(topicsRoute()) },
   ]);
 
+  const cards: TopicIndexEntry[][] = [];
+  for (
+    let start = 0;
+    start < topics.length;
+    start += TOPIC_INDEX_ENTRIES_PER_CARD
+  ) {
+    cards.push(topics.slice(start, start + TOPIC_INDEX_ENTRIES_PER_CARD));
+  }
+
   return (
     <>
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
-      <GridCard interactive={false} slot="wideTop" variant="content">
-        <GridCardSection className="flex flex-col gap-5">
-          <div className="space-y-2">
-            <h1 className="tone-heading text-2xl">Topics</h1>
-            <p className="tone-muted text-sm leading-relaxed">{DESCRIPTION}</p>
-          </div>
-          <Lozenge className="ornament-gilt mx-auto block" size={6} />
-          <ul className="flex flex-wrap gap-2">
-            {topics.map((topic) => (
-              <li key={topic.id}>
-                <AppLink
-                  aria-label={`${topic.name}: ${topic.postCount} ${topic.postCount === 1 ? "post" : "posts"}`}
-                  className="rubric-tag-link block"
-                  href={topicRoute(topic.slug)}
-                  prefetch={false}
-                >
-                  <TopicTag className="px-3" color={topic.color}>
-                    <span>{topic.name}</span>
-                    <span
-                      aria-hidden="true"
-                      className="tone-muted tabular-nums"
-                    >
-                      {topic.postCount}
-                    </span>
-                  </TopicTag>
-                </AppLink>
-              </li>
-            ))}
-          </ul>
-        </GridCardSection>
-      </GridCard>
+      <GridCardArchiveTitle
+        crest={true}
+        description="Every subject we write about, with the number of posts in each."
+        eyebrow="Index"
+        status={`${topics.length} ${topics.length === 1 ? "topic" : "topics"}`}
+        title="Topics"
+      />
+      {cards.map((card) => (
+        <GridCardTopicIndex key={card[0]?.id} topics={card} />
+      ))}
     </>
   );
 }

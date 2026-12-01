@@ -25,7 +25,7 @@ export const GridCardTableOfContents = ({
       aria-label="Table of contents"
       as="nav"
       className={cn(
-        "g2:min-h-(--grid-card-1x1) g3:min-h-0 w-(--grid-card-1x1)",
+        "g2:min-h-(--grid-card-1x1) g2:w-(--grid-card-1x1) g3:min-h-0",
         className
       )}
       frameLabel="Contents"

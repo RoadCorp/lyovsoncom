@@ -227,6 +227,32 @@ describe("grid layout geometry", () => {
     expect(violations).toEqual([]);
   });
 
+  it("keeps document and profile title-plate pages collision-free", () => {
+    const violations = BREAKPOINTS.flatMap((bp) => [
+      ...getLayoutViolations(
+        "document",
+        [
+          { name: "nav", rect: GRID_SLOT_GEOMETRY.nav[bp] },
+          { name: "docTitle", rect: GRID_SLOT_GEOMETRY.docTitle[bp] },
+          { name: "docRail", rect: GRID_SLOT_GEOMETRY.docRail[bp] },
+          { name: "docBody", rect: GRID_SLOT_GEOMETRY.docBody[bp] },
+        ],
+        bp
+      ),
+      ...getLayoutViolations(
+        "profile-page",
+        [
+          { name: "nav", rect: GRID_SLOT_GEOMETRY.nav[bp] },
+          { name: "hero", rect: GRID_SLOT_GEOMETRY.hero[bp] },
+          { name: "profilePlate", rect: GRID_SLOT_GEOMETRY.profilePlate[bp] },
+          { name: "profileBody", rect: GRID_SLOT_GEOMETRY.profileBody[bp] },
+        ],
+        bp
+      ),
+    ]);
+    expect(violations).toEqual([]);
+  });
+
   it("keeps home / person activity preview rail and pagination collision-free on g2+", () => {
     const violations = (["g2", "g3", "g4"] as const).flatMap((bp) => [
       ...getLayoutViolations(

@@ -12,11 +12,22 @@
     text-wrap: pretty;
   }
 
-  /* A person's monospace voice (/rafa/bio) sets their bio, headings and
-     all; the voice is applied to the bio alone, never to listings. */
-  .font-mono .content-prose,
-  .font-mono .content-prose :is(h1, h2, h3, h4) {
+  /* A person's voice sets their bio, headings and all; it is applied to
+     the bio alone, never to listings. Plex Mono runs wide, so the mono
+     voice reads at the base size with a little more leading; the serif
+     voice is Newsreader italic. */
+  .voice-mono .content-prose,
+  .voice-mono .content-prose :is(h1, h2, h3, h4) {
     font-family: var(--font-mono);
+  }
+
+  .voice-mono .content-prose {
+    font-size: var(--text-base);
+    line-height: 1.7;
+  }
+
+  .voice-serif .content-prose {
+    font-style: italic;
   }
 
   :where(.content-prose > * + *) {

@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
 import {
   GridCard,
+  GridCardArchiveTitle,
   GridCardEmptyState,
   GridCardSection,
 } from "@/components/grid";
@@ -52,21 +53,30 @@ async function PageContent({ params }: PageProps) {
       })
     : null;
 
+  const voice = getLyovsonVoiceClass(user.font);
+  const firstName = getLyovsonFirstName(displayName) || displayName;
+
   return (
     <>
-      <h1 className="sr-only">{displayName} bio</h1>
       {personSchema && profilePageSchema ? (
         <JsonLd data={[personSchema, profilePageSchema]} />
       ) : null}
 
+      <GridCardArchiveTitle
+        eyebrow={displayName}
+        slot="profilePlate"
+        title={
+          <>
+            <span className="sr-only">{displayName} </span>Bio
+          </>
+        }
+      />
+
       {user.bio ? (
-        <GridCard interactive={false} slot="bodyBelowHero" variant="content">
+        <GridCard interactive={false} slot="profileBody" variant="content">
           {/* The bio is in its author's own voice. */}
           <GridCardSection
-            className={cn(
-              "[container-type:inline-size]",
-              getLyovsonVoiceClass(user.font)
-            )}
+            className={cn("[container-type:inline-size]", voice)}
           >
             <RichText
               content={user.bio}
@@ -78,8 +88,12 @@ async function PageContent({ params }: PageProps) {
         </GridCard>
       ) : (
         <GridCardEmptyState
-          description={`A full bio for ${displayName} has not been published yet.`}
+          className="g2:min-h-(--grid-card-1x1)"
+          description={`${firstName} is still writing this page. Until then, the posts and activities speak for themselves.`}
+          slot="profileBody"
           title="Bio Coming Soon"
+          titleClassName={voice}
+          variant="content"
         />
       )}
     </>
@@ -115,7 +129,7 @@ export async function generateMetadata({
 
 export default function Page(props: PageProps) {
   return (
-    <PublicPageBoundary>
+    <PublicPageBoundary skeleton="profile">
       <PageContent {...props} />
     </PublicPageBoundary>
   );

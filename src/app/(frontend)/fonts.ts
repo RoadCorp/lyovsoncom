@@ -46,14 +46,17 @@ const fontMono = localFont({
 // one CSS family by their font-family declaration (written out in each,
 // as next/font takes only literals): the roman, which sets the
 // titles on every first screen, is preloaded (74 KB); the italic (83 KB) is
-// not, and loads only where a page sets italic. --font-serif names the
-// shared family and the roman's metric-matched fallback.
+// not, and loads only where a page sets italic. The declaration renames
+// both faces' family to "Newsreader", so next/font's own variable names a
+// family with no faces: globals.css composes --font-serif from the declared
+// "Newsreader" first, then --font-newsreader for the roman's
+// metric-matched fallback.
 const fontSerif = localFont({
   src: "./fonts/newsreader-roman-variable-latin.woff2",
   weight: "400 700",
   style: "normal",
   declarations: [{ prop: "font-family", value: "Newsreader" }],
-  variable: "--font-serif",
+  variable: "--font-newsreader",
   display: "swap",
   adjustFontFallback: "Times New Roman",
   fallback: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
@@ -65,7 +68,7 @@ const fontSerifItalic = localFont({
   weight: "400 700",
   style: "italic",
   declarations: [{ prop: "font-family", value: "Newsreader" }],
-  variable: "--font-serif-italic",
+  variable: "--font-newsreader-italic",
   display: "swap",
   adjustFontFallback: false,
   preload: false,

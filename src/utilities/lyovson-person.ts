@@ -70,12 +70,14 @@ export function getLyovsonFirstName(name?: string | null) {
 
 /**
  * A person's own voice, set on their profile card's name and intro and on
- * their bio, never on the listings in their section: the house sans is no
- * voice of its own, so it adds no class.
+ * their bio, never on the listings in their section (cards.css, prose.css):
+ * serif is Newsreader italic, a signature, since upright Newsreader is the
+ * house's own title face; mono is Plex Mono. The house sans is no voice of
+ * its own, so it adds no class.
  */
 export function getLyovsonVoiceClass(font?: Lyovson["font"]) {
   if (font === "mono") {
-    return "font-mono";
+    return "voice-mono";
   }
-  return font === "serif" ? "font-serif" : undefined;
+  return font === "serif" ? "voice-serif" : undefined;
 }

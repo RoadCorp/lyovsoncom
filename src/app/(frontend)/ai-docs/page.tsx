@@ -1,9 +1,16 @@
 import type { Metadata } from "next";
 import { cacheLife } from "next/cache";
 import type { ReactNode } from "react";
-import { GridCard, GridCardSection } from "@/components/grid";
+import {
+  GRID_SLOTS,
+  GridCard,
+  GridCardArchiveTitle,
+  GridCardSection,
+  GridCardTableOfContents,
+} from "@/components/grid";
 import { Finis } from "@/components/ornaments";
 import { formatShortDate } from "@/utilities/date";
+import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
 import { buildSeoMetadata } from "@/utilities/seo-metadata";
 import {
   getCanonicalSiteOrigin,
@@ -61,28 +68,59 @@ function ExternalLink({
   );
 }
 
+const SECTIONS = [
+  { id: "recommended-access", level: 2, text: "Recommended Access" },
+  { id: "usage-policy", level: 2, text: "Usage Policy" },
+  { id: "contact", level: 2, text: "Contact" },
+] as const satisfies LexicalHeading[];
+
+function DocSection({
+  children,
+  index,
+}: {
+  children: ReactNode;
+  index: number;
+}) {
+  const { id, text } = SECTIONS[index];
+  return (
+    <GridCard
+      aria-labelledby={id}
+      as="section"
+      interactive={false}
+      variant="content"
+    >
+      <GridCardSection className={DOCS_SECTION_CLASS_NAME}>
+        <h2 className="scroll-mt-24 text-xl" id={id}>
+          {text}
+        </h2>
+        {children}
+      </GridCardSection>
+    </GridCard>
+  );
+}
+
 export default async function AIDocsPage() {
   const siteUrl = getCanonicalSiteOrigin();
   const lastUpdated = await getLastUpdatedLabel();
 
   return (
     <>
-      <GridCard slot="wideStack" variant="content">
-        <GridCardSection className={DOCS_SECTION_CLASS_NAME}>
-          <div className="content-prose">
-            <h1>Crawler Access Policy</h1>
-            <p>
-              Automated clients should use cached public pages, feeds, sitemap,
-              and robots policy. REST, GraphQL, media proxy, search, and vector
-              embedding endpoints are not crawler access surfaces.
-            </p>
-          </div>
-        </GridCardSection>
-      </GridCard>
+      <GridCardArchiveTitle
+        crest={true}
+        description="Automated clients should use cached public pages, feeds, sitemap, and robots policy. REST, GraphQL, media proxy, search, and vector embedding endpoints are not crawler access surfaces."
+        eyebrow="For automated clients"
+        slot="docTitle"
+        status={`Updated ${lastUpdated}`}
+        title="Crawler Access Policy"
+      />
 
-      <GridCard slot="wideStack" variant="content">
-        <GridCardSection className={DOCS_SECTION_CLASS_NAME}>
-          <h2>Recommended Access</h2>
+      <GridCardTableOfContents
+        className={GRID_SLOTS.docRail}
+        headings={[...SECTIONS]}
+      />
+
+      <div className={GRID_SLOTS.docBody}>
+        <DocSection index={0}>
           <div className="grid gap-4 sm:grid-cols-2">
             <div className={PANEL_CLASS_NAME}>
               <h3 className="mb-2 font-medium">Feeds</h3>
@@ -125,16 +163,13 @@ export default async function AIDocsPage() {
               </ul>
             </div>
           </div>
-        </GridCardSection>
-      </GridCard>
+        </DocSection>
 
-      <GridCard slot="wideStack" variant="content">
-        <GridCardSection className={DOCS_SECTION_CLASS_NAME}>
-          <h2>Usage Policy</h2>
+        <DocSection index={1}>
           <div className="space-y-4">
             <div className={`${PANEL_CLASS_NAME} px-5 py-4`}>
               <h3 className="mb-2 font-medium">Do</h3>
-              <ul className="list-inside list-disc space-y-1 text-sm">
+              <ul className="space-y-1 text-sm">
                 <li>Respect Cache-Control and robots.txt directives.</li>
                 <li>Use canonical page URLs and feeds for content access.</li>
                 <li>Include a descriptive User-Agent for automated access.</li>
@@ -142,7 +177,7 @@ export default async function AIDocsPage() {
             </div>
             <div className={`${PANEL_CLASS_NAME} px-5 py-4`}>
               <h3 className="mb-2 font-medium">Do Not</h3>
-              <ul className="list-inside list-disc space-y-1 text-sm">
+              <ul className="space-y-1 text-sm">
                 <li>Probe private, admin, or environment-file paths.</li>
                 <li>
                   Use Payload REST, GraphQL, media proxy, or search routes.
@@ -151,13 +186,10 @@ export default async function AIDocsPage() {
               </ul>
             </div>
           </div>
-        </GridCardSection>
-      </GridCard>
+        </DocSection>
 
-      <GridCard slot="wideStack" variant="content">
-        <GridCardSection className={DOCS_SECTION_CLASS_NAME}>
-          <h2>Contact</h2>
-          <p className="mb-4">
+        <DocSection index={2}>
+          <p>
             Contact {PUBLIC_CONTACT_EMAIL} before high-volume access, licensing
             requests, or custom data access.
           </p>
@@ -166,10 +198,9 @@ export default async function AIDocsPage() {
               {PUBLIC_CONTACT_EMAIL}
             </ExternalLink>
           </p>
-          <p className="tone-muted mt-4 text-sm">Last updated: {lastUpdated}</p>
           <Finis />
-        </GridCardSection>
-      </GridCard>
+        </DocSection>
+      </div>
     </>
   );
 }
