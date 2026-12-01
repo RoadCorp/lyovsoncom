@@ -8,6 +8,7 @@ import { expect, test } from "@playwright/test";
 const DESKTOP = { width: 1300, height: 900 };
 const HERO = ".grid-slot-hero:not(.surface-card-loading)";
 const HERO_TITLE = /type-hero-title/u;
+const ROLE = /^Concept, design, engineering/u;
 
 test("rail titles wrap to two lines instead of cutting mid-word", async ({
   page,
@@ -91,6 +92,13 @@ test("the project hero is set like the post and reference heroes", async ({
     "start"
   );
   await expect(title).toHaveClass(HERO_TITLE);
+  // Its role stays in the hero, on every page of the case study.
+  for (const route of ["/projects/avenews", "/projects/avenews/page/2"]) {
+    await page.goto(route);
+    await expect(
+      page.locator(`${HERO} .grid-hero-stage`).getByText(ROLE)
+    ).toBeVisible();
+  }
   const eyebrow = page.locator(`${HERO} .eyebrow-list`);
   await expect(eyebrow).toBeVisible();
   // Nothing in it is cut off at the stage's edge.

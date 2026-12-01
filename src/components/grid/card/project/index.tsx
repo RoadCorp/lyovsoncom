@@ -370,7 +370,7 @@ export const GridCardProjectHero = ({
               the title at the hero's fluid size, then the standfirst. */}
           <div className="flex h-full flex-col gap-4">
             {/* What it is and when, as a reference's type and year; the
-                role, often a long list, is in the Project card beside. */}
+                role, often a long list, is the byline under the title. */}
             <HeroEyebrow>
               <span className="card-eyebrow" key="kind">
                 {project.kind === "series" ? "Series" : "Project"}
@@ -393,6 +393,9 @@ export const GridCardProjectHero = ({
                   {name}
                 </h2>
               </ViewTransition>
+              {project.role ? (
+                <p className="tone-muted text-sm text-pretty">{project.role}</p>
+              ) : null}
               {description ? (
                 <p className="tone-muted text-base leading-relaxed text-pretty">
                   {description}
