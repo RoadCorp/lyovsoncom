@@ -1,5 +1,6 @@
 import { ViewTransition } from "react";
 import { GridCard } from "@/components/grid/card";
+import { ClampWords } from "@/components/grid/card/caption";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_SLOTS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
@@ -131,7 +132,7 @@ export function GridCardActivitiesPreview({
                     </div>
                   )}
 
-                  <div className="col-start-2 col-end-4 row-start-1 row-end-2 flex h-full min-w-0 flex-col justify-center gap-1 pe-3">
+                  <div className="@container col-start-2 col-end-4 row-start-1 row-end-2 flex h-full min-w-0 flex-col justify-center gap-1 pe-3">
                     <ViewTransition
                       name={
                         morphs
@@ -140,11 +141,11 @@ export function GridCardActivitiesPreview({
                       }
                       {...frontendViewTransitionClasses.sharedTitle}
                     >
-                      <h2 className="ui-drawn-title tone-heading truncate font-medium">
-                        {referenceTitle}
+                      <h2 className="ui-drawn-title tone-heading line-clamp-2 font-medium">
+                        <ClampWords text={referenceTitle} />
                       </h2>
                     </ViewTransition>
-                    <div className="tone-muted flex items-center gap-1.5 text-xs">
+                    <div className="tone-muted flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-xs">
                       <ActivityIcon
                         aria-hidden="true"
                         className="h-3.5 w-3.5 shrink-0"
@@ -158,9 +159,11 @@ export function GridCardActivitiesPreview({
                       </span>
                       {dateLabel ? (
                         <>
-                          <Lozenge size={6} />
+                          {/* The date keeps its line whole; in a narrow row it
+                              drops beneath the type, without the lozenge. */}
+                          <Lozenge className="@max-[13rem]:hidden" size={6} />
                           <time
-                            className="truncate"
+                            className="whitespace-nowrap"
                             dateTime={dateValue ?? undefined}
                           >
                             {dateLabel}

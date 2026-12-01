@@ -226,6 +226,15 @@ describe("Payload admin palette matches globals.css", () => {
         resolveColour("var(--ramp-red-200)", adminLight),
       ],
       [
+        "light danger text on pressed pale danger fill",
+        resolveColour("var(--color-text-danger)", adminLight),
+        // Payload's own mapping (ui/dist/css/colors.css) where unset.
+        resolveColour(
+          "var(--color-bg-danger-tertiary-pressed, var(--ramp-red-400))",
+          adminLight
+        ),
+      ],
+      [
         "light danger text on secondary button hover",
         resolveColour("var(--color-text-danger)", adminLight),
         resolveColour("var(--ramp-grey-200)", adminLight),
@@ -295,6 +304,14 @@ describe("Payload admin palette matches globals.css", () => {
         "dark danger text on deepest danger fill",
         resolveColour("var(--color-text-danger)", adminDark),
         resolveColour("var(--ramp-pale-red-800)", adminDark),
+      ],
+      [
+        "dark tertiary text on secondary button hover",
+        resolveColour(
+          "var(--color-text-tertiary, var(--ramp-white-400))",
+          adminDark
+        ),
+        resolveColour("var(--ramp-grey-600)", adminDark),
       ],
       [
         "dark danger text on secondary button hover",

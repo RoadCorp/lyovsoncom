@@ -108,15 +108,15 @@
     text-overflow: ellipsis;
   }
 
-  /* Title and dek take the caption's spare height, centred between the
-     label line and the byline, so a short entry breathes instead of
-     leaving a gap. */
+  /* Title and dek take the caption's spare height, set from its top, so
+     titles share a line across a row of cards as entries on a contents
+     page do; the spare height falls above the byline. */
   .card-caption-body {
     display: flex;
     flex: 1;
     flex-direction: column;
     gap: 0.25rem;
-    justify-content: center;
+    justify-content: flex-start;
     min-height: 0;
   }
 
@@ -455,6 +455,28 @@
     }
   }
 
+  /* The search field's own clear button (Blink and WebKit draw a blue
+     glyph): redrawn as a muted × in the palette, inked on hover. */
+  @supports (mask-image: url("data:image/svg+xml,%3Csvg/%3E")) {
+    .nav-search-input::-webkit-search-cancel-button {
+      width: 0.875rem;
+      height: 0.875rem;
+      appearance: none;
+      cursor: pointer;
+      background-color: var(--fg-muted);
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'%3E%3Cpath d='M18 6 6 18M6 6l12 12'/%3E%3C/svg%3E");
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: contain;
+    }
+
+    @media (hover: hover) {
+      .nav-search-input::-webkit-search-cancel-button:hover {
+        background-color: var(--fg-heading);
+      }
+    }
+  }
+
   .nav-crest {
     transition: transform var(--duration-settle) var(--ease-settle);
   }
@@ -788,11 +810,14 @@
   /* The topics as a book's index (GridCardTopicIndex): the name in the
      display face, a dotted leader to the count, the newest post beneath in
      italic; the entries share the card's height evenly. */
+  /* Each entry keeps a quarter of the card, a full card's pitch, and a
+     card of fewer entries sets them as a centred group at that pitch
+     rather than spreading them apart. */
   .topic-index {
-    display: flex;
+    display: grid;
     flex: 1;
-    flex-direction: column;
-    justify-content: space-evenly;
+    grid-auto-rows: calc(100% / 4);
+    align-content: center;
     min-width: 0;
   }
 
@@ -800,6 +825,7 @@
     display: flex;
     flex-direction: column;
     gap: 0.125rem;
+    justify-content: center;
     min-width: 0;
   }
 
@@ -1394,7 +1420,7 @@
     background: linear-gradient(
       180deg,
       color-mix(in oklab, var(--accent-rail) 7%, transparent),
-      color-mix(in oklab, var(--accent-code) 12%, black 16%)
+      color-mix(in oklab, var(--accent-code) 12%, var(--scrim) 22%)
     );
     opacity: 0;
     transition: opacity var(--duration-settle) var(--ease-settle);

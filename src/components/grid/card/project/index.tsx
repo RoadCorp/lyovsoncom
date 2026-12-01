@@ -7,7 +7,11 @@ import {
   ClampWords,
   GridCardCaptioned,
 } from "@/components/grid/card/caption";
-import { HeroStage } from "@/components/grid/card/hero/hero-stage";
+import {
+  HeroEyebrow,
+  HeroStage,
+  heroTitleProps,
+} from "@/components/grid/card/hero/hero-stage";
 import { GridCardLead, leadTitleProps } from "@/components/grid/card/lead";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
@@ -17,7 +21,6 @@ import type { MediaFrame } from "@/components/Media/fit";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
-import { Lozenge } from "@/components/ornaments";
 import { TechTag } from "@/components/tech-tag";
 import { buttonVariants } from "@/components/ui/button";
 import type { Project } from "@/payload-types";
@@ -328,51 +331,58 @@ export const GridCardProjectHero = ({
         <ProjectHeroMedia image={image} slug={slug} />
 
         <HeroStage>
-          <div className="flex h-full flex-col items-center justify-center">
-            <div className="mx-auto w-full max-w-3xl space-y-4">
+          {/* Set as the post and reference heroes are: the eyebrow, then
+              the title at the hero's fluid size, then the standfirst. */}
+          <div className="flex h-full flex-col gap-4">
+            {/* What it is and when, as a reference's type and year; the
+                role, often a long list, is the byline under the title. */}
+            <HeroEyebrow>
+              <span className="card-eyebrow" key="kind">
+                {project.kind === "series" ? "Series" : "Project"}
+              </span>
+              {years ? (
+                <span className="tone-muted" key="years">
+                  {years}
+                </span>
+              ) : null}
+            </HeroEyebrow>
+            <div className="flex flex-1 flex-col justify-center gap-3">
               <ViewTransition
                 name={getProjectTitleTransitionName(slug)}
                 {...frontendViewTransitionClasses.sharedTitle}
               >
-                <h2 className="tone-heading line-clamp-3 text-center text-xl md:text-2xl">
+                <h2
+                  className={`tone-heading text-balance ${heroTitleProps(name).className}`}
+                  style={heroTitleProps(name).style}
+                >
                   {name}
                 </h2>
               </ViewTransition>
-              {project.role || years ? (
-                <p className="card-eyebrow type-eyebrow flex flex-wrap items-center justify-center gap-2 text-center">
-                  {project.role ? <span>{project.role}</span> : null}
-                  {project.role && years ? (
-                    <Lozenge className="ornament-gilt" size={6} />
-                  ) : null}
-                  {years ? <span>{years}</span> : null}
-                </p>
+              {project.role ? (
+                <p className="tone-muted text-sm text-pretty">{project.role}</p>
               ) : null}
               {description ? (
-                <Lozenge className="ornament-gilt mx-auto block" size={6} />
-              ) : null}
-              {description ? (
-                <p className="tone-muted text-left text-base leading-relaxed">
+                <p className="tone-muted text-base leading-relaxed text-pretty">
                   {description}
                 </p>
               ) : null}
-              {project.url && host ? (
-                <div className="flex justify-center">
-                  <a
-                    aria-label={`Visit ${host} (opens in a new tab)`}
-                    className={buttonVariants({
-                      variant: "raised",
-                      size: "pill",
-                    })}
-                    href={project.url}
-                    rel="noopener"
-                    target="_blank"
-                  >
-                    <span>Visit {host}</span>
-                    <ExternalLink aria-hidden="true" className="h-4 w-4" />
-                  </a>
-                </div>
-              ) : null}
             </div>
+            {project.url && host ? (
+              <a
+                aria-label={`Visit ${host} (opens in a new tab)`}
+                className={buttonVariants({
+                  className: "self-start",
+                  size: "pill",
+                  variant: "raised",
+                })}
+                href={project.url}
+                rel="noopener"
+                target="_blank"
+              >
+                <span>Visit {host}</span>
+                <ExternalLink aria-hidden="true" className="h-4 w-4" />
+              </a>
+            ) : null}
           </div>
         </HeroStage>
       </GridCard>
