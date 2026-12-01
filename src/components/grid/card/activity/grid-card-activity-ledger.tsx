@@ -72,7 +72,7 @@ export const GridCardActivityLedger = ({
                   ? `Showing ${label} (${count}). Click to show all activities`
                   : `Filter by ${label} (${count})`
               }
-              className="ui-focus-ring relative z-1 flex h-full w-full items-center justify-center p-3"
+              className="ui-focus-ring flex h-full w-full items-center justify-center p-3"
               href={href}
               transitionTypes={[transitionTypes.section]}
             >

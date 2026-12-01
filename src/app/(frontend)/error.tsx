@@ -14,8 +14,8 @@ export default function FrontendError({ error, retry }: ErrorInfo) {
       )}
     >
       <CornerKnots inset="sm" variant="triquetra" />
-      <EternityKnot className="ornament-accent relative z-1" size={24} />
-      <div className="relative z-1 space-y-2">
+      <EternityKnot className="ornament-accent" size={24} />
+      <div className="space-y-2">
         <h1 className="tone-heading text-2xl font-bold">
           Something went wrong
         </h1>
@@ -26,7 +26,7 @@ export default function FrontendError({ error, retry }: ErrorInfo) {
         </p>
       </div>
       <button
-        className="ui-action-button ui-focus-ring ui-interactive relative z-1"
+        className="ui-action-button ui-focus-ring ui-interactive"
         onClick={retry}
         type="button"
       >

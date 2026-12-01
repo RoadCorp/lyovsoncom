@@ -102,7 +102,7 @@ async function NowPageContent() {
             edges="bottom"
             variant="ticks"
           />
-          <div className="relative z-1 flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
+          <div className="flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
             <p className="type-eyebrow flex items-center gap-2">
               <Compass
                 aria-hidden="true"
@@ -140,7 +140,7 @@ async function NowPageContent() {
         <GridCardSection className="surface-rail-panel g3:col-start-5 g3:col-end-7 g3:row-start-1 g3:row-end-4 relative col-start-1 col-end-4 row-start-5 row-end-7 flex flex-col items-center justify-center gap-4 px-5 py-4 text-center">
           <div className="ornament-lattice" />
           <CornerKnots inset="sm" variant="triquetra" />
-          <div className="relative z-1 flex w-full flex-col items-center gap-3">
+          <div className="flex w-full flex-col items-center gap-3">
             <div className="space-y-1">
               <p className="tone-heading font-serif text-3xl leading-none font-semibold">
                 {totalActivities}

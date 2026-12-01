@@ -68,8 +68,6 @@
   }
 
   .hero-back-link {
-    position: relative;
-    z-index: 1;
     display: inline-flex;
     gap: 0.25rem;
     align-items: center;
@@ -205,6 +203,12 @@
     border-radius: inherit;
     opacity: 0;
     transition: opacity var(--duration-medium) var(--ease-standard);
+  }
+
+  /* Panels isolate, so their highlight can sit behind their content. */
+  .surface-nav-tile::before,
+  .surface-title-stage::before {
+    z-index: -1;
   }
 
   .surface-nav-tile.ui-interactive:not(:disabled):is(

@@ -76,7 +76,7 @@ export const GridCardUser = ({ user, className }: Props) => {
           )}
         >
           <CornerKnots inset="sm" variant="triquetra" />
-          <div className="relative z-1 mx-auto w-full max-w-3xl space-y-3">
+          <div className="mx-auto w-full max-w-3xl space-y-3">
             <h2
               className={
                 "tone-heading text-center text-2xl font-bold md:text-3xl lg:text-4xl"

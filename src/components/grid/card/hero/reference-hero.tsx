@@ -152,7 +152,7 @@ export const GridCardHeroReference = ({
       </GridCardSection>
 
       <HeroStage>
-        <div className="relative z-1 flex h-full flex-col gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
+        <div className="flex h-full flex-col gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
           <p className="type-eyebrow flex items-center gap-2">
             <span className="card-eyebrow">{typeLabel}</span>
             {reference.year ? (

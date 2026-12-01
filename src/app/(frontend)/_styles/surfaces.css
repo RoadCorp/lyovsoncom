@@ -288,11 +288,13 @@
         color-mix(in oklab, var(--surface-2) 94%, var(--accent-rail) 6%)
       );
     border-radius: calc(var(--radius) - 4px);
+    isolation: isolate;
   }
 
   .media-fallback-frame {
     position: absolute;
     inset: 0.45rem;
+    z-index: -1;
     pointer-events: none;
     border: 1px solid color-mix(in oklab, var(--ornament-line) 72%, transparent);
     border-radius: calc(var(--radius) - 7px);
