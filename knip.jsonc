@@ -1,0 +1,12 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  // Next.js, Payload, Vitest and Playwright entries come from knip's plugins.
+  "entry": [
+    "scripts/*.{ts,mjs}",
+    // Bundled by e2e/media.spec.ts through esbuild.
+    "e2e/fixtures/*.{ts,tsx}",
+    ".claude/skills/visual-review/scripts/*.mjs",
+    // Served as-is: the kill-switch for browsers with the old service worker.
+    "public/sw.js"
+  ]
+}
