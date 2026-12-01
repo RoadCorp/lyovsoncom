@@ -113,6 +113,10 @@
      the hover and danger fills Payload sets it on. */
   --color-text-danger: var(--ramp-red-700);
   --color-text-danger-secondary: var(--ramp-red-700);
+  /* Payload presses a pale danger fill to red-400, a mid vermilion the
+     danger text can't read on (2.7:1); pressed sits a step past the
+     hover's red-300 instead, keeping the text at AA. */
+  --color-bg-danger-tertiary-pressed: oklch(0.88 0.055 33);
 
   --admin-surface-1: var(--color-bg);
   --admin-surface-2: var(--color-bg-secondary);
@@ -157,6 +161,11 @@
   /* Danger text a step lighter than the vermilion fill (same hue). */
   --color-text-danger: oklch(0.78 0.12 33);
   --color-text-danger-secondary: oklch(0.78 0.12 33);
+  /* Payload's dark pressed danger fill, set again over the light one. */
+  --color-bg-danger-tertiary-pressed: var(--ramp-pale-red-600);
+  /* Tertiary text one step brighter than Payload's white-400, so it keeps
+     AA on the secondary button's grey-600 hover (4.0:1 before). */
+  --color-text-tertiary: var(--ramp-white-500);
 
   --admin-line-2: var(--ramp-grey-500);
   --admin-accent-soft: color-mix(in oklch, var(--color-bg-brand) 16%, var(--color-bg));

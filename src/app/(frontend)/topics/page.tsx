@@ -46,14 +46,17 @@ export default async function TopicsPage() {
     { name: "Topics", url: absoluteUrl(topicsRoute()) },
   ]);
 
-  const cards: TopicIndexEntry[][] = [];
-  for (
-    let start = 0;
-    start < topics.length;
-    start += TOPIC_INDEX_ENTRIES_PER_CARD
-  ) {
-    cards.push(topics.slice(start, start + TOPIC_INDEX_ENTRIES_PER_CARD));
-  }
+  // As few cards as hold four each, the topics shared evenly among them
+  // (10 as 3, 4, 3, not 4, 4, 2), so no card is left nearly empty.
+  const cardCount = Math.ceil(topics.length / TOPIC_INDEX_ENTRIES_PER_CARD);
+  const cards: TopicIndexEntry[][] = Array.from(
+    { length: cardCount },
+    (_, index) =>
+      topics.slice(
+        Math.round((index * topics.length) / cardCount),
+        Math.round(((index + 1) * topics.length) / cardCount)
+      )
+  );
 
   return (
     <>

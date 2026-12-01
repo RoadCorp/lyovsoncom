@@ -5,6 +5,7 @@ import { REFERENCE_TYPE_LABELS } from "@/collections/References/fields/type";
 import { ArchiveItems, toArchiveItems } from "@/components/archive-items";
 import {
   GRID_SLOTS,
+  GridCardActivityLedger,
   GridCardActivityReview,
   GridCardHeroReference,
   GridCardReferences,
@@ -12,15 +13,22 @@ import {
 // Imported directly: it renders RichText, which the client-safe grid barrel
 // must not pull in.
 import { GridCardActivityEntry } from "@/components/grid/card/activity/grid-card-activity-entry";
+import { getActivityReference } from "@/components/grid/card/activity/shared";
 import { MAX_VISIBLE_REFERENCES } from "@/components/grid/card/references/grid-card-references";
 import { JsonLd } from "@/components/json-ld";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
-import type { Reference } from "@/payload-types";
+import type { Activity, Reference } from "@/payload-types";
+import type { ActivityFilterType } from "@/utilities/activity-type";
+import { ACTIVITY_FILTER_TYPES } from "@/utilities/activity-type";
 import { ensureStaticParams } from "@/utilities/ensure-static-params";
 import {
   generateBreadcrumbSchema,
   generateCollectionPageSchema,
 } from "@/utilities/generate-json-ld";
+import {
+  getActivitiesByType,
+  getActivityTypeCounts,
+} from "@/utilities/get-activity";
 import type { ReferenceHub } from "@/utilities/get-reference";
 import {
   getReferenceHub,
@@ -48,6 +56,50 @@ import {
 import { frontendViewTransitionClasses } from "@/utilities/view-transitions";
 
 export const prefetch = "partial";
+
+/** The "more of the same" card's legend, by what the Lyovsons did. */
+const ALSO_LABELS: Record<ActivityFilterType, string> = {
+  listen: "Also listened to",
+  play: "Also played",
+  read: "Also read",
+  watch: "Also watched",
+};
+
+// A hub with fewer cards than this beside its hero also gets the ledger, so
+// a single entry isn't left alone on the page.
+const SPARSE_HUB_CARDS = 3;
+
+function isFilterType(
+  type: Activity["activityType"]
+): type is ActivityFilterType {
+  return (ACTIVITY_FILTER_TYPES as readonly string[]).includes(type);
+}
+
+/**
+ * What else the Lyovsons read, watched, heard or played, newest first: the
+ * other references from the latest entries of this hub's first kind.
+ */
+async function getAlsoReferences(
+  type: ActivityFilterType,
+  referenceId: number
+): Promise<Reference[]> {
+  const { docs } = await getActivitiesByType(
+    type,
+    1,
+    MAX_VISIBLE_REFERENCES * 2
+  );
+  const seen = new Set<number>([referenceId]);
+  return docs
+    .flatMap((activity) => {
+      const other = getActivityReference(activity);
+      if (!other?.slug || seen.has(other.id)) {
+        return [];
+      }
+      seen.add(other.id);
+      return [other];
+    })
+    .slice(0, MAX_VISIBLE_REFERENCES);
+}
 
 interface Args {
   params: Promise<{
@@ -87,6 +139,20 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
   }
   const { activities, posts, reference } = hub;
   const url = absoluteUrl(referenceRoute(slug));
+  const relatedLists = getRelatedLists(reference);
+  const kind = activities[0]?.activityType;
+  const alsoType = kind && isFilterType(kind) ? kind : null;
+  const cardCount =
+    activities.reduce(
+      (count, activity) => count + 1 + getShownReviews(activity).length,
+      0
+    ) +
+    relatedLists.length +
+    posts.length;
+  const [alsoReferences, counts] = await Promise.all([
+    alsoType ? getAlsoReferences(alsoType, reference.id) : [],
+    cardCount < SPARSE_HUB_CARDS ? getActivityTypeCounts() : null,
+  ]);
   const itemUrls = getHubItemUrls(hub);
 
   const collectionSchema = generateCollectionPageSchema({
@@ -117,11 +183,19 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
         />
       ))}
 
-      {getRelatedLists(reference).map(({ items, label }) => (
+      {relatedLists.map(({ items, label }) => (
         <RelatedReferences items={items} key={label} label={label} />
       ))}
 
       <ArchiveItems items={toArchiveItems(posts, "post")} />
+
+      {alsoType && alsoReferences.length > 0 ? (
+        <GridCardReferences
+          label={ALSO_LABELS[alsoType]}
+          references={alsoReferences}
+        />
+      ) : null}
+      {counts ? <GridCardActivityLedger counts={counts} /> : null}
     </ViewTransition>
   );
 }

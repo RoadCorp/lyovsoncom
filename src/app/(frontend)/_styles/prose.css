@@ -494,7 +494,10 @@
     --prose-measure: 30em;
   }
 
-  .content-measure > :is(p, ul, ol, h2, h3, h4, blockquote) {
+  /* A text block (a pulled quote) keeps the measure as the paragraphs
+     around it do. */
+  .content-measure
+    > :is(p, ul, ol, h2, h3, h4, blockquote, .content-block--text) {
     max-width: var(--prose-measure);
     margin-inline: auto;
   }
@@ -527,8 +530,11 @@
     );
   }
 
+  /* The opening mark hangs gilt beside the quote's first lines, as the
+     essays' woodcut initial does, instead of taking a line of its own. */
   .quote-block-mark {
-    color: var(--fg-label);
+    margin-top: -0.1em;
+    color: var(--gilt);
   }
 
   .quote-block-body {
@@ -692,10 +698,13 @@
     }
   }
 
+  /* On paper the nav is its masthead alone: the crest and the name, not
+     buttons nobody can press. */
   @media print {
     .site-backdrop,
     .prose-heading-anchor,
-    .nav-kbd {
+    .nav-kbd,
+    .site-nav .surface-nav-tile {
       display: none !important;
     }
   }
