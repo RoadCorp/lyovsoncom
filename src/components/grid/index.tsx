@@ -18,9 +18,8 @@ export const Grid = ({
 }) => {
   return (
     <>
-      {/* Theme-aware page ambience */}
+      {/* The page plane and its paper grain */}
       <div className="site-backdrop pointer-events-none fixed inset-0 -z-10" />
-      <div className="site-spotlight pointer-events-none fixed inset-0 -z-10 opacity-30" />
 
       <div className="site-grid">
         {nav}

@@ -2,6 +2,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
 import { OG_PARAM_LIMITS, sanitizeOgParam } from "@/utilities/og-image";
+import { oklchToHex, oklchToRgba } from "@/utilities/oklch";
+import { palette } from "@/utilities/palette";
 import {
   DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
   DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
@@ -15,6 +17,21 @@ interface OgAssets {
   monoFont: ArrayBuffer;
   serifFont: ArrayBuffer;
 }
+
+// The card is the site at night: Satori needs hex/rgb, so convert the
+// palette's OKLCH values rather than copying them by hand.
+const { dark, light } = palette;
+const OG_COLOURS = {
+  background: oklchToHex(dark["--background"]),
+  text: oklchToHex(light["--foam"]),
+  gilt: oklchToHex(dark["--cedar-gold"]),
+  mauve: oklchToHex(dark["--river-blue"]),
+  glowMauve: oklchToRgba(light["--wave-blue"], 0.36),
+  glowGilt: oklchToRgba(dark["--cedar-gold"], 0.16),
+  frame: oklchToRgba(dark["--cedar-gold"], 0.32),
+  frameInner: oklchToRgba(dark["--cedar-gold"], 0.14),
+  rule: oklchToRgba(dark["--cedar-gold"], 0.28),
+} as const;
 
 let cachedAssetsPromise: Promise<OgAssets> | null = null;
 
@@ -84,7 +101,7 @@ function CornerFlourish({
     >
       <path
         d="M2 24V2H24M2 9C9 9 13 5 13 2M9 2C9 9 5 13 2 13"
-        stroke="#cdaa80"
+        stroke={OG_COLOURS.gilt}
         strokeLinecap="round"
         strokeLinejoin="round"
         strokeOpacity="0.65"
@@ -116,10 +133,9 @@ export async function GET(request: Request) {
         height: "100%",
         display: "flex",
         position: "relative",
-        backgroundColor: "#0e0911",
-        backgroundImage:
-          "radial-gradient(circle at 22% 18%, rgba(124, 71, 98, 0.36), transparent 56%), radial-gradient(circle at 84% 82%, rgba(205, 170, 128, 0.16), transparent 52%)",
-        color: "#f4ecda",
+        backgroundColor: OG_COLOURS.background,
+        backgroundImage: `radial-gradient(circle at 22% 18%, ${OG_COLOURS.glowMauve}, transparent 56%), radial-gradient(circle at 84% 82%, ${OG_COLOURS.glowGilt}, transparent 52%)`,
+        color: OG_COLOURS.text,
         padding: "56px 68px",
         fontFamily: "IBM Plex Serif",
       }}
@@ -132,7 +148,7 @@ export async function GET(request: Request) {
           right: 24,
           bottom: 24,
           left: 24,
-          border: "1px solid rgba(205, 170, 128, 0.32)",
+          border: `1px solid ${OG_COLOURS.frame}`,
           borderRadius: 16,
           display: "flex",
         }}
@@ -144,7 +160,7 @@ export async function GET(request: Request) {
           right: 34,
           bottom: 34,
           left: 34,
-          border: "1px solid rgba(205, 170, 128, 0.14)",
+          border: `1px solid ${OG_COLOURS.frameInner}`,
           borderRadius: 10,
           display: "flex",
         }}
@@ -190,10 +206,10 @@ export async function GET(request: Request) {
             >
               <path
                 d="M8 2L14 8L8 14L2 8Z"
-                stroke="#cdaa80"
+                stroke={OG_COLOURS.gilt}
                 strokeWidth="1.65"
               />
-              <circle cx="8" cy="8" fill="#cdaa80" r="1.6" />
+              <circle cx="8" cy="8" fill={OG_COLOURS.gilt} r="1.6" />
             </svg>
             <div
               style={{
@@ -201,7 +217,7 @@ export async function GET(request: Request) {
                 fontSize: 20,
                 letterSpacing: "0.22em",
                 textTransform: "uppercase",
-                color: "#cdaa80",
+                color: OG_COLOURS.gilt,
               }}
             >
               {eyebrow}
@@ -240,7 +256,7 @@ export async function GET(request: Request) {
               fontWeight: 600,
               lineHeight: 1.14,
               letterSpacing: "-0.02em",
-              color: "#f4ecda",
+              color: OG_COLOURS.text,
             }}
           >
             {title}
@@ -255,7 +271,7 @@ export async function GET(request: Request) {
             justifyContent: "space-between",
             width: "100%",
             paddingTop: 22,
-            borderTop: "1px solid rgba(205, 170, 128, 0.28)",
+            borderTop: `1px solid ${OG_COLOURS.rule}`,
           }}
         >
           <div
@@ -263,7 +279,7 @@ export async function GET(request: Request) {
               fontFamily: "IBM Plex Mono",
               fontSize: 19,
               letterSpacing: "0.08em",
-              color: "#d8aeb6",
+              color: OG_COLOURS.mauve,
             }}
           >
             {meta}
@@ -274,7 +290,7 @@ export async function GET(request: Request) {
               fontSize: 19,
               letterSpacing: "0.22em",
               textTransform: "uppercase",
-              color: "#cdaa80",
+              color: OG_COLOURS.gilt,
             }}
           >
             LYÓVSON.COM

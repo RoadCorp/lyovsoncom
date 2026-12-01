@@ -70,7 +70,7 @@ export const GridCardReferences = ({
                 className="media-frame flex h-full items-center justify-center"
                 imgClassName={
                   showsLogo(reference.type)
-                    ? "h-full bg-white object-contain p-3"
+                    ? "h-full bg-logo-mat object-contain p-3"
                     : "h-full object-cover"
                 }
                 pictureClassName="row-start-1 row-end-2 col-start-1 col-end-2 h-full"

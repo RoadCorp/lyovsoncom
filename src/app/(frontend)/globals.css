@@ -26,7 +26,7 @@
   --lichen-green: oklch(0.49 0.073 150);
   /* Activity types use the warm half of the palette; darkened on paper so
      icons stay visible. */
-  --activity-read: color-mix(in oklab, var(--cedar-gold) 65%, black 35%);
+  --activity-read: var(--gilt);
   --activity-watch: color-mix(in oklab, var(--boat-coral) 70%, black 30%);
   --activity-listen: var(--lichen-green);
   --activity-play: oklch(0.44 0.075 248);
@@ -46,7 +46,7 @@
   --accent: var(--surface-accent);
   --accent-foreground: var(--foreground);
   --muted: var(--surface-2);
-  --muted-foreground: var(--text-3);
+  --muted-foreground: var(--fg-muted);
   --destructive: var(--seal-red);
   --destructive-foreground: var(--foam);
   --border: oklch(0.8 0.035 68);
@@ -74,14 +74,14 @@
   );
   --accent-success: var(--lichen-green);
   --accent-error: var(--seal-red);
-  --accent-score: oklch(0.49 0.1 75);
+  --accent-score: var(--gilt);
 
   --syntax-comment: oklch(0.44 0.02 320);
   --syntax-keyword: var(--accent-link);
   --syntax-string: var(--success);
   --syntax-number: var(--warning);
   --syntax-function: var(--accent-link);
-  --syntax-punctuation: var(--text-2);
+  --syntax-punctuation: var(--fg-body);
 
   --success: var(--accent-success);
   --warning: oklch(0.49 0.1 75);
@@ -101,16 +101,37 @@
     var(--accent-callout) 16%
   );
   --line-1: var(--border);
-  --text-1: var(--foreground);
-  --text-2: color-mix(in oklab, var(--ink) 75%, var(--storm-gray) 25%);
-  --text-3: oklch(0.47 0.03 330);
 
-  /* Heraldic ornament tokens derived from the crest's ink, mauve, and paper. */
-  --ornament-ink: color-mix(
-    in oklab,
-    var(--line-1) 46%,
-    var(--accent-meta) 54%
+  /* Text roles. Every text colour comes from one of these; the contrast test
+     (src/utilities/contrast.test.ts) holds each to WCAG AA on the page, card
+     and well planes in both themes. */
+  --fg-heading: color-mix(in oklab, var(--ink) 94%, var(--wave-blue) 6%);
+  --fg-body: color-mix(in oklab, var(--ink) 80%, var(--storm-gray) 20%);
+  --fg-muted: oklch(0.46 0.032 334);
+  --fg-label: color-mix(in oklab, var(--wave-blue) 78%, var(--ink) 22%);
+  --fg-link: var(--wave-blue);
+  --fg-link-visited: color-mix(in oklab, var(--wave-blue) 55%, var(--ink));
+
+  /* Gold is illumination. --gilt is for small gold marks and text, deepened
+     on paper so it stays legible; --gilt-leaf is a gold-leaf fill for large
+     display marks only. */
+  --gilt: oklch(0.49 0.095 72);
+  --gilt-leaf: linear-gradient(
+    165deg,
+    oklch(0.88 0.075 88),
+    var(--cedar-gold) 48%,
+    oklch(0.58 0.09 62)
   );
+
+  /* Logo images designed for white sit on this mat in both themes. */
+  --logo-mat: oklch(0.975 0.008 85);
+  /* Captions laid over photographs. */
+  --scrim: color-mix(in oklab, oklch(0.15 0.02 315) 74%, transparent);
+  --scrim-foreground: oklch(0.958 0.02 85);
+
+  /* Heraldic ornaments are drawn in the crest's single ink; mauve is kept
+     for their focus and hover accent. */
+  --ornament-ink: color-mix(in oklab, var(--ink) 62%, var(--paper));
   --ornament-accent: color-mix(
     in oklab,
     var(--accent-meta) 74%,
@@ -124,10 +145,12 @@
   --ornament-lattice: color-mix(in oklab, var(--ornament-ink) 22%, transparent);
   --ornament-rail-bg: color-mix(in oklab, var(--accent-quote) 8%, transparent);
 
-  --page-ambient-1: color-mix(in oklab, var(--wave-blue) 10%, transparent);
-  --page-ambient-2: color-mix(in oklab, var(--river-blue) 8%, transparent);
-  --page-ambient-3: color-mix(in oklab, var(--cedar-gold) 5%, transparent);
-  --page-ambient-4: color-mix(in oklab, var(--paper-warm) 14%, transparent);
+  /* Paper grain over the page plane. Monochrome noise, biased light and
+     multiplied by day (dark fibres in paper), biased dark and screened by
+     night (pale fleck on aubergine), so the plane's tone barely shifts. */
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1.1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1.1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-opacity: 0.055;
+  --grain-blend: multiply;
 
   --shadow-surface:
     0 4px 12px color-mix(in oklab, var(--ink) 5%, transparent),
@@ -137,12 +160,18 @@
     0 2px 5px color-mix(in oklab, var(--ink) 4%, transparent);
   --shadow-emboss: inset 0 1px 0
     color-mix(in oklab, var(--foam) 65%, transparent);
-  /* One frame per card: the card carries the border and a single soft
-     shadow; the panels inside it are borderless tonal wells. */
-  --surface-well: color-mix(
+  /* Three planes: the page (paper), the card (vellum, --surface-1) and the
+     inset well inside cards. The card carries the border and one soft
+     shadow; wells are borderless and pressed in. */
+  --surface-well: color-mix(in oklab, var(--paper) 52%, var(--foam));
+  --shadow-well:
+    inset 0 1px 3px color-mix(in oklab, var(--ink) 11%, transparent),
+    inset 0 0 0 1px color-mix(in oklab, var(--ink) 5%, transparent);
+  /* Code sits on vellum inside a warm mat tinted with the code accent. */
+  --surface-code: color-mix(
     in oklab,
-    var(--surface-2) 70%,
-    var(--surface-3) 30%
+    var(--surface-emphasis) 88%,
+    var(--accent-code) 12%
   );
   --shadow-card:
     inset 0 1px 0 color-mix(in oklab, var(--foam) 60%, transparent),
@@ -171,11 +200,6 @@
   --grid-frame-padding: 0.75rem;
   --grid-section-gap: 0.625rem;
   --grid-section-padding: 1.125rem;
-  --frame-label-accent: color-mix(
-    in oklab,
-    var(--accent-rail) 42%,
-    var(--text-2) 58%
-  );
   --frame-label-min-width: 5.25rem;
   --frame-label-padding-inline: 0.8rem;
   --grid-rail-padding-block: 0.8125rem;
@@ -199,7 +223,7 @@
   --cedar-gold: oklch(0.76 0.07 72);
   --boat-coral: oklch(0.69 0.056 45);
   --lichen-green: oklch(0.76 0.075 150);
-  --activity-read: var(--cedar-gold);
+  --activity-read: var(--gilt);
   --activity-watch: var(--boat-coral);
   --activity-play: oklch(0.8 0.055 230);
   --seal-red: oklch(0.73 0.12 28);
@@ -238,7 +262,7 @@
     var(--cedar-gold) 68%,
     var(--boat-coral) 32%
   );
-  --accent-score: var(--cedar-gold);
+  --accent-score: var(--gilt);
   --syntax-comment: oklch(0.76 0.02 330);
 
   --warning: var(--cedar-gold);
@@ -252,9 +276,20 @@
     var(--surface-2) 88%,
     var(--accent-rail) 12%
   );
-  --text-2: oklch(0.83 0.022 80);
-  --text-3: oklch(0.71 0.022 50);
+  --fg-heading: color-mix(in oklab, var(--foam) 94%, var(--wave-blue) 6%);
+  --fg-body: oklch(0.84 0.022 82);
+  --fg-muted: oklch(0.71 0.022 50);
+  --fg-label: color-mix(in oklab, var(--river-blue) 66%, var(--wave-blue));
+  --fg-link: var(--river-blue);
+  --fg-link-visited: color-mix(
+    in oklab,
+    var(--river-blue) 60%,
+    var(--wave-blue)
+  );
+  --gilt: var(--cedar-gold);
+  --logo-mat: oklch(0.93 0.012 85);
 
+  --ornament-ink: color-mix(in oklab, var(--foam) 52%, var(--background));
   --ornament-accent: color-mix(
     in oklab,
     var(--river-blue) 74%,
@@ -268,9 +303,8 @@
   --ornament-lattice: color-mix(in oklab, var(--ornament-ink) 26%, transparent);
   --ornament-rail-bg: color-mix(in oklab, var(--accent-quote) 11%, transparent);
 
-  --page-ambient-2: color-mix(in oklab, var(--river-blue) 7%, transparent);
-  --page-ambient-3: color-mix(in oklab, var(--cedar-gold) 4%, transparent);
-  --page-ambient-4: color-mix(in oklab, var(--paper) 10%, transparent);
+  --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1.5'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1.5'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --grain-blend: screen;
 
   --shadow-surface: 0 4px 12px rgb(0 0 0 / 0.16), 0 1px 2px rgb(0 0 0 / 0.12);
   --surface-well: color-mix(
@@ -278,6 +312,9 @@
     var(--surface-2) 60%,
     var(--surface-3) 40%
   );
+  --shadow-well:
+    inset 0 1px 2px rgb(0 0 0 / 0.28),
+    inset 0 0 0 1px color-mix(in oklab, white 3%, transparent);
   --shadow-card:
     inset 0 1px 0 color-mix(in oklab, white 5%, transparent),
     0 14px 30px -18px rgb(0 0 0 / 0.6);
@@ -288,12 +325,106 @@
     0 10px 28px rgb(0 0 0 / 0.24), 0 2px 6px rgb(0 0 0 / 0.16);
   --shadow-emboss: inset 0 1px 0
     color-mix(in oklab, var(--foam) 4%, transparent);
-  --frame-label-accent: color-mix(
-    in oklab,
-    var(--accent-rail) 40%,
-    var(--text-2) 60%
-  );
   color-scheme: dark;
+}
+
+/* Media modes redefine tokens instead of restyling components. */
+@media (prefers-contrast: more) {
+  :root,
+  .dark {
+    --fg-heading: var(--foreground);
+    --fg-body: var(--foreground);
+    --fg-muted: var(--foreground);
+    --fg-label: var(--foreground);
+    --gilt: var(--foreground);
+    --ornament-ink: var(--foreground);
+    --ornament-accent: var(--foreground);
+    --ornament-lattice: transparent;
+    --surface-1: var(--background);
+    --card: var(--surface-1);
+    --surface-2: var(--background);
+    --surface-3: var(--background);
+    --surface-well: var(--background);
+    --surface-code: var(--background);
+    --surface-emphasis: var(--background);
+    --border: var(--foreground);
+    --shadow-surface: 0 0 transparent;
+    --shadow-surface-strong: 0 0 transparent;
+    --shadow-emboss: 0 0 transparent;
+    --shadow-card: 0 0 transparent;
+    --shadow-well: inset 0 0 0 1px var(--foreground);
+    --grain-opacity: 0;
+  }
+}
+
+/* Forced colours: the browser already swaps colours and drops gradients and
+   shadows; naming the system colours here keeps tinted mixes from leaking
+   through where it only swaps some properties. */
+@media (forced-colors: active) {
+  :root,
+  .dark {
+    --background: Canvas;
+    --foreground: CanvasText;
+    --fg-heading: CanvasText;
+    --fg-body: CanvasText;
+    --fg-muted: CanvasText;
+    --fg-label: CanvasText;
+    --fg-link: LinkText;
+    --fg-link-visited: VisitedText;
+    --gilt: CanvasText;
+    --ornament-ink: CanvasText;
+    --ornament-accent: CanvasText;
+    --surface-1: Canvas;
+    --card: Canvas;
+    --surface-2: Canvas;
+    --surface-3: Canvas;
+    --surface-well: Canvas;
+    --surface-code: Canvas;
+    --surface-emphasis: Canvas;
+    --border: CanvasText;
+    --shadow-surface: 0 0 transparent;
+    --shadow-surface-strong: 0 0 transparent;
+    --shadow-emboss: 0 0 transparent;
+    --shadow-card: 0 0 transparent;
+    --shadow-well: inset 0 0 0 1px CanvasText;
+    --grain-opacity: 0;
+  }
+}
+
+@media print {
+  :root,
+  .dark {
+    --background: white;
+    --foreground: black;
+    --fg-heading: black;
+    --fg-body: black;
+    --fg-muted: black;
+    --fg-label: black;
+    --gilt: black;
+    --ornament-ink: black;
+    --ornament-accent: black;
+    --surface-1: white;
+    --card: white;
+    --surface-2: white;
+    --surface-3: white;
+    --surface-well: white;
+    --surface-code: white;
+    --surface-emphasis: white;
+    --border: black;
+    --shadow-surface: 0 0 transparent;
+    --shadow-surface-strong: 0 0 transparent;
+    --shadow-emboss: 0 0 transparent;
+    --shadow-card: 0 0 transparent;
+    --shadow-well: 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-medium: 0ms;
+    --duration-slow: 0ms;
+  }
 }
 
 @theme inline {
@@ -321,6 +452,17 @@
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);
+  --color-fg-heading: var(--fg-heading);
+  --color-fg-body: var(--fg-body);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-label: var(--fg-label);
+  --color-fg-link: var(--fg-link);
+  --color-fg-link-visited: var(--fg-link-visited);
+  --color-gilt: var(--gilt);
+  --color-well: var(--surface-well);
+  --color-logo-mat: var(--logo-mat);
+  --color-scrim: var(--scrim);
+  --color-scrim-foreground: var(--scrim-foreground);
   --breakpoint-g1: 420px;
   --breakpoint-g2: 840px;
   --breakpoint-g3: 1260px;
@@ -342,6 +484,8 @@
     @apply border-border outline-ring/50;
   }
 
+  /* The root paints the page colour; body stays transparent so the fixed
+     page plane (.site-backdrop, with its grain) shows behind content. */
   html {
     background: var(--background);
   }
@@ -352,6 +496,6 @@
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
-    @apply bg-background text-foreground;
+    @apply text-foreground;
   }
 }
