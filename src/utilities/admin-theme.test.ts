@@ -212,6 +212,18 @@ describe("Payload admin palette matches globals.css", () => {
         white,
         resolveColour("var(--ramp-blue-500)", adminLight),
       ],
+      // Payload's danger pills (version diff deletions, danger chips) set
+      // danger text on the tertiary danger fills.
+      [
+        "light danger text on danger pill",
+        resolveColour("var(--ramp-red-600)", adminLight),
+        resolveColour("var(--ramp-red-300)", adminLight),
+      ],
+      [
+        "light danger text on pale danger fill",
+        resolveColour("var(--ramp-red-600)", adminLight),
+        resolveColour("var(--ramp-red-200)", adminLight),
+      ],
     ];
     for (const [label, fg, bg] of lightPairs) {
       expect(
@@ -257,6 +269,21 @@ describe("Payload admin palette matches globals.css", () => {
         "dark selected-hover brand text",
         resolveColour("var(--ramp-blue-400)", adminDark),
         resolveColour("var(--color-bg-selected-hover)", adminDark),
+      ],
+      [
+        "dark danger text on pressed danger fill",
+        resolveColour("var(--ramp-red-400)", adminDark),
+        resolveColour("var(--ramp-pale-red-600)", adminDark),
+      ],
+      [
+        "dark danger text on danger pill",
+        resolveColour("var(--ramp-red-400)", adminDark),
+        resolveColour("var(--ramp-pale-red-700)", adminDark),
+      ],
+      [
+        "dark danger text on deepest danger fill",
+        resolveColour("var(--ramp-red-400)", adminDark),
+        resolveColour("var(--ramp-pale-red-800)", adminDark),
       ],
     ];
     for (const [label, fg, bg] of darkPairs) {

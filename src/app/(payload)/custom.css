@@ -77,8 +77,8 @@
   --ramp-pale-blue-700: oklch(0.38 0.1 14);
   --ramp-pale-blue-800: oklch(0.33 0.082 14);
 
-  --ramp-red-200: oklch(0.93 0.03 33);
-  --ramp-red-300: oklch(0.87 0.06 33);
+  --ramp-red-200: oklch(0.95 0.02 33);
+  --ramp-red-300: oklch(0.92 0.035 33);
   --ramp-red-400: oklch(0.7 0.16 33);
   --ramp-red-500: oklch(0.55 0.185 33);
   --ramp-red-600: oklch(0.52 0.18 33);
@@ -87,9 +87,9 @@
   --ramp-dark-red-500: oklch(0.52 0.18 33);
   --ramp-dark-red-600: oklch(0.47 0.165 33);
   --ramp-dark-red-700: oklch(0.42 0.15 33);
-  --ramp-pale-red-600: oklch(0.42 0.095 33);
-  --ramp-pale-red-700: oklch(0.36 0.08 33);
-  --ramp-pale-red-800: oklch(0.3 0.065 33);
+  --ramp-pale-red-600: oklch(0.3 0.07 33);
+  --ramp-pale-red-700: oklch(0.27 0.06 33);
+  --ramp-pale-red-800: oklch(0.24 0.05 33);
 
   --ramp-black-100: oklch(0.24 0.042 13 / 0.05);
   --ramp-black-200: oklch(0.24 0.042 13 / 0.1);
