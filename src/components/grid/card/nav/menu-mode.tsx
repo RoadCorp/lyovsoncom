@@ -138,8 +138,7 @@ export const MenuMode = ({
           aria-hidden="true"
           className="surface-nav-tile relative col-start-3 col-end-4 row-start-1 row-end-2 flex items-center justify-center"
         >
-          <div className="ornament-lattice" />
-          <EternityKnot className="ornament-muted" size={22} />
+          <EternityKnot className="ornament-gilt" />
         </GridCardSection>
       )}
       {menuLinks.map((link, index) => (

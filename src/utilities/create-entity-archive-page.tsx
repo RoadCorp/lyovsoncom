@@ -134,6 +134,8 @@ interface EntityArchivePageConfig<
     pageNumber: number,
     limit: number
   ) => Promise<PaginatedDocs<PostSummary> | null>;
+  /** The first post is the page's main card (no hero above it). */
+  lead?: boolean;
   /** Route param that holds the entity slug. */
   param: TParam;
   perPage: number;
@@ -162,6 +164,7 @@ export function createEntityArchivePage<
   entity: entityCollection,
   getEntity,
   getPage,
+  lead = false,
   param,
   perPage,
   renderPage,
@@ -231,7 +234,7 @@ export function createEntityArchivePage<
             totalPages={totalPages}
           />
         ) : null,
-      posts: <CollectionArchive posts={posts} />,
+      posts: <CollectionArchive lead={lead} posts={posts} />,
     });
   }
 

@@ -79,7 +79,6 @@ export const GridCardReferences = ({
               />
             ) : (
               <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
-                <div className="ornament-lattice" />
                 <IconComponent
                   aria-hidden="true"
                   className="tone-muted ui-group-hover-bright h-8 w-8"

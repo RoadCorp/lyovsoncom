@@ -1,5 +1,4 @@
 import type { LucideIcon } from "lucide-react";
-import { CornerKnots } from "@/components/ornaments";
 
 interface MediaFallbackProps {
   icon: LucideIcon;
@@ -16,9 +15,7 @@ export function MediaFallback({ icon: Icon, label }: MediaFallbackProps) {
       aria-hidden="true"
       className="media-frame media-fallback flex h-full w-full flex-col items-center justify-center gap-3"
     >
-      <div className="ornament-lattice" />
       <div className="media-fallback-frame" />
-      <CornerKnots className="ornament-corner--subtle" inset="sm" />
       <Icon className="h-12 w-12" strokeWidth={1.25} />
       {label ? <span className="type-eyebrow">{label}</span> : null}
     </div>

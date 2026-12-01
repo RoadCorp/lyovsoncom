@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
-import { BraidedFrieze, CornerKnots } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 
 export const LONG_HERO_TITLE = 50;
@@ -25,30 +24,14 @@ export function heroTitleSize(title: string | null | undefined) {
 interface HeroStageProps {
   children: ReactNode;
   className?: string;
-  cornerClassName?: string;
-  cornerInset?: "sm" | "md";
-  cornerVariant?: "ticks" | "triquetra";
 }
 
 /** Shared right/bottom title-stage panel for 2×1 / 1×2 hero cards. */
-export function HeroStage({
-  children,
-  className,
-  cornerClassName = "ornament-corner--rest",
-  cornerInset,
-  cornerVariant = "ticks",
-}: HeroStageProps) {
+export function HeroStage({ children, className }: HeroStageProps) {
   return (
     <GridCardSection
       className={cn("surface-title-stage", GRID_HERO_PANELS.stage, className)}
     >
-      <BraidedFrieze />
-      <CornerKnots
-        className={cornerClassName}
-        edges="bottom"
-        inset={cornerInset}
-        variant={cornerVariant}
-      />
       {children}
     </GridCardSection>
   );

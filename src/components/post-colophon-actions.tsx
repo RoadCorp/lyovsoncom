@@ -2,7 +2,7 @@
 
 import { Check, Link2, Rss } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { ApexLozenge } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 
 const COPIED_RESET_MS = 2000;
@@ -63,7 +63,7 @@ export function PostColophonActions({
         {copied ? "Post link copied to clipboard." : ""}
       </span>
 
-      <ApexLozenge className="ornament-muted opacity-65" size={7} />
+      <Lozenge className="ornament-gilt" size={6} />
 
       <a
         className="ui-meta-link ui-focus-ring inline-flex items-center gap-1.5 px-1 py-0.5"
@@ -73,7 +73,7 @@ export function PostColophonActions({
         <span>RSS</span>
       </a>
 
-      <ApexLozenge className="ornament-muted opacity-65" size={7} />
+      <Lozenge className="ornament-gilt" size={6} />
 
       <a
         className="ui-meta-link ui-focus-ring inline-flex items-center gap-1 px-1 py-0.5"
@@ -82,7 +82,7 @@ export function PostColophonActions({
         <span>Atom</span>
       </a>
 
-      <ApexLozenge className="ornament-muted opacity-65" size={7} />
+      <Lozenge className="ornament-gilt" size={6} />
 
       <a
         className="ui-meta-link ui-focus-ring inline-flex items-center gap-1 px-1 py-0.5"

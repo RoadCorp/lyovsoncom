@@ -4,7 +4,6 @@ import type {
   ReactNode,
 } from "react";
 import { AppLink } from "@/components/app-link";
-import { CornerKnots } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import { transitionTypes } from "@/utilities/routes";
 
@@ -49,7 +48,6 @@ export const GridCardNavItem = ({
   if (props.variant === "link") {
     return (
       <GridCardSection className={cn("group ui-interactive", className)}>
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
         <AppLink
           className="tone-heading ui-focus-ring flex h-full w-full items-center justify-center"
           href={props.href}
@@ -82,7 +80,6 @@ export const GridCardNavItem = ({
         mode="button"
         onClick={props.onClick}
       >
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
         {props.shortcut ? (
           <span aria-hidden="true" className="nav-kbd hidden sm:inline-flex">
             {props.shortcut}
@@ -100,7 +97,6 @@ export const GridCardNavItem = ({
         className
       )}
     >
-      <CornerKnots className="ornament-corner--rest" variant="ticks" />
       {children}
     </GridCardSection>
   );

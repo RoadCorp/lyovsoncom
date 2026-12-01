@@ -1,4 +1,4 @@
-import { ApexLozenge } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { QuoteBlock as QuoteBlockType } from "@/payload-types";
@@ -33,7 +33,7 @@ export function QuoteBlock({ className, quote, attribution }: Props) {
             className="quote-block-attribution mt-3 flex items-center gap-2 text-start text-sm font-medium opacity-90"
             dir="auto"
           >
-            <ApexLozenge className="ornament-accent" size={9} />
+            <Lozenge className="ornament-gilt" size={6} />
             <span>{attribution}</span>
           </figcaption>
         )}

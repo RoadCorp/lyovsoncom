@@ -2,12 +2,7 @@ import { User } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
-import {
-  ActivitySeal,
-  CornerKnots,
-  EternityKnot,
-  FleuronRule,
-} from "@/components/ornaments";
+import { ActivitySeal, Lozenge } from "@/components/ornaments";
 import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { Activity } from "@/payload-types";
@@ -83,8 +78,6 @@ export function GridCardActivityEntry({
           </div>
         ) : (
           <div className="relative isolate flex h-full w-full flex-col items-center justify-center gap-2.5">
-            <div className="ornament-lattice" />
-            <EternityKnot className="ornament-muted" size={18} />
             <p className="tone-muted text-center text-sm italic">No notes</p>
           </div>
         )}
@@ -94,8 +87,6 @@ export function GridCardActivityEntry({
         className="activity-seal-panel col-start-1 col-end-2 row-start-3 row-end-4 flex flex-col items-center justify-center p-2"
         data-activity-type={activity.activityType}
       >
-        <div className="ornament-lattice" />
-        <CornerKnots className="ornament-corner--subtle" variant="ticks" />
         <ActivitySeal
           activityType={activity.activityType}
           icon={
@@ -111,7 +102,6 @@ export function GridCardActivityEntry({
       </GridCardSection>
 
       <GridCardSection className="col-start-2 col-end-3 row-start-3 row-end-4 flex items-center justify-center gap-2">
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
         {participants.map((participant) =>
           participant.username ? (
             <AppLink
@@ -131,7 +121,6 @@ export function GridCardActivityEntry({
       </GridCardSection>
 
       <GridCardSection className="col-start-3 col-end-4 row-start-3 row-end-4 flex flex-col items-center justify-center">
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
         {finishDateParts ? (
           <time
             className="flex flex-col items-center gap-1"
@@ -140,7 +129,7 @@ export function GridCardActivityEntry({
             <span className="tone-heading font-serif text-xl leading-none font-semibold tabular-nums">
               {finishDateParts.day}
             </span>
-            <FleuronRule className="max-w-12" variant="lozenge" />
+            <Lozenge className="ornament-gilt mx-auto block" size={6} />
             <span className="tone-muted type-eyebrow">
               {finishDateParts.monthYear}
             </span>

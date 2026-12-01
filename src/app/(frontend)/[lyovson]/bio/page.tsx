@@ -6,7 +6,7 @@ import {
   GridCardSection,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
-import { FleuronRule } from "@/components/ornaments";
+import { Finis } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import RichText from "@/components/RichText";
 import {
@@ -60,12 +60,11 @@ async function PageContent({ params }: PageProps) {
         <GridCard interactive={false} slot="bodyBelowHero" variant="content">
           <GridCardSection className="[container-type:inline-size] p-6">
             <RichText
-              className="h-full"
               content={user.bio}
               enableGutter={false}
               enableProse={true}
             />
-            <FleuronRule variant="finis" />
+            <Finis />
           </GridCardSection>
         </GridCard>
       ) : (

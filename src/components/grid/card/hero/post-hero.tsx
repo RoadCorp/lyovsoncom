@@ -7,7 +7,7 @@ import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
-import { ApexLozenge } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
 import { TopicPillList } from "@/components/topic-pill";
 import { cn } from "@/lib/utils";
@@ -78,7 +78,7 @@ function PostHeroEyebrow({ post }: { post: Post }) {
       </span>
       {post.publishedAt ? (
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <ApexLozenge className="ornament-accent" size={8} />
+          <Lozenge className="ornament-gilt" size={6} />
           <time className="tone-muted" dateTime={post.publishedAt}>
             {formatShortDate(post.publishedAt)}
           </time>
@@ -86,7 +86,7 @@ function PostHeroEyebrow({ post }: { post: Post }) {
       ) : null}
       {readingMinutes ? (
         <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <ApexLozenge className="ornament-accent" size={8} />
+          <Lozenge className="ornament-gilt" size={6} />
           <span className="tone-muted">
             {formatReadingTime(readingMinutes)}
           </span>
@@ -162,7 +162,7 @@ export const GridCardHero = ({
 
   return (
     <PostTransitionBoundary variant="heroShell">
-      <GridCard className={className} slot="hero">
+      <GridCard className={className} crest={true} slot="hero">
         {post.featuredImage && typeof post.featuredImage !== "string" ? (
           <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
             <PostTransitionBoundary slug={post.slug} variant="media">

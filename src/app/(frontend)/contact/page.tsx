@@ -18,12 +18,7 @@ import {
 import { IntentLink } from "@/components/intent-link";
 import { JsonLd } from "@/components/json-ld";
 import { Logo } from "@/components/Logo/logo";
-import {
-  ApexLozenge,
-  CornerKnots,
-  FleuronRule,
-  WingedEyebrow,
-} from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { cn } from "@/lib/utils";
 import { generateBreadcrumbSchema } from "@/utilities/generate-json-ld";
@@ -63,8 +58,6 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
   return (
     <GridCard frameLabel={profile.name}>
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
-
         <div className="space-y-2 text-center">
           <IntentLink
             className="ui-focus-ring tone-heading card-title text-lg hover:underline"
@@ -73,7 +66,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
           >
             {profile.name}
           </IntentLink>
-          <FleuronRule variant="lozenge" />
+          <Lozenge className="ornament-gilt mx-auto block" size={6} />
         </div>
 
         <ul className="flex flex-col gap-2">
@@ -138,18 +131,16 @@ async function ContactPageContent() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <GridCard slot="hero">
+      <GridCard crest={true} slot="hero">
         <GridCardSection
           className={cn(
             "surface-nav-stage relative flex flex-col items-center justify-center gap-3 px-6 py-6 text-center",
             GRID_HERO_PANELS.media
           )}
         >
-          <div className="ornament-lattice" />
-          <CornerKnots inset="md" variant="triquetra" />
           <div className="flex flex-col items-center gap-3">
             <Logo className="h-24 w-24" />
-            <WingedEyebrow>Correspondence</WingedEyebrow>
+            <span className="card-eyebrow type-eyebrow">Correspondence</span>
             <p className="tone-muted max-w-[26ch] text-xs leading-relaxed">
               Notes, collaborations, reading recommendations, and thoughtful
               replies are always welcome.
@@ -162,10 +153,10 @@ async function ContactPageContent() {
             <p className="type-eyebrow flex items-center gap-2">
               <MessageSquareText
                 aria-hidden="true"
-                className="ornament-accent h-3.5 w-3.5"
+                className="ornament-gilt h-3.5 w-3.5"
               />
               <span className="card-eyebrow">Contact</span>
-              <ApexLozenge className="ornament-accent" size={9} />
+              <Lozenge className="ornament-gilt" size={6} />
               <span className="tone-muted">Family Desk</span>
             </p>
 
@@ -209,11 +200,9 @@ async function ContactPageContent() {
 
       <GridCard frameLabel="Follow & Feeds">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
-          <CornerKnots className="ornament-corner--rest" variant="ticks" />
-
           <div className="space-y-2 text-center">
             <h2 className="tone-heading card-title text-lg">Stay in Loop</h2>
-            <FleuronRule variant="lozenge" />
+            <Lozenge className="ornament-gilt mx-auto block" size={6} />
             <p className="tone-muted text-xs leading-relaxed">
               Subscribe in any feed reader — no algorithms or newsletters
               required.

@@ -14,6 +14,7 @@ import { QuoteBlock } from "@/blocks/Quote/component";
 import { XPostBlock } from "@/blocks/XPost/component";
 import { YouTubeBlock } from "@/blocks/YouTube/component";
 import { CMSLink } from "@/components/Link";
+import { KnotRule } from "@/components/ornaments";
 import type {
   BannerBlock as BannerBlockProps,
   MediaBlock as MediaBlockProps,
@@ -346,7 +347,7 @@ function renderElementNode(
     case "quote":
       return <blockquote key={key}>{serializedChildren}</blockquote>;
     case "horizontalrule":
-      return <hr key={key} />;
+      return <KnotRule key={key} />;
     case "autolink":
     case "link": {
       const isInternalLink = node.fields.linkType === "internal";

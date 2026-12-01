@@ -9,12 +9,7 @@ import {
 } from "@/components/grid";
 import { IntentLink } from "@/components/intent-link";
 import { JsonLd } from "@/components/json-ld";
-import {
-  ApexLozenge,
-  BraidedFrieze,
-  CornerKnots,
-  FleuronRule,
-} from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { cn } from "@/lib/utils";
 import { formatShortDate } from "@/utilities/date";
@@ -94,22 +89,16 @@ async function NowPageContent() {
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <GridCard slot="hero">
+      <GridCard crest={true} slot="hero">
         <GridCardSection className="surface-title-stage g3:col-start-1 g3:col-end-5 g3:row-start-1 g3:row-end-4 col-start-1 col-end-4 row-start-1 row-end-5">
-          <BraidedFrieze />
-          <CornerKnots
-            className="ornament-corner--rest"
-            edges="bottom"
-            variant="ticks"
-          />
           <div className="flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
             <p className="type-eyebrow flex items-center gap-2">
               <Compass
                 aria-hidden="true"
-                className="ornament-accent h-3.5 w-3.5"
+                className="ornament-gilt h-3.5 w-3.5"
               />
               <span className="card-eyebrow">Now</span>
-              <ApexLozenge className="ornament-accent" size={9} />
+              <Lozenge className="ornament-gilt" size={6} />
               <span className="tone-muted">Living Ledger</span>
             </p>
 
@@ -138,8 +127,6 @@ async function NowPageContent() {
         </GridCardSection>
 
         <GridCardSection className="surface-rail-panel g3:col-start-5 g3:col-end-7 g3:row-start-1 g3:row-end-4 relative col-start-1 col-end-4 row-start-5 row-end-7 flex flex-col items-center justify-center gap-4 px-5 py-4 text-center">
-          <div className="ornament-lattice" />
-          <CornerKnots inset="sm" variant="triquetra" />
           <div className="flex w-full flex-col items-center gap-3">
             <div className="space-y-1">
               <p className="tone-heading font-serif text-2xl leading-none font-semibold">
@@ -147,7 +134,7 @@ async function NowPageContent() {
               </p>
               <p className="type-eyebrow tone-muted">Logged Entries</p>
             </div>
-            <FleuronRule variant="lozenge" />
+            <Lozenge className="ornament-gilt mx-auto block" size={6} />
             <div className="space-y-1">
               <p className="tone-heading font-serif text-2xl leading-none font-semibold">
                 {postCount.totalDocs}
@@ -186,7 +173,7 @@ async function NowPageContent() {
                   <p className="type-eyebrow flex items-center gap-2">
                     <FileText
                       aria-hidden="true"
-                      className="ornament-accent h-3 w-3 shrink-0"
+                      className="ornament-gilt h-3 w-3 shrink-0"
                     />
                     <span
                       className="card-eyebrow"
@@ -196,7 +183,7 @@ async function NowPageContent() {
                     </span>
                     {dateLabel ? (
                       <>
-                        <ApexLozenge className="ornament-muted" size={7} />
+                        <Lozenge className="ornament-gilt" size={6} />
                         <span className="tone-muted">{dateLabel}</span>
                       </>
                     ) : null}

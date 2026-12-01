@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { GridCard, GridCardSection } from "@/components/grid";
-import { FleuronRule } from "@/components/ornaments";
+import { Finis } from "@/components/ornaments";
 import { buildSeoMetadata } from "@/utilities/seo-metadata";
 import { PUBLIC_CONTACT_EMAIL } from "@/utilities/site-config";
 
@@ -13,7 +13,7 @@ export default function PrivacyPolicy() {
         <article className="docs-shell content-prose">
           <h1>Privacy Policy for Lyóvson.com</h1>
 
-          <section className="surface-panel surface-docs-panel ornament-braid-rail py-4 ps-7 pe-5">
+          <section className="surface-panel surface-docs-panel px-5 py-4">
             <p className="tone-muted text-sm">
               <strong>Last Updated:</strong> October 2, 2026
             </p>
@@ -129,7 +129,7 @@ export default function PrivacyPolicy() {
               </a>
             </p>
           </section>
-          <FleuronRule variant="finis" />
+          <Finis />
         </article>
       </GridCardSection>
     </GridCard>

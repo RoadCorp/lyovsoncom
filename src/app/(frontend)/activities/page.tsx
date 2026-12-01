@@ -56,7 +56,7 @@ export default async function Page() {
       <h1 className="sr-only">All Activities & Consumption</h1>
       <JsonLd data={collectionPageSchema} />
       <GridCardActivityLedger counts={counts} />
-      <ActivitiesArchive activities={docs} />
+      <ActivitiesArchive activities={docs} lead={true} />
       {totalPages > 1 && page ? (
         <Pagination
           getPageHref={(pageNumber) => activitiesPageRoute(pageNumber)}

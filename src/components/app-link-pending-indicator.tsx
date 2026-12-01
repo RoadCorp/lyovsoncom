@@ -1,7 +1,7 @@
 "use client";
 
 import { useLinkStatus } from "next/link";
-import { ApexLozenge } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 
 interface AppLinkPendingIndicatorProps {
@@ -24,7 +24,7 @@ export function AppLinkPendingIndicator({
           className
         )}
       >
-        <ApexLozenge size={10} />
+        <Lozenge size={7} />
       </span>
     </>
   );

@@ -36,8 +36,12 @@ export default async function Page() {
     <>
       <h1 className="sr-only">Projects & Research</h1>
       <JsonLd data={collectionPageSchema} />
-      {response.map((project) => (
-        <GridCardProject key={project.id} project={project} />
+      {response.map((project, index) => (
+        <GridCardProject
+          crest={index === 0}
+          key={project.id}
+          project={project}
+        />
       ))}
     </>
   );

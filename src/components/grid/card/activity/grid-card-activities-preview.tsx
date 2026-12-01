@@ -5,7 +5,7 @@ import { GRID_SLOTS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
 import { CARD_THUMBNAIL_IMAGE_SIZE } from "@/components/Media/image-sizes";
-import { ApexLozenge } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Activity } from "@/payload-types";
 import { ACTIVITY_PREVIEW_LIMIT } from "@/utilities/activity-preview";
@@ -121,7 +121,6 @@ export function GridCardActivitiesPreview({
                     </ViewTransition>
                   ) : (
                     <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
-                      <div className="ornament-lattice" />
                       <ReferenceIcon
                         aria-hidden="true"
                         className="tone-heading ui-group-hover-dim h-8 w-8"
@@ -156,10 +155,7 @@ export function GridCardActivitiesPreview({
                       </span>
                       {dateLabel ? (
                         <>
-                          <ApexLozenge
-                            className="shrink-0 opacity-75"
-                            size={8}
-                          />
+                          <Lozenge size={6} />
                           <time
                             className="truncate"
                             dateTime={dateValue ?? undefined}

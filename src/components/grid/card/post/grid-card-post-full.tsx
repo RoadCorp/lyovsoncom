@@ -5,11 +5,6 @@ import { GridCardSection } from "@/components/grid/card/section";
 import { Media } from "@/components/Media";
 import { CARD_COVER_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
-import {
-  BraidedFrieze,
-  CornerKnots,
-  WingedEyebrow,
-} from "@/components/ornaments";
 import { PostDrillInLink } from "@/components/post-transitions/post-drill-in-link";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
 import { TopicPillList } from "@/components/topic-pill";
@@ -21,6 +16,8 @@ import { lyovsonRoute, postRoute, projectRoute } from "@/utilities/routes";
 
 export interface GridCardPostProps {
   className?: string;
+  /** The page's lead item wears the crest frame. */
+  crest?: boolean;
   loading?: "lazy" | "eager";
   post: PostSummary;
   priority?: boolean;
@@ -56,6 +53,7 @@ function getProjectLinkData(
 export const GridCardPostFull = ({
   post,
   className,
+  crest,
   loading,
   priority,
 }: GridCardPostProps) => {
@@ -80,7 +78,7 @@ export const GridCardPostFull = ({
 
   return (
     <PostTransitionBoundary variant="cardShell">
-      <GridCard as="article" className={className}>
+      <GridCard as="article" className={className} crest={crest}>
         {featuredImage && typeof featuredImage !== "string" ? (
           <GridCardSection
             className="col-start-1 col-end-3 row-start-1 row-end-3"
@@ -116,17 +114,16 @@ export const GridCardPostFull = ({
         )}
 
         <GridCardSection className="surface-title-stage col-start-1 col-end-4 row-start-3 row-end-4 flex h-full flex-col justify-center pt-5">
-          <BraidedFrieze />
-          <CornerKnots
-            className="ornament-corner--rest"
-            edges="bottom"
-            variant="ticks"
-          />
           <PostDrillInLink
             className="ui-focus-ring group flex h-full flex-col items-center justify-center gap-1.5"
             href={postHref}
           >
-            <WingedEyebrow postType={postType}>{postType}</WingedEyebrow>
+            <span
+              className="card-eyebrow type-eyebrow"
+              data-post-type={postType}
+            >
+              {postType}
+            </span>
             <PostTransitionBoundary slug={slug} variant="title">
               <h2 className="card-title tone-heading ui-group-hover-dim text-center text-lg">
                 {title}

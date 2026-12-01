@@ -144,7 +144,7 @@ async function SearchResults({
         <p className="sr-only" role="status">
           {sortedItems.length} results for {normalizedQuery} in {scopeText}.
         </p>
-        <ArchiveItems items={sortedItems} />
+        <ArchiveItems items={sortedItems} lead={!scopeUsername} />
       </>
     );
   } catch (error) {

@@ -236,7 +236,7 @@ export async function renderActivityTypeArchive({
     <FilteredArchiveShell
       archive={
         docs.length > 0 ? (
-          <ActivitiesArchive activities={docs} />
+          <ActivitiesArchive activities={docs} lead={true} />
         ) : (
           <GridCardEmptyState
             description={`No ${label.toLowerCase()} activities have been logged yet.`}
@@ -382,7 +382,7 @@ export async function renderPostTypeArchive({
     <FilteredArchiveShell
       archive={
         docs.length > 0 ? (
-          <CollectionArchive posts={docs} />
+          <CollectionArchive lead={true} posts={docs} />
         ) : (
           <GridCardEmptyState
             description={`No ${label.toLowerCase()} have been published yet.`}

@@ -21,13 +21,7 @@ import {
 import { IntentLink } from "@/components/intent-link";
 import { JsonLd } from "@/components/json-ld";
 import { Logo } from "@/components/Logo/logo";
-import {
-  ApexLozenge,
-  BraidedFrieze,
-  CornerKnots,
-  FleuronRule,
-  WingedEyebrow,
-} from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/payload-types";
@@ -74,12 +68,6 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
         className="surface-title-stage relative col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3 px-6 py-5 text-center"
         flush={true}
       >
-        <BraidedFrieze />
-        <CornerKnots
-          className="ornament-corner--rest"
-          edges="bottom"
-          variant="ticks"
-        />
         <div className="flex flex-col items-center gap-3">
           {avatarMedia?.url ? (
             <div className="media-frame h-16 w-16 overflow-hidden rounded-full">
@@ -160,18 +148,16 @@ async function AboutPageContent() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <GridCard slot="hero">
+      <GridCard crest={true} slot="hero">
         <GridCardSection
           className={cn(
             "surface-nav-stage relative flex flex-col items-center justify-center gap-3 px-6 py-6 text-center",
             GRID_HERO_PANELS.media
           )}
         >
-          <div className="ornament-lattice" />
-          <CornerKnots inset="md" variant="triquetra" />
           <div className="flex flex-col items-center gap-3">
             <Logo className="h-28 w-28" />
-            <WingedEyebrow>Family Archive</WingedEyebrow>
+            <span className="card-eyebrow type-eyebrow">Family Archive</span>
             <p className="tone-muted max-w-[26ch] text-xs leading-relaxed">
               Est. as a permanent shared notebook for Rafa &amp; Jess Lyóvson.
             </p>
@@ -182,7 +168,7 @@ async function AboutPageContent() {
           <div className="flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
             <p className="type-eyebrow flex items-center gap-2">
               <span className="card-eyebrow">About</span>
-              <ApexLozenge className="ornament-accent" size={9} />
+              <Lozenge className="ornament-gilt" size={6} />
               <span className="tone-muted">Colophon</span>
             </p>
 
@@ -237,9 +223,6 @@ async function AboutPageContent() {
 
       <GridCard frameLabel="Archive">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6 text-center">
-          <div className="ornament-lattice" />
-          <CornerKnots inset="sm" variant="triquetra" />
-
           <div className="flex flex-1 flex-col items-center justify-center gap-3">
             <div className="grid w-full grid-cols-3 gap-2">
               <div className="surface-row flex flex-col items-center gap-1 py-3">
@@ -262,7 +245,7 @@ async function AboutPageContent() {
               </div>
             </div>
 
-            <FleuronRule variant="lozenge" />
+            <Lozenge className="ornament-gilt mx-auto block" size={6} />
 
             <p className="tone-muted max-w-[28ch] text-xs leading-relaxed">
               Every post, reading log, and studio case study is archived on our
@@ -285,14 +268,12 @@ async function AboutPageContent() {
 
       <GridCard frameLabel="Syndication & Keys">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
-          <CornerKnots className="ornament-corner--rest" variant="ticks" />
-
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Feeds &amp; Formats</h2>
             <FeedLinksGrid />
           </div>
 
-          <FleuronRule variant="lozenge" />
+          <Lozenge className="ornament-gilt mx-auto block" size={6} />
 
           <div className="space-y-2">
             <h2 className="type-eyebrow card-eyebrow">Keyboard Shortcuts</h2>
@@ -347,8 +328,6 @@ async function AboutPageContent() {
 
       <GridCard frameLabel="Typography & Craft">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
-          <CornerKnots className="ornament-corner--rest" variant="ticks" />
-
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Type Specimen</h2>
             <p className="tone-heading font-serif text-lg font-semibold">
@@ -363,7 +342,7 @@ async function AboutPageContent() {
             </p>
           </div>
 
-          <FleuronRule variant="lozenge" />
+          <Lozenge className="ornament-gilt mx-auto block" size={6} />
 
           <div className="space-y-1.5">
             <h2 className="type-eyebrow card-eyebrow">Architecture</h2>
@@ -377,7 +356,6 @@ async function AboutPageContent() {
 
       <GridCard frameLabel="Credits">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
-          <CornerKnots className="ornament-corner--rest" variant="ticks" />
           {/* TMDB's terms require attribution with its notice and logo. */}
           <div className="space-y-3">
             <h2 className="type-eyebrow card-eyebrow">Media Metadata</h2>
@@ -395,7 +373,7 @@ async function AboutPageContent() {
             </p>
           </div>
 
-          <FleuronRule variant="lozenge" />
+          <Lozenge className="ornament-gilt mx-auto block" size={6} />
 
           <div className="space-y-1.5">
             <h2 className="type-eyebrow card-eyebrow">Catalog Sources</h2>

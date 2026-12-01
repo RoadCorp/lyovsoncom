@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { ViewTransition } from "react";
 import { AppLink } from "@/components/app-link";
 import { GridCard, GridCardSection } from "@/components/grid";
-import { ApexLozenge, CornerKnots } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import { transitionTypes } from "@/utilities/routes";
 import { getArchiveCardTransitionName } from "@/utilities/view-transitions";
@@ -155,14 +155,10 @@ export function Pagination({
             return (
               <GridCardSection
                 aria-hidden="true"
-                className={cn(
-                  positionClass,
-                  "relative flex items-center justify-center"
-                )}
+                className={positionClass}
                 key={cell.key}
               >
-                <div className="ornament-lattice" />
-                <ApexLozenge className="ornament-muted" size={10} />
+                {null}
               </GridCardSection>
             );
           }
@@ -173,7 +169,8 @@ export function Pagination({
                 positionClass,
                 "group relative flex h-full w-full items-center justify-center text-lg",
                 isNumeric && "font-semibold",
-                cell.disabled && !cell.isCurrent && "opacity-45"
+                cell.disabled && !cell.isCurrent && "opacity-45",
+                !(cell.disabled || cell.isCurrent) && "ui-interactive"
               )}
               key={cell.key}
             >
@@ -189,10 +186,13 @@ export function Pagination({
                 >
                   <span
                     aria-current="page"
-                    className="surface-emphasis pointer-events-none absolute inset-0 isolate flex items-center justify-center rounded-[inherit]"
+                    className="pagination-current surface-emphasis pointer-events-none absolute inset-0 isolate flex items-center justify-center rounded-[inherit]"
                   >
-                    <CornerKnots className="ornament-accent" variant="ticks" />
                     {cell.label}
+                    <Lozenge
+                      className="ornament-gilt absolute bottom-3 left-1/2 -translate-x-1/2"
+                      size={7}
+                    />
                   </span>
                 </ViewTransition>
               ) : null}
@@ -200,27 +200,21 @@ export function Pagination({
                 (cell.disabled ? (
                   renderDisabledCell(cell)
                 ) : (
-                  <>
-                    <CornerKnots
-                      className="ornament-corner--hover"
-                      variant="ticks"
-                    />
-                    <AppLink
-                      aria-label={cell.ariaLabel}
-                      className="relative flex h-full w-full items-center justify-center"
-                      href={getPageHref(cell.target)}
-                      pendingHintClassName="absolute top-2 left-1/2 -translate-x-1/2"
-                      prefetch={null}
-                      showPendingHint
-                      transitionTypes={[
-                        cell.target < page
-                          ? transitionTypes.paginationPrev
-                          : transitionTypes.paginationNext,
-                      ]}
-                    >
-                      {cell.label}
-                    </AppLink>
-                  </>
+                  <AppLink
+                    aria-label={cell.ariaLabel}
+                    className="relative flex h-full w-full items-center justify-center"
+                    href={getPageHref(cell.target)}
+                    pendingHintClassName="absolute top-2 left-1/2 -translate-x-1/2"
+                    prefetch={null}
+                    showPendingHint
+                    transitionTypes={[
+                      cell.target < page
+                        ? transitionTypes.paginationPrev
+                        : transitionTypes.paginationNext,
+                    ]}
+                  >
+                    {cell.label}
+                  </AppLink>
                 ))}
             </GridCardSection>
           );

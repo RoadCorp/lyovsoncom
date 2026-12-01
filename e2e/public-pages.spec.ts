@@ -91,3 +91,42 @@ test("repeated search parameters use the first value without crashing", async ({
   }
   expect(errors).toEqual([]);
 });
+
+const CREST_ORNAMENTS = ".crest-knot, .crest-clasp, .crest-jewel";
+const POST_ROUTE = /^\/posts\/(?!page\/)[^/]+$/u;
+
+for (const width of [1440, 390]) {
+  test(`the crest frame's ornaments never cover the lead card's content at ${width}px`, async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width, height: 900 });
+    const post = Object.keys(prerenders).find((route) =>
+      POST_ROUTE.test(route)
+    );
+    for (const route of ["/", "/projects", "/rafa", post || "/posts"]) {
+      await page.goto(route);
+      const card = page.locator(".grid-card--crest").first();
+      await expect(card).toBeVisible();
+      const overlaps = await card.evaluate((element, selector) => {
+        const frame = element.querySelector(".crest-frame");
+        const ornaments = [...element.querySelectorAll(selector)].map((node) =>
+          node.getBoundingClientRect()
+        );
+        const content = [...element.querySelectorAll("*")]
+          .filter((node) => !frame?.contains(node))
+          .map((node) => node.getBoundingClientRect())
+          .filter((box) => box.width > 0 && box.height > 0);
+        return ornaments.flatMap((o) =>
+          content
+            .filter(
+              (c) =>
+                Math.min(o.right, c.right) - Math.max(o.left, c.left) > 0.01 &&
+                Math.min(o.bottom, c.bottom) - Math.max(o.top, c.top) > 0.01
+            )
+            .map((c) => [o.toJSON(), c.toJSON()])
+        );
+      }, CREST_ORNAMENTS);
+      expect(overlaps, route).toEqual([]);
+    }
+  });
+}
