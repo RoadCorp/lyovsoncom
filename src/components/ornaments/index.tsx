@@ -53,16 +53,22 @@ export function EternityKnot({ className }: MarkProps) {
 
 /**
  * Tier 3: an essay's section break. Two ink rules run into a gilt clasp,
- * as the crest's top edge runs into its clasp. The first rule is the
- * semantic break.
+ * as the crest's top edge runs into its clasp. Built from spans: the CMS
+ * can nest a rule inside a paragraph, where an <hr> or <div> is invalid
+ * and breaks hydration.
  */
 export function KnotRule({ className }: MarkProps) {
   return (
-    <div className={cn("knot-rule", className)}>
-      <hr className="knot-rule-line" />
+    // biome-ignore lint/a11y/useSemanticElements: <hr> is not valid inside the paragraphs this can sit in.
+    <span
+      aria-orientation="horizontal"
+      className={cn("knot-rule", className)}
+      role="separator"
+    >
+      <span aria-hidden="true" className="knot-rule-line" />
       <EternityKnot className="ornament-gilt" />
       <span aria-hidden="true" className="knot-rule-line" />
-    </div>
+    </span>
   );
 }
 

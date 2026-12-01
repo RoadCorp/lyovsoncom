@@ -11,6 +11,9 @@ import { knotPaths } from "./knot-geometry";
 const ORNAMENT_RE =
   /class="[^"]*\b(?:ornament-(?:glyph|corner|braid-frieze|winged-eyebrow|lattice|rule)|crest-frame|knot-rule|finis)\b/gu;
 
+const KEYFRAMES_RE = /@keyframes[\s\S]*?\n {2}\}\n/u;
+const OPACITY_RE = /opacity\s*:/u;
+
 function posts(count: number): PostSummary[] {
   return Array.from(
     { length: count },
@@ -40,11 +43,14 @@ describe("ornaments", () => {
 
   it("leaves no opacity tiers on ornaments", () => {
     const css = readFileSync(
-      resolve(import.meta.dirname, "../../app/(frontend)/_styles/ornaments.css"),
+      resolve(
+        import.meta.dirname,
+        "../../app/(frontend)/_styles/ornaments.css"
+      ),
       "utf8"
     );
-    const outsidePulse = css.replace(/@keyframes[\s\S]*?\n {2}\}\n/u, "");
-    expect(outsidePulse).not.toMatch(/opacity\s*:/u);
+    const outsidePulse = css.replace(KEYFRAMES_RE, "");
+    expect(outsidePulse).not.toMatch(OPACITY_RE);
   });
 
   it("weaves the corner knot over and under at all nine crossings", () => {

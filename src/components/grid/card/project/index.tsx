@@ -88,6 +88,8 @@ function ProjectCardRail({
 
 export interface GridCardProjectProps {
   className?: string;
+  /** The page's lead item wears the crest frame. */
+  crest?: boolean;
   loading?: "lazy" | "eager";
   priority?: boolean;
   project: ProjectCardData;
@@ -96,6 +98,7 @@ export interface GridCardProjectProps {
 export const GridCardProject = ({
   project,
   className,
+  crest,
   loading,
   priority,
 }: GridCardProjectProps) => {
@@ -129,7 +132,7 @@ export const GridCardProject = ({
         href={projectHref}
         transitionTypes={[transitionTypes.drillIn]}
       >
-        <GridCard as="article" className={className}>
+        <GridCard as="article" className={className} crest={crest}>
           {project.image && typeof project.image !== "string" ? (
             <GridCardSection className={mediaPlacement} flush={true}>
               <ViewTransition

@@ -110,9 +110,7 @@
   .knot-rule-line {
     flex: 1;
     height: var(--mark-stroke);
-    margin: 0;
     background: currentColor;
-    border: 0;
   }
 
   .finis {
