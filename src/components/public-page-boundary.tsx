@@ -2,19 +2,39 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { SkeletonGrid } from "@/components/grid/skeleton";
 import {
+  DocumentSkeleton,
+  IndexSkeleton,
+  PageSkeleton,
   PostDetailSkeleton,
+  ProfilePageSkeleton,
   ReferenceDetailSkeleton,
 } from "@/components/grid/skeleton/detail-skeletons";
 import { LoadingTransition } from "@/components/loading-transition";
 
-export type PublicPageSkeleton = "archive" | "listing" | "post" | "reference";
+export type PublicPageSkeleton =
+  | "archive"
+  | "document"
+  | "index"
+  | "listing"
+  | "page"
+  | "post"
+  | "profile"
+  | "reference";
 
 const SKELETONS: Record<PublicPageSkeleton, () => ReactNode> = {
   reference: ReferenceDetailSkeleton,
   archive: () => <SkeletonGrid />,
+  // A document page: title plate, contents, text.
+  document: DocumentSkeleton,
+  // An index of its own (topics): title plate and index cards.
+  index: IndexSkeleton,
   // A listing that opens on its lead spread.
   listing: () => <SkeletonGrid lead={true} />,
+  // A page of its own (about, now, contact): hero and text cards.
+  page: PageSkeleton,
   post: PostDetailSkeleton,
+  // A profile's bio or contact page: title plate and text.
+  profile: ProfilePageSkeleton,
 };
 
 /**

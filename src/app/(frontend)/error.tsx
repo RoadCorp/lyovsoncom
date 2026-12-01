@@ -13,9 +13,11 @@ export default function FrontendError({ error, retry }: ErrorInfo) {
           ? error.message
           : "The page failed to render."
       }
-      slot="hero"
+      eyebrow="Error"
+      slot="wideTop"
       title="Something went wrong"
       titleAs="h1"
+      variant="content"
     >
       <button
         className={buttonVariants({ variant: "raised", size: "pill" })}

@@ -1,19 +1,20 @@
-import { User } from "lucide-react";
+import { Fragment } from "react";
 import { AppLink } from "@/components/app-link";
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
-import { ActivitySeal, Lozenge } from "@/components/ornaments";
+import { EternityKnot, Lozenge } from "@/components/ornaments";
 import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { Activity } from "@/payload-types";
 import { formatMonthYear } from "@/utilities/date";
-import { dedupeRelationItemsById } from "@/utilities/dedupe-relation-items-by-id";
+import { extractLexicalText } from "@/utilities/extract-lexical-text";
+import { getLyovsonFirstName } from "@/utilities/lyovson-person";
 import { activityAnchor, lyovsonRoute } from "@/utilities/routes";
-import {
-  getActivityDateMeta,
-  getActivityTypeIcon,
-  getActivityTypeLabel,
-} from "./shared";
+import { getUniqueParticipants } from "./grid-card-activity-full";
+import { getActivityDateMeta, getActivityTypeLabel } from "./shared";
+
+/** Notes up to this length fill the card at the display size. */
+const SHORT_NOTE_CHARS = 90;
 
 const FORMAT_LABELS: Record<NonNullable<Activity["format"]>, string> = {
   audiobook: "Audiobook",
@@ -34,9 +35,83 @@ function getFinishDateParts(activity: Activity) {
   };
 }
 
+/** "by Rafa and Jess", each name a link to the person. */
+function EntryByline({ activity }: { activity: Activity }) {
+  const people = getUniqueParticipants(activity);
+  if (people.length === 0) {
+    return null;
+  }
+
+  return (
+    <p className="entry-byline tone-muted text-xs">
+      by{" "}
+      {people.map((person, index) => (
+        <Fragment key={person.id}>
+          {index > 0 ? " and " : null}
+          <AppLink
+            aria-label={`View ${person.name || person.username}'s profile`}
+            className="card-byline-link font-medium"
+            href={lyovsonRoute(person.username)}
+            prefetch={false}
+          >
+            {getLyovsonFirstName(person.name) || person.username}
+          </AppLink>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
+/** The notes, else the finish day, else word that it is under way. */
+function EntryCentre({
+  activity,
+  finish,
+}: {
+  activity: Activity;
+  finish: ReturnType<typeof getFinishDateParts>;
+}) {
+  if (activity.notes) {
+    // A short note is set large, as an epigraph; a longer one at the size
+    // that keeps it whole in the card.
+    const long =
+      extractLexicalText(activity.notes).trim().length > SHORT_NOTE_CHARS;
+    return (
+      <div
+        className={cn(
+          "register-entry-notes",
+          long && "register-entry-notes--long"
+        )}
+      >
+        <RichText
+          content={activity.notes}
+          enableGutter={false}
+          enableProse={true}
+        />
+      </div>
+    );
+  }
+  if (finish) {
+    return (
+      <p className="register-entry-date">
+        <span className="sr-only">Finished </span>
+        <time dateTime={finish.iso}>
+          <span className="tone-heading type-display tabular-nums">
+            {finish.day}
+          </span>
+          <Lozenge className="ornament-gilt mx-auto block" size={6} />
+          <span className="tone-muted type-eyebrow">{finish.monthYear}</span>
+        </time>
+      </p>
+    );
+  }
+  return <p className="register-entry-pending">Still under way</p>;
+}
+
 /**
- * One activity on its reference hub: the notes, who did it and when. Old
- * activity URLs redirect to its anchor.
+ * One activity on its reference hub, set as an entry in a register: what
+ * was done and when on the label line, the notes (or, without notes, the
+ * day it was finished) at the centre, and who did it beneath. Old activity
+ * URLs redirect to its anchor.
  */
 export function GridCardActivityEntry({
   activity,
@@ -45,101 +120,54 @@ export function GridCardActivityEntry({
   activity: Activity;
   className?: string;
 }) {
-  const ActivityIcon = getActivityTypeIcon(activity.activityType);
   const activityLabel = getActivityTypeLabel(activity.activityType, {
     finishedAt: activity.finishedAt,
   });
-  const participants = dedupeRelationItemsById(activity.participants);
+  const format = activity.format ? FORMAT_LABELS[activity.format] : null;
   const finishDateParts = getFinishDateParts(activity);
   const { dateLabel, dateValue } = getActivityDateMeta(activity);
+  // Without notes the finish day is the entry's centre; the label line
+  // doesn't repeat it.
+  const datedInBody = !activity.notes && finishDateParts !== null;
 
   return (
     <GridCard
       aria-label={dateLabel ? `${activityLabel}, ${dateLabel}` : activityLabel}
       as="article"
+      // Content height on a phone, so a short note doesn't float in an
+      // empty square; the grid's square from g2.
       className={cn(
-        "scroll-mt-24 target:ring-2 target:ring-current",
+        "g2:min-h-(--grid-card-1x1) min-h-72 scroll-mt-24 target:ring-2 target:ring-current",
         className
       )}
       id={activityAnchor(activity)}
+      variant="content"
     >
-      <GridCardSection className="col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col justify-center overflow-hidden">
-        {activity.notes ? (
-          <div className="flex h-full w-full items-center justify-center text-center">
-            <RichText
-              className="text-sm"
-              content={activity.notes}
-              enableGutter={false}
-              enableProse={true}
-            />
-          </div>
-        ) : (
-          <div className="relative isolate flex h-full w-full flex-col items-center justify-center gap-2.5">
-            <p className="tone-muted text-center text-sm italic">No notes</p>
-          </div>
-        )}
-      </GridCardSection>
-
-      <GridCardSection
-        className="activity-seal-panel col-start-1 col-end-2 row-start-3 row-end-4 flex flex-col items-center justify-center p-2"
-        data-activity-type={activity.activityType}
-      >
-        <ActivitySeal
-          activityType={activity.activityType}
-          icon={
-            <ActivityIcon
-              aria-hidden="true"
-              className="h-5 w-5"
-              data-activity-type={activity.activityType}
-            />
-          }
-          label={activityLabel}
-          sublabel={activity.format ? FORMAT_LABELS[activity.format] : null}
-        />
-      </GridCardSection>
-
-      <GridCardSection className="col-start-2 col-end-3 row-start-3 row-end-4 flex items-center justify-center gap-2">
-        {participants.map((participant) =>
-          participant.username ? (
-            <AppLink
-              aria-label={`View ${participant.name}'s profile`}
-              className="ui-meta-link flex flex-col items-center gap-0.5"
-              href={lyovsonRoute(participant.username)}
-              key={participant.id}
-              prefetch={false}
-            >
-              <User aria-hidden="true" className="h-5 w-5" />
-              <span className="text-label">
-                {participant.name?.split(" ").at(0) || "?"}
-              </span>
-            </AppLink>
-          ) : null
-        )}
-      </GridCardSection>
-
-      <GridCardSection className="col-start-3 col-end-4 row-start-3 row-end-4 flex flex-col items-center justify-center">
-        {finishDateParts ? (
-          <time
-            className="flex flex-col items-center gap-1"
-            dateTime={finishDateParts.iso}
-          >
-            <span className="tone-heading font-serif text-xl leading-none font-semibold tabular-nums">
-              {finishDateParts.day}
+      <GridCardSection className="register-entry h-full">
+        <p className="card-caption-label type-eyebrow">
+          <span className="card-caption-eyebrow">
+            <span data-activity-type={activity.activityType}>
+              {activityLabel}
             </span>
-            <Lozenge className="ornament-gilt mx-auto block" size={6} />
-            <span className="tone-muted type-eyebrow">
-              {finishDateParts.monthYear}
-            </span>
-          </time>
-        ) : (
-          <span className="tone-muted text-xs">
-            {dateLabel ? (
-              <time dateTime={dateValue ?? undefined}>{dateLabel}</time>
-            ) : (
-              "In progress"
-            )}
+            {format ? <span className="tone-muted"> · {format}</span> : null}
           </span>
-        )}
+          {datedInBody ? null : (
+            <span className="tone-muted shrink-0">
+              {dateLabel ? (
+                <time dateTime={dateValue ?? undefined}>{dateLabel}</time>
+              ) : (
+                "In progress"
+              )}
+            </span>
+          )}
+        </p>
+
+        <div className="register-entry-body">
+          <EternityKnot className="ornament-gilt" />
+          <EntryCentre activity={activity} finish={finishDateParts} />
+        </div>
+
+        <EntryByline activity={activity} />
       </GridCardSection>
     </GridCard>
   );

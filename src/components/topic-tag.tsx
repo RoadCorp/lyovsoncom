@@ -47,12 +47,7 @@ interface TopicTagProps {
  * A topic set as a rubric: small capitals in a hairline frame, ink by day
  * and gilt by night, led by its jewel.
  */
-export function TopicTag({
-  children,
-  className,
-  color,
-  jewel = true,
-}: TopicTagProps) {
+function TopicTag({ children, className, color, jewel = true }: TopicTagProps) {
   return (
     <span className={cn("rubric-tag", className)}>
       {jewel ? <RubricJewel color={color} /> : null}

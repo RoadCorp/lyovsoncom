@@ -19,6 +19,30 @@
     line-height: var(--text-hero--line-height);
   }
 
+  /* A person's voice on their profile card's name and intro
+     (getLyovsonVoiceClass). Jess's is Newsreader italic: upright Newsreader
+     is the house's own title face, so the italic is what makes it hers.
+     Rafa's is Plex Mono, its name at the medium weight and set a touch
+     tight, as a display cut would be, so it holds one line on a phone. */
+  .voice-serif {
+    font-family: var(--font-display);
+    font-style: italic;
+  }
+
+  .voice-serif.type-display {
+    font-weight: 500;
+  }
+
+  .voice-mono {
+    font-family: var(--font-mono);
+    font-variation-settings: normal;
+  }
+
+  .voice-mono.type-display {
+    font-weight: 500;
+    letter-spacing: var(--tracking-tight);
+  }
+
   /* Card titles are Newsreader 600 like the headings (globals.css); meta
      text stays in Plex Sans. */
   .card-title {
@@ -277,6 +301,10 @@
     --ornament-ink: var(--plate-gilt);
     --crest-ink: var(--plate-ink);
     --line-strong: var(--plate-gilt);
+    /* A raised control on a plate (offline's Home, error's Try again) is
+       a lighter cut of the plate, so its ivory label keeps its contrast. */
+    --muted: color-mix(in oklab, var(--plate) 86%, var(--plate-ink));
+    --border: var(--plate-line);
     background: var(--plate);
     border-color: var(--plate-line);
   }
@@ -289,16 +317,26 @@
     --ring: var(--plate-gilt);
   }
 
+  /* A link that fills a clipping panel (the masthead, a nav tile): the
+     panel's clip would cut a ring drawn outside the link, so the base
+     layer's ring is drawn just inside its edge instead (2px ring, 3px in). */
+  .fill-link {
+    --ring-offset: calc(-2px - 3px);
+  }
+
   .surface-nav-tile {
     background: var(--surface-well);
   }
 
-  .surface-nav-tile :where(.nav-tile-content) > svg {
-    color: var(--fg-label);
-  }
-
   .surface-nav-tile span {
     color: var(--fg-body);
+  }
+
+  /* Every tile's icon takes the label colour, however deep it sits (the
+     Search icon is wrapped for its view transition), after the rule above
+     paints a wrapping span in the body colour. */
+  .surface-nav-tile :where(.nav-tile-content) svg {
+    color: var(--fg-label);
   }
 
   .nav-tile-content {
@@ -512,6 +550,13 @@
     transition: border-color var(--duration-settle) var(--ease-settle);
   }
 
+  /* A stack card's tag, roomier. Its padding goes through the tokens, so
+     the trailing tracking is still taken back and the label stays true. */
+  .rubric-tag--lg {
+    --rubric-tag-padding-block: 0.5rem;
+    --rubric-tag-padding-inline: 0.75rem;
+  }
+
   .rubric-tag-link {
     border-radius: 0.125rem;
   }
@@ -645,14 +690,261 @@
     }
   }
 
-  .review-score-panel {
-    background:
-      radial-gradient(
-        circle at 50% 45%,
-        color-mix(in oklab, var(--accent-score) 16%, transparent),
-        transparent 74%
-      ),
-      var(--surface-well);
+  /* An activity on its reference hub (GridCardActivityEntry), set as an
+     entry in a register on one well: the label line (what was done, in
+     the type's colour, and when), the notes or the finish day at the
+     centre under a knot, and who did it beneath a hairline. */
+  .register-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-height: 0;
+  }
+
+  .register-entry-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  /* Notes read as a margin note in the reader's hand: Newsreader italic,
+     centred. */
+  .register-entry-notes {
+    width: 100%;
+    max-width: 32ch;
+    min-height: 0;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--fg-heading);
+  }
+
+  .register-entry-notes .content-prose {
+    font-size: var(--text-xl);
+    line-height: 1.3;
+  }
+
+  .register-entry-notes--long .content-prose {
+    font-size: var(--text-base);
+    line-height: 1.45;
+  }
+
+  .register-entry-date time {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  .register-entry-pending {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-style: italic;
+    color: var(--fg-muted);
+  }
+
+  .entry-byline {
+    padding-top: 0.625rem;
+    text-align: center;
+    border-top: 1px solid
+      color-mix(in oklab, var(--ornament-line) 76%, transparent);
+  }
+
+  /* A colophon (a project's facts, the site's imprint): each term in small
+     capitals over its value in the display face, centred, the entries
+     parted by a gilt lozenge. */
+  .colophon {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    padding-block: 0.5rem;
+    text-align: center;
+  }
+
+  .colophon-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    align-items: center;
+  }
+
+  .colophon-value {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 500;
+    line-height: 1.25;
+    color: var(--fg-heading);
+    text-wrap: balance;
+  }
+
+  /* The topics as a book's index (GridCardTopicIndex): the name in the
+     display face, a dotted leader to the count, the newest post beneath in
+     italic; the entries share the card's height evenly. */
+  .topic-index {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-evenly;
+    min-width: 0;
+  }
+
+  .topic-index-entry {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+
+  .topic-index-link {
+    display: flex;
+    gap: 0.5rem;
+    align-items: baseline;
+    min-width: 0;
+    color: var(--fg-heading);
+    border-radius: calc(var(--radius) - 6px);
+  }
+
+  .topic-index-link > .rubric-jewel {
+    align-self: center;
+  }
+
+  .topic-index-name {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: 1.25;
+    white-space: nowrap;
+  }
+
+  .topic-index-leader {
+    flex: 1;
+    min-width: 1.5rem;
+    border-bottom: var(--mark-stroke) dotted
+      color-mix(in oklab, var(--ornament-ink) 45%, transparent);
+    translate: 0 -0.25em;
+  }
+
+  .topic-index-count {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-label);
+  }
+
+  .topic-index-latest {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    padding-inline-start: calc(6px + 0.5rem);
+    overflow: hidden;
+    -webkit-line-clamp: 1;
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--fg-muted);
+  }
+
+  .topic-index-latest .card-byline-link {
+    color: inherit;
+  }
+
+  /* A line of small-capital links parted by gilt lozenges (LinkLine). */
+  .link-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* A tally: counts or keys over their labels in equal columns, parted by
+     hairlines, with no tiles of their own. */
+  .tally {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(0, 1fr));
+    width: 100%;
+  }
+
+  .tally-item {
+    display: flex;
+    flex-direction: column;
+    gap: 0.375rem;
+    align-items: center;
+    padding-inline: 0.5rem;
+    text-align: center;
+  }
+
+  /* A count reads number first; its term (the dt) sits beneath. */
+  .tally--counts .tally-item {
+    flex-direction: column-reverse;
+  }
+
+  .tally-item + .tally-item {
+    border-inline-start: 1px solid
+      color-mix(in oklab, var(--ornament-line) 76%, transparent);
+  }
+
+  .tally-value {
+    font-family: var(--font-display);
+    font-size: var(--text-2xl);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+    color: var(--fg-heading);
+  }
+
+  /* A key, as the nav's shortcut hints draw it. */
+  .kbd-key {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.75rem;
+    height: 1.75rem;
+    padding-inline: 0.375rem;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--fg-heading);
+    border: 1px solid var(--rubric-line);
+    border-radius: 0.25rem;
+  }
+
+  /* A review (GridCardActivityReview): the quotation on its well and,
+     under it on the card's paper, the reviewer's signature and score. */
+  .grid-card--review {
+    grid-template-rows: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .review-signature {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 2.75rem;
+    padding: 0 0.5rem 0.125rem;
+  }
+
+  .review-signature-name {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-style: italic;
+    color: var(--fg-heading);
+  }
+
+  .review-signature-name .card-byline-link {
+    color: inherit;
   }
 
   /* The small caps label above titles and in meta rows. */

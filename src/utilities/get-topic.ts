@@ -50,12 +50,17 @@ export async function getAllTopics(): Promise<PaginatedDocs<Topic>> {
 export interface TopicIndexEntry {
   color: string | null;
   id: number;
+  /** The topic's newest published post. */
+  latest: { slug: string; title: string } | null;
   name: string;
   postCount: number;
   slug: string;
 }
 
-/** Topics that have published posts, with their counts, for /topics. */
+/**
+ * Topics that have published posts, with their counts and newest post, for
+ * /topics.
+ */
 export async function getTopicIndex(): Promise<TopicIndexEntry[]> {
   "use cache";
   cacheTag("topics");
@@ -77,12 +82,15 @@ export async function getTopicIndex(): Promise<TopicIndexEntry[]> {
       depth: 0,
       limit: 1000,
       pagination: false,
-      select: { topics: true },
+      select: { slug: true, title: true, topics: true },
+      sort: "-publishedAt",
       where: publishedPostsWhere(),
     }),
   ]);
 
   const counts = new Map<number, number>();
+  // Newest first, so a topic's first post seen is its latest.
+  const latest = new Map<number, { slug: string; title: string }>();
   for (const post of posts.docs) {
     // A post can list a topic more than once in old relationship rows.
     const topicIds = new Set(
@@ -92,6 +100,9 @@ export async function getTopicIndex(): Promise<TopicIndexEntry[]> {
     );
     for (const id of topicIds) {
       counts.set(id, (counts.get(id) ?? 0) + 1);
+      if (!latest.has(id) && post.slug && post.title) {
+        latest.set(id, { slug: post.slug, title: post.title });
+      }
     }
   }
 
@@ -104,6 +115,7 @@ export async function getTopicIndex(): Promise<TopicIndexEntry[]> {
       {
         color: topic.color ?? null,
         id: topic.id,
+        latest: latest.get(topic.id) ?? null,
         name: topic.name || topic.slug,
         postCount,
         slug: topic.slug,

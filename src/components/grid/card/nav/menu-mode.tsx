@@ -209,15 +209,23 @@ export const MenuMode = ({
         </GridCardSection>
       )}
       <ThemeSwitcher className="surface-nav-tile" />
-      <button
-        aria-keyshortcuts="M Escape"
-        aria-label="Close menu"
-        className="nav-close-seal ui-interactive"
-        onClick={() => setMenuMode("hero")}
-        type="button"
+      {/* Shares its name with search's Close tile, so opening search from
+          the menu morphs the seal into the tile instead of cutting. */}
+      <ViewTransition
+        default="none"
+        name="nav-close-control"
+        share="vt-control"
       >
-        <X aria-hidden="true" className="h-3.5 w-3.5" />
-      </button>
+        <button
+          aria-keyshortcuts="M Escape"
+          aria-label="Close menu"
+          className="nav-close-seal ui-interactive"
+          onClick={() => setMenuMode("hero")}
+          type="button"
+        >
+          <X aria-hidden="true" className="h-3.5 w-3.5" />
+        </button>
+      </ViewTransition>
     </>
   );
 };

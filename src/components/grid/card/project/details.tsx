@@ -1,13 +1,6 @@
-import type { LucideIcon } from "lucide-react";
-import {
-  BriefcaseBusiness,
-  Building2,
-  Calendar,
-  Code2,
-  PenTool,
-} from "lucide-react";
 import { Fragment } from "react";
 import { GridCard } from "@/components/grid/card";
+import { CardInitialPlate } from "@/components/grid/card/caption";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_CARD_ROWS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
@@ -36,7 +29,6 @@ type Highlight = NonNullable<Project["highlights"]>[number];
 
 interface Fact {
   href?: string;
-  icon: LucideIcon;
   term: string;
   value: string;
 }
@@ -45,24 +37,21 @@ function getFacts(project: Project): Fact[] {
   const years = formatProjectYears(project);
   const repositoryHost = getProjectHost(project.repository);
   const facts: (Fact | null)[] = [
-    project.client
-      ? { icon: Building2, term: "Client", value: project.client }
-      : null,
-    project.role ? { icon: PenTool, term: "Role", value: project.role } : null,
-    years ? { icon: Calendar, term: "Timeline", value: years } : null,
+    project.client ? { term: "Client", value: project.client } : null,
+    project.role ? { term: "Role", value: project.role } : null,
+    years ? { term: "Timeline", value: years } : null,
     project.repository && repositoryHost
-      ? {
-          href: project.repository,
-          icon: Code2,
-          term: "Source",
-          value: repositoryHost,
-        }
+      ? { href: project.repository, term: "Source", value: repositoryHost }
       : null,
   ];
   return facts.filter((fact) => fact !== null);
 }
 
-/** Client, role, timeline and source, one labelled row each. */
+/**
+ * Client, role, timeline and source, set as a book's colophon: each term in
+ * small capitals over its value in the display face, centred, a lozenge
+ * between them.
+ */
 export function GridCardProjectFacts({ project }: { project: Project }) {
   const facts = getFacts(project);
   // With a single fact the card would only repeat the hero.
@@ -71,38 +60,42 @@ export function GridCardProjectFacts({ project }: { project: Project }) {
   }
 
   return (
-    <GridCard frameLabel="Project" rows={facts.length}>
-      {facts.map(({ href, icon: Icon, term, value }) => (
-        <GridCardSection
-          className="surface-row col-start-1 col-end-4 flex items-center gap-3 px-4"
-          key={term}
-        >
-          <Icon aria-hidden="true" className="card-eyebrow h-5 w-5 shrink-0" />
-          <dl className="flex min-w-0 flex-col gap-0.5">
-            <dt className="card-eyebrow type-eyebrow">{term}</dt>
-            <dd className="tone-heading line-clamp-2 text-sm font-medium">
-              {href ? (
-                <a
-                  aria-label={`${term}: ${value} (opens in a new tab)`}
-                  className="content-link"
-                  href={href}
-                  rel="noopener"
-                  target="_blank"
-                >
-                  {value}
-                </a>
-              ) : (
-                value
-              )}
-            </dd>
-          </dl>
-        </GridCardSection>
-      ))}
+    <GridCard frameLabel="Project" variant="content">
+      <GridCardSection className="surface-rail-panel">
+        <dl className="colophon">
+          {facts.map(({ href, term, value }, index) => (
+            <div className="colophon-entry" key={term}>
+              {index > 0 ? (
+                <Lozenge
+                  className="ornament-gilt mx-auto mb-2.5 block"
+                  size={6}
+                />
+              ) : null}
+              <dt className="card-eyebrow type-eyebrow">{term}</dt>
+              <dd className="colophon-value">
+                {href ? (
+                  <a
+                    aria-label={`${term}: ${value} (opens in a new tab)`}
+                    className="content-link"
+                    href={href}
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    {value}
+                  </a>
+                ) : (
+                  value
+                )}
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </GridCardSection>
     </GridCard>
   );
 }
 
-/** The stack as linked pills with each tool's mark and colour. */
+/** The stack as linked rubric tags, each with its tool's mark and colour. */
 export function GridCardProjectStack({ stack }: { stack: string[] }) {
   const items = stack.filter(Boolean);
   if (items.length === 0) {
@@ -110,12 +103,9 @@ export function GridCardProjectStack({ stack }: { stack: string[] }) {
   }
 
   return (
-    <GridCard frameLabel="Stack">
-      <GridCardSection className="surface-rail-panel col-start-1 col-end-4 row-start-1 row-end-4 flex items-center">
-        <ul
-          aria-label="Built with"
-          className="grid w-full grid-cols-2 content-center gap-2"
-        >
+    <GridCard frameLabel="Stack" variant="content">
+      <GridCardSection className="surface-rail-panel">
+        <ul aria-label="Built with" className="grid w-full grid-cols-2 gap-2">
           {items.map((item) => (
             <li className="min-w-0" key={item}>
               <TechTag linked={true} name={item} size="lg" />
@@ -215,11 +205,8 @@ export function GridCardRelatedProjects({
                   size={CARD_THUMBNAIL_IMAGE_SIZE}
                 />
               ) : (
-                <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
-                  <BriefcaseBusiness
-                    aria-hidden="true"
-                    className="tone-muted h-8 w-8"
-                  />
+                <div className="col-start-1 col-end-2 row-start-1 row-end-2 h-full">
+                  <CardInitialPlate title={project.name} />
                 </div>
               )}
               <div className="col-start-2 col-end-4 row-start-1 row-end-2 flex min-w-0 flex-col justify-center gap-1 pr-3">

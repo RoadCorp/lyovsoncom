@@ -1,12 +1,5 @@
-import {
-  Mail,
-  MessageSquareText,
-  Radio,
-  ShieldCheck,
-  UserRound,
-} from "lucide-react";
+import { Mail } from "lucide-react";
 import type { Metadata } from "next";
-import { AppLink } from "@/components/app-link";
 import { CopyEmailButton } from "@/components/copy-email-button";
 import { FeedLinksGrid } from "@/components/feed-links-grid";
 import {
@@ -17,6 +10,7 @@ import {
 } from "@/components/grid";
 import { IntentLink } from "@/components/intent-link";
 import { JsonLd } from "@/components/json-ld";
+import { LinkLine } from "@/components/link-line";
 import { Lozenge, MonogramPlate } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { buttonVariants } from "@/components/ui/button";
@@ -109,15 +103,16 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
           })}
         </ul>
 
-        <div className="border-border/60 flex items-center justify-center border-t pt-3">
-          <AppLink
-            className="ui-meta-link type-eyebrow"
-            href={lyovsonContactRoute(profile.username)}
-            prefetch={false}
-          >
-            <UserRound aria-hidden="true" className="h-3.5 w-3.5" />
-            <span>Direct card</span>
-          </AppLink>
+        <div className="hero-footer pt-3">
+          <LinkLine
+            label={`${profile.name}'s contact page`}
+            links={[
+              {
+                href: lyovsonContactRoute(profile.username),
+                text: "Direct card",
+              },
+            ]}
+          />
         </div>
       </GridCardSection>
     </GridCard>
@@ -159,10 +154,6 @@ async function ContactPageContent() {
         <HeroStage>
           <div className="flex h-full flex-col justify-between gap-4">
             <p className="type-eyebrow flex items-center gap-2">
-              <MessageSquareText
-                aria-hidden="true"
-                className="ornament-gilt h-3.5 w-3.5"
-              />
               <span className="card-eyebrow">Contact</span>
               <Lozenge className="ornament-gilt" size={6} />
               <span className="tone-muted">Family Desk</span>
@@ -182,22 +173,14 @@ async function ContactPageContent() {
               </div>
             </div>
 
-            <div className="hero-footer flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
-              <AppLink
-                className="ui-meta-link type-eyebrow"
-                href={aboutRoute()}
-                prefetch={false}
-              >
-                <span>About</span>
-              </AppLink>
-              <AppLink
-                className="ui-meta-link type-eyebrow"
-                href={nowRoute()}
-                prefetch={false}
-              >
-                <Radio aria-hidden="true" className="h-3.5 w-3.5" />
-                <span>Now</span>
-              </AppLink>
+            <div className="hero-footer pt-3">
+              <LinkLine
+                label="Elsewhere"
+                links={[
+                  { href: aboutRoute(), text: "About" },
+                  { href: nowRoute(), text: "Now" },
+                ]}
+              />
             </div>
           </div>
         </HeroStage>
@@ -221,15 +204,11 @@ async function ContactPageContent() {
 
           <FeedLinksGrid jsonLabel="JSON" />
 
-          <div className="border-border/60 flex items-center justify-center border-t pt-3">
-            <AppLink
-              className="ui-meta-link type-eyebrow"
-              href={privacyPolicyRoute()}
-              prefetch={false}
-            >
-              <ShieldCheck aria-hidden="true" className="h-3.5 w-3.5" />
-              <span>Privacy Policy</span>
-            </AppLink>
+          <div className="hero-footer pt-3">
+            <LinkLine
+              label="Policy"
+              links={[{ href: privacyPolicyRoute(), text: "Privacy Policy" }]}
+            />
           </div>
         </GridCardSection>
       </GridCard>
@@ -239,7 +218,7 @@ async function ContactPageContent() {
 
 export default function ContactPage() {
   return (
-    <PublicPageBoundary>
+    <PublicPageBoundary skeleton="page">
       <ContactPageContent />
     </PublicPageBoundary>
   );

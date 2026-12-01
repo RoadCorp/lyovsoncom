@@ -1,11 +1,12 @@
-import { Mail } from "lucide-react";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
-import { GridCard, GridCardSection } from "@/components/grid";
+import {
+  GridCard,
+  GridCardArchiveTitle,
+  GridCardSection,
+} from "@/components/grid";
 import { Lozenge } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
-import { buttonVariants } from "@/components/ui/button";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
 import { getLyovsonContactEmail } from "@/utilities/site-config";
 import { SOCIAL_ICON_MAP } from "@/utilities/social-icons";
@@ -21,6 +22,18 @@ interface PageProps {
 }
 
 const MAX_CONTACT_LINKS = 3;
+const WWW_PREFIX = /^www\./u;
+const TRAILING_SLASH = /\/$/u;
+
+/** "x.com/rafalyovson" from a profile URL, as an address is written. */
+function linkAddress(url: string) {
+  try {
+    const { hostname, pathname } = new URL(url);
+    return `${hostname.replace(WWW_PREFIX, "")}${pathname.replace(TRAILING_SLASH, "")}`;
+  } catch {
+    return url;
+  }
+}
 
 async function PageContent({ params }: PageProps) {
   const { lyovson: username } = await params;
@@ -30,67 +43,65 @@ async function PageContent({ params }: PageProps) {
     return notFound();
   }
 
+  const name = user.name || username;
   const contactEmail = getLyovsonContactEmail(user.username || username);
-  const contactLinks = (user.socialLinks || []).slice(0, MAX_CONTACT_LINKS);
+  const addresses = [
+    { href: `mailto:${contactEmail}`, term: "Email", value: contactEmail },
+    ...(user.socialLinks || [])
+      .filter((link) => SOCIAL_ICON_MAP[link.platform])
+      .slice(0, MAX_CONTACT_LINKS)
+      .map((link) => ({
+        href: link.url,
+        term: SOCIAL_ICON_MAP[link.platform].label,
+        value: linkAddress(link.url),
+      })),
+  ];
 
   return (
     <>
-      <h1 className="sr-only">{user.name} contact</h1>
+      <GridCardArchiveTitle
+        description="By email, or on the public channels below."
+        eyebrow={name}
+        slot="profilePlate"
+        title={
+          <>
+            <span className="sr-only">{name} </span>Contact
+          </>
+        }
+      />
 
-      <GridCard interactive={false} slot="cardBelowHero">
-        <GridCardSection className="col-span-3 row-span-1 flex items-center justify-center">
-          <div className="flex flex-col items-center gap-1.5 text-center">
-            <h2 className="tone-heading text-lg">Contact {user.name}</h2>
-            <Lozenge className="ornament-gilt mx-auto block" size={6} />
-            <p className="tone-muted text-sm">
-              Reach out via public channels below.
-            </p>
-          </div>
-        </GridCardSection>
-
-        <GridCardSection className="col-span-3 row-span-2">
-          <ul className="flex h-full flex-col justify-center gap-2">
-            <li>
-              <Link
-                className={buttonVariants({
-                  variant: "raised",
-                  size: "row",
-                  className: "w-full font-normal",
-                })}
-                href={`mailto:${contactEmail}`}
-              >
-                <Mail aria-hidden="true" className="h-5 w-5" />
-                <span>{contactEmail}</span>
-              </Link>
-            </li>
-
-            {contactLinks.map((link) => {
-              const iconConfig = SOCIAL_ICON_MAP[link.platform];
-              if (!iconConfig) {
-                return null;
-              }
-
-              const Icon = iconConfig.icon;
-
-              return (
-                <li key={link.url}>
-                  <a
-                    className={buttonVariants({
-                      variant: "raised",
-                      size: "row",
-                      className: "w-full font-normal",
-                    })}
-                    href={link.url}
-                    rel="noopener"
-                    target="_blank"
-                  >
-                    <Icon aria-hidden="true" className="h-5 w-5" />
-                    <span>{iconConfig.label}</span>
-                  </a>
-                </li>
-              );
-            })}
-          </ul>
+      <GridCard interactive={false} slot="profileBody" variant="content">
+        <GridCardSection className="surface-rail-panel g2:min-h-(--grid-card-1x1) flex items-center justify-center">
+          <dl className="colophon">
+            {addresses.map(({ href, term, value }, index) => (
+              <div className="colophon-entry" key={href}>
+                {index > 0 ? (
+                  <Lozenge
+                    className="ornament-gilt mx-auto mb-2.5 block"
+                    size={6}
+                  />
+                ) : null}
+                <dt className="card-eyebrow type-eyebrow">{term}</dt>
+                <dd className="colophon-value">
+                  {href.startsWith("mailto:") ? (
+                    <a className="content-link" href={href}>
+                      {value}
+                    </a>
+                  ) : (
+                    <a
+                      aria-label={`${name} on ${term} (opens in a new tab)`}
+                      className="content-link"
+                      href={href}
+                      rel="noopener"
+                      target="_blank"
+                    >
+                      {value}
+                    </a>
+                  )}
+                </dd>
+              </div>
+            ))}
+          </dl>
         </GridCardSection>
       </GridCard>
     </>
@@ -120,7 +131,7 @@ export async function generateMetadata({
 
 export default function Page(props: PageProps) {
   return (
-    <PublicPageBoundary>
+    <PublicPageBoundary skeleton="profile">
       <PageContent {...props} />
     </PublicPageBoundary>
   );

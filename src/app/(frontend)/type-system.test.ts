@@ -18,6 +18,7 @@ const STYLE = /style: "(?<value>[^"]+)"/u;
 const WEIGHT = /weight: "(?<value>[^"]+)"/u;
 const CSS_FAMILY = /prop: "font-family", value: "(?<value>[^"]+)"/u;
 const PRELOAD = /preload: (?<value>true|false)/u;
+const SERIF_ROLE = /^\s*--font-serif:\s*(?<value>[^;]+);/mu;
 const TEXT_TOKEN = /^\s*--text-(?<name>[a-z0-9]+):/gmu;
 const FONT_SIZE = /font-size:\s*(?<value>[^;]+);/gu;
 const LETTER_SPACING = /letter-spacing:\s*(?<value>[^;]+);/gu;
@@ -161,10 +162,20 @@ describe("font declarations", () => {
     }
   );
 
-  const serifFamily = faces.find(
-    (face) => face.family === "--font-serif"
+  const serifFamily = faces.find((face) =>
+    face.path.includes("newsreader-roman")
   )?.cssFamily;
   const serif = faces.filter((face) => face.cssFamily === serifFamily);
+
+  // A declared family renames the faces, and next/font's variable keeps
+  // its own name, which then has no faces: the role must name the
+  // declared family, or every title falls back to Times.
+  it("names the serif's declared family first in the serif role", () => {
+    const role = SERIF_ROLE.exec(read(path.join(FRONTEND, "globals.css")))
+      ?.groups?.value;
+    expect(serifFamily).toBeTruthy();
+    expect(role?.split(",")[0]?.trim()).toBe(`"${serifFamily}"`);
+  });
 
   it("loads a real italic for the serif, which sets essays and captions", () => {
     expect(serif.map((face) => face.style).sort()).toEqual([
