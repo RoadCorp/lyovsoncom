@@ -574,4 +574,10 @@
   :where(h1, h2, h3, h4, .font-serif, .content-prose, .card-title) {
     font-synthesis: none;
   }
+
+  /* Plex Mono ships upright only, so prose in the monospace voice keeps
+     synthetic italics for emphasis, quotes and captions. */
+  :where(.font-mono .content-prose) {
+    font-synthesis: initial;
+  }
 }
