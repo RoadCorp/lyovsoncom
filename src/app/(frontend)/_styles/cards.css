@@ -1311,16 +1311,19 @@
     box-shadow: var(--shadow-media-mat);
   }
 
-  /* A logo made for a white ground sits whole on the logo mat, unblurred. */
-  .media-frame[data-ground="logo"] {
-    --media-mat-inset: clamp(0.75rem, 10cqmin, 2rem);
-    background: var(--logo-mat);
-  }
-
+  /* A logo made for a white ground sits whole on the logo mat, unblurred:
+     the mat is the picture's own ground, so the night tone (and the hover
+     that lifts it) takes the white with the logo, as on any picture. */
   .media-frame[data-ground="logo"] .media-image {
-    border-radius: 0;
+    --media-mat-inset: clamp(0.75rem, 10cqmin, 2rem);
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    padding: var(--media-mat-inset);
+    object-fit: contain;
+    background: var(--logo-mat);
+    border-radius: inherit;
     box-shadow: none;
-    filter: none;
   }
 
   @media (min-width: 840px) {

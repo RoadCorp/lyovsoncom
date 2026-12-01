@@ -352,3 +352,20 @@ test("a mat shows exactly where its frame's fit is the mat, at every width", asy
     }
   }
 });
+
+test("by night a logo and its white ground take the night tone together", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  await page.goto("/posts/first-things-first-x-articles");
+  const logo = page.locator('.media-frame[data-ground="logo"] .media-image');
+  await expect(logo.first()).toBeAttached();
+  const look = await logo.first().evaluate((img) => {
+    const style = getComputedStyle(img);
+    return { filter: style.filter, ground: style.backgroundColor };
+  });
+  // The white ground is the picture's own, so the tone dims both.
+  expect(look.filter).toContain("brightness");
+  expect(look.ground).not.toBe("rgba(0, 0, 0, 0)");
+});
