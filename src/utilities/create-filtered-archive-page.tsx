@@ -306,10 +306,13 @@ export async function getActivityTypeMetadata({
       });
     }
     const label = ACTIVITY_FILTER_ARCHIVE_LABELS[type];
+    const counts = await getActivityTypeCounts();
     return buildSeoMetadata({
       title: `${label} Activities`,
       description: `Browse ${label.toLowerCase()} activities logged by the Lyóvson family.`,
       canonicalPath: activitiesTypeRoute(type),
+      // A type with nothing logged is a page with a heading and nothing else.
+      ...(counts[type] ? {} : { robots: { index: false, follow: true } }),
     });
   }
 

@@ -1,6 +1,9 @@
 import { expect, test } from "@playwright/test";
 import { buildSync } from "esbuild";
 
+/** HTMLMediaElement.HAVE_CURRENT_DATA: a frame to paint. */
+const HAVE_CURRENT_DATA = 2;
+
 const bundle = buildSync({
   entryPoints: ["e2e/fixtures/media.tsx"],
   bundle: true,
@@ -64,6 +67,21 @@ test("Activity hiding pauses an observed lazy video", async ({ page }) => {
     .toBe(true);
   await page.getByRole("button", { name: "Toggle activity" }).click();
   await expect(video).toHaveAttribute("data-paused", "true");
+});
+
+test("a looping video without a poster shows its first frame, not a blank box", async ({
+  page,
+}) => {
+  // Reduced motion: no autoplay, so only the preload paints a frame.
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  const video = page.locator("video");
+  await expect(page.locator("video source")).toHaveCount(1);
+  await expect
+    .poll(() =>
+      video.evaluate((element: HTMLVideoElement) => element.readyState)
+    )
+    .toBeGreaterThanOrEqual(HAVE_CURRENT_DATA);
 });
 
 test("returning to a hidden YouTube player requires another deliberate play", async ({

@@ -59,7 +59,10 @@ export const GridCardReferences = ({
           typeof reference.image === "object" && reference.image !== null
             ? reference.image
             : null;
-        const credit = imageObj?.credit;
+        // What the reference is here: the page's own note on it (a part's
+        // place, a member's role), else its summary. The picture's credit
+        // stays with the picture, on the reference's page.
+        const summary = notes?.[reference.id] ?? reference.description;
 
         const content = (
           <GridCardSection
@@ -90,17 +93,9 @@ export const GridCardReferences = ({
               {byline ? (
                 <p className="tone-muted line-clamp-1 text-xs">{byline}</p>
               ) : null}
-              {notes?.[reference.id] ? (
-                <p className="tone-muted line-clamp-1 text-xs">
-                  {notes[reference.id]}
-                </p>
-              ) : null}
-              {credit ? (
-                <p
-                  className="tone-muted text-label line-clamp-2"
-                  title={credit}
-                >
-                  {credit}
+              {summary ? (
+                <p className="reference-row-summary tone-muted line-clamp-2 text-xs">
+                  {summary}
                 </p>
               ) : null}
               <div className="flex items-center gap-2">

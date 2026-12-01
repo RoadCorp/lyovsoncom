@@ -20,7 +20,9 @@ export function LinkLine({
       <ul className="link-line">
         {links.map((link, index) => (
           <li className="flex items-center gap-3" key={link.href}>
-            {index > 0 ? <Lozenge className="ornament-gilt" size={6} /> : null}
+            {index > 0 ? (
+              <Lozenge className="link-line-sep ornament-gilt" size={6} />
+            ) : null}
             <AppLink
               className="ui-meta-link type-eyebrow"
               href={link.href}

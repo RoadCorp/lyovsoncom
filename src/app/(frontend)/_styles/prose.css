@@ -220,15 +220,21 @@
     --initial-block: linear-gradient(var(--woodcut-ink), var(--woodcut-ink));
     --initial-cut: var(--surface-well);
     --initial-mark: var(--gilt-on-ink);
-    /* Block height, the cut letter's font size (its cap is 56% of the
-       block), the frame inset and the diamonds' half-width (floored so
-       the two-line initial's diamonds still read as diamonds). */
+    /* The cut letter's cap as a share of the block: 56% on three lines,
+       more on two (below), where the block is small enough that the
+       letter must fill more of it to read as the initial. Never past 59%:
+       there the bottom padding (pad - 0.245 font) reaches zero and the
+       block would hang below the last line's baseline. */
+    --initial-letter: 0.56;
+    /* Block height, the cut letter's font size, the frame inset and the
+       diamonds' half-width (floored so the two-line initial's diamonds
+       still read as diamonds). */
     --initial-size: calc(
       (var(--initial-lines) - 1) *
       var(--initial-line) +
       var(--initial-cap)
     );
-    --initial-font: calc(var(--initial-size) * 0.56 / 0.715);
+    --initial-font: calc(var(--initial-size) * var(--initial-letter) / 0.715);
     --initial-pad: calc(
       (var(--initial-size) - 0.715 * var(--initial-font)) /
       2
@@ -251,7 +257,8 @@
       var(--initial-em) -
       var(--initial-cap)
     );
-    margin-inline-end: calc(var(--initial-line) * 0.45);
+    /* A third of a line: the text reads on from the block, not apart. */
+    margin-inline-end: calc(var(--initial-line) * 0.3);
     font-size: var(--initial-font);
     line-height: 0.96;
   }
@@ -373,16 +380,22 @@
     }
   }
 
-  /* Narrow columns: a two-line initial, and hyphenation to keep the
-     ragged edge even. */
+  /* Narrow columns: a two-line initial, its letter filling more of the
+     block, and hyphenation to keep the ragged edge even, limited so it
+     doesn't build ladders: only words of eight letters or more, at least
+     three each side of the break, and (where the engine supports it,
+     as iOS Safari does) never two lines running. */
   @container (max-width: 30rem) {
     .content-prose--article > p:first-of-type {
       --initial-lines: 2;
+      --initial-letter: 0.59;
     }
 
     @supports (hyphens: auto) {
       .content-prose p {
         hyphens: auto;
+        hyphenate-limit-chars: 8 3 3;
+        hyphenate-limit-lines: 1;
       }
     }
   }

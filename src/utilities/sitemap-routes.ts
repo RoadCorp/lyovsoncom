@@ -94,9 +94,6 @@ export function getStaticRoutes(now: Date): Sitemap {
     // Main section pages - high priority
     sitemapEntry(absoluteUrl(postsRoute()), now, "daily", 0.9),
     sitemapEntry(absoluteUrl(activitiesRoute()), now, "daily", 0.9),
-    ...ACTIVITY_FILTER_TYPES.map((type) =>
-      sitemapEntry(absoluteUrl(activitiesTypeRoute(type)), now, "daily", 0.75)
-    ),
     sitemapEntry(absoluteUrl(projectsRoute()), now, "weekly", 0.9),
     sitemapEntry(absoluteUrl(topicsRoute()), now, "weekly", 0.8),
     sitemapEntry(absoluteUrl(nowRoute()), now, "daily", 0.8),
@@ -247,7 +244,16 @@ function getTopicRoutes(
 
 // Activities live on their reference hubs; getReferenceRoutes lists those.
 function getActivityRoutes(activities: Activity[], now: Date): Sitemap {
-  const routes: Sitemap = [];
+  // A type's archive is listed once it has a public entry; an empty one is
+  // a placeholder, kept out of the index (getActivityTypeMetadata).
+  const loggedTypes = new Set(
+    activities.map((activity) => activity.activityType)
+  );
+  const routes: Sitemap = ACTIVITY_FILTER_TYPES.filter((type) =>
+    loggedTypes.has(type)
+  ).map((type) =>
+    sitemapEntry(absoluteUrl(activitiesTypeRoute(type)), now, "daily", 0.75)
+  );
   routes.push(
     ...paginatedRoutes({
       pageRoute: activitiesPageRoute,

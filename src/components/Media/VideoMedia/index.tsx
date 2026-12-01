@@ -1,6 +1,7 @@
 "use client";
 import type React from "react";
 import { useLayoutEffect, useRef } from "react";
+import { FIRST_FRAME } from "@/components/LazyVideo";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/utilities/use-prefers-reduced-motion";
 import type { Props as MediaProps } from "../types";
@@ -33,10 +34,13 @@ export const VideoMedia: React.FC<MediaProps> = ({
       muted={true}
       onClick={onClick}
       playsInline={true}
-      preload="none"
+      // No poster: load the first frame (FIRST_FRAME), never a blank box.
+      preload="metadata"
       ref={videoRef}
     >
-      <source src={resource.url || `/media/${resource.filename}`} />
+      <source
+        src={`${resource.url || `/media/${resource.filename}`}${FIRST_FRAME}`}
+      />
     </video>
   );
 };
