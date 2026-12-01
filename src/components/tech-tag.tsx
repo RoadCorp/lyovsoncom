@@ -1,5 +1,5 @@
 import { Code2 } from "lucide-react";
-import { TopicPill } from "@/components/topic-pill";
+import { RubricJewel } from "@/components/topic-tag";
 import { cn } from "@/lib/utils";
 import type { TechInfo } from "@/utilities/tech-stack";
 import { getTechInfo } from "@/utilities/tech-stack";
@@ -24,10 +24,11 @@ function TechIcon({ size, tech }: { size: "lg" | "sm"; tech: TechInfo }) {
 }
 
 /**
- * A stack entry as a topic-style pill with the tool's mark, tinted with its
- * brand hue. `linked` makes it a link to the tool's site.
+ * A stack entry as a rubric tag: the tool's mark, in its brand hue cut to
+ * the palette's jewel tone, in place of a topic's diamond. `linked` makes
+ * it a link to the tool's site.
  */
-export function TechPill({
+export function TechTag({
   className,
   linked = false,
   name,
@@ -36,37 +37,43 @@ export function TechPill({
   className?: string;
   linked?: boolean;
   name: string;
-  /** `lg` fills a stack card's grid; `sm` matches a card rail's topics. */
+  /** `lg` fills a stack card's grid; `sm` matches a lead's topics. */
   size?: "lg" | "sm";
 }) {
   const tech = getTechInfo(name);
-  const pill = (
-    <TopicPill
+  const tag = (
+    <span
       className={cn(
-        "w-auto gap-1.5 px-2.5",
-        size === "lg" && "w-full justify-start gap-2 px-3 py-2 text-xs",
+        "rubric-tag",
+        size === "lg" && "w-full justify-start gap-2 px-3 py-2",
         className
       )}
-      color={tech.color}
     >
-      <TechIcon size={size} tech={tech} />
+      {/* A monochrome brand's mark stays in the label's ink. */}
+      {tech.color ? (
+        <RubricJewel color={tech.color}>
+          <TechIcon size={size} tech={tech} />
+        </RubricJewel>
+      ) : (
+        <TechIcon size={size} tech={tech} />
+      )}
       <span>{size === "sm" ? (tech.shortName ?? tech.name) : tech.name}</span>
-    </TopicPill>
+    </span>
   );
 
   if (!(linked && tech.url)) {
-    return pill;
+    return tag;
   }
 
   return (
     <a
       aria-label={`${tech.name} website (opens in a new tab)`}
-      className={cn("ui-interactive rounded-full", size === "lg" && "block")}
+      className={cn("ui-interactive rubric-tag-link", size === "lg" && "block")}
       href={tech.url}
       rel="noopener"
       target="_blank"
     >
-      {pill}
+      {tag}
     </a>
   );
 }

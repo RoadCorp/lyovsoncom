@@ -24,7 +24,9 @@ const TEXT_ROLES = [
   "--fg-link-visited",
   "--gilt",
 ] as const;
-const MARKS = ["--ring", "--input"] as const;
+// A rubric tag's resting frame is the tag's only edge (it has no fill), so
+// it is held to the mark bar too.
+const MARKS = ["--ring", "--input", "--rubric-line"] as const;
 const PLANES = {
   page: "--background",
   card: "--surface-1",

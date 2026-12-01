@@ -3,7 +3,7 @@ import { AppLink } from "@/components/app-link";
 import { GridCard, GridCardSection } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Lozenge } from "@/components/ornaments";
-import { TopicPill } from "@/components/topic-pill";
+import { TopicTag } from "@/components/topic-tag";
 import {
   generateBreadcrumbSchema,
   generateCollectionPageSchema,
@@ -60,16 +60,19 @@ export default async function TopicsPage() {
               <li key={topic.id}>
                 <AppLink
                   aria-label={`${topic.name}: ${topic.postCount} ${topic.postCount === 1 ? "post" : "posts"}`}
-                  className="block rounded-full"
+                  className="rubric-tag-link block"
                   href={topicRoute(topic.slug)}
                   prefetch={false}
                 >
-                  <TopicPill className="gap-2 px-3" color={topic.color}>
+                  <TopicTag className="px-3" color={topic.color}>
                     <span>{topic.name}</span>
-                    <span aria-hidden="true" className="opacity-70">
+                    <span
+                      aria-hidden="true"
+                      className="tone-muted tabular-nums"
+                    >
                       {topic.postCount}
                     </span>
-                  </TopicPill>
+                  </TopicTag>
                 </AppLink>
               </li>
             ))}

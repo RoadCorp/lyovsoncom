@@ -8,7 +8,7 @@ import { Media } from "@/components/Media";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
-import { TopicPillList } from "@/components/topic-pill";
+import { TopicTagList } from "@/components/topic-tag";
 import { cn } from "@/lib/utils";
 import type { Post, Topic } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
@@ -126,7 +126,7 @@ export function PostHeroFooter({
       </p>
       {topics.length > 0 ? (
         <div className="flex flex-wrap gap-1.5">
-          <TopicPillList itemLabel="posts" max={4} topics={topics} />
+          <TopicTagList itemLabel="posts" max={4} topics={topics} />
         </div>
       ) : null}
     </footer>

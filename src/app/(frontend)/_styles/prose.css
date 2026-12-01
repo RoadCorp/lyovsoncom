@@ -12,8 +12,10 @@
     text-wrap: pretty;
   }
 
-  /* A person's monospace voice (/rafa) carries into their essays. */
-  .font-mono .content-prose {
+  /* A person's monospace voice (/rafa/bio) sets their bio, headings and
+     all; the voice is applied to the bio alone, never to listings. */
+  .font-mono .content-prose,
+  .font-mono .content-prose :is(h1, h2, h3, h4) {
     font-family: var(--font-mono);
   }
 
@@ -635,9 +637,9 @@
     .surface-card {
       --grid-frame-padding: 0.5rem;
       --grid-section-gap: 0.5rem;
-      --grid-topic-pill-min-height: 1.5rem;
-      --grid-topic-pill-padding-block: 0.125rem;
-      --grid-topic-pill-padding-inline: 0.25rem;
+      --rubric-tag-min-height: 1.5rem;
+      --rubric-tag-padding-block: 0.125rem;
+      --rubric-tag-padding-inline: 0.375rem;
     }
 
     .surface-nav-tile > svg {

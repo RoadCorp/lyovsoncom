@@ -19,7 +19,7 @@ import {
 } from "@/components/Media/image-sizes";
 import { Finis, KnotRule, Lozenge } from "@/components/ornaments";
 import RichText from "@/components/RichText";
-import { TechPill } from "@/components/tech-pill";
+import { TechTag } from "@/components/tech-tag";
 import { cn } from "@/lib/utils";
 import type { Media as MediaDoc, Project } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
@@ -118,7 +118,7 @@ export function GridCardProjectStack({ stack }: { stack: string[] }) {
         >
           {items.map((item) => (
             <li className="min-w-0" key={item}>
-              <TechPill linked={true} name={item} size="lg" />
+              <TechTag linked={true} name={item} size="lg" />
             </li>
           ))}
         </ul>
@@ -152,7 +152,7 @@ export function GridCardProjectHighlights({
           key={highlight.id ?? highlight.label}
         >
           {highlight.live ? (
-            <span className="surface-chip surface-tag absolute top-2 right-2">
+            <span className="rubric-tag absolute top-2 right-2">
               Live
               <span className="sr-only">, updated daily</span>
             </span>
