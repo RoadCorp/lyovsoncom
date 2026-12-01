@@ -59,7 +59,7 @@ async function PageContent({ params }: PageProps) {
 
       {user.bio ? (
         <GridCard interactive={false} slot="bodyBelowHero" variant="content">
-          <GridCardSection className="[container-type:inline-size] p-6">
+          <GridCardSection className="[container-type:inline-size]">
             <RichText
               content={user.bio}
               enableGutter={false}

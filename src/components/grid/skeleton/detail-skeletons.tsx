@@ -45,7 +45,7 @@ export function WideHeroSkeleton() {
       </GridCardSection>
       <GridCardSection
         className={cn(
-          "surface-title-stage flex flex-col items-center justify-center gap-3 px-6",
+          "surface-title-stage flex flex-col items-center justify-center gap-3",
           GRID_HERO_PANELS.stage
         )}
       >
@@ -72,7 +72,7 @@ function BodySkeleton({
       slot={slot}
       variant="content"
     >
-      <GridCardSection className="flex flex-col gap-3 p-6">
+      <GridCardSection className="flex flex-col gap-3">
         <ProseLines />
         <div className="h-2" />
         <ProseLines count={4} />
@@ -109,7 +109,7 @@ function RailCells() {
 function SquareCardSkeleton({ slot }: { slot: GridSlot }) {
   return (
     <GridCard className="surface-card-loading" slot={slot}>
-      <GridCardSection className="surface-title-stage col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3 px-6">
+      <GridCardSection className="surface-title-stage col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3">
         <TitleLines />
       </GridCardSection>
       <RailCells />

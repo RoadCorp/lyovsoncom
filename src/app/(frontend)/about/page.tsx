@@ -64,10 +64,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
 
   return (
     <GridCard frameLabel={profile.name}>
-      <GridCardSection
-        className="surface-title-stage relative col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3 px-6 py-5 text-center"
-        flush={true}
-      >
+      <GridCardSection className="surface-title-stage relative col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3 text-center">
         <div className="flex flex-col items-center gap-3">
           {avatarMedia?.url ? (
             <div className="media-frame h-16 w-16 overflow-hidden rounded-full">
@@ -151,7 +148,7 @@ async function AboutPageContent() {
       <GridCard crest={true} slot="hero">
         <GridCardSection
           className={cn(
-            "surface-nav-stage relative flex flex-col items-center justify-center gap-3 px-6 py-6 text-center",
+            "surface-nav-stage relative flex flex-col items-center justify-center gap-3 text-center",
             GRID_HERO_PANELS.media
           )}
         >
@@ -222,7 +219,7 @@ async function AboutPageContent() {
       {jess ? <PersonAboutCard profile={jess} /> : null}
 
       <GridCard frameLabel="Archive">
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6 text-center">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 text-center">
           <div className="flex flex-1 flex-col items-center justify-center gap-3">
             <div className="grid w-full grid-cols-3 gap-2">
               <div className="surface-row flex flex-col items-center gap-1 py-3">
@@ -267,7 +264,7 @@ async function AboutPageContent() {
       </GridCard>
 
       <GridCard frameLabel="Syndication & Keys">
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Feeds &amp; Formats</h2>
             <FeedLinksGrid />
@@ -327,7 +324,7 @@ async function AboutPageContent() {
       </GridCard>
 
       <GridCard frameLabel="Typography & Craft">
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Type Specimen</h2>
             <p className="tone-heading font-serif text-lg font-semibold">
@@ -355,7 +352,7 @@ async function AboutPageContent() {
       </GridCard>
 
       <GridCard frameLabel="Credits">
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
           {/* TMDB's terms require attribution with its notice and logo. */}
           <div className="space-y-3">
             <h2 className="type-eyebrow card-eyebrow">Media Metadata</h2>

@@ -20,7 +20,7 @@ export const SearchMode = ({
 }) => {
   return (
     <>
-      <GridCardSection className="surface-nav-stage col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3 px-6 text-center">
+      <GridCardSection className="surface-nav-stage col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3 text-center">
         <ViewTransition
           default="none"
           name="nav-search-icon"

@@ -10,6 +10,15 @@
     line-height: var(--text-display--line-height);
   }
 
+  /* Hero titles: display type, sized by their stage and their length. */
+  .type-hero-title {
+    font-family: var(--font-display);
+    font-size: var(--text-hero);
+    font-variation-settings: "opsz" 72;
+    font-weight: 600;
+    line-height: var(--text-hero--line-height);
+  }
+
   /* Card titles are Newsreader 600 like the headings (globals.css); meta
      text stays in Plex Sans. */
   .card-title {
@@ -65,18 +74,14 @@
     -webkit-line-clamp: 3;
   }
 
-  /* Post hero: the summary can't push the byline out of the fixed-height
-     panel, and a hairline separates the byline from the text above. */
+  /* Post hero: the summary keeps to three lines, and a hairline separates
+     the byline from the text above. */
   .hero-dek {
     display: -webkit-box;
     flex-shrink: 0;
     -webkit-box-orient: vertical;
     overflow: hidden;
     -webkit-line-clamp: 3;
-  }
-
-  .hero-dek[data-lines="2"] {
-    -webkit-line-clamp: 2;
   }
 
   .hero-back-link {
@@ -186,6 +191,26 @@
 
   .nav-crest {
     transition: transform var(--duration-settle) var(--ease-settle);
+  }
+
+  /* The compact nav bar: the crest and title as one well and link, and the
+     menu toggle as a square tile at its end. */
+  .site-nav-bar-home {
+    display: flex;
+    flex: 1;
+    gap: 0.75rem;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .site-nav-bar > .site-nav-bar-toggle {
+    flex-shrink: 0;
+    width: 4.5rem;
+    padding: 0;
+  }
+
+  .site-nav-bar-toggle .nav-tile-content {
+    gap: 0.25rem;
   }
 
   .surface-emphasis {

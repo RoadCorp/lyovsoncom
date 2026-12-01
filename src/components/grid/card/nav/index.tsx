@@ -14,6 +14,7 @@ import {
   ViewTransition,
 } from "react";
 import { GridCard } from "@/components/grid/card";
+import { cn } from "@/lib/utils";
 import {
   homeRoute,
   lyovsonRoute,
@@ -22,12 +23,14 @@ import {
   transitionTypes,
 } from "@/utilities/routes";
 import { revealTheme } from "@/utilities/theme-reveal";
+import { CompactBar } from "./compact-bar";
 import { HeroMode } from "./hero-mode";
 import { MenuMode } from "./menu-mode";
 import { SearchMode } from "./search-mode";
 import type { ResolvedTheme } from "./theme-utils";
 import { getNextTheme, toThemeChoice } from "./theme-utils";
 import type { ManualMenuMode, MenuModeType, NavRouteContext } from "./types";
+import { NAV_PANEL_ID } from "./types";
 
 const PRIMARY_LYOVSON_SET = new Set<string>(PRIMARY_LYOVSONS);
 
@@ -139,20 +142,55 @@ function dispatchGlobalNavShortcut(
   }
 }
 
+/** Focuses the first of these that is rendered (the compact bar hides some). */
+function focusFirstVisible(selectors: string[]) {
+  for (const selector of selectors) {
+    const element = document.querySelector<HTMLElement>(selector);
+    if (element?.checkVisibility()) {
+      element.focus();
+      return;
+    }
+  }
+}
+
+/**
+ * The prerendered shell knows the pathname unless the route has a param
+ * unknown at build time; then the outer fallback assumes an inner page,
+ * which most are, so the compact bar doesn't jump on phones.
+ */
 export const GridCardNav = ({ className }: { className?: string }) => (
   <Suspense
     fallback={
       <Navigation
         activeQuery=""
         className={className}
+        compact={true}
         interactive={false}
         pathname="/"
       />
     }
   >
-    <RouteNavigation className={className} />
+    <PathnameNavigation className={className} />
   </Suspense>
 );
+
+function PathnameNavigation({ className }: { className?: string }) {
+  const pathname = usePathname();
+  return (
+    <Suspense
+      fallback={
+        <Navigation
+          activeQuery=""
+          className={className}
+          interactive={false}
+          pathname={pathname}
+        />
+      }
+    >
+      <RouteNavigation className={className} />
+    </Suspense>
+  );
+}
 
 function RouteNavigation({ className }: { className?: string }) {
   const pathname = usePathname();
@@ -169,10 +207,13 @@ function RouteNavigation({ className }: { className?: string }) {
 function Navigation({
   className,
   pathname,
+  compact = pathname !== homeRoute(),
   activeQuery,
   interactive = true,
 }: {
   className?: string;
+  /** An inner page: below g2 the nav folds to a bar (grid.css). */
+  compact?: boolean;
   pathname: string;
   activeQuery: string;
   interactive?: boolean;
@@ -221,14 +262,14 @@ function Navigation({
 
     if (restoreSearchFocusRef.current) {
       restoreSearchFocusRef.current = false;
-      document.querySelector<HTMLElement>("#nav-search-trigger")?.focus();
+      focusFirstVisible(["#nav-search-trigger", "#nav-compact-trigger"]);
     } else if (restoreMenuFocusRef.current) {
       restoreMenuFocusRef.current = false;
-      document
-        .querySelector<HTMLElement>(
-          renderMode === "menu" ? "#nav-first-link" : "#nav-menu-trigger"
-        )
-        ?.focus();
+      focusFirstVisible(
+        renderMode === "menu"
+          ? ["#nav-first-link"]
+          : ["#nav-menu-trigger", "#nav-compact-trigger"]
+      );
     }
   }, [renderMode]);
 
@@ -344,7 +385,8 @@ function Navigation({
       <GridCard
         aria-label="Main navigation"
         as="nav"
-        className={className}
+        className={cn("site-nav", compact && "site-nav--compact", className)}
+        data-open={renderMode === "hero" ? undefined : ""}
         onKeyDownCapture={(event) => {
           if (event.key === "Escape" && renderMode === "search") {
             event.preventDefault();
@@ -356,34 +398,50 @@ function Navigation({
         }}
         slot="nav"
       >
-        {
+        {compact ? (
+          <CompactBar
+            disabled={!(interactive && ready)}
+            logoHref={baseRoute}
+            onToggle={() => {
+              if (isSearchRoute) {
+                closeSearch();
+              } else {
+                changeMenuMode(renderMode === "hero" ? "menu" : "hero");
+              }
+            }}
+            open={renderMode !== "hero"}
+          />
+        ) : null}
+        <div className="site-nav-panel" id={NAV_PANEL_ID}>
           {
-            hero: (
-              <HeroMode
-                disabled={!(interactive && ready)}
-                logoHref={baseRoute}
-                routeContext={routeContext}
-                setMenuMode={changeMenuMode}
-              />
-            ),
-            menu: (
-              <MenuMode
-                openSearch={openSearch}
-                routeContext={routeContext}
-                setMenuMode={changeMenuMode}
-              />
-            ),
-            search: (
-              <SearchMode
-                isPending={isSubmitting}
-                onClose={closeSearch}
-                onSubmit={handleSearchSubmit}
-                query={query}
-                setQuery={setQuery}
-              />
-            ),
-          }[renderMode]
-        }
+            {
+              hero: (
+                <HeroMode
+                  disabled={!(interactive && ready)}
+                  logoHref={baseRoute}
+                  routeContext={routeContext}
+                  setMenuMode={changeMenuMode}
+                />
+              ),
+              menu: (
+                <MenuMode
+                  openSearch={openSearch}
+                  routeContext={routeContext}
+                  setMenuMode={changeMenuMode}
+                />
+              ),
+              search: (
+                <SearchMode
+                  isPending={isSubmitting}
+                  onClose={closeSearch}
+                  onSubmit={handleSearchSubmit}
+                  query={query}
+                  setQuery={setQuery}
+                />
+              ),
+            }[renderMode]
+          }
+        </div>
       </GridCard>
     </ViewTransition>
   );

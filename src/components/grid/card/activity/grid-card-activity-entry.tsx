@@ -63,7 +63,7 @@ export function GridCardActivityEntry({
       )}
       id={activityAnchor(activity)}
     >
-      <GridCardSection className="col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col justify-center overflow-hidden px-6 py-4">
+      <GridCardSection className="col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col justify-center overflow-hidden">
         {activity.notes ? (
           <div className="flex h-full w-full items-center justify-center text-center">
             <RichText

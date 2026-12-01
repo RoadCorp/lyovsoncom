@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
 import { CollectionArchive } from "@/components/CollectionArchive";
-import { GridCardPostLedger } from "@/components/grid";
+import { GridCardArchiveTitle, GridCardPostLedger } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
 import { POSTS_PER_PAGE } from "@/utilities/archive";
@@ -47,8 +47,13 @@ export default async function Page() {
 
   return (
     <>
-      <h1 className="sr-only">All Posts & Articles</h1>
       <JsonLd data={collectionPageSchema} />
+      <GridCardArchiveTitle
+        description="Essays, reviews and notes on programming, design, philosophy and the things we make."
+        eyebrow="Archive"
+        status={`${totalDocs} ${totalDocs === 1 ? "post" : "posts"}`}
+        title="Posts & Articles"
+      />
       <GridCardPostLedger counts={counts} />
       <CollectionArchive lead={true} posts={docs} />
       {totalPages > 1 && page ? (

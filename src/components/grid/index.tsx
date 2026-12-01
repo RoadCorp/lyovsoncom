@@ -46,6 +46,7 @@ export {
   HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
   LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "./card/activity";
+export { GridCardArchiveTitle } from "./card/archive-title";
 export { GridCardEmptyState, GridCardNotFound } from "./card/empty-state";
 export {
   GridCardHero,
@@ -58,7 +59,10 @@ export { GridCardProjectHero } from "./card/project";
 export { GridCardReferences } from "./card/references";
 export { GridCardRelatedPosts } from "./card/related";
 export { GridCardSection } from "./card/section";
-export { GridCardTableOfContents } from "./card/table-of-contents";
+export {
+  GridCardTableOfContents,
+  TableOfContentsDisclosure,
+} from "./card/table-of-contents";
 export { GridCardUser } from "./card/user";
 export { GridCardUserSocial } from "./card/user-social";
 export {

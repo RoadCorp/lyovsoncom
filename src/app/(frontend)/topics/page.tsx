@@ -49,7 +49,7 @@ export default async function TopicsPage() {
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
       <GridCard interactive={false} slot="wideTop" variant="content">
-        <GridCardSection className="flex flex-col gap-5 p-6">
+        <GridCardSection className="flex flex-col gap-5">
           <div className="space-y-2">
             <h1 className="tone-heading text-2xl">Topics</h1>
             <p className="tone-muted text-sm leading-relaxed">{DESCRIPTION}</p>

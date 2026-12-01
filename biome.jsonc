@@ -45,11 +45,13 @@
       "suspicious": {
         // Keep the "widely available" bar and exempt only the progressive
         // enhancements in use: older browsers ignore text-wrap, @property and
-        // view transitions, and Safari's partial ::marker covers `color`.
+        // view transitions, Safari's partial ::marker covers `color`, and
+        // sqrt() sits behind @supports with a fixed hero-title size.
         "useBaseline": {
           "level": "error",
           "options": {
             "allowAtRules": ["property"],
+            "allowFunctions": ["sqrt"],
             "allowProperties": ["text-wrap"],
             "allowSelectors": ["marker", "view-transition"]
           }

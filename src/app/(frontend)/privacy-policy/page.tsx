@@ -9,7 +9,7 @@ export const prefetch = "partial";
 export default function PrivacyPolicy() {
   return (
     <GridCard interactive={false} slot="wideTop" variant="content">
-      <GridCardSection className="p-6">
+      <GridCardSection>
         <article className="docs-shell content-prose">
           <h1>Privacy Policy for Lyóvson.com</h1>
 
