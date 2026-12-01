@@ -251,9 +251,13 @@ function Navigation({
   const [isSubmitting, startSearchTransition] = useTransition();
   const restoreSearchFocusRef = useRef(false);
   const restoreMenuFocusRef = useRef(false);
+  // On the results page the nav holds the search open until it is
+  // dismissed (Escape or Close), which keeps the query and its results.
+  const [dismissedQuery, setDismissedQuery] = useState<string | null>(null);
   const localMode =
     navigationMode.pathname === pathname ? navigationMode.mode : "hero";
-  const renderMode = isSearchRoute ? "search" : localMode;
+  const renderMode =
+    isSearchRoute && dismissedQuery !== queryKey ? "search" : localMode;
 
   useEffect(() => {
     if (renderMode === "search") {
@@ -262,7 +266,11 @@ function Navigation({
 
     if (restoreSearchFocusRef.current) {
       restoreSearchFocusRef.current = false;
-      focusFirstVisible(["#nav-search-trigger", "#nav-compact-trigger"]);
+      focusFirstVisible([
+        "#nav-search-trigger",
+        "#nav-menu-trigger",
+        "#nav-compact-trigger",
+      ]);
     } else if (restoreMenuFocusRef.current) {
       restoreMenuFocusRef.current = false;
       focusFirstVisible(
@@ -281,16 +289,16 @@ function Navigation({
     });
   };
 
+  // Closing the search on the results page closes the editor and leaves
+  // the query and its results where they are; the masthead leads home.
   const closeSearch = () => {
     restoreSearchFocusRef.current = true;
     if (isSearchRoute) {
-      startSearchTransition(() => {
-        setNavigationMode({ pathname: String(baseRoute), mode: "menu" });
-        setQuery("");
-        router.push(baseRoute as Route, {
-          scroll: NAV_SHELL_SCROLL,
-          transitionTypes: [transitionTypes.section],
-        });
+      startTransition(() => {
+        addTransitionType(transitionTypes.navMode);
+        setDismissedQuery(queryKey);
+        setNavigationMode({ pathname, mode: "hero" });
+        setQuery(activeQuery);
       });
       return;
     }
@@ -307,6 +315,7 @@ function Navigation({
       if (!isSearchRoute) {
         setQuery("");
       }
+      setDismissedQuery(null);
       setNavigationMode({ pathname, mode: "search" });
     });
   };
@@ -386,6 +395,7 @@ function Navigation({
         aria-label="Main navigation"
         as="nav"
         className={cn("site-nav", compact && "site-nav--compact", className)}
+        data-mode={renderMode}
         data-open={renderMode === "hero" ? undefined : ""}
         onKeyDownCapture={(event) => {
           if (event.key === "Escape" && renderMode === "search") {
@@ -404,7 +414,7 @@ function Navigation({
             logoHref={baseRoute}
             mode={renderMode}
             onToggle={() => {
-              if (isSearchRoute) {
+              if (renderMode === "search") {
                 closeSearch();
               } else {
                 changeMenuMode(renderMode === "hero" ? "menu" : "hero");
@@ -438,6 +448,7 @@ function Navigation({
                 search: (
                   <SearchMode
                     isPending={isSubmitting}
+                    logoHref={baseRoute}
                     onClose={closeSearch}
                     onSubmit={handleSearchSubmit}
                     query={query}

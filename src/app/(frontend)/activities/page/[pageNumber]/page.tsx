@@ -15,6 +15,7 @@ const archive = createPaginatedArchivePage({
   copy: {
     heading: "All Activities",
     metaDescription: (page) => `Browse activities - Page ${page}`,
+    plate: { eyebrow: "Archive", title: "Activities & Consumption" },
     metaTitle: (page) => `Activities & Consumption - Page ${page}`,
     schemaDescription: (page) =>
       `Archive of activities and media logs on page ${page}.`,

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { GridCardArchiveTitle } from "@/components/grid";
 import {
   GridCardTopicIndex,
-  TOPIC_INDEX_ENTRIES_PER_CARD,
+  topicIndexCardCount,
 } from "@/components/grid/card/topic-index";
 import { JsonLd } from "@/components/json-ld";
 import {
@@ -46,9 +46,11 @@ export default async function TopicsPage() {
     { name: "Topics", url: absoluteUrl(topicsRoute()) },
   ]);
 
-  // As few cards as hold four each, the topics shared evenly among them
-  // (10 as 3, 4, 3, not 4, 4, 2), so no card is left nearly empty.
-  const cardCount = Math.ceil(topics.length / TOPIC_INDEX_ENTRIES_PER_CARD);
+  // Cards that hold four each at most, the topics shared evenly among them
+  // (10 as 3, 2, 3, 2), and as many as make whole rows: with the nav and
+  // the title plate, rows of two and of three (the page keeps three
+  // columns on wider grids), so no row ends on a lone card.
+  const cardCount = topicIndexCardCount(topics.length);
   const cards: TopicIndexEntry[][] = Array.from(
     { length: cardCount },
     (_, index) =>

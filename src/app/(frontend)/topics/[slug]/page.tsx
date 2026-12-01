@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cacheLife, cacheTag } from "next/cache";
 import { notFound } from "next/navigation";
 import { CollectionArchive } from "@/components/CollectionArchive";
+import { GridCardArchiveTitle } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
@@ -19,6 +20,7 @@ import {
   postUrl,
   topicPageRoute,
   topicRoute,
+  topicsRoute,
 } from "@/utilities/routes";
 import {
   buildNotFoundMetadata,
@@ -88,7 +90,13 @@ async function PageContent({ params: paramsPromise }: PageProps) {
 
   return (
     <>
-      <h1 className="sr-only">{topicName}</h1>
+      <GridCardArchiveTitle
+        back={{ href: topicsRoute(), label: "All topics" }}
+        description={topic.description || undefined}
+        eyebrow="Topic"
+        status={`${totalDocs} ${totalDocs === 1 ? "post" : "posts"}`}
+        title={topicName}
+      />
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
       <CollectionArchive lead={true} posts={posts} />

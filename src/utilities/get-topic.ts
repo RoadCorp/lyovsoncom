@@ -38,7 +38,7 @@ export async function getAllTopics(): Promise<PaginatedDocs<Topic>> {
     depth: 0,
     limit: 1000,
     pagination: false,
-    sort: "name:asc",
+    sort: "name",
   });
 
   return {
@@ -75,7 +75,7 @@ export async function getTopicIndex(): Promise<TopicIndexEntry[]> {
       limit: 1000,
       pagination: false,
       select: { color: true, name: true, slug: true },
-      sort: "name:asc",
+      sort: "name",
     }),
     payload.find({
       collection: "posts",

@@ -18,8 +18,8 @@ interface GridCardCaptionedProps {
   /** The picture panel's content, or a `CardInitialPlate`. */
   media: ReactNode;
   /**
-   * The card's one tab stop: a link with the `card-caption-title` class
-   * around an `h2.card-title`.
+   * The card's link: a link with the `card-caption-title` class around
+   * an `h2.card-title`.
    */
   title: ReactNode;
   /** The label line's right: the date or the years. */
@@ -29,8 +29,9 @@ interface GridCardCaptionedProps {
 /**
  * An archive card set as an entry on a magazine's contents page: the
  * picture across the top two thirds and, beneath it on the card's paper,
- * a label line, the title, a one-line dek and the byline. Every other
- * link in the card is a real link but not a tab stop; the title's is.
+ * a label line, the title, a one-line dek and the byline. The title is
+ * the card's link; the byline's people and topics are links of their own,
+ * each a tab stop, as they go somewhere the title doesn't.
  */
 export function GridCardCaptioned({
   byline,
@@ -135,7 +136,6 @@ export function CardByline({
                 className="card-byline-link font-medium"
                 href={person.href}
                 prefetch={false}
-                tabIndex={-1}
               >
                 {person.firstName}
               </AppLink>
@@ -154,7 +154,6 @@ export function CardByline({
               className="card-byline-link"
               href={item.href}
               prefetch={false}
-              tabIndex={-1}
             >
               {item.label}
             </AppLink>

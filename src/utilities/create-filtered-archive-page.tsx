@@ -7,6 +7,7 @@ import { ActivitiesArchive } from "@/components/ActivitiesArchive";
 import { CollectionArchive } from "@/components/CollectionArchive";
 import {
   GridCardActivityLedger,
+  GridCardArchiveTitle,
   GridCardEmptyState,
   GridCardPostLedger,
 } from "@/components/grid";
@@ -81,6 +82,11 @@ interface FilteredArchiveShellProps {
   items: { url: string }[];
   ledger: ReactNode;
   page?: number | null;
+  /**
+   * The archive's visible title plate (a global archive's), in place of
+   * the hidden heading; a person's archive is named by their hero.
+   */
+  plate?: { eyebrow: string; title: string; status: string };
   totalPages: number;
 }
 
@@ -95,6 +101,7 @@ function FilteredArchiveShell({
   items,
   ledger,
   page,
+  plate,
   totalPages,
 }: FilteredArchiveShellProps) {
   const collectionPageSchema = generateCollectionPageSchema({
@@ -108,7 +115,26 @@ function FilteredArchiveShell({
 
   return (
     <>
-      <h1 className="sr-only">{heading}</h1>
+      {plate ? (
+        <GridCardArchiveTitle
+          eyebrow={plate.eyebrow}
+          status={plate.status}
+          title={
+            heading === plate.title ? (
+              plate.title
+            ) : (
+              <>
+                {plate.title}
+                <span className="sr-only">
+                  {heading.slice(plate.title.length)}
+                </span>
+              </>
+            )
+          }
+        />
+      ) : (
+        <h1 className="sr-only">{heading}</h1>
+      )}
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
       {ledger}
@@ -253,6 +279,13 @@ export async function renderActivityTypeArchive({
       items={toActivitySchemaItems(docs)}
       ledger={<GridCardActivityLedger activeType={type} counts={counts} />}
       page={page}
+      plate={{
+        eyebrow: "Activities",
+        status: isPaginated
+          ? `Page ${pageNumber} of ${totalPages}`
+          : `${totalDocs} ${totalDocs === 1 ? "entry" : "entries"}`,
+        title: `${label} Activities`,
+      }}
       totalPages={totalPages}
     />
   );
@@ -401,6 +434,13 @@ export async function renderPostTypeArchive({
         .map((post) => ({ url: postUrl(post.slug as string) }))}
       ledger={<GridCardPostLedger activeType={type} counts={counts} />}
       page={page}
+      plate={{
+        eyebrow: "Posts",
+        status: isPaginated
+          ? `Page ${pageNumber} of ${totalPages}`
+          : `${totalDocs} ${totalDocs === 1 ? "post" : "posts"}`,
+        title: label,
+      }}
       totalPages={totalPages}
     />
   );

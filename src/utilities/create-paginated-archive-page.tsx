@@ -6,6 +6,7 @@ import type { PaginatedDocs } from "payload";
 import type { ReactNode } from "react";
 import {
   GridCardActivitiesPreview,
+  GridCardArchiveTitle,
   HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "@/components/grid";
@@ -52,6 +53,11 @@ interface PaginatedArchivePageConfig<TDoc, TIndex extends string> {
   copy: {
     /** Visually hidden heading, followed by " - Page N". */
     heading: string;
+    /**
+     * The archive's visible title plate, in place of the hidden heading:
+     * its eyebrow and title, with the page as its count line.
+     */
+    plate?: { eyebrow: string; title: string };
     metaDescription: (pageNumber: number) => string;
     metaTitle: (pageNumber: number) => string;
     schemaDescription: (pageNumber: number) => string;
@@ -161,7 +167,18 @@ export function createPaginatedArchivePage<TDoc, TIndex extends string>({
       }),
     });
 
-    const heading = (
+    const heading = copy.plate ? (
+      <GridCardArchiveTitle
+        eyebrow={copy.plate.eyebrow}
+        status={`Page ${sanitizedPageNumber} of ${totalPages}`}
+        title={
+          <>
+            {copy.plate.title}
+            <span className="sr-only">{` - Page ${sanitizedPageNumber}`}</span>
+          </>
+        }
+      />
+    ) : (
       <h1 className="sr-only">
         {`${copy.heading} - Page `}
         {sanitizedPageNumber}

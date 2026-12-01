@@ -1,4 +1,6 @@
+import { ArrowLeft } from "lucide-react";
 import type { ReactNode } from "react";
+import { AppLink } from "@/components/app-link";
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
 import type { GridSlot } from "@/components/grid/layout";
@@ -7,21 +9,23 @@ import { cn } from "@/lib/utils";
 
 interface GridCardArchiveTitleProps {
   announce?: boolean;
+  /** Where the archive sits, as a link back (a topic's to the index). */
+  back?: { href: string; label: string };
   /**
    * The crest's frame, when the plate is the page's main card (a document
-   * page's title, the topics index), not a listing's, whose lead wears it.
+   * page's title), not a listing's, whose lead wears it.
    */
   crest?: boolean;
   /** A line under the title: what the archive holds. */
   description?: ReactNode;
   /** The small caps over the title, e.g. "Archive". */
   eyebrow: string;
+  /** A page's own placement (a document's title); else beside the nav. */
+  slot?: GridSlot;
   /**
    * The count line ("16 posts"). With `announce`, it is a polite live
    * region, so a new search's count is read out.
    */
-  /** A page's own placement (a document's title); else beside the nav. */
-  slot?: GridSlot;
   status?: ReactNode;
   title: ReactNode;
 }
@@ -29,10 +33,14 @@ interface GridCardArchiveTitleProps {
 /**
  * A page's title plate: its visible h1 at the head of the grid. Content
  * height on a phone; a 1×1 card from g2, beside the nav, unless a `slot`
- * places it.
+ * places it. A listing's plate is its archive head (`archive-head`): from
+ * g3, where the lead spread sits beside the nav, it is set as a one-line
+ * rubric across the top of the lead's frame (grid.css), so the archive is
+ * named before its first entry at every width.
  */
 export function GridCardArchiveTitle({
   announce = false,
+  back,
   crest = false,
   description,
   eyebrow,
@@ -42,20 +50,33 @@ export function GridCardArchiveTitle({
 }: GridCardArchiveTitleProps) {
   return (
     <GridCard
-      className={slot ? undefined : "g2:min-h-(--grid-card-1x1)"}
+      className={slot ? undefined : "archive-head"}
       crest={crest}
       interactive={false}
       slot={slot}
       variant="content"
     >
-      <GridCardSection className="surface-title-stage surface-plate flex flex-col items-center justify-center gap-3 text-center">
-        <EternityKnot className="ornament-gilt" />
-        <p className="card-eyebrow type-eyebrow">{eyebrow}</p>
-        <h1 className="tone-heading type-display text-balance">{title}</h1>
+      <GridCardSection className="archive-head-stage surface-title-stage surface-plate">
+        {back ? (
+          <AppLink
+            className="archive-head-back content-link type-eyebrow inline-flex items-center gap-1.5"
+            href={back.href}
+          >
+            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+            {back.label}
+          </AppLink>
+        ) : null}
+        <EternityKnot className="archive-head-knot ornament-gilt" />
+        <p className="archive-head-eyebrow card-eyebrow type-eyebrow">
+          {eyebrow}
+        </p>
+        <h1 className="archive-head-title tone-heading type-display">
+          {title}
+        </h1>
         {description ? (
           <p
             className={cn(
-              "tone-muted text-sm",
+              "archive-head-description tone-muted text-sm",
               slot ? "max-w-[44ch] text-balance" : "max-w-[30ch]"
             )}
           >
@@ -64,7 +85,7 @@ export function GridCardArchiveTitle({
         ) : null}
         {status ? (
           <p
-            className="type-eyebrow tone-muted flex items-center gap-2"
+            className="archive-head-status type-eyebrow tone-muted"
             role={announce ? "status" : undefined}
           >
             <Lozenge className="ornament-gilt" size={6} />

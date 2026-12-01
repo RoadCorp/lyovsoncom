@@ -1,41 +1,34 @@
-import { Search, X } from "lucide-react";
+import { X } from "lucide-react";
 import type React from "react";
 import { ViewTransition } from "react";
-import { GridCardSection } from "../section";
 import { GridCardNavItem } from "./grid-card-nav-item";
 import { SearchInput } from "./search-input";
+import { SiteTitleSection } from "./site-title-section";
 
+/**
+ * The nav while searching: the masthead (still the way home), Close and
+ * the query field. On a compact nav (an inner page below g2) the bar above
+ * already holds the masthead and the one Close, so the panel is the query
+ * field alone, a single row over the results (grid.css).
+ */
 export const SearchMode = ({
   isPending,
+  logoHref,
   onClose,
   onSubmit,
   query,
   setQuery,
 }: {
   isPending?: boolean;
+  logoHref: string;
   onClose: () => void;
   onSubmit: (event: React.FormEvent<HTMLFormElement>) => void;
   query: string;
   setQuery: (value: string) => void;
-}) => {
-  return (
-    <>
-      <GridCardSection className="surface-nav-stage col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col items-center justify-center gap-3 text-center">
-        <ViewTransition
-          default="none"
-          name="nav-search-icon"
-          share="vt-control"
-        >
-          <span className="inline-flex">
-            <Search aria-hidden="true" className="tone-heading h-7 w-7" />
-          </span>
-        </ViewTransition>
-        <h2 className="tone-heading text-lg">Search the archive</h2>
-        <p className="tone-muted text-sm">
-          Find posts and activities by topic or idea. Enter your search below
-          and press Enter.
-        </p>
-      </GridCardSection>
+}) => (
+  <>
+    <div className="nav-search-head">
+      <SiteTitleSection href={logoHref} />
       <ViewTransition
         default="none"
         name="nav-close-control"
@@ -50,13 +43,13 @@ export const SearchMode = ({
           <span>Close</span>
         </GridCardNavItem>
       </ViewTransition>
-      <SearchInput
-        className="surface-nav-tile col-start-2 col-end-4 row-start-3 row-end-4"
-        isPending={isPending}
-        onSubmit={onSubmit}
-        setValue={setQuery}
-        value={query}
-      />
-    </>
-  );
-};
+    </div>
+    <SearchInput
+      className="nav-search-field surface-nav-tile"
+      isPending={isPending}
+      onSubmit={onSubmit}
+      setValue={setQuery}
+      value={query}
+    />
+  </>
+);

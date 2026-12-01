@@ -75,6 +75,29 @@
     background: var(--surface-well);
   }
 
+  /* A page's title plate (GridCardArchiveTitle): the knot, the eyebrow,
+     the title, its line and the count, centred on the plate. Set here,
+     not in utilities, so a listing's head can be reset as a rubric band
+     from g3 (grid.css). */
+  .archive-head-stage {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .archive-head-title {
+    text-wrap: balance;
+  }
+
+  .archive-head-status {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
   /* The title stage leaves room for two lines under the eyebrow; let the
      clamp (not the flex parent) truncate, so long titles end in an ellipsis. */
   .surface-title-stage .card-title {
@@ -295,6 +318,10 @@
     --fg-body: var(--plate-ink);
     --fg-muted: var(--plate-muted);
     --fg-label: var(--plate-gilt);
+    /* A link on a plate (a topic's way back to the index) is the plate's
+       ink over its gilt rule. */
+    --fg-link: var(--plate-ink);
+    --fg-link-visited: var(--plate-ink);
     --foreground: var(--plate-ink);
     --gilt: var(--plate-gilt);
     --ornament-gilt: var(--plate-gilt);
@@ -319,8 +346,11 @@
 
   /* A link that fills a clipping panel (the masthead, a nav tile): the
      panel's clip would cut a ring drawn outside the link, so the base
-     layer's ring is drawn just inside its edge instead (2px ring, 3px in). */
-  .fill-link {
+     layer's ring is drawn just inside its edge instead (2px ring, 3px in).
+     The nav's button tiles (Menu, Close, the bar's toggle) ring the same
+     way, so one focus ring reads alike across the nav. */
+  .fill-link,
+  .site-nav :is(.surface-nav-tile, .surface-nav-stage) {
     --ring-offset: calc(-2px - 3px);
   }
 
@@ -1413,6 +1443,32 @@
 
     .media-frame:is([data-fit], [data-fit-g2]) .media-image {
       box-shadow: none;
+    }
+  }
+
+  /* A picture that failed to load (MediaFailureWatch): the frame becomes a
+     plate with the crest in gilt, never the browser's broken-image icon,
+     its alt text or a mat blurred from nothing. The picture keeps its box,
+     so the frame keeps its size. */
+  .media-frame[data-failed] {
+    background: var(--plate);
+  }
+
+  .media-frame[data-failed] .media-picture {
+    visibility: hidden;
+  }
+
+  @supports (mask-image: url("data:image/svg+xml,%3Csvg/%3E")) {
+    .media-frame[data-failed]::before {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      background-color: var(--plate-gilt);
+      mask-image: url("/crest-mask.webp");
+      mask-repeat: no-repeat;
+      mask-position: center;
+      mask-size: min(40%, 6rem);
     }
   }
 

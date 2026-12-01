@@ -23,17 +23,24 @@
      corner, and breaks for the clasp (top) and the jewel (bottom), which
      stand half outside the card as the crest's do, so the card stops
      clipping. The
-     card's padding clears the band at the sides and bottom and the corner
-     blocks at the top: ornament never covers content. --crest-corner is the
-     corner block (KNOT_SIZE in src/components/ornaments/knot-geometry.ts). */
-  .grid-card--crest {
+     card's padding clears the band at the sides and the corner blocks at
+     the top, and matches the top at the bottom, so what the frame holds
+     sits centred in it: ornament never covers content. --crest-corner is
+     the corner block (KNOT_SIZE in src/components/ornaments/knot-geometry.ts). */
+  /* The frame's geometry, shared with an archive head set inside a lead's
+     frame (grid.css). */
+  .grid-card--crest,
+  .archive-head {
     --crest-band: 10px;
     --crest-corner: 30px;
     /* The card's radius (--radius-xl); TURN_SIZE in knot-geometry.ts. */
     --crest-turn: 16px;
     --crest-inset: calc(var(--crest-band) + var(--grid-section-gap));
+  }
+
+  .grid-card--crest {
     padding: calc(var(--crest-corner) + var(--mark-stroke) - 1px)
-      calc(var(--crest-inset) - 1px) calc(var(--crest-inset) - 1px);
+      calc(var(--crest-inset) - 1px);
     contain: layout style;
     overflow: visible;
     border-color: transparent;

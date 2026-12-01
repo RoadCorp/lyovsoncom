@@ -131,7 +131,9 @@ async function AboutPageContent() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <GridCard crest={true} slot="hero">
+      {/* Nine units: the colophon fills three rows of three, so wider
+          grids keep three columns (grid.css). */}
+      <GridCard className="grid-width-3" crest={true} slot="hero">
         <GridCardSection
           className={cn(
             "surface-nav-stage relative flex flex-col items-center justify-center gap-3 text-center",
