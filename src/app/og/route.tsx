@@ -46,7 +46,7 @@ function loadOgAssets(): Promise<OgAssets> {
     const root = process.cwd();
     cachedAssetsPromise = Promise.all([
       readFile(
-        path.join(root, "src/app/og/fonts/ibm-plex-serif-600-latin.ttf")
+        path.join(root, "src/app/og/fonts/newsreader-600-opsz36-latin.ttf")
       ),
       readFile(path.join(root, "src/app/og/fonts/ibm-plex-mono-500-latin.ttf")),
       readFile(path.join(root, "public/brand/lyovson-crest-mark-white.png")),
@@ -137,7 +137,7 @@ export async function GET(request: Request) {
         backgroundImage: `radial-gradient(circle at 22% 18%, ${OG_COLOURS.glowMauve}, transparent 56%), radial-gradient(circle at 84% 82%, ${OG_COLOURS.glowGilt}, transparent 52%)`,
         color: OG_COLOURS.text,
         padding: "56px 68px",
-        fontFamily: "IBM Plex Serif",
+        fontFamily: "Newsreader",
       }}
     >
       {/* Outer archival hairline frame */}
@@ -251,11 +251,10 @@ export async function GET(request: Request) {
         >
           <div
             style={{
-              fontFamily: "IBM Plex Serif",
+              fontFamily: "Newsreader",
               fontSize: titleFontSize,
               fontWeight: 600,
               lineHeight: 1.14,
-              letterSpacing: "-0.02em",
               color: OG_COLOURS.text,
             }}
           >
@@ -306,7 +305,7 @@ export async function GET(request: Request) {
       },
       fonts: [
         {
-          name: "IBM Plex Serif",
+          name: "Newsreader",
           data: serifFont,
           style: "normal",
           weight: 600,
