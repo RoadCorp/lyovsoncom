@@ -1,5 +1,6 @@
 import { BriefcaseBusiness, Calendar, FileText, PenTool } from "lucide-react";
 import { AppLink } from "@/components/app-link";
+import { CardDate } from "@/components/card-date";
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
 import { Media } from "@/components/Media";
@@ -8,7 +9,6 @@ import { MediaFallback } from "@/components/Media/media-fallback";
 import { PostDrillInLink } from "@/components/post-transitions/post-drill-in-link";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
 import { TopicPillList } from "@/components/topic-pill";
-import { formatShortDate } from "@/utilities/date";
 import { dedupeRelationItemsById } from "@/utilities/dedupe-relation-items-by-id";
 import type { PostSummary } from "@/utilities/post-summary";
 import { getPublishedProject } from "@/utilities/public-project";
@@ -166,9 +166,7 @@ export const GridCardPostFull = ({
 
           <div className="tone-muted flex items-center gap-2 text-xs">
             <Calendar aria-hidden="true" className="h-5 w-5" />
-            <time dateTime={publishedAt || undefined}>
-              {formatShortDate(publishedAt)}
-            </time>
+            <CardDate dateTime={publishedAt} value={publishedAt} />
           </div>
 
           {projectLink ? (
