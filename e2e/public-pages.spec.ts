@@ -130,3 +130,37 @@ for (const width of [1440, 390]) {
     }
   });
 }
+
+test("a reference with a single entry is composed, not left alone", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1300, height: 900 });
+  await page.goto("/references/ted-lasso");
+  const main = page.locator("main");
+  // What else the Lyovsons watched, each a link to its own hub, and the
+  // ledger onward to the archive.
+  const also = main.locator(".surface-card-legend", {
+    hasText: "Also watched",
+  });
+  await expect(also).toBeVisible();
+  const rows = also.locator("xpath=..").locator('a[href^="/references/"]');
+  await expect(rows).not.toHaveCount(0);
+  expect(
+    await rows.evaluateAll((links) =>
+      links.map((link) => link.getAttribute("href"))
+    )
+  ).not.toContain("/references/ted-lasso");
+  await expect(
+    main.locator(".surface-card-legend", { hasText: "Ledger" })
+  ).toBeVisible();
+  // Row two holds no hole at g3: the entry and both cards fill it.
+  const hero = await main.locator(".grid-slot-hero").boundingBox();
+  const below = await main
+    .locator(".grid-card")
+    .evaluateAll(
+      (cards, top) =>
+        cards.filter((card) => card.getBoundingClientRect().top > top).length,
+      (hero?.y ?? 0) + (hero?.height ?? 0) - 1
+    );
+  expect(below).toBeGreaterThanOrEqual(3);
+});
