@@ -1,6 +1,6 @@
 /*
  * The admin wears the site's look: the font files the site self-hosts and
- * its cream, aubergine and mauve palette from (frontend)/globals.css.
+ * its burgundy, ivory and gold palette from (frontend)/globals.css.
  */
 @font-face {
   font-family: 'IBM Plex Sans';
@@ -37,73 +37,75 @@
 /*
  * Payload 4 semantic --color-* tokens read the --ramp-* palette, so
  * overriding the ramps re-tints the admin in both themes. Grey 100-300 are
- * the site's warm cream neutrals, grey 500-900 its aubergine dark surfaces,
- * blue and pale blue are the site's mauve accent (deep by day, dusty by
- * night), red is the site's seal red, and the translucent black/white ramps
- * behind text and icons are tinted aubergine ink and cream.
+ * the site's ivory and taupe neutrals, grey 500-900 its burgundy-black and
+ * wine dark surfaces, blue and pale blue are the site's burgundy accent
+ * (deep merlot by day, lit merlot and blush by night), red is the site's
+ * vermilion error colour (kept clear of burgundy), and the translucent
+ * black/white ramps behind text and icons are tinted burgundy-black ink
+ * and ivory.
  */
 :root {
   --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-display: 'Newsreader', ui-serif, Georgia, serif;
 
-  --site-paper: oklch(0.905 0.04 75);
-  --site-foam: oklch(0.958 0.02 85);
-  --site-ink: oklch(0.282 0.029 316);
+  --site-paper: oklch(0.925 0.015 82);
+  --site-foam: oklch(0.97 0.009 86);
+  --site-ink: oklch(0.24 0.042 13);
 
-  --ramp-grey-100: oklch(0.875 0.04 74);
-  --ramp-grey-200: oklch(0.845 0.04 72);
-  --ramp-grey-300: oklch(0.8 0.035 68);
-  --ramp-grey-500: oklch(0.49 0.022 320);
-  --ramp-grey-600: oklch(0.36 0.03 316);
-  --ramp-grey-700: oklch(0.26 0.03 316);
-  --ramp-grey-800: oklch(0.15 0.02 315);
-  --ramp-grey-900: oklch(0.2 0.025 316);
+  --ramp-grey-100: oklch(0.885 0.018 78);
+  --ramp-grey-200: oklch(0.855 0.019 72);
+  --ramp-grey-300: oklch(0.82 0.02 66);
+  --ramp-grey-500: oklch(0.47 0.05 16);
+  --ramp-grey-600: oklch(0.37 0.05 16);
+  --ramp-grey-700: oklch(0.285 0.054 14);
+  --ramp-grey-800: oklch(0.18 0.042 14);
+  --ramp-grey-900: oklch(0.225 0.048 14);
 
-  --ramp-blue-200: oklch(0.93 0.02 10);
-  --ramp-blue-300: oklch(0.87 0.035 8);
-  --ramp-blue-400: oklch(0.79 0.05 5);
-  --ramp-blue-500: oklch(0.45 0.075 350);
-  --ramp-blue-600: oklch(0.4 0.07 348);
-  --ramp-blue-700: oklch(0.35 0.06 345);
-  --ramp-blue-800: oklch(0.3 0.05 340);
-  --ramp-blue-900: oklch(0.25 0.04 335);
-  --ramp-blue-1000: oklch(0.2 0.03 330);
+  --ramp-blue-200: oklch(0.935 0.018 14);
+  --ramp-blue-300: oklch(0.88 0.03 18);
+  --ramp-blue-400: oklch(0.82 0.04 22);
+  --ramp-blue-500: oklch(0.38 0.115 13);
+  --ramp-blue-600: oklch(0.34 0.105 13);
+  --ramp-blue-700: oklch(0.3 0.092 13);
+  --ramp-blue-800: oklch(0.26 0.078 13);
+  --ramp-blue-900: oklch(0.22 0.062 13);
+  --ramp-blue-1000: oklch(0.18 0.045 13);
 
-  --ramp-pale-blue-500: oklch(0.56 0.05 350);
-  --ramp-pale-blue-600: oklch(0.5 0.05 348);
-  --ramp-pale-blue-700: oklch(0.4 0.048 345);
-  --ramp-pale-blue-800: oklch(0.37 0.045 340);
+  --ramp-pale-blue-500: oklch(0.52 0.095 13);
+  --ramp-pale-blue-600: oklch(0.45 0.095 14);
+  --ramp-pale-blue-700: oklch(0.38 0.1 14);
+  --ramp-pale-blue-800: oklch(0.33 0.082 14);
 
-  --ramp-red-200: oklch(0.92 0.03 28);
-  --ramp-red-300: oklch(0.86 0.05 28);
-  --ramp-red-400: oklch(0.73 0.12 28);
-  --ramp-red-500: oklch(0.52 0.14 28);
-  --ramp-red-600: oklch(0.49 0.135 28);
-  --ramp-red-700: oklch(0.43 0.13 28);
-  --ramp-red-800: oklch(0.38 0.115 28);
-  --ramp-dark-red-500: oklch(0.49 0.135 28);
-  --ramp-dark-red-600: oklch(0.45 0.13 28);
-  --ramp-dark-red-700: oklch(0.4 0.12 28);
-  --ramp-pale-red-600: oklch(0.38 0.07 28);
-  --ramp-pale-red-700: oklch(0.34 0.06 28);
-  --ramp-pale-red-800: oklch(0.3 0.05 28);
+  --ramp-red-200: oklch(0.93 0.03 33);
+  --ramp-red-300: oklch(0.87 0.06 33);
+  --ramp-red-400: oklch(0.7 0.16 33);
+  --ramp-red-500: oklch(0.55 0.185 33);
+  --ramp-red-600: oklch(0.52 0.18 33);
+  --ramp-red-700: oklch(0.46 0.165 33);
+  --ramp-red-800: oklch(0.4 0.145 33);
+  --ramp-dark-red-500: oklch(0.52 0.18 33);
+  --ramp-dark-red-600: oklch(0.47 0.165 33);
+  --ramp-dark-red-700: oklch(0.42 0.15 33);
+  --ramp-pale-red-600: oklch(0.42 0.095 33);
+  --ramp-pale-red-700: oklch(0.36 0.08 33);
+  --ramp-pale-red-800: oklch(0.3 0.065 33);
 
-  --ramp-black-100: oklch(0.282 0.029 316 / 0.05);
-  --ramp-black-200: oklch(0.282 0.029 316 / 0.1);
-  --ramp-black-300: oklch(0.282 0.029 316 / 0.2);
-  --ramp-black-400: oklch(0.282 0.029 316 / 0.7);
-  --ramp-black-500: oklch(0.282 0.029 316 / 0.78);
-  --ramp-black-600: oklch(0.282 0.029 316 / 0.88);
+  --ramp-black-100: oklch(0.24 0.042 13 / 0.05);
+  --ramp-black-200: oklch(0.24 0.042 13 / 0.1);
+  --ramp-black-300: oklch(0.24 0.042 13 / 0.2);
+  --ramp-black-400: oklch(0.24 0.042 13 / 0.7);
+  --ramp-black-500: oklch(0.24 0.042 13 / 0.78);
+  --ramp-black-600: oklch(0.24 0.042 13 / 0.88);
   --ramp-black-800: var(--site-ink);
 
-  --ramp-white-100: oklch(0.917 0.028 89 / 0.05);
-  --ramp-white-200: oklch(0.917 0.028 89 / 0.1);
-  --ramp-white-300: oklch(0.917 0.028 89 / 0.2);
-  --ramp-white-400: oklch(0.917 0.028 89 / 0.6);
-  --ramp-white-500: oklch(0.917 0.028 89 / 0.72);
-  --ramp-white-600: oklch(0.917 0.028 89 / 0.82);
-  --ramp-white-800: oklch(0.917 0.028 89 / 0.92);
+  --ramp-white-100: oklch(0.925 0.018 84 / 0.05);
+  --ramp-white-200: oklch(0.925 0.018 84 / 0.1);
+  --ramp-white-300: oklch(0.925 0.018 84 / 0.2);
+  --ramp-white-400: oklch(0.925 0.018 84 / 0.6);
+  --ramp-white-500: oklch(0.925 0.018 84 / 0.72);
+  --ramp-white-600: oklch(0.925 0.018 84 / 0.82);
+  --ramp-white-800: oklch(0.925 0.018 84 / 0.92);
 
   --color-bg: var(--site-paper);
   --color-bg-elevated: var(--site-foam);
@@ -118,19 +120,19 @@
   --admin-text-3: var(--color-text-tertiary);
   --admin-accent: var(--color-bg-brand);
   --admin-accent-soft: color-mix(in oklch, var(--color-bg-brand) 14%, var(--color-bg));
-  --admin-danger-soft: color-mix(in oklch, oklch(0.49 0.135 28) 14%, var(--color-bg));
-  --admin-danger-text: color-mix(in oklch, oklch(0.49 0.135 28) 82%, var(--admin-text-1));
+  --admin-danger-soft: color-mix(in oklch, var(--ramp-red-600) 14%, var(--color-bg));
+  --admin-danger-text: color-mix(in oklch, var(--ramp-red-600) 82%, var(--admin-text-1));
   --admin-shadow:
-    0 16px 36px oklch(0.282 0.029 316 / 0.1),
-    0 2px 6px oklch(0.282 0.029 316 / 0.06);
+    0 16px 36px oklch(0.24 0.042 13 / 0.1),
+    0 2px 6px oklch(0.24 0.042 13 / 0.06);
   --admin-shadow-strong:
-    0 22px 48px oklch(0.282 0.029 316 / 0.14),
-    0 6px 12px oklch(0.282 0.029 316 / 0.08);
+    0 22px 48px oklch(0.24 0.042 13 / 0.14),
+    0 6px 12px oklch(0.24 0.042 13 / 0.08);
 }
 
 [data-theme='dark'] {
-  /* The site's dark mode: near-black aubergine background, cream text, dusty
-     mauve accent.
+  /* The site's dark mode: burgundy-black and wine surfaces, ivory text,
+     blush and lit-merlot burgundy accents.
      Unlayered :root values outrank Payload's layered dark theme, so every
      token set above is set again here. */
   --color-bg: var(--ramp-grey-800);
@@ -139,20 +141,20 @@
   --color-bg-brand-pressed: var(--ramp-blue-300);
   --color-bg-brand-secondary: var(--ramp-blue-300);
   --color-text-onbrand: var(--ramp-grey-800);
-  --color-text-onbrand-secondary: oklch(0.15 0.02 315 / 0.78);
-  --color-icon-onbrand-secondary: oklch(0.15 0.02 315 / 0.78);
+  --color-text-onbrand-secondary: oklch(0.18 0.042 14 / 0.78);
+  --color-icon-onbrand-secondary: oklch(0.18 0.042 14 / 0.78);
   --color-border-onbrand-strong: var(--ramp-grey-800);
-  /* Hover a step darker than selected so mauve labels keep AA on both. */
+  /* Hover a step darker than selected so blush labels keep AA on both. */
   --color-bg-selected-hover: var(--ramp-pale-blue-800);
   --color-icon-onbrand: var(--ramp-grey-800);
-  --color-bg-elevated: oklch(0.225 0.027 316);
-  --color-text: oklch(0.917 0.028 89);
-  --color-icon: oklch(0.917 0.028 89);
+  --color-bg-elevated: oklch(0.25 0.05 14);
+  --color-text: oklch(0.925 0.018 84);
+  --color-icon: oklch(0.925 0.018 84);
 
   --admin-line-2: var(--ramp-grey-500);
   --admin-accent-soft: color-mix(in oklch, var(--color-bg-brand) 16%, var(--color-bg));
-  --admin-danger-soft: color-mix(in oklch, oklch(0.49 0.135 28) 22%, var(--color-bg));
-  --admin-danger-text: oklch(0.73 0.12 28);
+  --admin-danger-soft: color-mix(in oklch, var(--ramp-dark-red-500) 22%, var(--color-bg));
+  --admin-danger-text: var(--ramp-red-400);
   --admin-shadow:
     0 18px 42px oklch(0 0 0 / 0.34),
     0 4px 10px oklch(0 0 0 / 0.22);
@@ -278,7 +280,7 @@ pre,
   margin-bottom: 16px;
   color: var(--admin-danger-text);
   background: var(--admin-danger-soft);
-  border: 1px solid color-mix(in oklch, oklch(0.73 0.12 28) 36%, var(--admin-line-1));
+  border: 1px solid color-mix(in oklch, var(--ramp-red-400) 36%, var(--admin-line-1));
   border-radius: 8px;
 }
 
