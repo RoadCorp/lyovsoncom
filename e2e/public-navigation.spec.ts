@@ -239,10 +239,22 @@ test("Close takes the tile its opener held, in every menu", async ({
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   const nav = page.getByRole("navigation", { name: "Main navigation" });
+  // A control's tile, relative to the nav card (search's input may scroll
+  // the page).
   const boxOf = async (name: string) => {
     const control = nav.getByRole("button", { name, exact: true });
-    await expect(control).toBeVisible();
-    return control.boundingBox();
+    // Enabled: the hydrated nav, not the streamed shell it replaces.
+    await expect(control).toBeEnabled();
+    const [box, card] = await Promise.all([
+      control.boundingBox(),
+      nav.boundingBox(),
+    ]);
+    return {
+      height: Math.round(box?.height ?? 0),
+      width: Math.round(box?.width ?? 0),
+      x: Math.round((box?.x ?? 0) - (card?.x ?? 0)),
+      y: Math.round((box?.y ?? 0) - (card?.y ?? 0)),
+    };
   };
   // The global menu, a person's menu (/rafa has different tiles) and
   // search, opened from the menu's Search tile.
@@ -250,10 +262,11 @@ test("Close takes the tile its opener held, in every menu", async ({
     await page.goto(route);
     const opener = await boxOf("Menu");
     await nav.getByRole("button", { name: "Menu", exact: true }).click();
-    expect(await boxOf("Close menu"), route).toEqual(opener);
+    // Polled: the controls trade places in a view transition.
+    await expect.poll(() => boxOf("Close menu"), route).toEqual(opener);
     const search = await boxOf("Search");
     await nav.getByRole("button", { name: "Search", exact: true }).click();
-    expect(await boxOf("Close"), route).toEqual(search);
+    await expect.poll(() => boxOf("Close"), route).toEqual(search);
   }
 });
 

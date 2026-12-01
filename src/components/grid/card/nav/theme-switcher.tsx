@@ -68,9 +68,7 @@ export const ThemeSwitcher = ({
       variant="button"
     >
       <SunMoon aria-hidden="true" className="h-7 w-7" />
-      <span className="text-sm">
-        {mounted ? THEME_LABELS[current] : "Theme"}
-      </span>
+      <span>{mounted ? THEME_LABELS[current] : "Theme"}</span>
     </GridCardNavItem>
   );
 };

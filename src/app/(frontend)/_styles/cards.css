@@ -1255,6 +1255,7 @@
      that can flex takes the picture's own shape (data-shape). */
   .media-picture {
     display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
     place-items: center;
     width: 100%;
     height: 100%;
