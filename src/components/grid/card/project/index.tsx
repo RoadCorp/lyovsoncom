@@ -7,6 +7,7 @@ import {
 import { ViewTransition } from "react";
 import { GridCard } from "@/components/grid/card";
 import { HeroStage } from "@/components/grid/card/hero/hero-stage";
+import { GridCardLead, leadTitleProps } from "@/components/grid/card/lead";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
@@ -104,9 +105,52 @@ function hasProjectRail(project: ProjectCardData) {
 }
 
 /**
- * The card's picture. A site's screenshot is mounted whole, so its wordmark
+ * A project's picture. A site's screenshot is mounted whole, so its wordmark
  * is never cropped; a series' cover art fills its frame.
  */
+function ProjectPicture({
+  image,
+  loading,
+  mounted,
+  priority,
+  size,
+  slug,
+}: {
+  image: Exclude<ProjectCardData["image"], number | null | undefined>;
+  loading?: "lazy" | "eager";
+  mounted: boolean;
+  priority?: boolean;
+  size: string;
+  slug: string;
+}) {
+  return (
+    <ViewTransition
+      name={getProjectMediaTransitionName(slug)}
+      {...frontendViewTransitionClasses.sharedMedia}
+    >
+      <Media
+        className={cn(
+          "media-frame flex h-full items-center justify-center",
+          mounted && "media-frame--mounted"
+        )}
+        imgClassName={
+          mounted
+            ? "h-auto max-h-full w-auto max-w-full object-contain"
+            : "h-full object-cover object-top"
+        }
+        pictureClassName={
+          mounted ? "flex h-full w-full items-center justify-center" : "h-full"
+        }
+        resource={image}
+        size={size}
+        {...(loading ? { loading } : {})}
+        {...(priority ? { priority } : {})}
+      />
+    </ViewTransition>
+  );
+}
+
+/** The card's picture panel, or a bookplate when the project has none. */
 function ProjectCardMedia({
   hasRail,
   image,
@@ -122,48 +166,121 @@ function ProjectCardMedia({
   priority?: boolean;
   slug: string;
 }) {
-  if (!image || typeof image === "string") {
-    return (
-      <GridCardSection className={placement} flush={true}>
-        <MediaFallback icon={BriefcaseBusiness} label="Project" />
-      </GridCardSection>
-    );
-  }
   return (
     <GridCardSection className={placement} flush={true}>
-      <ViewTransition
-        name={getProjectMediaTransitionName(slug)}
-        {...frontendViewTransitionClasses.sharedMedia}
-      >
-        <Media
-          className={cn(
-            "media-frame flex h-full items-center justify-center",
-            hasRail && "media-frame--mounted"
-          )}
-          imgClassName={
-            hasRail
-              ? "h-auto max-h-full w-auto max-w-full object-contain"
-              : "h-full object-cover object-top"
-          }
-          pictureClassName={
-            hasRail
-              ? "flex h-full w-full items-center justify-center"
-              : "h-full"
-          }
-          resource={image}
+      {image && typeof image === "object" ? (
+        <ProjectPicture
+          image={image}
+          loading={loading}
+          mounted={hasRail}
+          priority={priority}
           size={hasRail ? CARD_COVER_IMAGE_SIZE : CARD_FULL_IMAGE_SIZE}
-          {...(loading ? { loading } : {})}
-          {...(priority ? { priority } : {})}
+          slug={slug}
         />
-      </ViewTransition>
+      ) : (
+        <MediaFallback icon={BriefcaseBusiness} label="Project" />
+      )}
     </GridCardSection>
+  );
+}
+
+/**
+ * The studio's newest project as the listing's lead spread: its picture
+ * beside the host, years, name, description, client and stack.
+ */
+function GridCardProjectLead({
+  priority,
+  project,
+}: {
+  priority?: boolean;
+  project: ProjectCardData;
+}) {
+  const { client, description, image, name, slug } = project;
+  if (!slug) {
+    return null;
+  }
+  const href = projectRoute(slug);
+  const years = formatProjectYears(project);
+  const stack = project.stack?.filter(Boolean) ?? [];
+  const titleProps = leadTitleProps(name);
+  // A series names what it is; a site its host, when it has one.
+  const kind =
+    project.kind === "series" ? "Writing series" : getProjectHost(project.url);
+
+  return (
+    <GridCardLead
+      dek={description}
+      eyebrow={[
+        kind ? (
+          <span className="card-eyebrow" key="kind">
+            {kind}
+          </span>
+        ) : null,
+        years ? (
+          <span className="tone-muted" key="years">
+            {years}
+          </span>
+        ) : null,
+        client ? (
+          <span className="tone-muted" key="client">
+            {client}
+          </span>
+        ) : null,
+      ].filter(Boolean)}
+      footer={
+        stack.length > 0 ? (
+          <footer className="flex flex-wrap gap-1.5 pt-2">
+            {stack.map((item) => (
+              <TechPill key={item} name={item} />
+            ))}
+          </footer>
+        ) : null
+      }
+      media={
+        image && typeof image === "object" ? (
+          // Pointer shortcut only: the title link is the card's one tab stop.
+          <IntentLink
+            aria-hidden="true"
+            className="group block h-full overflow-hidden rounded-lg"
+            href={href}
+            tabIndex={-1}
+            transitionTypes={[transitionTypes.drillIn]}
+          >
+            <ProjectPicture
+              image={image}
+              mounted={hasProjectRail(project)}
+              priority={priority}
+              size={CARD_FULL_IMAGE_SIZE}
+              slug={slug}
+            />
+          </IntentLink>
+        ) : null
+      }
+      title={
+        <IntentLink
+          aria-label={`View ${name} project`}
+          className="group block"
+          href={href}
+          transitionTypes={[transitionTypes.drillIn]}
+        >
+          <ViewTransition
+            name={getProjectTitleTransitionName(slug)}
+            {...frontendViewTransitionClasses.sharedTitle}
+          >
+            <h2 className={titleProps.className} style={titleProps.style}>
+              {name}
+            </h2>
+          </ViewTransition>
+        </IntentLink>
+      }
+    />
   );
 }
 
 export interface GridCardProjectProps {
   className?: string;
-  /** The page's lead item wears the crest frame. */
-  crest?: boolean;
+  /** The listing's lead: a two-unit spread in the crest frame. */
+  lead?: boolean;
   loading?: "lazy" | "eager";
   priority?: boolean;
   project: ProjectCardData;
@@ -172,7 +289,7 @@ export interface GridCardProjectProps {
 export const GridCardProject = ({
   project,
   className,
-  crest,
+  lead,
   loading,
   priority,
 }: GridCardProjectProps) => {
@@ -194,6 +311,17 @@ export const GridCardProject = ({
     ? "col-start-1 col-end-3 row-start-1 row-end-3"
     : "col-start-1 col-end-4 row-start-1 row-end-3";
 
+  if (lead) {
+    return (
+      <ViewTransition
+        name={getArchiveCardTransitionName("project", project.id)}
+        {...frontendViewTransitionClasses.archiveCard}
+      >
+        <GridCardProjectLead priority={priority} project={project} />
+      </ViewTransition>
+    );
+  }
+
   return (
     <ViewTransition
       name={getArchiveCardTransitionName("project", project.id)}
@@ -205,7 +333,7 @@ export const GridCardProject = ({
         href={projectHref}
         transitionTypes={[transitionTypes.drillIn]}
       >
-        <GridCard as="article" className={className} crest={crest}>
+        <GridCard as="article" className={className}>
           <ProjectCardMedia
             hasRail={hasRail}
             image={project.image}

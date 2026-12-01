@@ -5,8 +5,8 @@ import type { Metadata } from "next/types";
 import type { PaginatedDocs } from "payload";
 import type { ReactNode } from "react";
 import {
-  ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   GridCardActivitiesPreview,
+  HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
@@ -174,7 +174,7 @@ export function createPaginatedArchivePage<TDoc, TIndex extends string>({
         <Pagination
           className={
             activities?.length
-              ? ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME
+              ? HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME
               : undefined
           }
           getPageHref={(pageNumberValue) => routes.page(pageNumberValue)}

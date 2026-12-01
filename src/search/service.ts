@@ -1,6 +1,6 @@
 import { cacheLife } from "next/cache";
 import { cache } from "react";
-import type { Activity, Post } from "@/payload-types";
+import type { Activity } from "@/payload-types";
 import { activitySummarySelect } from "@/utilities/activity-summary";
 import { getActivityTypeLabel } from "@/utilities/activity-type";
 import {
@@ -30,16 +30,9 @@ const MAX_SEARCH_QUERY_LENGTH = 200;
 const MIN_SEARCH_LIMIT = 1;
 const MAX_SEARCH_LIMIT = 50;
 
-const searchPostSelect = {
-  ...postSummarySelect,
-  description: true,
-} as const;
-
-type SearchPostSummary = PostSummary & Pick<Post, "description">;
-
 export type HydratedSearchItem =
   | { type: "activity"; data: Activity }
-  | { type: "post"; data: SearchPostSummary };
+  | { type: "post"; data: PostSummary };
 
 export class SearchInputError extends Error {
   status: number;
@@ -193,10 +186,10 @@ export async function hydrateSearchResults(results: SearchResult[]) {
           // Post cards and previews never use second-level relations.
           depth: 1,
           pagination: false,
-          select: searchPostSelect,
+          select: postSummarySelect,
           limit: postsResults.length,
         })
-      : Promise.resolve({ docs: [] as SearchPostSummary[] }),
+      : Promise.resolve({ docs: [] as PostSummary[] }),
     activitiesResults.length > 0
       ? payload.find({
           collection: "activities",
@@ -222,7 +215,7 @@ export async function hydrateSearchResults(results: SearchResult[]) {
   ]);
 
   const postsMap = new Map(
-    (postsResponse.docs as SearchPostSummary[]).map((post) => [post.id, post])
+    (postsResponse.docs as PostSummary[]).map((post) => [post.id, post])
   );
   const activitiesMap = new Map(
     (activitiesResponse.docs as Activity[]).map((activity) => [

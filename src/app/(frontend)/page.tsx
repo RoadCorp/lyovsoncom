@@ -1,8 +1,8 @@
 import type { Metadata } from "next/types";
 import { CollectionArchive } from "@/components/CollectionArchive";
 import {
-  ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   GridCardActivitiesPreview,
+  HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
@@ -57,7 +57,7 @@ export default async function Page() {
         <Pagination
           className={
             hasActivitiesPreview
-              ? ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME
+              ? HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME
               : undefined
           }
           getPageHref={(pageNumber) => homepageRoute(pageNumber)}

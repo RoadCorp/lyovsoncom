@@ -44,8 +44,9 @@ export default async function Page() {
       />
       {response.map((project, index) => (
         <GridCardProject
-          crest={index === 0}
           key={project.id}
+          lead={index === 0}
+          priority={index === 0}
           project={project}
         />
       ))}

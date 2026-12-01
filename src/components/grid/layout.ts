@@ -31,9 +31,21 @@ export const GRID_SLOTS = {
   referenceFirstEntry: "grid-slot-reference-first",
   activitiesPreviewRail: "grid-slot-activities-rail",
   activitiesPreviewPagination: "grid-slot-activities-pagination",
+  lead: "grid-slot-lead",
+  activitiesRailBelowLead: "grid-slot-activities-rail-below-lead",
+  activitiesPaginationBelowLead: "grid-slot-activities-pagination-below-lead",
 } as const;
 
 export type GridSlot = keyof typeof GRID_SLOTS;
+
+/**
+ * A listing's lead spread (`GridCardLead`): the picture on one side, the
+ * title, standfirst and byline on the other; stacked on a phone.
+ */
+export const GRID_LEAD_PANELS = {
+  media: "grid-lead-media",
+  stage: "grid-lead-stage",
+} as const;
 
 export const GRID_HERO_PANELS = {
   media: "grid-hero-media",
@@ -165,6 +177,29 @@ export const GRID_SLOT_GEOMETRY: Record<
     g2: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
     g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
     g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
+  },
+  // A listing's first item: a two-unit spread in the first full row at g2
+  // (row 1 holds the nav and the archive's title plate or its next item),
+  // beside the nav from g3.
+  lead: {
+    g1: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
+    g2: { colStart: 1, colEnd: 3, rowStart: 2, rowEnd: 3 },
+    g3: { colStart: 2, colEnd: 4, rowStart: 1, rowEnd: 2 },
+    g4: { colStart: 2, colEnd: 4, rowStart: 1, rowEnd: 2 },
+  },
+  // Home's activities rail and its pagination, one row lower at g2 to clear
+  // the lead spread.
+  activitiesRailBelowLead: {
+    g1: { colStart: 1, colEnd: 2, rowStart: 3, rowEnd: 4 },
+    g2: { colStart: 1, colEnd: 2, rowStart: 3, rowEnd: 6 },
+    g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
+    g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
+  },
+  activitiesPaginationBelowLead: {
+    g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 5 },
+    g2: { colStart: 1, colEnd: 2, rowStart: 6, rowEnd: 7 },
+    g3: { colStart: 1, colEnd: 2, rowStart: 5, rowEnd: 6 },
+    g4: { colStart: 1, colEnd: 2, rowStart: 5, rowEnd: 6 },
   },
   referenceFirstEntry: {
     g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 5 },

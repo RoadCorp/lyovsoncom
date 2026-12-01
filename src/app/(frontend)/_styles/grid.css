@@ -216,6 +216,31 @@
     align-self: start;
   }
 
+  /* A listing's lead spread (GridCardLead): on a phone a tall card, its
+     picture over the title, standfirst and byline, growing with them; from
+     g2 two units wide and one high (a minimum: the title is never cut), the
+     picture on the left half and the text on the right. With no picture the
+     text takes the whole spread. Placed in the first full row at g2 (the nav
+     and the title plate, or the next item, hold row 1) and beside the nav
+     from g3, so later items flow round it without a hole. */
+  .grid-slot-lead {
+    grid-template-rows: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-self: start;
+    min-height: 0;
+    aspect-ratio: auto;
+  }
+
+  /* Wide, so a phone's first screen holds the lead's title too. */
+  .grid-lead-media {
+    aspect-ratio: 16 / 9;
+  }
+
+  /* The stage is the query container for the title's size. */
+  .grid-lead-stage {
+    container-type: inline-size;
+  }
+
   @media (min-width: 840px) {
     .site-grid {
       --grid-cols: 2;
@@ -297,6 +322,38 @@
       grid-column: 1 / 2;
       align-self: start;
     }
+
+    .grid-slot-lead {
+      grid-template-rows: minmax(0, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-row: 2 / 3;
+      grid-column: 1 / 3;
+      width: var(--grid-card-2x1);
+      min-height: var(--grid-card-1x1);
+    }
+
+    /* The picture fills what the text leaves it; its own height never
+       stretches the spread. */
+    .grid-lead-media {
+      aspect-ratio: auto;
+      contain: size;
+    }
+
+    .grid-slot-lead:not(:has(> .grid-lead-media)) > .grid-lead-stage {
+      grid-column: 1 / -1;
+    }
+
+    /* Home's activities rail starts beneath the spread. */
+    .grid-slot-activities-rail-below-lead {
+      grid-row: 3 / 6;
+      grid-column: 1 / 2;
+    }
+
+    .grid-slot-activities-pagination-below-lead {
+      grid-row: 6 / 7;
+      grid-column: 1 / 2;
+      align-self: start;
+    }
   }
 
   @media (min-width: 1260px) {
@@ -361,6 +418,19 @@
     .grid-slot-reference-first {
       grid-row: 2 / 3;
       grid-column: 1 / 2;
+    }
+
+    .grid-slot-lead {
+      grid-row: 1 / 2;
+      grid-column: 2 / 4;
+    }
+
+    .grid-slot-activities-rail-below-lead {
+      grid-row: 2 / 5;
+    }
+
+    .grid-slot-activities-pagination-below-lead {
+      grid-row: 5 / 6;
     }
   }
 
