@@ -118,6 +118,27 @@ describe.each(Object.entries(themes))("%s theme", (_theme, tokens) => {
     expect(Math.abs(page - card)).toBeGreaterThanOrEqual(0.04);
   });
 
+  // The plate (masthead, legends, archive title plates): ivory titles and
+  // muted lines, gold labels, all at the text bar; it stands clear of the
+  // page and card planes around it.
+  test.each(["--plate-ink", "--plate-muted", "--plate-gilt"])(
+    "%s reads at 4.5:1 on the plate",
+    (role) => {
+      expect(
+        contrastRatio(lab(opaque(role, tokens)), lab(opaque("--plate", tokens)))
+      ).toBeGreaterThanOrEqual(4.5);
+    }
+  );
+
+  test("sets the plate apart from the planes around it", () => {
+    const plate = opaque("--plate", tokens)[0];
+    for (const [plane, colour] of planes) {
+      expect
+        .soft(Math.abs(plate - colour[0]), `plate against ${plane}`)
+        .toBeGreaterThanOrEqual(0.1);
+    }
+  });
+
   test("keeps scrim captions legible over white and black photographs", () => {
     const scrim = resolveColour("var(--scrim)", tokens);
     const text = opaque("--scrim-foreground", tokens);
@@ -211,6 +232,22 @@ describe("burgundy and ivory identity", () => {
     const [, chroma, hue] = lch(opaque(name, themes.light));
     expect(inBand(hue, BURGUNDY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
     expect(chroma).toBeGreaterThanOrEqual(OLD_AUBERGINE_ACCENT_CHROMA);
+  });
+
+  // Rafa, 2026-12-01: "on both modes it should be obvious what our palette
+  // is". The plate is burgundy in both themes, and the night planes are
+  // wine: in the band, with chroma a near-black would not carry.
+  const WINE_MIN_CHROMA = 0.04;
+  it.each(["light", "dark"] as const)("%s plate is burgundy", (theme) => {
+    const [, chroma, hue] = lch(opaque("--plate", themes[theme]));
+    expect(inBand(hue, BURGUNDY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
+    expect(chroma).toBeGreaterThanOrEqual(OLD_AUBERGINE_ACCENT_CHROMA);
+  });
+
+  it.each(Object.values(PLANES))("dark %s reads as wine", (name) => {
+    const [, chroma, hue] = lch(opaque(name, themes.dark));
+    expect(inBand(hue, BURGUNDY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
+    expect(chroma).toBeGreaterThanOrEqual(WINE_MIN_CHROMA);
   });
 
   it.each(Object.values(PLANES))("light %s is ivory, not beige", (name) => {

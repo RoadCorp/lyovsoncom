@@ -140,7 +140,7 @@
   --media-hairline: color-mix(in oklab, var(--ink) 55%, var(--line-1));
   --media-tone: none;
   /* Captions laid over photographs. */
-  --scrim: color-mix(in oklab, oklch(0.165 0.03 13) 74%, transparent);
+  --scrim: color-mix(in oklab, oklch(0.18 0.042 14) 74%, transparent);
   --scrim-foreground: oklch(0.97 0.009 86);
 
   /* Ornaments are the crest's woodcut: ink marks (merlot by day, the
@@ -151,6 +151,17 @@
   --mark-stroke: 2px;
   --ornament-ink: var(--burgundy);
   --crest-ink: var(--ink);
+
+  /* The plate: the palette's colour as structure. A burgundy ground (a lit
+     merlot by night) under the masthead, the section legends and the
+     archive title plates, set like gilt tooling on leather: ivory titles,
+     gold labels and marks. Reading planes stay ivory (wine by night).
+     .surface-plate (cards.css) paints it and remaps the text roles. */
+  --plate: var(--burgundy);
+  --plate-ink: var(--foam);
+  --plate-muted: color-mix(in oklab, var(--plate-ink) 80%, var(--plate));
+  --plate-gilt: var(--gold);
+  --plate-line: color-mix(in oklab, var(--plate-gilt) 45%, var(--plate));
   --ornament-gilt: var(--gilt);
   --ornament-accent: color-mix(
     in oklab,
@@ -247,10 +258,10 @@
 }
 
 .dark {
-  --paper: oklch(0.29 0.04 13);
-  --paper-warm: oklch(0.34 0.045 14);
+  --paper: oklch(0.31 0.055 14);
+  --paper-warm: oklch(0.36 0.06 14);
   --foam: oklch(0.925 0.018 84);
-  --ink: oklch(0.46 0.075 13);
+  --ink: oklch(0.47 0.09 14);
   --burgundy: oklch(0.62 0.1 13);
   --blush: oklch(0.82 0.04 22);
   --gold: oklch(0.78 0.1 84);
@@ -261,7 +272,7 @@
   --vermilion: oklch(0.7 0.16 33);
   --taupe: oklch(0.62 0.02 50);
 
-  --background: oklch(0.165 0.03 13);
+  --background: oklch(0.18 0.042 14);
   --foreground: var(--foam);
 
   --card: var(--surface-1);
@@ -273,7 +284,7 @@
     var(--background) 88%,
     black 12%
   );
-  --border: oklch(0.34 0.035 16);
+  --border: oklch(0.37 0.05 16);
   --input: oklch(0.6 0.035 20);
 
   --accent-rail: color-mix(in oklab, var(--ink) 58%, var(--burgundy) 42%);
@@ -283,14 +294,16 @@
   --accent-quote: color-mix(in oklab, var(--blush) 65%, var(--foam) 35%);
   --accent-callout: color-mix(in oklab, var(--gold) 72%, var(--burgundy) 28%);
   --accent-score: var(--gilt);
-  --syntax-comment: oklch(0.74 0.02 45);
+  --syntax-comment: oklch(0.77 0.02 45);
 
   --warning: var(--gold);
   --info: var(--blush);
 
-  --surface-1: oklch(0.207 0.033 13);
-  --surface-2: oklch(0.23 0.035 13);
-  --surface-3: oklch(0.265 0.038 14);
+  /* Wine, not near-black: the planes keep burgundy's chroma as they
+     darken, so the night theme reads as the palette at a glance. */
+  --surface-1: oklch(0.225 0.048 14);
+  --surface-2: oklch(0.25 0.05 14);
+  --surface-3: oklch(0.285 0.054 14);
   --surface-accent: color-mix(
     in oklab,
     var(--surface-2) 88%,
@@ -315,9 +328,11 @@
   --jewel-lightness: 0.76;
   --jewel-chroma: 0.11;
 
-  /* By night the marks are gilt on burgundy-black, and the crest ivory. */
+  /* By night the marks are gilt on wine, and the crest ivory. */
   --ornament-ink: var(--gilt);
   --crest-ink: var(--foam);
+  /* The plate by night: a lit merlot above the wine planes. */
+  --plate: oklch(0.38 0.1 14);
   --ornament-ink-lit: color-mix(in oklab, var(--gilt) 72%, var(--foam));
   --ornament-accent: color-mix(in oklab, var(--blush) 74%, var(--gold) 26%);
   --ornament-line: color-mix(
@@ -361,11 +376,18 @@
     --fg-body: var(--foreground);
     --fg-muted: var(--foreground);
     --fg-label: var(--foreground);
+    --fg-link: var(--foreground);
+    --fg-link-visited: var(--foreground);
     --gilt: var(--foreground);
     --ornament-ink: var(--foreground);
     --ornament-accent: var(--foreground);
     --ornament-ink-lit: var(--foreground);
     --crest-ink: var(--foreground);
+    --plate: var(--background);
+    --plate-ink: var(--foreground);
+    --plate-muted: var(--foreground);
+    --plate-gilt: var(--foreground);
+    --plate-line: var(--foreground);
     --surface-1: var(--background);
     --card: var(--surface-1);
     --surface-2: var(--background);
@@ -418,6 +440,11 @@
     --ornament-accent: CanvasText;
     --ornament-ink-lit: Highlight;
     --crest-ink: CanvasText;
+    --plate: Canvas;
+    --plate-ink: CanvasText;
+    --plate-muted: CanvasText;
+    --plate-gilt: CanvasText;
+    --plate-line: CanvasText;
     --surface-1: Canvas;
     --card: Canvas;
     --surface-2: Canvas;
@@ -455,10 +482,17 @@
     --fg-body: black;
     --fg-muted: black;
     --fg-label: black;
+    --fg-link: black;
+    --fg-link-visited: black;
     --gilt: black;
     --ornament-ink: black;
     --ornament-accent: black;
     --crest-ink: black;
+    --plate: white;
+    --plate-ink: black;
+    --plate-muted: black;
+    --plate-gilt: black;
+    --plate-line: black;
     --surface-1: white;
     --card: white;
     --surface-2: white;

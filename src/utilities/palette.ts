@@ -10,7 +10,7 @@ export const palette = {
     "--burgundy": "oklch(0.38 0.115 13)",
   },
   dark: {
-    "--background": "oklch(0.165 0.03 13)",
+    "--background": "oklch(0.18 0.042 14)",
     "--foam": "oklch(0.925 0.018 84)",
     "--gold": "oklch(0.78 0.1 84)",
     "--blush": "oklch(0.82 0.04 22)",

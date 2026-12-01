@@ -6,7 +6,7 @@
 >
   <title>Lyóvson.com</title>
   <rect
-    fill="#19090b"
+    fill="#21090c"
     height="60"
     rx="14"
     stroke="#d6b26a"
@@ -33,7 +33,7 @@
   />
   <path
     d="M32 6.2L35.2 9.4L32 12.6L28.8 9.4Z"
-    fill="#19090b"
+    fill="#21090c"
     stroke="#d6b26a"
     stroke-width="1.4"
   />

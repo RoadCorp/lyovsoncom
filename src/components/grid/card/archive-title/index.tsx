@@ -34,7 +34,7 @@ export function GridCardArchiveTitle({
       interactive={false}
       variant="content"
     >
-      <GridCardSection className="surface-title-stage flex flex-col items-center justify-center gap-3 text-center">
+      <GridCardSection className="surface-title-stage surface-plate flex flex-col items-center justify-center gap-3 text-center">
         <EternityKnot className="ornament-gilt" />
         <p className="card-eyebrow type-eyebrow">{eyebrow}</p>
         <h1 className="tone-heading type-display text-balance">{title}</h1>
