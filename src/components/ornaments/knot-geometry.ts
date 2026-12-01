@@ -285,3 +285,91 @@ export function knotPaths() {
   return knot;
 }
 export const KNOT_CROSSING_STROKE = MARK_STROKE + 2 * KNOT_CROSSING_INK;
+
+/* ── Bottom turns ────────────────────────────────────────────────────────
+   The crest's band turns through each bottom corner on the card's radius
+   (--crest-turn, --radius-xl) with the braid still cut out of it, so the
+   frame is one woodcut all round. The turn is a quarter ring of the band's
+   width (--crest-band); the two strands follow its centre line as the
+   straight runs' tile does (ornaments.css), crossing at each end, where
+   the runs meet it on a crossing, and once in between. Drawn for the
+   bottom-left corner, travelling from the side run into the bottom run;
+   the bottom-right turn is its mirror. */
+export const TURN_SIZE = 16;
+/** The band's width (--crest-band). */
+export const BAND_WIDTH = 10;
+/** The strands' swing off the centre line, as the band tile's curves. */
+const TURN_SWING = 1.58;
+/** The band tile's over-run: 5.2px along, 2.92px across. */
+const TURN_OVER_ALONG = 2.6;
+const TURN_OVER_ACROSS = 1.46;
+/** The turn's band stroke: ink kept either side of an over-strand's cut. */
+export const TURN_CROSSING_STROKE = 2 * MARK_STROKE;
+const TURN_MID = TURN_SIZE - BAND_WIDTH / 2;
+const TURN_LENGTH = (TURN_MID * Math.PI) / 2;
+
+/** The quarter ring: outer radius TURN_SIZE, inner TURN_SIZE - BAND_WIDTH. */
+export const TURN_BAND_PATH = [
+  "M0 0",
+  `A${TURN_SIZE} ${TURN_SIZE} 0 0 0 ${TURN_SIZE} ${TURN_SIZE}`,
+  `V${TURN_SIZE - BAND_WIDTH}`,
+  `A${TURN_SIZE - BAND_WIDTH} ${TURN_SIZE - BAND_WIDTH} 0 0 1 ${BAND_WIDTH} 0`,
+  "Z",
+].join("");
+
+/** A point `along` the turn (0 at the side run, 1 at the bottom run),
+    `across` px off its centre line (positive outwards). */
+function onTurn(along: number, across: number): Point {
+  const a = Math.PI - (along * Math.PI) / 2;
+  const r = TURN_MID + across;
+  return [TURN_SIZE + r * Math.cos(a), r * Math.sin(a)];
+}
+
+function sampleTurn(
+  from: number,
+  to: number,
+  across: (along: number) => number
+) {
+  const points: Point[] = [];
+  const steps = 48;
+  for (let i = 0; i <= steps; i++) {
+    const along = from + ((to - from) * i) / steps;
+    points.push(onTurn(along, across(along)));
+  }
+  return points;
+}
+
+function drawTurn() {
+  const reach = 0.06;
+  const strand = (sign: number) =>
+    sampleTurn(
+      -reach,
+      1 + reach,
+      (along) => sign * TURN_SWING * Math.sin(2 * Math.PI * along)
+    );
+  // Over and under alternate along each strand: the inward-going strand
+  // passes over at every crossing, as the side run's does.
+  const delta = TURN_OVER_ALONG / TURN_LENGTH;
+  const over = [0, 0.5, 1].map((at) =>
+    polyline(
+      sampleTurn(
+        at - delta,
+        at + delta,
+        (along) => (TURN_OVER_ACROSS * (at - along)) / delta
+      )
+    )
+  );
+  return {
+    crossings: over.length,
+    over: over.join(""),
+    strands: `${polyline(strand(1))}${polyline(strand(-1))}`,
+  };
+}
+
+let turn: ReturnType<typeof drawTurn> | undefined;
+
+/** The turn's cut lines and over-runs, as knotPaths. */
+export function turnPaths() {
+  turn ??= drawTurn();
+  return turn;
+}

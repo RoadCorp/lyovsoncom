@@ -4,12 +4,16 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 import { ArchiveItems, toArchiveItems } from "@/components/archive-items";
 import type { PostSummary } from "@/utilities/post-summary";
+import { CrestFrame } from "./crest-frame";
 import { CLASP_PATH, CLASP_SIZE, MARK_STROKE } from "./geometry";
 import {
+  BAND_WIDTH,
   KNOT_BITE_RADIUS,
   KNOT_CORNER_RADIUS,
   KNOT_SIZE,
   knotPaths,
+  TURN_SIZE,
+  turnPaths,
 } from "./knot-geometry";
 
 /** Every element that draws an ornament (old or new vocabulary). */
@@ -19,6 +23,8 @@ const ORNAMENT_RE =
 const KEYFRAMES_RE = /@keyframes[\s\S]*?\n {2}\}\n/u;
 const POINT_RE = /(?<x>-?[\d.]+) (?<y>-?[\d.]+)/gu;
 const CREST_CORNER_RE = /--crest-corner:\s*(?<size>\d+)px/u;
+const TURN_CLASS_RE = /class="crest-turn(?: crest-turn--end)?"/gu;
+const CREST_TURN_RE = /--crest-turn:\s*(?<size>\d+)px/u;
 const CREST_PADDING_RE =
   /\.grid-card--crest \{[^}]*padding:\s*calc\(var\(--crest-corner\)/u;
 
@@ -102,5 +108,32 @@ describe("ornaments", () => {
       String(KNOT_SIZE)
     );
     expect(ornamentsCss).toMatch(CREST_PADDING_RE);
+  });
+
+  it("carries the braid round the bottom corners, as the band's own cut", () => {
+    const html = renderToStaticMarkup(<CrestFrame />);
+    // Two braided turns, each a masked quarter ring, and no plain elbows.
+    expect(html.match(TURN_CLASS_RE)).toHaveLength(2);
+    expect(ornamentsCss).not.toContain("border-bottom-left-radius");
+    expect(ornamentsCss.match(CREST_TURN_RE)?.groups?.size).toBe(
+      String(TURN_SIZE)
+    );
+    const turn = turnPaths();
+    // A crossing where each run meets the turn and one between.
+    expect(turn.crossings).toBe(3);
+    expect(turn.over.match(/M/gu)).toHaveLength(3);
+    // Every cut stays inside the quarter ring with a mark stroke of ink
+    // either side, as in the straight runs.
+    const radii = [...turn.strands.matchAll(POINT_RE)]
+      .map((match) => [Number(match.groups?.x), Number(match.groups?.y)])
+      .filter(([x, y]) => x <= TURN_SIZE && y >= 0)
+      .map(([x, y]) => Math.hypot(TURN_SIZE - x, y));
+    const inner = TURN_SIZE - BAND_WIDTH;
+    expect(Math.min(...radii) - MARK_STROKE / 2 - inner).toBeGreaterThanOrEqual(
+      MARK_STROKE
+    );
+    expect(
+      TURN_SIZE - Math.max(...radii) - MARK_STROKE / 2
+    ).toBeGreaterThanOrEqual(MARK_STROKE);
   });
 });

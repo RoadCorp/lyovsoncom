@@ -19,16 +19,18 @@
   /* ── The crest frame: a page's main card wears the shield ────────────
      One ink band of constant width all round, as the crest's, with the
      two-strand braid cut out of it. The band turns through a triquetra
-     block at each top corner and a plain curve at each bottom corner, and
-     breaks for the clasp (top) and the jewel (bottom), which stand half
-     outside the card as the crest's do, so the card stops clipping. The
+     block at each top corner and a braided quarter ring at each bottom
+     corner, and breaks for the clasp (top) and the jewel (bottom), which
+     stand half outside the card as the crest's do, so the card stops
+     clipping. The
      card's padding clears the band at the sides and bottom and the corner
      blocks at the top: ornament never covers content. --crest-corner is the
      corner block (KNOT_SIZE in src/components/ornaments/knot-geometry.ts). */
   .grid-card--crest {
     --crest-band: 10px;
     --crest-corner: 30px;
-    --crest-turn: var(--radius-xl);
+    /* The card's radius (--radius-xl); TURN_SIZE in knot-geometry.ts. */
+    --crest-turn: 16px;
     --crest-inset: calc(var(--crest-band) + var(--grid-section-gap));
     padding: calc(var(--crest-corner) + var(--mark-stroke) - 1px)
       calc(var(--crest-inset) - 1px) calc(var(--crest-inset) - 1px);
@@ -60,8 +62,7 @@
     }
   }
 
-  .crest-band,
-  .crest-turns {
+  .crest-band {
     position: absolute;
   }
 
@@ -174,32 +175,18 @@
     right: 0;
   }
 
-  /* The bottom corners: the band turning on the card's radius. */
-  .crest-turns {
-    inset: auto 0 0;
-    height: var(--crest-turn);
-  }
-
-  .crest-turns::before,
-  .crest-turns::after {
+  /* The bottom corners: the band turning on the card's radius with the
+     braid cut through it (CornerTurn, TURN_SIZE = --crest-turn). */
+  .crest-turn {
     position: absolute;
     bottom: 0;
-    width: var(--crest-turn);
-    height: var(--crest-turn);
-    content: "";
-    border-bottom: var(--crest-band) solid currentColor;
-  }
-
-  .crest-turns::before {
     left: 0;
-    border-left: var(--crest-band) solid currentColor;
-    border-bottom-left-radius: var(--crest-turn);
   }
 
-  .crest-turns::after {
+  .crest-turn--end {
     right: 0;
-    border-right: var(--crest-band) solid currentColor;
-    border-bottom-right-radius: var(--crest-turn);
+    left: auto;
+    transform: scaleX(-1);
   }
 
   .crest-knot {
