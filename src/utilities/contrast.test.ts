@@ -132,21 +132,21 @@ describe.each(Object.entries(themes))("%s theme", (_theme, tokens) => {
   });
 });
 
-// The woodcut initial by day (prose.css): the letter is cut from an ink
-// block to the well, and its rule and diamonds are gilt laid on the ink.
+// The woodcut initial by day (prose.css): the letter is cut from a merlot
+// block to the well, and its rule and diamonds are gilt laid on the block.
 describe("woodcut initial, light theme", () => {
   const tokens = themes.light;
-  const block = opaque("--ink", tokens);
+  const block = () => opaque("--woodcut-ink", tokens);
 
-  it("the cut letter reads at 4.5:1 on its ink block", () => {
+  it("the cut letter reads at 4.5:1 on its merlot block", () => {
     expect(
-      contrastRatio(lab(opaque("--surface-well", tokens)), lab(block))
+      contrastRatio(lab(opaque("--surface-well", tokens)), lab(block()))
     ).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("the gilt rule and diamonds reach 3:1 on the ink block", () => {
+  it("the gilt rule and diamonds reach 3:1 on the merlot block", () => {
     expect(
-      contrastRatio(lab(opaque("--gilt-on-ink", tokens)), lab(block))
+      contrastRatio(lab(opaque("--gilt-on-ink", tokens)), lab(block()))
     ).toBeGreaterThanOrEqual(3);
   });
 });
@@ -188,6 +188,29 @@ describe("burgundy and ivory identity", () => {
     const [, chroma, hue] = lch(opaque(name, themes[theme]));
     expect(inBand(hue, BURGUNDY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
     expect(chroma).toBeGreaterThanOrEqual(BURGUNDY_MIN_CHROMA);
+  });
+
+  // Rafa, 2026-12-01: "make light mode carry more burgundy than it does
+  // purple now". Every colour moment of the day theme (the crest band, the
+  // woodcut block, buttons, labels, links, the activity tint and the rail,
+  // meta and quote mixes) must read as burgundy, not near-black: in the band
+  // and at least as saturated as the old aubergine accents were (the old
+  // link mauve, --wave-blue, had chroma 0.075; labels 0.064, buttons 0.042).
+  const OLD_AUBERGINE_ACCENT_CHROMA = 0.075;
+  it.each([
+    "--ornament-ink",
+    "--woodcut-ink",
+    "--primary",
+    "--fg-label",
+    "--fg-link",
+    "--activity-watch",
+    "--accent-rail",
+    "--accent-meta",
+    "--accent-quote",
+  ])("light %s is a burgundy colour moment", (name) => {
+    const [, chroma, hue] = lch(opaque(name, themes.light));
+    expect(inBand(hue, BURGUNDY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
+    expect(chroma).toBeGreaterThanOrEqual(OLD_AUBERGINE_ACCENT_CHROMA);
   });
 
   it.each(Object.values(PLANES))("light %s is ivory, not beige", (name) => {

@@ -25,24 +25,24 @@
   --radius: 0.75rem;
 
   /* The named palette. --paper is the ivory page and --foam the paler
-     ivory card (vellum); --ink is burgundy-black and --burgundy the merlot
-     of the crest band, buttons and labels; --blush is its pale rose;
-     --taupe and --umber are the earth neutrals that bridge burgundy and
-     ivory; --gold is the leaf; --vermilion, far brighter than burgundy,
-     is kept for errors. */
+     ivory card (vellum); --ink is burgundy-black for running text and
+     --burgundy the merlot of every colour moment by day (the crest band,
+     the woodcut initial, buttons, labels, links and the accent mixes);
+     --blush is its pale rose; --taupe is the earth neutral that bridges
+     burgundy and ivory; --gold is the leaf; --vermilion, far brighter than
+     burgundy, is kept for errors. */
   --paper: oklch(0.925 0.015 82);
   --paper-warm: oklch(0.885 0.018 78);
   --foam: oklch(0.97 0.009 86);
   --ink: oklch(0.24 0.042 13);
-  --burgundy: oklch(0.36 0.1 13);
+  --burgundy: oklch(0.38 0.115 13);
   --blush: oklch(0.74 0.05 14);
   --gold: oklch(0.77 0.105 84);
-  --umber: oklch(0.6 0.075 48);
   --lichen-green: oklch(0.445 0.07 152);
-  /* Activity types: gold, umber, green and slate, each darkened on ivory so
-     icons stay visible. */
+  /* Activity types: gold, burgundy, green and slate, each deep enough on
+     ivory that icons stay visible. */
   --activity-read: var(--gilt);
-  --activity-watch: color-mix(in oklab, var(--umber) 70%, black 30%);
+  --activity-watch: var(--burgundy);
   --activity-listen: var(--lichen-green);
   --activity-play: oklch(0.45 0.065 245);
   --vermilion: oklch(0.52 0.18 33);
@@ -69,12 +69,12 @@
   /* Focus is gilt, the illumination colour, in both themes. */
   --ring: var(--gilt);
 
-  --accent-rail: color-mix(in oklab, var(--ink) 60%, var(--burgundy) 40%);
+  --accent-rail: color-mix(in oklab, var(--burgundy) 80%, var(--ink) 20%);
   --accent-meta: color-mix(in oklab, var(--burgundy) 82%, var(--blush) 18%);
   --accent-link: var(--burgundy);
   --accent-code: color-mix(in oklab, var(--burgundy) 88%, var(--blush) 12%);
-  --accent-quote: color-mix(in oklab, var(--ink) 82%, var(--burgundy) 18%);
-  --accent-callout: color-mix(in oklab, var(--gold) 72%, var(--umber) 28%);
+  --accent-quote: color-mix(in oklab, var(--burgundy) 70%, var(--ink) 30%);
+  --accent-callout: color-mix(in oklab, var(--gold) 68%, var(--burgundy) 32%);
   --accent-success: var(--lichen-green);
   --accent-error: var(--vermilion);
   --accent-score: var(--gilt);
@@ -129,6 +129,9 @@
   /* Gilt laid on an ink ground (the woodcut initial's rule and diamonds):
      the leaf's own gold, which the deepened --gilt can't be on ink. */
   --gilt-on-ink: var(--gold);
+  /* The woodcut initial's block by day (prose.css): merlot, the crest
+     band's colour; by night the block is gold leaf. */
+  --woodcut-ink: var(--burgundy);
 
   /* Logo images designed for white sit on this mat in both themes. */
   --logo-mat: oklch(0.978 0.006 86);
@@ -251,10 +254,9 @@
   --burgundy: oklch(0.62 0.1 13);
   --blush: oklch(0.82 0.04 22);
   --gold: oklch(0.78 0.1 84);
-  --umber: oklch(0.7 0.06 50);
   --lichen-green: oklch(0.76 0.07 152);
   --activity-read: var(--gilt);
-  --activity-watch: var(--umber);
+  --activity-watch: var(--blush);
   --activity-play: oklch(0.78 0.05 240);
   --vermilion: oklch(0.7 0.16 33);
   --taupe: oklch(0.62 0.02 50);
@@ -279,7 +281,7 @@
   --accent-link: var(--blush);
   --accent-code: color-mix(in oklab, var(--blush) 72%, var(--burgundy) 28%);
   --accent-quote: color-mix(in oklab, var(--blush) 65%, var(--foam) 35%);
-  --accent-callout: color-mix(in oklab, var(--gold) 68%, var(--umber) 32%);
+  --accent-callout: color-mix(in oklab, var(--gold) 72%, var(--burgundy) 28%);
   --accent-score: var(--gilt);
   --syntax-comment: oklch(0.74 0.02 45);
 
@@ -298,7 +300,8 @@
   --fg-body: oklch(0.85 0.016 80);
   --fg-muted: oklch(0.72 0.022 45);
   --fg-label: var(--gilt);
-  --fg-link: var(--blush);
+  /* By night links stay ivory on their gilt underline. */
+  --fg-link: var(--fg-heading);
   --fg-link-visited: color-mix(in oklab, var(--blush) 60%, var(--burgundy));
   --gilt: var(--gold);
   --logo-mat: oklch(0.93 0.01 86);

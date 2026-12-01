@@ -7,7 +7,7 @@ export const palette = {
   light: {
     "--paper": "oklch(0.925 0.015 82)",
     "--foam": "oklch(0.97 0.009 86)",
-    "--burgundy": "oklch(0.36 0.1 13)",
+    "--burgundy": "oklch(0.38 0.115 13)",
   },
   dark: {
     "--background": "oklch(0.165 0.03 13)",
