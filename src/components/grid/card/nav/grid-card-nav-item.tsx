@@ -4,6 +4,7 @@ import type {
   ReactNode,
 } from "react";
 import { AppLink } from "@/components/app-link";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import { transitionTypes } from "@/utilities/routes";
 
@@ -19,6 +20,8 @@ interface GridCardNavItemBaseProps {
 type GridCardNavItemLinkProps = GridCardNavItemBaseProps & {
   variant: "link";
   href: string;
+  /** The tile for the page shown ("page") or the section it sits in. */
+  current?: "page" | "true";
 };
 
 type GridCardNavItemButtonProps = GridCardNavItemBaseProps &
@@ -48,12 +51,19 @@ export const GridCardNavItem = ({
   if (props.variant === "link") {
     return (
       // Flush: the link fills the tile, so the whole tile is the target.
+      // The current tile is framed at the mark stroke and pointed with a
+      // gilt lozenge, as pagination's current page.
       <GridCardSection
-        className={cn("group ui-interactive", className)}
+        className={cn(
+          "group ui-interactive",
+          props.current && "nav-tile--current",
+          className
+        )}
         flush={true}
       >
         <AppLink
-          className="tone-heading flex h-full w-full items-center justify-center"
+          aria-current={props.current}
+          className="tone-heading relative flex h-full w-full items-center justify-center"
           href={props.href}
           id={props.id}
           pendingHintClassName="absolute top-2 left-1/2 -translate-x-1/2"
@@ -63,6 +73,12 @@ export const GridCardNavItem = ({
           transitionTypes={[transitionTypes.section]}
         >
           <span className="nav-tile-content">{children}</span>
+          {props.current ? (
+            <Lozenge
+              className="ornament-gilt absolute bottom-2.5 left-1/2 -translate-x-1/2"
+              size={7}
+            />
+          ) : null}
         </AppLink>
       </GridCardSection>
     );

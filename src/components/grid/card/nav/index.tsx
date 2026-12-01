@@ -429,8 +429,8 @@ function Navigation({
                 ),
                 menu: (
                   <MenuMode
-                    compact={compact}
                     openSearch={openSearch}
+                    pathname={pathname}
                     routeContext={routeContext}
                     setMenuMode={changeMenuMode}
                   />

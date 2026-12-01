@@ -13,10 +13,10 @@ import {
 } from "lucide-react";
 import { ViewTransition } from "react";
 import { EternityKnot } from "@/components/ornaments";
-import { cn } from "@/lib/utils";
 import {
   aboutRoute,
   activitiesRoute,
+  contactRoute,
   lyovsonActivitiesRoute,
   lyovsonBioRoute,
   lyovsonContactRoute,
@@ -36,6 +36,14 @@ interface MenuLink {
   href: string;
   icon: LucideIcon;
   label: string;
+}
+
+/** "page" on the tile's own page, "true" anywhere inside its section. */
+function currentFor(href: string, pathname: string) {
+  if (pathname === href) {
+    return "page";
+  }
+  return href !== "/" && pathname.startsWith(`${href}/`) ? "true" : undefined;
 }
 
 function getMenuLinks(routeContext: NavRouteContext): MenuLink[] {
@@ -78,15 +86,20 @@ function getMenuLinks(routeContext: NavRouteContext): MenuLink[] {
   ];
 }
 
+/**
+ * The tile grid: the archives and pages, then Search, Contact (the site's
+ * own, or the person's ornament where their contact sits above) and the
+ * theme. Close is the seal on the card's corner, as the compact bar's
+ * toggle is on a phone, so the grid holds every destination.
+ */
 export const MenuMode = ({
-  compact = false,
   openSearch,
+  pathname,
   routeContext,
   setMenuMode,
 }: {
-  /** Below g2 the compact bar's toggle closes the grid, so Close gives way to a wider Search. */
-  compact?: boolean;
   openSearch: () => void;
+  pathname: string;
   routeContext: NavRouteContext;
   setMenuMode: (menuMode: ManualMenuMode) => void;
 }) => {
@@ -119,6 +132,7 @@ export const MenuMode = ({
       {archiveLinks.map((link, index) => (
         <GridCardNavItem
           className={archiveClasses[index]}
+          current={currentFor(link.href, pathname)}
           href={link.href}
           id={index === 0 ? "nav-first-link" : undefined}
           key={link.href}
@@ -131,6 +145,7 @@ export const MenuMode = ({
       {routeContext.mode === "global" ? (
         <GridCardNavItem
           className="surface-nav-tile col-start-3 col-end-4 row-start-1 row-end-2"
+          current={currentFor(nowRoute(), pathname)}
           href={nowRoute()}
           variant="link"
         >
@@ -148,6 +163,7 @@ export const MenuMode = ({
       {menuLinks.map((link, index) => (
         <GridCardNavItem
           className={menuClasses[index]}
+          current={currentFor(link.href, pathname)}
           href={link.href}
           key={link.href}
           variant="link"
@@ -157,10 +173,7 @@ export const MenuMode = ({
         </GridCardNavItem>
       ))}
       <GridCardNavItem
-        className={cn(
-          "surface-nav-tile col-start-1 col-end-2 row-start-3 row-end-4",
-          compact && "max-g2:col-end-3"
-        )}
+        className="surface-nav-tile col-start-1 col-end-2 row-start-3 row-end-4"
         id="nav-search-trigger"
         onClick={openSearch}
         shortcut="/"
@@ -177,25 +190,34 @@ export const MenuMode = ({
         </ViewTransition>
         <span>Search</span>
       </GridCardNavItem>
-      <ViewTransition
-        default="none"
-        name="nav-close-control"
-        share="vt-control"
-      >
+      {routeContext.mode === "global" ? (
         <GridCardNavItem
-          className={cn(
-            "surface-nav-tile col-start-2 col-end-3 row-start-3 row-end-4",
-            compact && "max-g2:hidden"
-          )}
-          onClick={() => setMenuMode("hero")}
-          shortcut="M"
-          variant="button"
+          className="surface-nav-tile col-start-2 col-end-3 row-start-3 row-end-4"
+          current={currentFor(contactRoute(), pathname)}
+          href={contactRoute()}
+          variant="link"
         >
-          <X aria-hidden="true" className="h-7 w-7" />
-          <span>Close</span>
+          <Mail aria-hidden="true" className="h-7 w-7" />
+          <span>Contact</span>
         </GridCardNavItem>
-      </ViewTransition>
+      ) : (
+        <GridCardSection
+          aria-hidden="true"
+          className="surface-nav-tile relative col-start-2 col-end-3 row-start-3 row-end-4 flex items-center justify-center"
+        >
+          <EternityKnot className="ornament-gilt" />
+        </GridCardSection>
+      )}
       <ThemeSwitcher className="surface-nav-tile" />
+      <button
+        aria-keyshortcuts="M Escape"
+        aria-label="Close menu"
+        className="nav-close-seal ui-interactive"
+        onClick={() => setMenuMode("hero")}
+        type="button"
+      >
+        <X aria-hidden="true" className="h-3.5 w-3.5" />
+      </button>
     </>
   );
 };

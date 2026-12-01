@@ -1,6 +1,6 @@
 import { LucideMenu, X } from "lucide-react";
 import { AppLink } from "@/components/app-link";
-import { Logo } from "@/components/Logo/logo";
+import { CrestMark } from "@/components/Logo/crest-mark";
 import { transitionTypes } from "@/utilities/routes";
 import { NAV_PANEL_ID } from "./types";
 
@@ -30,7 +30,8 @@ export const CompactBar = ({
       showPendingHint={true}
       transitionTypes={[transitionTypes.section]}
     >
-      <Logo className="nav-crest max-h-11 max-w-11 shrink-0" />
+      {/* The small-size cut: the full crest raster blurs at this size. */}
+      <CrestMark className="nav-crest text-foreground h-11 w-auto" />
       <span className="tone-heading font-serif text-lg font-semibold">
         Lyóvson.com
       </span>
@@ -38,6 +39,7 @@ export const CompactBar = ({
     <button
       aria-controls={NAV_PANEL_ID}
       aria-expanded={open}
+      aria-label={open ? "Close menu" : undefined}
       className="site-nav-bar-toggle surface-panel surface-nav-tile ui-interactive tone-heading"
       disabled={disabled}
       id="nav-compact-trigger"
@@ -50,7 +52,7 @@ export const CompactBar = ({
         ) : (
           <LucideMenu aria-hidden="true" className="h-6 w-6" />
         )}
-        <span className="text-xs">Menu</span>
+        <span className="text-xs">{open ? "Close" : "Menu"}</span>
       </span>
     </button>
   </div>

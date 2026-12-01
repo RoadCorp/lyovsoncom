@@ -20,8 +20,7 @@ import {
 } from "@/components/grid";
 import { IntentLink } from "@/components/intent-link";
 import { JsonLd } from "@/components/json-ld";
-import { Logo } from "@/components/Logo/logo";
-import { Lozenge } from "@/components/ornaments";
+import { Lozenge, MonogramPlate } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/payload-types";
@@ -153,7 +152,7 @@ async function AboutPageContent() {
           )}
         >
           <div className="flex flex-col items-center gap-3">
-            <Logo className="h-28 w-28" />
+            <MonogramPlate />
             <span className="card-eyebrow type-eyebrow">Family Archive</span>
             <p className="tone-muted max-w-[26ch] text-xs leading-relaxed">
               Est. as a permanent shared notebook for Rafa &amp; Jess Lyóvson.
