@@ -1265,7 +1265,8 @@
     aspect-ratio: var(--media-frame-ratio, var(--media-ratio));
   }
 
-  .media-mat {
+  /* Hidden wherever the picture fills; outranks the blanket img rule. */
+  .media-frame .media-mat {
     display: none;
   }
 

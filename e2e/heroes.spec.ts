@@ -322,3 +322,33 @@ test("forced colours drop the mat's blur", async ({ page }) => {
     page.locator(`${HERO} .grid-hero-media .media-image`)
   ).toBeVisible();
 });
+
+test("a mat shows exactly where its frame's fit is the mat, at every width", async ({
+  page,
+}) => {
+  for (const viewport of [PHONE, { width: 1300, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    for (const route of ["/", "/projects", "/activities", "/posts"]) {
+      await page.goto(route);
+      const wrong = await page.evaluate((width) => {
+        return [...document.querySelectorAll(".media-frame[data-fit]")].flatMap(
+          (frame) => {
+            const fit =
+              width >= 840
+                ? (frame.getAttribute("data-fit-g2") ??
+                  frame.getAttribute("data-fit"))
+                : frame.getAttribute("data-fit");
+            const mat = frame.querySelector(".media-mat");
+            const shown = mat
+              ? getComputedStyle(mat).display !== "none"
+              : false;
+            const wanted =
+              fit === "mat" && frame.getAttribute("data-ground") !== "logo";
+            return shown === wanted ? [] : [`${fit} ${shown}`];
+          }
+        );
+      }, viewport.width);
+      expect(wrong, `${route} at ${viewport.width}`).toEqual([]);
+    }
+  }
+});
