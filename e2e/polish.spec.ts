@@ -70,7 +70,7 @@ test("captioned titles share a line across a row of cards", async ({
 test("a pulled quote keeps the essay's measure", async ({ page }) => {
   await page.setViewportSize(DESKTOP);
   await page.goto("/posts/the-vercel-stack");
-  const quote = page.locator("#post-article-body .content-block--text").first();
+  const quote = page.locator("#post-article-body .surface-quote").first();
   await expect(quote).toBeVisible();
   const [box, paragraph] = await Promise.all([
     quote.boundingBox(),
