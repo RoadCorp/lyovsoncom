@@ -119,6 +119,20 @@
       mask-repeat: repeat-y;
       mask-size: 10px 18px;
     }
+
+    /* Each tile passes over from the band's outer edge to its inner edge
+       travelling down a side, but the other way travelling right along the
+       bottom. The bottom turns (CornerTurn) keep one sense from side to
+       bottom, so the frame's bottom half mirrors the left side's: the
+       bottom-left run flipped, the right side mirrored, and the braid
+       alternates over and under through both turns. */
+    .crest-band--bottom::before {
+      transform: scaleY(-1);
+    }
+
+    .crest-band--sides::after {
+      transform: scaleX(-1);
+    }
   }
 
   .crest-band--top {

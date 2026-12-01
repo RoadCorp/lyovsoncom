@@ -33,6 +33,37 @@ const ornamentsCss = readFileSync(
   "utf8"
 );
 const OPACITY_RE = /opacity\s*:/u;
+/* The over-run at a band tile's crossing, from the CSS mask's data URL. */
+const HORIZONTAL_TILE_OVER_RE =
+  /width='18' height='10'.*?d='M(?<x0>-?[\d.]+) (?<y0>-?[\d.]+)L(?<x1>-?[\d.]+) (?<y1>-?[\d.]+)M/u;
+const VERTICAL_TILE_OVER_RE =
+  /width='10' height='18'.*?d='M(?<x0>-?[\d.]+) (?<y0>-?[\d.]+)L(?<x1>-?[\d.]+) (?<y1>-?[\d.]+)M/u;
+const COMMENT_RE = /\/\*[\s\S]*?\*\//gu;
+const RULE_RE = /(?<selectors>[^{}]+)\{(?<body>[^{}]*)\}/gu;
+const SCALE_X_RE = /transform:\s*scaleX\(-1\)/u;
+const SCALE_Y_RE = /transform:\s*scaleY\(-1\)/u;
+
+/** Mirrors a band run's own rules apply to it (and so to its mask). */
+function flipsOf(selector: string) {
+  let x = 1;
+  let y = 1;
+  for (const match of ornamentsCss.replace(COMMENT_RE, "").matchAll(RULE_RE)) {
+    const selectors = (match.groups?.selectors ?? "")
+      .split(",")
+      .map((part) => part.trim());
+    if (!selectors.includes(selector)) {
+      continue;
+    }
+    const body = match.groups?.body ?? "";
+    if (SCALE_X_RE.test(body)) {
+      x = -1;
+    }
+    if (SCALE_Y_RE.test(body)) {
+      y = -1;
+    }
+  }
+  return { x, y };
+}
 
 function posts(count: number): PostSummary[] {
   return Array.from(
@@ -135,5 +166,81 @@ describe("ornaments", () => {
     expect(
       TURN_SIZE - Math.max(...radii) - MARK_STROKE / 2
     ).toBeGreaterThanOrEqual(MARK_STROKE);
+  });
+
+  it("keeps the braid alternating through both bottom turns", () => {
+    // +1 when the strand passing over at a crossing goes from the band's
+    // outer edge to its inner edge, travelling from a side run through the
+    // turn into the bottom run (down the left side and rightwards, or down
+    // the right side and leftwards). A constant sign alternates over and
+    // under along each strand; where a run meets the turn on a shared
+    // crossing, a different sign cuts a V-notch.
+    const tileRun = (selector: string) => {
+      const vertical = selector.includes("sides");
+      const tile = ornamentsCss.match(
+        vertical ? VERTICAL_TILE_OVER_RE : HORIZONTAL_TILE_OVER_RE
+      )?.groups;
+      expect(tile, selector).toBeDefined();
+      const [x0, y0, x1, y1] = [tile?.x0, tile?.y0, tile?.x1, tile?.y1].map(
+        Number
+      );
+      const flip = flipsOf(selector);
+      return { dx: (x1 - x0) * flip.x, dy: (y1 - y0) * flip.y };
+    };
+    const runSign = (
+      selector: string,
+      travel: readonly [number, number],
+      outward: readonly [number, number]
+    ) => {
+      const { dx, dy } = tileRun(selector);
+      const along = dx * travel[0] + dy * travel[1];
+      const out = dx * outward[0] + dy * outward[1];
+      return -Math.sign(along * out);
+    };
+    // The turn is drawn bottom-left, from its side run (along 0) to its
+    // bottom run (along 1); the bottom-right is its mirror, so it carries
+    // the same sign travelling down its side and leftwards.
+    const turnSigns = turnPaths()
+      .over.split("M")
+      .filter(Boolean)
+      .map((run) => {
+        const points = [...run.matchAll(POINT_RE)].map((match) =>
+          Math.hypot(
+            TURN_SIZE - Number(match.groups?.x),
+            Number(match.groups?.y)
+          )
+        );
+        // Radius falls from the outer edge to the inner: +1.
+        return Math.sign((points[0] ?? 0) - (points.at(-1) ?? 0));
+      });
+    expect(turnSigns).toHaveLength(3);
+    expect(new Set(turnSigns).size, "the turn alternates").toBe(1);
+    const [atSide, , atBottom] = turnSigns;
+
+    const joins = {
+      "bottom-left, side": runSign(
+        ".crest-band--sides::before",
+        [0, 1],
+        [-1, 0]
+      ),
+      "bottom-left, bottom": runSign(
+        ".crest-band--bottom::before",
+        [1, 0],
+        [0, 1]
+      ),
+      "bottom-right, side": runSign(
+        ".crest-band--sides::after",
+        [0, 1],
+        [1, 0]
+      ),
+      "bottom-right, bottom": runSign(
+        ".crest-band--bottom::after",
+        [-1, 0],
+        [0, 1]
+      ),
+    };
+    for (const [join, sign] of Object.entries(joins)) {
+      expect.soft(sign, join).toBe(join.endsWith("side") ? atSide : atBottom);
+    }
   });
 });

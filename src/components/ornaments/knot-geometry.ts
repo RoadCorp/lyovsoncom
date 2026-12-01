@@ -348,7 +348,8 @@ function drawTurn() {
       (along) => sign * TURN_SWING * Math.sin(2 * Math.PI * along)
     );
   // Over and under alternate along each strand: the inward-going strand
-  // passes over at every crossing, as the side run's does.
+  // passes over at every crossing, as the side and bottom runs' do where
+  // they meet the turn (ornaments.css mirrors those runs to match).
   const delta = TURN_OVER_ALONG / TURN_LENGTH;
   const over = [0, 0.5, 1].map((at) =>
     polyline(
