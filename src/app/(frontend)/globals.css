@@ -329,18 +329,6 @@
   --breakpoint-g6: 2520px;
 }
 
-@keyframes reveal-up {
-  from {
-    opacity: 0.01;
-    transform: translateY(12px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Registered so `em` resolves once on .content-measure and headings inherit
    the body text's measure, not one scaled by their own font size. */
 @property --prose-measure {

@@ -59,7 +59,7 @@ export function GIFBlock(props: GIFBlockType) {
   }
 
   return (
-    <figure className="surface-block reveal-stagger-1 content-block flex flex-col overflow-hidden has-[video[data-failed]]:hidden">
+    <figure className="surface-block content-block flex flex-col overflow-hidden has-[video[data-failed]]:hidden">
       <div className={cn(hasFooter ? "p-3" : "p-0")}>
         <div className="media-frame overflow-hidden rounded-lg">
           {isImage ? (

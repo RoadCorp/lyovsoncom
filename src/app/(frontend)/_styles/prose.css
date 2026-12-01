@@ -520,53 +520,6 @@
     color: color-mix(in oklab, var(--text-3) 82%, var(--accent-callout) 18%);
   }
 
-  .reveal-stagger-1,
-  .reveal-stagger-2,
-  .reveal-stagger-3,
-  .reveal-stagger-4,
-  .reveal-stagger-5,
-  .reveal-stagger-6,
-  .reveal-stagger-7,
-  .reveal-stagger-8 {
-    animation: reveal-up 0.34s var(--ease-snappy) backwards;
-  }
-
-  .reveal-stagger-1 {
-    animation-delay: 30ms;
-  }
-
-  .reveal-stagger-2 {
-    animation-delay: 60ms;
-  }
-
-  .reveal-stagger-3 {
-    animation-delay: 90ms;
-  }
-
-  .reveal-stagger-4 {
-    animation-delay: 120ms;
-  }
-
-  .reveal-stagger-5 {
-    animation-delay: 150ms;
-  }
-
-  .reveal-stagger-6 {
-    animation-delay: 180ms;
-  }
-
-  .reveal-stagger-7 {
-    animation-delay: 210ms;
-  }
-
-  .reveal-stagger-8 {
-    animation-delay: 240ms;
-  }
-
-  .reveal-none {
-    animation: none;
-  }
-
   @container (max-width: 400px) {
     .surface-card {
       --grid-frame-padding: 0.5rem;
@@ -795,15 +748,7 @@
     .media-frame img,
     .media-overlay,
     .media-play-button,
-    .media-play-halo,
-    .reveal-stagger-1,
-    .reveal-stagger-2,
-    .reveal-stagger-3,
-    .reveal-stagger-4,
-    .reveal-stagger-5,
-    .reveal-stagger-6,
-    .reveal-stagger-7,
-    .reveal-stagger-8 {
+    .media-play-halo {
       transition-duration: 0ms !important;
       animation: none !important;
     }

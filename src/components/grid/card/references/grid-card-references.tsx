@@ -22,12 +22,7 @@ export interface GridCardReferencesProps {
   references: Array<number | Reference>;
 }
 
-const MAX_STAGGER_INDEX = 6;
 export const MAX_VISIBLE_REFERENCES = 3;
-
-function getStaggerClass(index: number): string {
-  return `reveal-stagger-${Math.min(index + 1, MAX_STAGGER_INDEX)}`;
-}
 
 export const GridCardReferences = ({
   references,
@@ -58,7 +53,6 @@ export const GridCardReferences = ({
           .filter(Boolean)
           .join(", ");
         const rowClass = GRID_CARD_ROWS[index];
-        const staggerClass = getStaggerClass(index);
 
         const imageObj =
           typeof reference.image === "object" && reference.image !== null
@@ -127,8 +121,7 @@ export const GridCardReferences = ({
             aria-label={`View reference: ${reference.title}`}
             className={cn(
               "ui-focus-ring group ui-interactive col-start-1 col-end-4",
-              rowClass,
-              staggerClass
+              rowClass
             )}
             href={referenceRoute(reference.slug)}
             key={reference.id}

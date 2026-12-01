@@ -2,7 +2,6 @@ import type { ComponentType } from "react";
 import { GridCard } from "@/components/grid/card";
 import { GridCardNavItem } from "@/components/grid/card/nav/grid-card-nav-item";
 import { LinkedInIcon } from "@/components/linked-in-icon";
-import { cn } from "@/lib/utils";
 import type { SocialIconProps } from "@/utilities/social-icons";
 import {
   AppleMusicIcon,
@@ -14,8 +13,6 @@ import {
   XIcon,
   YouTubeIcon,
 } from "@/utilities/social-icons";
-
-const MAX_STAGGER_INDEX = 6;
 
 const GRID_POSITIONS = [
   "row-start-1 row-end-2 col-start-1 col-end-2",
@@ -33,10 +30,6 @@ interface SocialLink {
   icon: ComponentType<SocialIconProps>;
   name: string;
   url: string;
-}
-
-function getStaggerClass(index: number): string {
-  return `reveal-stagger-${Math.min(index + 1, MAX_STAGGER_INDEX)}`;
 }
 
 const socialLinks: SocialLink[] = [
@@ -95,7 +88,7 @@ export function GridCardUserSocial({ className }: { className?: string }) {
 
         return (
           <GridCardNavItem
-            className={cn(GRID_POSITIONS[index], getStaggerClass(index))}
+            className={GRID_POSITIONS[index]}
             key={link.name}
             variant="static"
           >
