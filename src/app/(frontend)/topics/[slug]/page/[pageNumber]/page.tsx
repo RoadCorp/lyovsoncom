@@ -1,8 +1,9 @@
+import { GridCardArchiveTitle } from "@/components/grid";
 import { TOPIC_POSTS_PER_PAGE } from "@/utilities/archive";
 import { createEntityArchivePage } from "@/utilities/create-entity-archive-page";
 import { getTopic } from "@/utilities/get-topic";
 import { getPaginatedTopicPosts } from "@/utilities/get-topic-posts";
-import { topicPageRoute, topicRoute } from "@/utilities/routes";
+import { topicPageRoute, topicRoute, topicsRoute } from "@/utilities/routes";
 
 export const prefetch = "partial";
 
@@ -23,11 +24,19 @@ const archive = createEntityArchivePage({
   lead: true,
   param: "slug",
   perPage: TOPIC_POSTS_PER_PAGE,
-  renderPage: ({ jsonLd, name, pageNumber, pagination, posts }) => (
+  renderPage: ({ jsonLd, name, pageNumber, pagination, posts, totalPages }) => (
     <>
-      <h1 className="sr-only">
-        {name} - Page {pageNumber}
-      </h1>
+      <GridCardArchiveTitle
+        back={{ href: topicsRoute(), label: "All topics" }}
+        eyebrow="Topic"
+        status={`Page ${pageNumber} of ${totalPages}`}
+        title={
+          <>
+            {name}
+            <span className="sr-only">{` - Page ${pageNumber}`}</span>
+          </>
+        }
+      />
       {jsonLd}
       {posts}
       {pagination}

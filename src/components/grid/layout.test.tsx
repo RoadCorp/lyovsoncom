@@ -13,6 +13,7 @@ import {
   GRID_SLOT_GEOMETRY,
   GRID_SLOTS,
   getPostRailItemClass,
+  PROFILE_PAGE_HERO,
 } from "./layout";
 import { ProfileSkeleton } from "./skeleton/profile-skeleton";
 
@@ -31,6 +32,21 @@ function rectFromPostRailClass(className: string): GridRect {
   }
 
   return { colStart, colEnd, rowStart, rowEnd: rowStart + 1 };
+}
+
+/** A parted rail card's place from g3: its g3 lines over its g2 ones. */
+function g3RectFromPostRailClass(className: string): GridRect {
+  const g2 = rectFromPostRailClass(className);
+  const line = (name: string) =>
+    Number(className.match(new RegExp(`g3:${name}-(\\d+)`, "u"))?.[1]) ||
+    undefined;
+  const rowStart = line("row-start") ?? g2.rowStart;
+  return {
+    colStart: line("col-start") ?? g2.colStart,
+    colEnd: line("col-end") ?? g2.colEnd,
+    rowStart,
+    rowEnd: line("row-end") ?? rowStart + 1,
+  };
 }
 
 function getLayoutViolations(
@@ -139,6 +155,23 @@ describe("grid layout geometry", () => {
             name: "rail:related",
             rect: rectFromPostRailClass(getPostRailItemClass("related", flags)),
           });
+        } else if (bp !== "g1" && flags.hasContents) {
+          // From g3 a rail with contents parts: the contents beside the
+          // body, the rest as end matter beneath it.
+          for (const role of ["contents", "related"] as const) {
+            items.push({
+              name: `rail:${role}`,
+              rect: g3RectFromPostRailClass(getPostRailItemClass(role, flags)),
+            });
+          }
+          if (flags.hasReferences) {
+            items.push({
+              name: "rail:references",
+              rect: g3RectFromPostRailClass(
+                getPostRailItemClass("references", flags)
+              ),
+            });
+          }
         } else {
           items.push({
             name: "postRail",
@@ -243,7 +276,7 @@ describe("grid layout geometry", () => {
         "profile-page",
         [
           { name: "nav", rect: GRID_SLOT_GEOMETRY.nav[bp] },
-          { name: "hero", rect: GRID_SLOT_GEOMETRY.hero[bp] },
+          { name: "hero", rect: PROFILE_PAGE_HERO[bp] },
           { name: "profilePlate", rect: GRID_SLOT_GEOMETRY.profilePlate[bp] },
           { name: "profileBody", rect: GRID_SLOT_GEOMETRY.profileBody[bp] },
         ],

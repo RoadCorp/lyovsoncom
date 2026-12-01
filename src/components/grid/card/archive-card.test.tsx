@@ -78,6 +78,7 @@ const project = {
 
 const LINK = /<a\b[^>]*>/gu;
 const TAB_STOP = /tabindex="-1"/u;
+const HREF = /href="(?<href>[^"]*)"/u;
 const DEK = /class="card-dek"[^>]*>(?<markup>.*?)<\/p>/u;
 const TAG = /<[^>]+>/gu;
 
@@ -115,14 +116,28 @@ describe("square archive cards", () => {
   });
 
   it.each(cases)(
-    "a %s card keeps one tab stop, the title's link",
+    "a %s card's first tab stop is the title's link, and every other destination is reachable",
     (_, card) => {
       const { html, tabStops } = render(card);
-      expect(tabStops).toHaveLength(1);
       const [, afterStop] = html.split(tabStops[0] ?? "");
       expect(afterStop?.split("</a>")[0]).toContain("<h2");
+      // The picture repeats the title's link and stays out of the tab
+      // order; the byline's people and topics go elsewhere, so they are in it.
+      const hrefs = tabStops.map((tag) => tag.match(HREF)?.groups?.href);
+      expect(new Set(hrefs).size).toBe(hrefs.length);
+      const skipped = (html.match(LINK) ?? []).filter((tag) =>
+        TAB_STOP.test(tag)
+      );
+      for (const tag of skipped) {
+        expect(hrefs).toContain(tag.match(HREF)?.groups?.href);
+      }
     }
   );
+
+  it("a byline's person and topics are tab stops", () => {
+    const { tabStops } = render(cases[0][1]);
+    expect(tabStops.length).toBeGreaterThan(1);
+  });
 
   it("sets a post's description as its dek", () => {
     expect(dek(render(cases[0][1]).html)).toBe(

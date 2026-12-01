@@ -8,13 +8,13 @@
     display: grid;
     grid-template-columns: minmax(0, min(100%, var(--grid-card-1x1)));
     grid-auto-rows: max-content;
-    gap: var(--grid-gap);
+    gap: var(--grid-row-gap) var(--grid-gap);
     align-content: start;
     align-items: start;
     justify-content: center;
     justify-items: center;
     min-height: 100vh;
-    padding: var(--grid-gap);
+    padding: var(--grid-row-gap) var(--grid-gap) var(--grid-gap);
     margin-inline: auto;
     container-type: inline-size;
   }
@@ -91,6 +91,23 @@
     gap: var(--grid-section-gap);
   }
 
+  /* Search mode (SearchMode): the masthead and Close in the panel's grid,
+     the query field beside Close. */
+  @supports (display: contents) {
+    .nav-search-head {
+      display: contents;
+    }
+  }
+
+  .nav-search-field {
+    grid-row: 3 / 4;
+    grid-column: 2 / 4;
+  }
+
+  .nav-search-field > form {
+    align-self: stretch;
+  }
+
   @media (width < 840px) {
     .site-nav--compact {
       grid-template-rows: auto;
@@ -118,6 +135,22 @@
 
     .site-nav--compact .site-nav-panel {
       aspect-ratio: 1 / 1;
+    }
+
+    /* Searching, the bar holds the masthead and the one Close; the panel
+       is the query field alone, a single row right above the results. */
+    .site-nav--compact[data-mode="search"] .site-nav-panel {
+      grid-template-rows: auto;
+      aspect-ratio: auto;
+    }
+
+    .site-nav--compact[data-mode="search"] .nav-search-head {
+      display: none;
+    }
+
+    .site-nav--compact[data-mode="search"] .nav-search-field {
+      grid-row: auto;
+      grid-column: 1 / -1;
     }
 
     .site-nav--compact .site-nav-people {
@@ -200,7 +233,7 @@
     grid-row: 6 / 7;
     grid-column: 1 / 2;
     grid-auto-rows: max-content;
-    gap: var(--grid-gap);
+    gap: var(--grid-row-gap);
     align-self: start;
     width: 100%;
   }
@@ -210,7 +243,7 @@
     grid-row: 5 / 6;
     grid-column: 1 / 2;
     grid-auto-rows: max-content;
-    gap: var(--grid-gap);
+    gap: var(--grid-row-gap);
     align-self: start;
     width: 100%;
   }
@@ -220,7 +253,7 @@
     grid-row: 5 / 6;
     grid-column: 1 / 2;
     grid-auto-rows: max-content;
-    gap: var(--grid-gap);
+    gap: var(--grid-row-gap);
     align-self: start;
     width: 100%;
   }
@@ -253,24 +286,33 @@
     grid-row: 4 / 5;
     grid-column: 1 / 2;
     grid-auto-rows: max-content;
-    gap: var(--grid-gap);
+    gap: var(--grid-row-gap);
     align-self: start;
     width: 100%;
   }
 
-  /* A profile's bio or contact page: the page's title plate under the
-     hero on a phone and under the nav from g2; the text beneath it on a
-     phone and a phone-wide g2, beside it from g3. */
+  /* A profile's bio or contact page: the page's title plate, then its
+     text, under the nav on a phone (the person's hero follows them, so
+     the title and the opening lines share the first screen); from g2 the
+     plate under the nav, a square at the head of its column, and the text
+     beneath it on a phone-wide g2, beside it from g3, where the plate
+     stays in view as the text scrolls. */
   .grid-slot-profile-plate {
-    grid-row: 4 / 5;
+    grid-row: 2 / 3;
     grid-column: 1 / 2;
-    align-self: stretch;
+    align-self: start;
   }
 
   .grid-slot-profile-body {
-    grid-row: 5 / 6;
+    grid-row: 3 / 4;
     grid-column: 1 / 2;
     align-self: start;
+  }
+
+  @media (width < 840px) {
+    .site-grid:has(.grid-slot-profile-plate) .grid-slot-hero {
+      grid-row: 4 / 6;
+    }
   }
 
   /* A listing's lead spread (GridCardLead): on a phone a tall card, its
@@ -302,6 +344,11 @@
     .site-grid {
       --grid-cols: 2;
       grid-template-columns: repeat(var(--grid-cols), var(--grid-card-1x1));
+    }
+
+    /* A listing's title plate: a square beside the nav. */
+    .archive-head {
+      min-height: var(--grid-card-1x1);
     }
 
     .grid-card--activities-rail {
@@ -388,6 +435,7 @@
     .grid-slot-profile-plate {
       grid-row: 2 / 3;
       grid-column: 1 / 2;
+      min-height: var(--grid-card-1x1);
     }
 
     .grid-slot-profile-body {
@@ -499,6 +547,15 @@
       grid-column: 1 / 2;
     }
 
+    /* With contents the rail parts (getPostRailItemClass): its cards are
+       placed in the page grid, the contents sticking beside the essay and
+       the rest set beneath it as end matter. */
+    @supports (display: contents) {
+      .grid-slot-post-rail:has(> .post-rail-contents) {
+        display: contents;
+      }
+    }
+
     .grid-slot-reference-first {
       grid-row: 2 / 3;
       grid-column: 1 / 2;
@@ -510,6 +567,11 @@
       width: var(--grid-card-2x1);
     }
 
+    .grid-slot-profile-plate {
+      position: sticky;
+      top: var(--grid-row-gap);
+    }
+
     .grid-slot-profile-body {
       grid-row: 2 / 3;
       grid-column: 2 / 4;
@@ -518,6 +580,74 @@
     .grid-slot-lead {
       grid-row: 1 / 2;
       grid-column: 2 / 4;
+    }
+
+    /* The spread beside the nav is a minimum, never a cut: a long title
+       or an archive head can make it taller than the nav's square, so the
+       nav holds the row's height rather than leaving a hole beneath it. */
+    .site-grid:has(.grid-slot-lead) .grid-slot-nav {
+      align-self: stretch;
+      aspect-ratio: auto;
+    }
+
+    /* A listing's head where its lead spread follows it: the lead keeps
+       its place beside the nav, and the head is set as a one-line rubric
+       band (the title and the count) across the top of the lead's frame,
+       beneath its corner blocks, where the lead makes room for it. The
+       archive is named before its first entry, as on a phone (the plate
+       above the lead) and at g2 (the plate beside the nav). */
+    .site-grid:has(.grid-slot-lead) .archive-head {
+      z-index: 4;
+      grid-row: 1 / 2;
+      grid-column: 2 / 4;
+      align-self: start;
+      justify-self: stretch;
+      width: auto;
+      height: var(--archive-head-height);
+      min-height: 0;
+      padding: 0;
+      margin: calc(var(--crest-corner) + var(--mark-stroke) - 1px)
+        calc(var(--crest-inset) - 1px) 0;
+      background: none;
+      border-color: transparent;
+      box-shadow: none;
+    }
+
+    .site-grid:has(.archive-head) .grid-slot-lead {
+      padding-top: calc(
+        var(--crest-corner) +
+        var(--mark-stroke) -
+        1px +
+        var(--archive-head-height) +
+        var(--grid-section-gap)
+      );
+    }
+
+    .site-grid:has(.grid-slot-lead) .archive-head-stage {
+      flex-direction: row;
+      justify-content: flex-start;
+      height: 100%;
+      padding-block: 0;
+      text-align: start;
+    }
+
+    .site-grid:has(.grid-slot-lead)
+      :is(.archive-head-knot, .archive-head-description) {
+      display: none;
+    }
+
+    .site-grid:has(.grid-slot-lead) .archive-head-title {
+      min-width: 0;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-size: var(--text-xl);
+      line-height: var(--text-xl--line-height);
+      text-wrap: nowrap;
+    }
+
+    .site-grid:has(.grid-slot-lead) .archive-head-status {
+      flex-shrink: 0;
+      margin-inline-start: auto;
     }
 
     .grid-slot-activities-rail-below-lead {
@@ -532,6 +662,23 @@
   @media (min-width: 1680px) {
     .site-grid {
       --grid-cols: 4;
+    }
+
+    /* A detail, reading or profile page is three units wide: the nav and
+       its rail, and the two-unit hero and text beside them. So is a page
+       composed in rows of three (.grid-width-3: the colophon, the topic
+       index). From g4 its grid keeps three columns, so the page sits
+       centred, its rows whole, rather than beside an empty fourth column
+       or over a last row of one (the grid's tracks are centred). */
+    .site-grid:has(
+        .grid-slot-body-below-hero,
+        .grid-slot-case-study-body,
+        .grid-slot-doc-body,
+        .grid-slot-profile-body,
+        .grid-slot-wide-top,
+        .grid-width-3
+      ) {
+      --grid-cols: 3;
     }
 
     .grid-slot-reference-first {

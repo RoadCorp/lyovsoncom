@@ -79,32 +79,42 @@ export interface PostRailFlags {
  * On `g2` (2 columns), the post body spans both columns on row 3 so the left
  * rail splits: the first rail card fills the 1×1 slot beneath Nav (col 1, row 2)
  * and remaining rail cards flow cleanly beneath the body on row 4.
- * On `g3+`, `.grid-slot-post-rail` switches back to a vertical grid in col 1.
+ *
+ * From `g3`, a post with contents parts its rail too: the contents stay in
+ * the nav's column and stick as the essay scrolls (they span the body's row
+ * and the row after it, which bounds their travel), and the references and
+ * related posts close the essay as end matter, side by side beneath the
+ * body. Without contents the rail is a stack beneath the nav, as at g3 it
+ * always was (`.grid-slot-post-rail`).
  */
 export function getPostRailItemClass(
   role: PostRailRole,
   { hasContents, hasReferences }: PostRailFlags
 ): string {
-  const base = "w-full g3:col-auto g3:row-auto";
+  const stacked = "w-full g3:col-auto g3:row-auto";
+  const endMatter = "w-full g3:row-start-3 g3:row-end-4";
 
   // Phones read the contents from a disclosure at the head of the essay.
   if (role === "contents") {
-    return `${base} hidden g2:block g2:col-start-1 g2:col-end-2 g2:row-start-2`;
+    return "post-rail-contents w-full hidden g2:block g2:col-start-1 g2:col-end-2 g2:row-start-2 g3:row-end-4 g3:sticky g3:top-(--grid-row-gap) g3:self-start";
   }
 
   if (role === "references") {
     return hasContents
-      ? `${base} g2:col-start-1 g2:col-end-2 g2:row-start-4`
-      : `${base} g2:col-start-1 g2:col-end-2 g2:row-start-2`;
+      ? `${endMatter} g2:col-start-1 g2:col-end-2 g2:row-start-4 g3:col-start-2 g3:col-end-3`
+      : `${stacked} g2:col-start-1 g2:col-end-2 g2:row-start-2`;
   }
 
   if (hasContents && hasReferences) {
-    return `${base} g2:col-start-2 g2:col-end-3 g2:row-start-4`;
+    return `${endMatter} g2:col-start-2 g2:col-end-3 g2:row-start-4 g3:col-start-3 g3:col-end-4`;
   }
-  if (hasContents || hasReferences) {
-    return `${base} g2:col-start-1 g2:col-end-2 g2:row-start-4`;
+  if (hasContents) {
+    return `${endMatter} g2:col-start-1 g2:col-end-2 g2:row-start-4 g3:col-start-2 g3:col-end-3`;
   }
-  return `${base} g2:col-start-1 g2:col-end-2 g2:row-start-2`;
+  if (hasReferences) {
+    return `${stacked} g2:col-start-1 g2:col-end-2 g2:row-start-4`;
+  }
+  return `${stacked} g2:col-start-1 g2:col-end-2 g2:row-start-2`;
 }
 
 export interface GridRect {
@@ -227,15 +237,16 @@ export const GRID_SLOT_GEOMETRY: Record<
     g4: { colStart: 2, colEnd: 4, rowStart: 2, rowEnd: 3 },
   },
   // A profile's bio or contact page: the page's title plate under the nav
-  // (under the hero on a phone), the text beside it.
+  // and the text beside it (beneath it on a phone, where the person's hero
+  // follows them: PROFILE_PAGE_HERO).
   profilePlate: {
-    g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 5 },
+    g1: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
     g2: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
     g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
     g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
   },
   profileBody: {
-    g1: { colStart: 1, colEnd: 2, rowStart: 5, rowEnd: 6 },
+    g1: { colStart: 1, colEnd: 2, rowStart: 3, rowEnd: 4 },
     g2: { colStart: 1, colEnd: 3, rowStart: 3, rowEnd: 4 },
     g3: { colStart: 2, colEnd: 4, rowStart: 2, rowEnd: 3 },
     g4: { colStart: 2, colEnd: 4, rowStart: 2, rowEnd: 3 },
@@ -246,6 +257,16 @@ export const GRID_SLOT_GEOMETRY: Record<
     g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
     g4: { colStart: 4, colEnd: 5, rowStart: 1, rowEnd: 2 },
   },
+};
+
+/**
+ * The person's hero on their bio or contact page: as any hero from g2, and
+ * on a phone after the page's title plate and text (grid.css), so the
+ * page opens on its own title and opening lines.
+ */
+export const PROFILE_PAGE_HERO: Record<CheckedBreakpoint, GridRect> = {
+  ...GRID_SLOT_GEOMETRY.hero,
+  g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 6 },
 };
 
 function rectanglesOverlap(a: GridRect, b: GridRect): boolean {

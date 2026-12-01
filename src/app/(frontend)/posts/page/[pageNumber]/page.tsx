@@ -12,6 +12,7 @@ const archive = createPaginatedArchivePage({
     heading: "All Posts",
     metaDescription: (page) =>
       `Posts and articles from Lyovson.com - Page ${page}. Continue browsing our content on programming, design, and technology.`,
+    plate: { eyebrow: "Archive", title: "Posts & Articles" },
     metaTitle: (page) => `Posts Page ${page}`,
     schemaDescription: (page) =>
       `Archive of posts and articles on page ${page}.`,

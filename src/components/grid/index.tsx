@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Suspense } from "react";
 import { FirstLoadEntrance } from "@/components/first-load-entrance";
 import { HistoryFade } from "@/components/history-fade";
+import { MediaFailureWatch } from "@/components/Media/media-failure-watch";
 
 /**
  * The page grid. The nav card is a grid item, so it can't be outside the grid
@@ -28,6 +29,7 @@ export const Grid = ({
             <HistoryFade />
           </Suspense>
           <FirstLoadEntrance />
+          <MediaFailureWatch />
           <span className="sr-only" id="main-content" tabIndex={-1} />
           {children}
         </main>

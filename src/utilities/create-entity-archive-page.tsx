@@ -111,6 +111,7 @@ interface EntityArchivePageParts<TEntity> {
   pageNumber: number;
   pagination: ReactNode;
   posts: ReactNode;
+  totalPages: number;
 }
 
 interface EntityArchivePageConfig<
@@ -235,6 +236,7 @@ export function createEntityArchivePage<
           />
         ) : null,
       posts: <CollectionArchive lead={lead} posts={posts} />,
+      totalPages,
     });
   }
 

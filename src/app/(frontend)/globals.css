@@ -253,10 +253,21 @@
   /* Cards fit the grid's content box on mobile and keep 400px desktop units. */
   --grid-unit: min(400px, 100cqw);
   --grid-gap: 1rem;
+  /* Rows part wider than columns: a card's ornaments stand outside it at
+     its top and bottom edge, never its sides. A legend pill rises 13.5px
+     above its card (half its height and its paper ring), the crest's clasp
+     9px and its jewel hangs 4px below. The legend's rise on top of the
+     gap keeps a legend clear of the card above and its jewel, and the
+     page's own top edge. */
+  --ornament-reach: 0.5rem;
+  --grid-row-gap: calc(var(--grid-gap) + var(--ornament-reach));
   --grid-card-1x1: var(--grid-unit);
-  --grid-card-1x2: calc(var(--grid-unit) * 2 + var(--grid-gap));
-  --grid-card-1x3: calc(var(--grid-unit) * 3 + var(--grid-gap) * 2);
+  --grid-card-1x2: calc(var(--grid-unit) * 2 + var(--grid-row-gap));
+  --grid-card-1x3: calc(var(--grid-unit) * 3 + var(--grid-row-gap) * 2);
   --grid-card-2x1: calc(var(--grid-unit) * 2 + var(--grid-gap));
+  /* An archive head set as a rubric band in its lead's frame (g3+): one
+     line of the title at --text-xl with its well's padding. */
+  --archive-head-height: 2.75rem;
   --grid-card-size: var(--grid-card-1x1);
   --grid-internal-cols: 3;
   --grid-internal-rows: 3;

@@ -85,8 +85,10 @@ test("typing does not execute search and Escape restores navigation", async ({
   await expect(
     page.getByRole("button", { name: "Submit search" })
   ).toBeEnabled();
+  // Escape closes the field and leaves the page where it was.
   await input.press("Escape");
-  await expect(page).toHaveURL((url) => url.pathname === "/");
+  await expect(input).toHaveCount(0);
+  await expect(page).toHaveURL((url) => url.pathname === "/search");
   expect(searchRequests).toEqual([]);
 });
 
