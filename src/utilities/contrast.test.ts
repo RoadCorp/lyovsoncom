@@ -31,6 +31,8 @@ const TEXT_ROLES = [
   "--activity-watch",
   "--activity-listen",
   "--activity-play",
+  "--activity-visit",
+  "--activity-learn",
 ] as const;
 // A rubric tag's resting frame is the tag's only edge (it has no fill), so
 // it is held to the mark bar too.

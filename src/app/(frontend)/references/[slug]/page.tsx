@@ -63,6 +63,8 @@ const ALSO_LABELS: Record<ActivityFilterType, string> = {
   play: "Also played",
   read: "Also read",
   watch: "Also watched",
+  visit: "Also visited",
+  learn: "Also learned",
 };
 
 // A hub with fewer cards than this beside its hero also gets the ledger, so

@@ -26,6 +26,7 @@ export function RubricJewel({
     <span
       aria-hidden="true"
       className="rubric-jewel"
+      data-mark={children ? "" : undefined}
       data-tinted={tinted ? "" : undefined}
       style={tinted ? ({ "--topic": color } as CSSProperties) : undefined}
     >

@@ -43,12 +43,14 @@
   --blush: oklch(0.74 0.05 14);
   --gold: oklch(0.77 0.105 84);
   --lichen-green: oklch(0.445 0.07 152);
-  /* Activity types: gold, burgundy, green and slate, each deep enough on
-     ivory that icons stay visible. */
+  /* Activity types: gold, burgundy, green, slate, umber and plum, each
+     deep enough on ivory that icons stay visible. */
   --activity-read: var(--gilt);
   --activity-watch: var(--burgundy);
   --activity-listen: var(--lichen-green);
   --activity-play: oklch(0.45 0.065 245);
+  --activity-visit: oklch(0.47 0.05 60);
+  --activity-learn: oklch(0.45 0.08 305);
   --vermilion: oklch(0.52 0.18 33);
   --taupe: oklch(0.52 0.022 50);
 
@@ -236,6 +238,10 @@
      enough on paper to read as garnet, sapphire or emerald. */
   --jewel-lightness: 0.5;
   --jewel-chroma: 0.13;
+  /* A tool's mark in its tag (.rubric-jewel[data-mark]) is a drawing of
+     hairlines, not a solid diamond, so it is cut deeper: 7:1 on paper. */
+  --jewel-mark-lightness: 0.37;
+  --jewel-mark-chroma: 0.14;
   /* Code chips and blocks: the hairline tinted with the code accent. */
   --line-code: color-mix(in oklab, var(--line-1) 68%, var(--accent-code) 32%);
 
@@ -297,6 +303,8 @@
   --activity-read: var(--gilt);
   --activity-watch: var(--blush);
   --activity-play: oklch(0.78 0.05 240);
+  --activity-visit: oklch(0.8 0.04 60);
+  --activity-learn: oklch(0.79 0.06 305);
   --vermilion: oklch(0.7 0.16 33);
   --taupe: oklch(0.62 0.02 50);
 
@@ -345,7 +353,10 @@
   --fg-link: var(--fg-heading);
   --fg-link-visited: color-mix(in oklab, var(--blush) 60%, var(--burgundy));
   --gilt: var(--gold);
-  --logo-mat: oklch(0.93 0.01 86);
+  /* By night a logo's white ground is a warm parchment grey, so after the
+     night tone (--media-tone) it sits below the text's lightness and
+     doesn't glare off the wine; dark brand ink still reads on it. */
+  --logo-mat: oklch(0.78 0.012 80);
   /* By night pictures are toned down: white comes to sRGB 0.82, about the
      body text's lightness (--fg-body, oklch 0.84), so a white screenshot
      is no brighter than the words beside it; the slight contrast lift keeps
@@ -361,6 +372,8 @@
   /* By night the jewels are lit, as stones are against the dark. */
   --jewel-lightness: 0.76;
   --jewel-chroma: 0.11;
+  --jewel-mark-lightness: 0.86;
+  --jewel-mark-chroma: 0.12;
 
   /* By night the marks are gilt on wine, and the crest ivory. */
   --ornament-ink: var(--gilt);
