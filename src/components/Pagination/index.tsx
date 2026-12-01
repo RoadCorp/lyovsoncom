@@ -125,12 +125,12 @@ export function Pagination({
       };
     }),
     {
-      key: "next",
+      key: "last",
       label: <ChevronsRight aria-hidden="true" className="h-5 w-5" />,
-      ariaLabel: "Go to next page",
+      ariaLabel: "Go to last page",
       disabled: !hasNext,
       isCurrent: false,
-      target: page + 1,
+      target: totalPages,
     },
   ];
 
