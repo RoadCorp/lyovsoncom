@@ -57,15 +57,7 @@ export function GridCardCaptioned({
           {title}
           {trimmedDek ? (
             <p className="card-dek">
-              {/* Each word is atomic, so the one-line clamp ends on a whole
-                  word, never inside one. */}
-              {trimmedDek.split(WHITESPACE).map((word, index) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: a dek's words are static and may repeat.
-                <Fragment key={index}>
-                  {index > 0 ? " " : null}
-                  <span className="card-dek-word">{word}</span>
-                </Fragment>
-              ))}
+              <ClampWords text={trimmedDek} />
             </p>
           ) : null}
         </div>
@@ -73,6 +65,20 @@ export function GridCardCaptioned({
       </div>
     </GridCard>
   );
+}
+
+/**
+ * Text set word by word as atomic boxes, so a line clamp ends on a whole
+ * word, never inside one. The spaces stay text, for copying and reading.
+ */
+export function ClampWords({ text }: { text?: string | null }) {
+  return (text?.trim().split(WHITESPACE) ?? []).map((word, index) => (
+    // biome-ignore lint/suspicious/noArrayIndexKey: a text's words are static and may repeat.
+    <Fragment key={index}>
+      {index > 0 ? " " : null}
+      <span className="clamp-word">{word}</span>
+    </Fragment>
+  ));
 }
 
 export interface CardBylinePerson {

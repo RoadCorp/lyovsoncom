@@ -4,6 +4,7 @@ import { GridCard } from "@/components/grid/card";
 import {
   CardByline,
   CardInitialPlate,
+  ClampWords,
   GridCardCaptioned,
 } from "@/components/grid/card/caption";
 import { HeroStage } from "@/components/grid/card/hero/hero-stage";
@@ -276,7 +277,7 @@ export const GridCardProject = ({
               {...frontendViewTransitionClasses.sharedTitle}
             >
               <h2 className="card-title ui-drawn-title tone-heading text-lg">
-                {name}
+                <ClampWords text={name} />
               </h2>
             </ViewTransition>
           </IntentLink>

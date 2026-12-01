@@ -1,6 +1,7 @@
 import {
   CardByline,
   CardInitialPlate,
+  ClampWords,
   GridCardCaptioned,
 } from "@/components/grid/card/caption";
 import { Media } from "@/components/Media";
@@ -112,7 +113,7 @@ export const GridCardPostFull = ({
           <PostDrillInLink className="card-caption-title group" href={postHref}>
             <PostTransitionBoundary slug={slug} variant="title">
               <h2 className="card-title ui-drawn-title tone-heading text-lg">
-                {title}
+                <ClampWords text={title} />
               </h2>
             </PostTransitionBoundary>
           </PostDrillInLink>

@@ -155,7 +155,7 @@ export async function generateMetadata({
 
 export default function Page(props: PageProps) {
   return (
-    <PublicPageBoundary>
+    <PublicPageBoundary skeleton="listing">
       <PageContent {...props} />
     </PublicPageBoundary>
   );

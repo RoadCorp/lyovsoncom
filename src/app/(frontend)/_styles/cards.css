@@ -103,7 +103,6 @@
 
   .card-caption .card-title {
     -webkit-line-clamp: 2;
-    overflow-wrap: normal;
   }
 
   .card-dek {
@@ -118,8 +117,15 @@
     color: var(--fg-muted);
   }
 
-  .card-dek-word {
+  /* A clamped title's or dek's words (ClampWords) are atomic, so the clamp
+     ends on a whole word. A box doesn't take its parent's underline, so a
+     drawn title's words draw their own. */
+  .clamp-word {
     display: inline-block;
+  }
+
+  .ui-drawn-title .clamp-word {
+    text-decoration: inherit;
   }
 
   /* One line: an item that doesn't fit wraps onto a second line, which is

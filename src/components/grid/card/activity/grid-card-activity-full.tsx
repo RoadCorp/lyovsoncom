@@ -2,6 +2,7 @@ import { ViewTransition } from "react";
 import {
   CardByline,
   CardInitialPlate,
+  ClampWords,
   GridCardCaptioned,
 } from "@/components/grid/card/caption";
 import { IntentLink } from "@/components/intent-link";
@@ -198,7 +199,7 @@ export const GridCardActivityFull = ({
             {...frontendViewTransitionClasses.sharedTitle}
           >
             <h2 className="card-title ui-drawn-title tone-heading text-lg">
-              {referenceTitle}
+              <ClampWords text={referenceTitle} />
             </h2>
           </ViewTransition>
         </IntentLink>
