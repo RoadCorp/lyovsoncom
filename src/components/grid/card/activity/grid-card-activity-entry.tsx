@@ -6,6 +6,7 @@ import { ActivitySeal, Lozenge } from "@/components/ornaments";
 import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { Activity } from "@/payload-types";
+import { formatMonthYear } from "@/utilities/date";
 import { dedupeRelationItemsById } from "@/utilities/dedupe-relation-items-by-id";
 import { activityAnchor, lyovsonRoute } from "@/utilities/routes";
 import {
@@ -28,11 +29,7 @@ function getFinishDateParts(activity: Activity) {
   const date = new Date(activity.finishedAt);
   return {
     day: date.getUTCDate(),
-    monthYear: date.toLocaleDateString("en-GB", {
-      month: "short",
-      timeZone: "UTC",
-      year: "numeric",
-    }),
+    monthYear: formatMonthYear(date),
     iso: activity.finishedAt,
   };
 }

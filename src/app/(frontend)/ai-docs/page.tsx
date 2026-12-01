@@ -3,6 +3,7 @@ import { cacheLife } from "next/cache";
 import type { ReactNode } from "react";
 import { GridCard, GridCardSection } from "@/components/grid";
 import { Finis } from "@/components/ornaments";
+import { formatShortDate } from "@/utilities/date";
 import { buildSeoMetadata } from "@/utilities/seo-metadata";
 import {
   getCanonicalSiteOrigin,
@@ -14,17 +15,11 @@ export const prefetch = "partial";
 const DOCS_SECTION_CLASS_NAME = "docs-shell p-6 md:p-8";
 const PANEL_CLASS_NAME = "surface-panel surface-docs-panel min-w-0";
 
-const LAST_UPDATED_FORMATTER = new Intl.DateTimeFormat("en-US", {
-  month: "long",
-  day: "numeric",
-  year: "numeric",
-});
-
 async function getLastUpdatedLabel() {
   "use cache";
   cacheLife("static");
 
-  return LAST_UPDATED_FORMATTER.format(new Date("2026-06-04T00:00:00Z"));
+  return formatShortDate("2026-06-04T00:00:00Z");
 }
 
 export const metadata: Metadata = {
