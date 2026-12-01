@@ -80,6 +80,28 @@ test("the compact nav opens, closes on Escape and returns focus", async ({
   await expect(toggle).toBeFocused();
 });
 
+test("on a search page the compact toggle says it closes search", async ({
+  page,
+}) => {
+  for (const [route, base] of [
+    ["/search?q=apple", "/"],
+    ["/rafa/search?q=apple", "/rafa"],
+  ] as const) {
+    await page.goto(route);
+    const toggle = page.locator("#nav-compact-trigger");
+    // Search holds the nav open, and the toggle leaves search, not a menu.
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(toggle, route).toHaveAccessibleName("Close search");
+    await expect(toggle).toHaveText("Close");
+    await toggle.click();
+    await page.waitForURL((url) => url.pathname === base);
+  }
+  // Back on the person's page the menu is open, and the toggle says so.
+  await expect(page.locator("#nav-compact-trigger")).toHaveAccessibleName(
+    "Close menu"
+  );
+});
+
 test("no hero clips its content", async ({ page }) => {
   for (const href of await postHrefs(page)) {
     await page.goto(href);
