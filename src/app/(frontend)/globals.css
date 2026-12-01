@@ -57,8 +57,8 @@
   --destructive-foreground: var(--foam);
   --border: oklch(0.8 0.035 68);
   --input: oklch(0.56 0.03 330);
-  --ring: var(--accent-link);
-  --ring-offset: var(--background);
+  /* Focus is gilt, the illumination colour, in both themes. */
+  --ring: var(--gilt);
 
   --accent-rail: color-mix(in oklab, var(--ink) 60%, var(--wave-blue) 40%);
   --accent-meta: color-mix(
@@ -147,6 +147,8 @@
     var(--accent-meta) 74%,
     var(--ink) 26%
   );
+  /* The lit crest band on its card's hover. */
+  --ornament-ink-lit: color-mix(in oklab, var(--ink) 70%, var(--gilt));
   --ornament-line: color-mix(
     in oklab,
     var(--line-1) 80%,
@@ -184,16 +186,28 @@
   --shadow-card:
     inset 0 1px 0 color-mix(in oklab, var(--foam) 60%, transparent),
     0 12px 28px -18px color-mix(in oklab, var(--ink) 30%, transparent);
-  --shadow-card-hover:
+  --shadow-card-press:
     inset 0 1px 0 color-mix(in oklab, var(--foam) 60%, transparent),
-    0 16px 32px -16px color-mix(in oklab, var(--ink) 38%, transparent);
-  --focus-ring: 0 0 0 2px var(--ring-offset), 0 0 0 4px var(--ring);
+    0 6px 14px -10px color-mix(in oklab, var(--ink) 30%, transparent);
+  /* Hover darkens a frame's line to ink (gilt by night): a bordered
+     surface's border, or a well's inset hairline. */
+  --line-strong: var(--ornament-ink);
+  --shadow-well-hover:
+    inset 0 1px 3px color-mix(in oklab, var(--ink) 11%, transparent),
+    inset 0 0 0 1px var(--line-strong);
+  /* Code chips and blocks: the hairline tinted with the code accent. */
+  --line-code: color-mix(in oklab, var(--line-1) 68%, var(--accent-code) 32%);
 
-  --ease-standard: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 120ms;
-  --duration-medium: 180ms;
-  --duration-slow: 260ms;
+  /* Motion: three durations and two easings. Fast is press and small
+     feedback, settle is hover and fades, page is view transitions and the
+     theme reveal. Settle eases out (entering, settling); exit eases in
+     (leaving). Press scales by --press-scale. */
+  --duration-fast: 100ms;
+  --duration-settle: 240ms;
+  --duration-page: 340ms;
+  --ease-settle: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --press-scale: 0.985;
 
   /* Cards fit the grid's content box on mobile and keep 400px desktop units. */
   --grid-unit: min(400px, 100cqw);
@@ -299,6 +313,7 @@
 
   /* By night the marks are gilt on aubergine. */
   --ornament-ink: var(--gilt);
+  --ornament-ink-lit: color-mix(in oklab, var(--gilt) 72%, var(--foam));
   --ornament-accent: color-mix(
     in oklab,
     var(--river-blue) 74%,
@@ -325,9 +340,11 @@
   --shadow-card:
     inset 0 1px 0 color-mix(in oklab, white 5%, transparent),
     0 14px 30px -18px rgb(0 0 0 / 0.6);
-  --shadow-card-hover:
-    inset 0 1px 0 color-mix(in oklab, white 6%, transparent),
-    0 18px 34px -16px rgb(0 0 0 / 0.7);
+  --shadow-card-press:
+    inset 0 1px 0 color-mix(in oklab, white 5%, transparent),
+    0 6px 16px -10px rgb(0 0 0 / 0.6);
+  --shadow-well-hover:
+    inset 0 1px 2px rgb(0 0 0 / 0.28), inset 0 0 0 1px var(--line-strong);
   --shadow-surface-strong:
     0 10px 28px rgb(0 0 0 / 0.24), 0 2px 6px rgb(0 0 0 / 0.16);
   --shadow-emboss: inset 0 1px 0
@@ -346,6 +363,7 @@
     --gilt: var(--foreground);
     --ornament-ink: var(--foreground);
     --ornament-accent: var(--foreground);
+    --ornament-ink-lit: var(--foreground);
     --surface-1: var(--background);
     --card: var(--surface-1);
     --surface-2: var(--background);
@@ -358,8 +376,24 @@
     --shadow-surface-strong: 0 0 transparent;
     --shadow-emboss: 0 0 transparent;
     --shadow-card: 0 0 transparent;
+    --shadow-card-press: 0 0 transparent;
     --shadow-well: inset 0 0 0 1px var(--foreground);
+    --shadow-well-hover: inset 0 0 0 2px var(--foreground);
+    --line-code: var(--foreground);
     --grain-opacity: 0;
+  }
+
+  /* Surfaces carry a 2px rule, so planes stay apart without tints. */
+  @layer components {
+    .surface-card,
+    .surface-block,
+    .surface-chip,
+    .surface-row,
+    .surface-alert,
+    .surface-emphasis,
+    .media-frame {
+      border-width: 2px;
+    }
   }
 }
 
@@ -380,6 +414,7 @@
     --gilt: CanvasText;
     --ornament-ink: CanvasText;
     --ornament-accent: CanvasText;
+    --ornament-ink-lit: Highlight;
     --surface-1: Canvas;
     --card: Canvas;
     --surface-2: Canvas;
@@ -392,8 +427,19 @@
     --shadow-surface-strong: 0 0 transparent;
     --shadow-emboss: 0 0 transparent;
     --shadow-card: 0 0 transparent;
-    --shadow-well: inset 0 0 0 1px CanvasText;
+    --shadow-card-press: 0 0 transparent;
+    --shadow-well: 0 0 transparent;
+    --shadow-well-hover: 0 0 transparent;
+    --line-code: CanvasText;
     --grain-opacity: 0;
+  }
+
+  /* Forced colours drop box-shadow, which draws a well's hairline; a
+     real border keeps the wells apart from the card. */
+  @layer components {
+    .surface-panel {
+      border: 1px solid CanvasText;
+    }
   }
 }
 
@@ -425,11 +471,13 @@
   }
 }
 
+/* Reduced motion keeps feedback but drops movement: transforms are gated
+   on no-preference where they are set, and every remaining change (fades,
+   colours, view-transition crossfades) settles in the fast duration. */
 @media (prefers-reduced-motion: reduce) {
   :root {
-    --duration-fast: 0ms;
-    --duration-medium: 0ms;
-    --duration-slow: 0ms;
+    --duration-settle: var(--duration-fast);
+    --duration-page: var(--duration-fast);
   }
 }
 
@@ -469,6 +517,9 @@
 }
 
 @theme inline {
+  /* Tailwind's transition utilities settle with the site's motion. */
+  --default-transition-duration: var(--duration-settle);
+  --default-transition-timing-function: var(--ease-settle);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -540,7 +591,20 @@
 
 @layer base {
   * {
-    @apply border-border outline-ring/50;
+    @apply border-border;
+  }
+
+  /* Focus: one gilt outline, 2px at a 3px offset, for every focusable
+     thing. An outline follows the element's corners and survives forced
+     colours, where the browser maps it to a system colour. Links without
+     corners of their own get a soft radius for it. */
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  a:focus-visible {
+    border-radius: calc(var(--radius) - 6px);
   }
 
   /* The root paints the page colour; body stays transparent so the fixed

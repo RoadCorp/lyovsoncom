@@ -81,7 +81,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
             </div>
           ) : null}
           <IntentLink
-            className="ui-focus-ring tone-heading card-title text-lg hover:underline"
+            className="card-title ui-drawn-title tone-heading text-lg"
             href={lyovsonRoute(profile.username)}
             transitionTypes={[transitionTypes.section]}
           >
@@ -100,7 +100,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
         flush={true}
       >
         <AppLink
-          className="surface-row ui-interactive ui-focus-ring type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
+          className="surface-row ui-interactive type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
           href={lyovsonBioRoute(profile.username)}
           prefetch={false}
         >
@@ -108,7 +108,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
           <span>Bio</span>
         </AppLink>
         <AppLink
-          className="surface-row ui-interactive ui-focus-ring type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
+          className="surface-row ui-interactive type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
           href={lyovsonPostsRoute(profile.username)}
           prefetch={false}
         >
@@ -116,7 +116,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
           <span>Posts</span>
         </AppLink>
         <AppLink
-          className="surface-row ui-interactive ui-focus-ring type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
+          className="surface-row ui-interactive type-eyebrow flex flex-col items-center justify-center gap-1 p-2 text-center"
           href={lyovsonActivitiesRoute(profile.username)}
           prefetch={false}
         >
@@ -182,7 +182,7 @@ async function AboutPageContent() {
 
             <div className="hero-footer flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
               <AppLink
-                className="ui-meta-link ui-focus-ring type-eyebrow"
+                className="ui-meta-link type-eyebrow"
                 href={postsRoute()}
                 prefetch={false}
               >
@@ -190,7 +190,7 @@ async function AboutPageContent() {
                 <span>Posts</span>
               </AppLink>
               <AppLink
-                className="ui-meta-link ui-focus-ring type-eyebrow"
+                className="ui-meta-link type-eyebrow"
                 href={activitiesRoute()}
                 prefetch={false}
               >
@@ -198,7 +198,7 @@ async function AboutPageContent() {
                 <span>Activities</span>
               </AppLink>
               <AppLink
-                className="ui-meta-link ui-focus-ring type-eyebrow"
+                className="ui-meta-link type-eyebrow"
                 href={projectsRoute()}
                 prefetch={false}
               >
@@ -206,7 +206,7 @@ async function AboutPageContent() {
                 <span>Projects</span>
               </AppLink>
               <AppLink
-                className="ui-meta-link ui-focus-ring type-eyebrow"
+                className="ui-meta-link type-eyebrow"
                 href={nowRoute()}
                 prefetch={false}
               >
@@ -255,7 +255,7 @@ async function AboutPageContent() {
 
           <div className="border-border/60 flex items-center justify-center border-t pt-3">
             <IntentLink
-              className="ui-meta-link ui-focus-ring type-eyebrow"
+              className="ui-meta-link type-eyebrow"
               href={nowRoute()}
               transitionTypes={[transitionTypes.section]}
             >
@@ -307,7 +307,7 @@ async function AboutPageContent() {
 
           <div className="border-border/60 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
             <AppLink
-              className="ui-meta-link ui-focus-ring type-eyebrow"
+              className="ui-meta-link type-eyebrow"
               href={contactRoute()}
               prefetch={false}
             >
@@ -315,7 +315,7 @@ async function AboutPageContent() {
               <span>Contact</span>
             </AppLink>
             <AppLink
-              className="ui-meta-link ui-focus-ring type-eyebrow"
+              className="ui-meta-link type-eyebrow"
               href={privacyPolicyRoute()}
               prefetch={false}
             >

@@ -60,7 +60,7 @@ export default async function TopicsPage() {
               <li key={topic.id}>
                 <AppLink
                   aria-label={`${topic.name}: ${topic.postCount} ${topic.postCount === 1 ? "post" : "posts"}`}
-                  className="ui-focus-ring block rounded-full"
+                  className="block rounded-full"
                   href={topicRoute(topic.slug)}
                   prefetch={false}
                 >

@@ -84,7 +84,7 @@ export function GridCardProjectFacts({ project }: { project: Project }) {
               {href ? (
                 <a
                   aria-label={`${term}: ${value} (opens in a new tab)`}
-                  className="ui-focus-ring underline-offset-4 hover:underline"
+                  className="content-link"
                   href={href}
                   rel="noopener"
                   target="_blank"
@@ -195,7 +195,7 @@ export function GridCardRelatedProjects({
           <IntentLink
             aria-label={`View ${project.name} project`}
             className={cn(
-              "ui-focus-ring group ui-interactive col-start-1 col-end-4",
+              "group ui-interactive col-start-1 col-end-4",
               GRID_CARD_ROWS[index]
             )}
             href={projectRoute(project.slug)}
@@ -223,7 +223,7 @@ export function GridCardRelatedProjects({
                 </div>
               )}
               <div className="col-start-2 col-end-4 row-start-1 row-end-2 flex min-w-0 flex-col justify-center gap-1 pr-3">
-                <h2 className="tone-heading ui-group-hover-dim line-clamp-2 font-medium">
+                <h2 className="ui-drawn-title tone-heading line-clamp-2 font-medium">
                   {project.name}
                 </h2>
                 {years ? (

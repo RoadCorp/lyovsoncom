@@ -30,7 +30,6 @@ function getSectionClassName(
   return cn(
     "surface-panel",
     flush && "p-0",
-    "ui-focus-ring",
     isInteractive && "ui-interactive cursor-pointer",
     className
   );

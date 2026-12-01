@@ -11,28 +11,28 @@ export function FeedLinksGrid({
   return (
     <div className={cn("grid grid-cols-2 gap-2", className)}>
       <a
-        className="surface-row ui-interactive ui-focus-ring type-eyebrow flex items-center gap-2 px-3 py-2"
+        className="surface-row ui-interactive type-eyebrow flex items-center gap-2 px-3 py-2"
         href="/feed.xml"
       >
         <Rss aria-hidden="true" className="h-3.5 w-3.5" />
         <span>RSS</span>
       </a>
       <a
-        className="surface-row ui-interactive ui-focus-ring type-eyebrow flex items-center gap-2 px-3 py-2"
+        className="surface-row ui-interactive type-eyebrow flex items-center gap-2 px-3 py-2"
         href="/atom.xml"
       >
         <Rss aria-hidden="true" className="h-3.5 w-3.5" />
         <span>Atom</span>
       </a>
       <a
-        className="surface-row ui-interactive ui-focus-ring type-eyebrow flex items-center gap-2 px-3 py-2"
+        className="surface-row ui-interactive type-eyebrow flex items-center gap-2 px-3 py-2"
         href="/feed.json"
       >
         <FileText aria-hidden="true" className="h-3.5 w-3.5" />
         <span>{jsonLabel}</span>
       </a>
       <a
-        className="surface-row ui-interactive ui-focus-ring type-eyebrow flex items-center gap-2 px-3 py-2"
+        className="surface-row ui-interactive type-eyebrow flex items-center gap-2 px-3 py-2"
         href="/llms.txt"
       >
         <BookOpen aria-hidden="true" className="h-3.5 w-3.5" />

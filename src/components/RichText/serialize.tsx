@@ -295,7 +295,7 @@ function renderHeadingNode(
       {serializedChildren}
       <a
         aria-label={`Link to section: ${headingText}`}
-        className="prose-heading-anchor ui-focus-ring"
+        className="prose-heading-anchor"
         href={`#${id}`}
       >
         #
@@ -354,7 +354,7 @@ function renderElementNode(
 
       return (
         <CMSLink
-          className="ui-focus-ring content-link"
+          className="content-link"
           key={key}
           newTab={Boolean(node.fields.newTab)}
           reference={isInternalLink ? node.fields.doc : null}

@@ -92,7 +92,7 @@ export const GridCardUser = ({ user, className }: Props) => {
             {contactEmail ? (
               <div className="flex justify-center pt-1">
                 <a
-                  className="ui-meta-link ui-focus-ring type-eyebrow inline-flex items-center gap-1.5"
+                  className="ui-meta-link type-eyebrow inline-flex items-center gap-1.5"
                   href={`mailto:${contactEmail}`}
                 >
                   <Mail aria-hidden="true" className="h-3.5 w-3.5" />
@@ -113,19 +113,21 @@ export const GridCardUser = ({ user, className }: Props) => {
 
           return (
             <GridCardNavItem
-              className={cn(gridPositions[index])}
+              className={cn(gridPositions[index], "ui-interactive")}
               key={link.url}
               variant="static"
             >
               <a
                 aria-label={`${userName} on ${iconConfig.label}`}
-                className="ui-focus-ring ui-hover-dim tone-heading flex flex-col items-center justify-center gap-2"
+                className="group tone-heading flex h-full w-full flex-col items-center justify-center gap-2"
                 href={link.url}
                 rel="noopener"
                 target="_blank"
               >
                 <IconComponent className="text-current" size={24} />
-                <span className="text-sm">{iconConfig.label}</span>
+                <span className="ui-drawn-title text-sm">
+                  {iconConfig.label}
+                </span>
               </a>
             </GridCardNavItem>
           );

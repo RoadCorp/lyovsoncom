@@ -106,7 +106,7 @@ export function GridCardActivityEntry({
           participant.username ? (
             <AppLink
               aria-label={`View ${participant.name}'s profile`}
-              className="ui-meta-link ui-focus-ring flex flex-col items-center gap-0.5"
+              className="ui-meta-link flex flex-col items-center gap-0.5"
               href={lyovsonRoute(participant.username)}
               key={participant.id}
               prefetch={false}

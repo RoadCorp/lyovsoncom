@@ -19,7 +19,7 @@ export function AppLinkPendingIndicator({
       <span
         aria-hidden="true"
         className={cn(
-          "ornament-pending inline-flex shrink-0 items-center justify-center opacity-0 transition-opacity duration-200",
+          "ornament-pending inline-flex shrink-0 items-center justify-center opacity-0 transition-opacity",
           pending && "ornament-pending-active opacity-100",
           className
         )}

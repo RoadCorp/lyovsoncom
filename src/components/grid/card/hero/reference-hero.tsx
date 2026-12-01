@@ -35,8 +35,7 @@ function linkHost(url: string) {
   }
 }
 
-const REFERENCE_LINK_CLASS =
-  "ui-focus-ring tone-heading font-medium underline-offset-4 hover:underline";
+const REFERENCE_LINK_CLASS = "content-link font-medium";
 
 function ReferenceLink({ reference }: { reference: Reference }) {
   return (
@@ -186,7 +185,7 @@ export const GridCardHeroReference = ({
           </div>
           {reference.url && host ? (
             <a
-              className="ui-meta-link ui-focus-ring type-eyebrow inline-flex items-center gap-1.5 self-start"
+              className="ui-meta-link type-eyebrow inline-flex items-center gap-1.5 self-start"
               href={reference.url}
               rel="noopener"
               target="_blank"

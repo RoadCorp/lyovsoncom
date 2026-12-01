@@ -18,7 +18,7 @@ export default function GlobalNotFound() {
   return (
     <html className={fontVariables} lang="en" suppressHydrationWarning>
       <body>
-        <a className="skip-link ui-focus-ring" href="#main-content">
+        <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <Providers>

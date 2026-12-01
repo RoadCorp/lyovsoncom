@@ -47,11 +47,10 @@ export function CopyButton({ code }: { code: string }) {
     <div className="absolute top-4 right-3">
       <Button
         aria-label={text}
-        className="surface-chip surface-code-chip ui-copy-button ui-focus-ring ui-hover-dim ui-interactive flex gap-2 px-2 py-1 text-xs font-medium"
         onClick={copy}
-        size="sm"
+        size="icon-sm"
         type="button"
-        variant="ghost"
+        variant="code"
       >
         <Copy aria-hidden="true" className="h-4 w-4" />
       </Button>

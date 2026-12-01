@@ -58,7 +58,10 @@ export function TopicPillList({
   max = DEFAULT_MAX_TOPICS,
   topics,
 }: TopicPillListProps) {
-  const linkClassName = layout === "stack" ? "w-full" : "shrink-0";
+  const linkClassName = cn(
+    "rounded-full",
+    layout === "stack" ? "w-full" : "shrink-0"
+  );
   const pillClassName = layout === "stack" ? undefined : "w-auto";
   const linkable = topics.filter(
     (topic): topic is TopicLinkData & { slug: string } => Boolean(topic.slug)

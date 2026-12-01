@@ -193,7 +193,7 @@ async function PostPageContent({ params: paramsPromise }: Args) {
     <>
       <JsonLd data={articleSchema} />
       <JsonLd data={breadcrumbSchema} />
-      <ReadingProgress targetId="post-article-body" />
+      <ReadingProgress />
 
       <GridCardHero post={post} />
       <PostTransitionBoundary variant="body">

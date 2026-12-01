@@ -70,7 +70,7 @@ export function Code({
           (WCAG 2.1.1). See docs/linting.md for the tabIndex exception. */}
       <section
         aria-label={language ? `${language} code` : "Code"}
-        className="ui-focus-ring overflow-x-auto rounded-lg"
+        className="overflow-x-auto rounded-lg"
         // biome-ignore lint/a11y/noNoninteractiveTabindex: a scrollable region must be focusable for keyboard users (WCAG 2.1.1).
         tabIndex={0}
       >

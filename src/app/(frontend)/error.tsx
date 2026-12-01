@@ -2,6 +2,7 @@
 
 import type { ErrorInfo } from "next/error";
 import { GridCardEmptyState } from "@/components/grid";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function FrontendError({ error, retry }: ErrorInfo) {
   return (
@@ -17,7 +18,7 @@ export default function FrontendError({ error, retry }: ErrorInfo) {
       titleAs="h1"
     >
       <button
-        className="ui-action-button ui-focus-ring ui-interactive"
+        className={buttonVariants({ variant: "raised", size: "pill" })}
         onClick={retry}
         type="button"
       >

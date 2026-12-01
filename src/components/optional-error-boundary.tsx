@@ -3,6 +3,7 @@
 import type { ErrorInfo } from "next/error";
 import { catchError } from "next/error";
 import type { ReactNode } from "react";
+import { buttonVariants } from "@/components/ui/button";
 
 function OptionalErrorBoundaryImpl(
   props: {
@@ -17,7 +18,7 @@ function OptionalErrorBoundaryImpl(
     <div className="surface-panel flex h-(--grid-card-1x1) w-(--grid-card-1x1) flex-col items-center justify-center gap-4 rounded-xl p-6 text-center">
       <p className="tone-muted text-sm">{title}</p>
       <button
-        className="ui-action-button ui-focus-ring ui-interactive"
+        className={buttonVariants({ variant: "raised", size: "pill" })}
         onClick={retry}
         type="button"
       >

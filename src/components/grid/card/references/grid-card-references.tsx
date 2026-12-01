@@ -81,13 +81,13 @@ export const GridCardReferences = ({
               <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
                 <IconComponent
                   aria-hidden="true"
-                  className="tone-muted ui-group-hover-bright h-8 w-8"
+                  className="tone-muted h-8 w-8"
                 />
               </div>
             )}
 
             <div className="col-start-2 col-end-4 row-start-1 row-end-2 flex min-w-0 flex-col justify-center gap-1 pr-4">
-              <h2 className="tone-heading ui-group-hover-dim line-clamp-2 text-sm font-medium">
+              <h2 className="ui-drawn-title tone-heading line-clamp-2 text-sm font-medium">
                 {reference.title}
               </h2>
               {byline ? (
@@ -119,7 +119,7 @@ export const GridCardReferences = ({
           <IntentLink
             aria-label={`View reference: ${reference.title}`}
             className={cn(
-              "ui-focus-ring group ui-interactive col-start-1 col-end-4",
+              "group ui-interactive col-start-1 col-end-4",
               rowClass
             )}
             href={referenceRoute(reference.slug)}

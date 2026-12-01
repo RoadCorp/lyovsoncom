@@ -107,7 +107,7 @@ export const GridCardActivityFull = ({
   const ActivityIcon = getActivityTypeIcon(activityType);
   const participants = getUniqueParticipants(activity);
 
-  const iconClassName = "tone-heading ui-group-hover-dim h-5 w-5";
+  const iconClassName = "tone-heading h-5 w-5";
 
   return (
     <GridCard as="article" className={className} crest={crest}>
@@ -160,7 +160,7 @@ export const GridCardActivityFull = ({
       <GridCardSection className="surface-title-stage col-start-3 col-end-4 row-start-1 row-end-2 flex h-full flex-col justify-center">
         <IntentLink
           aria-label={`${activityTypeLabel} ${referenceTitle}`}
-          className="ui-focus-ring group block"
+          className="group block"
           href={activityHref}
           transitionTypes={[transitionTypes.drillIn]}
         >
@@ -170,7 +170,7 @@ export const GridCardActivityFull = ({
             }
             {...frontendViewTransitionClasses.sharedTitle}
           >
-            <h2 className="card-title tone-heading ui-group-hover-dim text-center text-base">
+            <h2 className="card-title ui-drawn-title tone-heading text-center text-base">
               {referenceTitle}
             </h2>
           </ViewTransition>
@@ -181,7 +181,7 @@ export const GridCardActivityFull = ({
         {participants.map((participant) => (
           <AppLink
             aria-label={`View ${participant.name}'s profile`}
-            className={"ui-meta-link ui-focus-ring ui-interactive"}
+            className="ui-meta-link"
             href={lyovsonRoute(participant.username)}
             key={participant.id}
             prefetch={false}

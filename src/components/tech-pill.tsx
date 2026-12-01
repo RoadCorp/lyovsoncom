@@ -61,10 +61,7 @@ export function TechPill({
   return (
     <a
       aria-label={`${tech.name} website (opens in a new tab)`}
-      className={cn(
-        "ui-focus-ring ui-interactive rounded-full",
-        size === "lg" && "block"
-      )}
+      className={cn("ui-interactive rounded-full", size === "lg" && "block")}
       href={tech.url}
       rel="noopener"
       target="_blank"

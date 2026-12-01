@@ -49,7 +49,7 @@ export const GridCardNavItem = ({
     return (
       <GridCardSection className={cn("group ui-interactive", className)}>
         <AppLink
-          className="tone-heading ui-focus-ring flex h-full w-full items-center justify-center"
+          className="tone-heading flex h-full w-full items-center justify-center"
           href={props.href}
           id={props.id}
           pendingHintClassName="absolute top-2 left-1/2 -translate-x-1/2"

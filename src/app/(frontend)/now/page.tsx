@@ -115,7 +115,7 @@ async function NowPageContent() {
 
             <div className="hero-footer flex items-center gap-4 pt-3">
               <IntentLink
-                className="ui-meta-link ui-focus-ring type-eyebrow"
+                className="ui-meta-link type-eyebrow"
                 href={activitiesRoute()}
                 transitionTypes={[transitionTypes.section]}
               >
@@ -159,7 +159,7 @@ async function NowPageContent() {
             return (
               <IntentLink
                 className={cn(
-                  "ui-focus-ring group ui-interactive col-start-1 col-end-4",
+                  "group ui-interactive col-start-1 col-end-4",
                   rowClass
                 )}
                 href={postRoute(post.slug)}
@@ -188,7 +188,7 @@ async function NowPageContent() {
                       </>
                     ) : null}
                   </p>
-                  <h2 className="tone-heading ui-group-hover-dim line-clamp-2 font-serif text-base leading-snug font-semibold">
+                  <h2 className="ui-drawn-title tone-heading line-clamp-2 font-serif text-base leading-snug font-semibold">
                     {post.title}
                   </h2>
                   <span aria-hidden="true" className="activity-spine" />
@@ -199,7 +199,7 @@ async function NowPageContent() {
           {latestPosts.docs.length < 3 ? (
             <GridCardSection className="surface-rail-panel col-start-1 col-end-4 row-start-3 row-end-4 flex items-center justify-center">
               <IntentLink
-                className="ui-meta-link ui-focus-ring type-eyebrow"
+                className="ui-meta-link type-eyebrow"
                 href={postsRoute()}
                 transitionTypes={[transitionTypes.section]}
               >
