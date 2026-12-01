@@ -222,7 +222,9 @@
     --initial-mark: var(--gilt-on-ink);
     /* The cut letter's cap as a share of the block: 56% on three lines,
        more on two (below), where the block is small enough that the
-       letter must fill more of it to read as the initial. */
+       letter must fill more of it to read as the initial. Never past 59%:
+       there the bottom padding (pad - 0.245 font) reaches zero and the
+       block would hang below the last line's baseline. */
     --initial-letter: 0.56;
     /* Block height, the cut letter's font size, the frame inset and the
        diamonds' half-width (floored so the two-line initial's diamonds
@@ -381,12 +383,12 @@
   /* Narrow columns: a two-line initial, its letter filling more of the
      block, and hyphenation to keep the ragged edge even, limited so it
      doesn't build ladders: only words of eight letters or more, at least
-     three each side of the break, never two lines running and never the
-     paragraph's last word. */
+     three each side of the break, and (where the engine supports it,
+     as iOS Safari does) never two lines running. */
   @container (max-width: 30rem) {
     .content-prose--article > p:first-of-type {
       --initial-lines: 2;
-      --initial-letter: 0.64;
+      --initial-letter: 0.59;
     }
 
     @supports (hyphens: auto) {
@@ -394,7 +396,6 @@
         hyphens: auto;
         hyphenate-limit-chars: 8 3 3;
         hyphenate-limit-lines: 1;
-        hyphenate-limit-last: always;
       }
     }
   }
