@@ -17,54 +17,176 @@
   }
 
   /* ── The crest frame: a page's main card wears the shield ────────────
-     The frame replaces the card's hairline border at the mark stroke, runs
-     into the corner knots, and is broken by the clasp (top) and the jewel
-     (bottom), which stand half outside the card as the crest's do, so the
-     card stops clipping. */
+     One ink band of constant width all round, as the crest's, with the
+     two-strand braid cut out of it. The band turns through a triquetra
+     block at each top corner and a plain curve at each bottom corner, and
+     breaks for the clasp (top) and the jewel (bottom), which stand half
+     outside the card as the crest's do, so the card stops clipping. The
+     card's padding clears the band at the sides and bottom and the corner
+     blocks at the top: ornament never covers content. --crest-corner is the
+     corner block (KNOT_SIZE in src/components/ornaments/knot-geometry.ts). */
   .grid-card--crest {
+    --crest-band: 10px;
+    --crest-corner: 30px;
+    --crest-turn: var(--radius-xl);
+    --crest-inset: calc(var(--crest-band) + var(--grid-section-gap));
+    padding: calc(var(--crest-corner) + var(--mark-stroke) - 1px)
+      calc(var(--crest-inset) - 1px) calc(var(--crest-inset) - 1px);
     contain: layout style;
     overflow: visible;
     border-color: transparent;
   }
 
   .crest-frame {
-    --crest-break-top: 12px;
-    --crest-break-bottom: 11px;
     position: absolute;
     inset: -1px;
     z-index: 3;
     color: var(--ornament-ink);
     pointer-events: none;
+    forced-color-adjust: none;
     border-radius: inherit;
   }
 
-  .crest-frame::before {
+  .crest-band,
+  .crest-turns {
     position: absolute;
-    inset: 0;
-    content: "";
-    border: var(--mark-stroke) solid currentColor;
-    border-radius: inherit;
   }
 
-  @supports (mask-image: linear-gradient(#000, #000)) {
-    .crest-frame::before {
-      mask-image:
-        linear-gradient(
-          90deg,
-          #000 calc(50% - var(--crest-break-top)),
-          transparent 0 calc(50% + var(--crest-break-top)),
-          #000 0
-        ),
-        linear-gradient(
-          90deg,
-          #000 calc(50% - var(--crest-break-bottom)),
-          transparent 0 calc(50% + var(--crest-break-bottom)),
-          #000 0
-        );
-      mask-repeat: no-repeat;
-      mask-position: top, bottom;
-      mask-size: 100% 50%;
+  /* Each run of band is a border, so it prints. */
+  .crest-band::before,
+  .crest-band::after {
+    position: absolute;
+    content: "";
+    border: 0 solid currentColor;
+  }
+
+  .crest-band--top::before,
+  .crest-band--top::after,
+  .crest-band--bottom::before,
+  .crest-band--bottom::after {
+    top: 0;
+    border-top-width: var(--crest-band);
+  }
+
+  .crest-band--sides::before,
+  .crest-band--sides::after {
+    inset-block: 0;
+    border-left-width: var(--crest-band);
+  }
+
+  /* The braid, cut from the band: a crossing at each end of every tile,
+     and `round` fits whole tiles, so each run starts and ends on a
+     crossing. The vertical tile is the quotation rail's. */
+  @supports (mask-image: url("data:image/svg+xml,%3Csvg/%3E")) {
+    .crest-band--top::before,
+    .crest-band--top::after,
+    .crest-band--bottom::before,
+    .crest-band--bottom::after {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='10'%3E%3Cmask id='m'%3E%3Crect width='18' height='10' fill='%23fff'/%3E%3Cg fill='none'%3E%3Cpath d='M-9 5C-6 2.9 -3 2.9 0 5C3 7.1 6 7.1 9 5C12 2.9 15 2.9 18 5C21 7.1 24 7.1 27 5M-9 5C-6 7.1 -3 7.1 0 5C3 2.9 6 2.9 9 5C12 7.1 15 7.1 18 5C21 2.9 24 2.9 27 5' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M-2.6 3.54L2.6 6.46M15.4 3.54L20.6 6.46M6.4 3.54L11.6 6.46' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M-2.6 3.54L2.6 6.46M15.4 3.54L20.6 6.46M6.4 3.54L11.6 6.46' stroke='%23000' stroke-width='2'/%3E%3C/g%3E%3C/mask%3E%3Crect width='18' height='10' mask='url(%23m)'/%3E%3C/svg%3E");
+      mask-repeat: round no-repeat;
+      mask-size: 18px var(--crest-band);
     }
+
+    .crest-band--sides::before,
+    .crest-band--sides::after,
+    .ornament-braid-rail::before,
+    .content-prose > blockquote::before {
+      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='18'%3E%3Cmask id='m'%3E%3Crect width='10' height='18' fill='%23fff'/%3E%3Cg fill='none'%3E%3Cpath d='M5 -9C2.9 -6 2.9 -3 5 0C7.1 3 7.1 6 5 9C2.9 12 2.9 15 5 18C7.1 21 7.1 24 5 27M5 -9C7.1 -6 7.1 -3 5 0C2.9 3 2.9 6 5 9C7.1 12 7.1 15 5 18C2.9 21 2.9 24 5 27' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M3.54 -2.6L6.46 2.6M3.54 15.4L6.46 20.6M3.54 6.4L6.46 11.6' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M3.54 -2.6L6.46 2.6M3.54 15.4L6.46 20.6M3.54 6.4L6.46 11.6' stroke='%23000' stroke-width='2'/%3E%3C/g%3E%3C/mask%3E%3Crect width='10' height='18' mask='url(%23m)'/%3E%3C/svg%3E");
+    }
+
+    .crest-band--sides::before,
+    .crest-band--sides::after {
+      mask-repeat: no-repeat round;
+      mask-size: var(--crest-band) 18px;
+    }
+
+    .ornament-braid-rail::before,
+    .content-prose > blockquote::before {
+      mask-repeat: repeat-y;
+      mask-size: 10px 18px;
+    }
+  }
+
+  .crest-band--top {
+    --crest-break: calc(var(--crest-clasp) / 2 + var(--mark-stroke) * 1.4142);
+    inset-inline: var(--crest-corner);
+    top: 0;
+    height: var(--crest-band);
+  }
+
+  .crest-band--bottom {
+    --crest-break: calc(var(--crest-jewel) / 2 + var(--mark-stroke) * 1.4142);
+    inset-inline: var(--crest-turn);
+    bottom: 0;
+    height: var(--crest-band);
+  }
+
+  /* Each run ends in a notch parallel to the clasp's or jewel's edges, a
+     mark stroke clear of them. */
+  .crest-band--top::before,
+  .crest-band--bottom::before {
+    right: calc(50% + var(--crest-break) - var(--crest-band) / 2);
+    left: 0;
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      calc(100% - var(--crest-band) / 2) 50%,
+      100% 100%,
+      0 100%
+    );
+  }
+
+  .crest-band--top::after,
+  .crest-band--bottom::after {
+    right: 0;
+    left: calc(50% + var(--crest-break) - var(--crest-band) / 2);
+    clip-path: polygon(
+      0 0,
+      100% 0,
+      100% 100%,
+      0 100%,
+      calc(var(--crest-band) / 2) 50%
+    );
+  }
+
+  .crest-band--sides {
+    inset: var(--crest-corner) 0 var(--crest-turn);
+  }
+
+  .crest-band--sides::before {
+    left: 0;
+  }
+
+  .crest-band--sides::after {
+    right: 0;
+  }
+
+  /* The bottom corners: the band turning on the card's radius. */
+  .crest-turns {
+    inset: auto 0 0;
+    height: var(--crest-turn);
+  }
+
+  .crest-turns::before,
+  .crest-turns::after {
+    position: absolute;
+    bottom: 0;
+    width: var(--crest-turn);
+    height: var(--crest-turn);
+    content: "";
+    border-bottom: var(--crest-band) solid currentColor;
+  }
+
+  .crest-turns::before {
+    left: 0;
+    border-left: var(--crest-band) solid currentColor;
+    border-bottom-left-radius: var(--crest-turn);
+  }
+
+  .crest-turns::after {
+    right: 0;
+    border-right: var(--crest-band) solid currentColor;
+    border-bottom-right-radius: var(--crest-turn);
   }
 
   .crest-knot {
@@ -79,21 +201,20 @@
     transform: scaleX(-1);
   }
 
-  /* The bar runs from inside each knot (where the knot is deeper than the
-     bar) and the clasp's centre sits on the bar's centre line. */
-  .crest-headpiece {
+  /* The clasp and jewel sit on the band's centre line. */
+  .crest-clasp,
+  .crest-jewel {
     position: absolute;
-    top: -9.14px;
-    left: 34px;
-    width: calc(100% - 68px);
-    overflow: visible;
+    left: 50%;
+    translate: -50% 0;
+  }
+
+  .crest-clasp {
+    top: calc(var(--crest-band) / 2 - var(--crest-clasp) / 2);
   }
 
   .crest-jewel {
-    position: absolute;
-    bottom: -8px;
-    left: 50%;
-    translate: -50% 0;
+    bottom: calc(var(--crest-band) / 2 - var(--crest-jewel) / 2);
   }
 
   /* ── Essay marks ───────────────────────────────────────────────────── */
@@ -135,15 +256,6 @@
     pointer-events: none;
     content: "";
     background-color: var(--ornament-rail, var(--ornament-ink));
-  }
-
-  @supports (mask-image: url("data:image/svg+xml,%3Csvg/%3E")) {
-    .ornament-braid-rail::before,
-    .content-prose > blockquote::before {
-      mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='18'%3E%3Cmask id='m'%3E%3Crect width='10' height='18' fill='%23fff'/%3E%3Cg fill='none'%3E%3Cpath d='M5 -9C2.9 -6 2.9 -3 5 0C7.1 3 7.1 6 5 9C2.9 12 2.9 15 5 18C7.1 21 7.1 24 5 27M5 -9C7.1 -6 7.1 -3 5 0C2.9 3 2.9 6 5 9C7.1 12 7.1 15 5 18C2.9 21 2.9 24 5 27' stroke='%23000' stroke-width='2'/%3E%3Cpath d='M3.54 -2.6L6.46 2.6M3.54 15.4L6.46 20.6M3.54 6.4L6.46 11.6' stroke='%23fff' stroke-width='4'/%3E%3Cpath d='M3.54 -2.6L6.46 2.6M3.54 15.4L6.46 20.6M3.54 6.4L6.46 11.6' stroke='%23000' stroke-width='2'/%3E%3C/g%3E%3C/mask%3E%3Crect width='10' height='18' mask='url(%23m)'/%3E%3C/svg%3E");
-      mask-repeat: repeat-y;
-      mask-size: 10px 18px;
-    }
   }
 
   /* Pagination's current page: framed at the mark stroke and pointed

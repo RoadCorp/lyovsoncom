@@ -1,32 +1,47 @@
 /**
- * Geometry for the crest frame's corner knots and the headpiece braid.
- * Kept apart from the small marks so client components that use a lozenge
- * don't carry the knot's construction.
+ * Geometry for the crest frame's corner knots. Kept apart from the small
+ * marks so client components that use a lozenge don't carry the knot's
+ * construction.
  */
 import type { Point } from "./geometry";
 import { MARK_STROKE, polyline } from "./geometry";
 
 /* ── Corner knot ─────────────────────────────────────────────────────────
-   The crest's top corners: a solid spandrel filling the corner, its inner
-   edge a shallow concave arc, with a triquetra and ring cut out of it.
-   The triquetra is three arcs of radius R about the corners of a small
-   triangle (the classic three vesicae); the ring crosses each arc twice.
-   The nine crossings alternate over and under along each strand, as in the
-   crest; an over-crossing is drawn by restoring ink either side of the
-   upper strand's cut. */
-export const KNOT_SIZE = 56;
+   The crest's top corners, set into the frame where the band turns: a
+   solid block, square to the band, with a triquetra and ring cut out of
+   it. The block is the corner of the frame, so the card's content inset
+   clears it (ornaments.css, --crest-corner). The triquetra is three arcs
+   of radius R about the corners of a small triangle (the classic three
+   vesicae); the ring crosses each arc twice. The nine crossings alternate
+   over and under along each strand, as in the crest; an over-crossing is
+   drawn by restoring ink either side of the upper strand's cut. */
+export const KNOT_SIZE = 30;
 /** Outer corner radius, matching the card's (--radius-xl). */
-const KNOT_CORNER_RADIUS = 16;
-const KNOT_EDGE_RADIUS = 4 * KNOT_SIZE;
-const KNOT_CENTRE = 0.285 * KNOT_SIZE;
-const KNOT_RADIUS = 0.235 * KNOT_SIZE;
-const KNOT_RING = 0.115 * KNOT_SIZE;
+export const KNOT_CORNER_RADIUS = 16;
+/** The block's inner corner is a concave bite, as the crest's spandrel
+    edge, running into the band on both sides. */
+export const KNOT_BITE_RADIUS = 11;
+const KNOT_CENTRE = KNOT_SIZE / 2;
+/** Ink left between the knot's outermost cut and the block's edge. */
+const KNOT_RIM = 2.5;
+/* Lobe tips sit 2R/√3 from the centre; R is the largest that keeps the rim. */
+const KNOT_RADIUS =
+  ((KNOT_CENTRE - MARK_STROKE / 2 - KNOT_RIM) * Math.sqrt(3)) / 2;
+const KNOT_RING = 0.49 * KNOT_RADIUS;
 /** Ink kept either side of an over-strand's cut at a crossing. */
 const KNOT_CROSSING_INK = 1.25;
-/** Lobes point into the corner and (nearly) along both edges. */
+/** One lobe points into the corner, two along the band (symmetric about the
+    corner's diagonal), leaving the bite clear. */
 const KNOT_LOBES = [225, 345, 105] as const;
 
-export const SPANDREL_PATH = `M0 ${KNOT_CORNER_RADIUS}A${KNOT_CORNER_RADIUS} ${KNOT_CORNER_RADIUS} 0 0 1 ${KNOT_CORNER_RADIUS} 0H${KNOT_SIZE}A${KNOT_EDGE_RADIUS} ${KNOT_EDGE_RADIUS} 0 0 0 0 ${KNOT_SIZE}Z`;
+/** The block: rounded at the card's corner, bitten at the field's. */
+export const CORNER_BLOCK_PATH = [
+  `M0 ${KNOT_CORNER_RADIUS}`,
+  `A${KNOT_CORNER_RADIUS} ${KNOT_CORNER_RADIUS} 0 0 1 ${KNOT_CORNER_RADIUS} 0`,
+  `H${KNOT_SIZE}V${KNOT_SIZE - KNOT_BITE_RADIUS}`,
+  `A${KNOT_BITE_RADIUS} ${KNOT_BITE_RADIUS} 0 0 0 ${KNOT_SIZE - KNOT_BITE_RADIUS} ${KNOT_SIZE}`,
+  "H0Z",
+].join("");
 
 const TAU = 2 * Math.PI;
 const unit = (degrees: number): Point => [
@@ -270,40 +285,3 @@ export function knotPaths() {
   return knot;
 }
 export const KNOT_CROSSING_STROKE = MARK_STROKE + 2 * KNOT_CROSSING_INK;
-
-/* ── Braid ───────────────────────────────────────────────────────────────
-   The crest's two-strand braid, cut out of a solid bar: two sine strands in
-   counter-phase, crossing twice a period, over and under in turn. */
-export const BRAID_HEIGHT = 10;
-export const BRAID_PERIOD = 18;
-const BRAID_AMPLITUDE = 1.6;
-const BRAID_CROSSING_INK = 1;
-
-function braidStrand(phase: 1 | -1, from: number, to: number) {
-  const points: Point[] = [];
-  for (let x = from; x <= to + 1e-9; x += 0.5) {
-    points.push([
-      x,
-      BRAID_HEIGHT / 2 +
-        phase * BRAID_AMPLITUDE * Math.sin((TAU * x) / BRAID_PERIOD),
-    ]);
-  }
-  return polyline(points);
-}
-
-const BRAID_REACH = MARK_STROKE / 2 + BRAID_CROSSING_INK + 1;
-
-/** One period: both strands, wide enough to tile without seams. */
-export const BRAID_STRANDS_PATH =
-  braidStrand(1, -1, BRAID_PERIOD + 1) + braidStrand(-1, -1, BRAID_PERIOD + 1);
-/** Strand A passes over at x = 0 (and its repeat), strand B at half period. */
-export const BRAID_OVER_PATH = [
-  braidStrand(1, -BRAID_REACH, BRAID_REACH),
-  braidStrand(1, BRAID_PERIOD - BRAID_REACH, BRAID_PERIOD + BRAID_REACH),
-  braidStrand(
-    -1,
-    BRAID_PERIOD / 2 - BRAID_REACH,
-    BRAID_PERIOD / 2 + BRAID_REACH
-  ),
-].join("");
-export const BRAID_CROSSING_STROKE = MARK_STROKE + 2 * BRAID_CROSSING_INK;

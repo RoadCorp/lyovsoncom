@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
+import { useId } from "react";
 import { cn } from "@/lib/utils";
 import {
   CLASP_PATH,
   CLASP_SIZE,
+  FINIS,
   JEWEL_PATH,
-  JEWEL_SIZE,
   MARK_STROKE,
 } from "./geometry";
 
@@ -72,39 +73,48 @@ export function KnotRule({ className }: MarkProps) {
   );
 }
 
-const FINIS_WIDTH = 72;
-const FINIS_HEIGHT = 24;
-
 /**
- * Tier 3: the end of an essay. The crest's foot: two ink bars meeting at a
- * gilt jewel.
+ * Tier 3: the end of an essay. The crest's foot: the shield's bottom point
+ * as a solid ink wedge, its frame band cut from the field, ending in the
+ * gilt jewel, as the lead card's frame ends in the jewel.
  */
 export function Finis({ className }: MarkProps) {
-  const centre = FINIS_WIDTH / 2;
-  const jewelTop = FINIS_HEIGHT - JEWEL_SIZE;
-  // The bars stop short of the jewel by a mark-stroke gap, along their slope.
-  const reach = JEWEL_SIZE / 2 + MARK_STROKE * 1.5;
-  const midY = jewelTop + JEWEL_SIZE / 2;
+  const mask = useId();
   return (
     <svg
       aria-hidden="true"
       className={cn("finis", className)}
       focusable="false"
-      height={FINIS_HEIGHT}
-      viewBox={`0 0 ${FINIS_WIDTH} ${FINIS_HEIGHT}`}
-      width={FINIS_WIDTH}
+      height={FINIS.height}
+      viewBox={`0 0 ${FINIS.width} ${FINIS.height}`}
+      width={FINIS.width}
     >
+      <mask
+        height={FINIS.height}
+        id={mask}
+        maskUnits="userSpaceOnUse"
+        width={FINIS.width}
+        x="0"
+        y="0"
+      >
+        <rect fill="#fff" height={FINIS.height} width={FINIS.width} />
+        <path d={FINIS.notch} fill="#000" />
+        <path
+          d={FINIS.cuts}
+          fill="none"
+          stroke="#000"
+          strokeWidth={MARK_STROKE}
+        />
+      </mask>
       <path
         className="ornament-ink"
-        d={`M2 ${MARK_STROKE}L${centre - reach} ${midY}M${FINIS_WIDTH - 2} ${MARK_STROKE}L${centre + reach} ${midY}`}
-        fill="none"
-        stroke="currentColor"
-        strokeLinecap="square"
-        strokeWidth={MARK_STROKE}
+        d={FINIS.wedge}
+        fill="currentColor"
+        mask={`url(#${mask})`}
       />
       <g
         className="ornament-gilt"
-        transform={`translate(${centre - JEWEL_SIZE / 2} ${jewelTop})`}
+        transform={`translate(${FINIS.jewel[0]} ${FINIS.jewel[1]})`}
       >
         <path d={JEWEL_PATH} fill="currentColor" fillRule="evenodd" />
       </g>

@@ -103,3 +103,53 @@ function drawJewel(size: number, inset: number, ring: number) {
 }
 
 export const JEWEL_PATH = drawJewel(JEWEL_SIZE, MARK_STROKE, MARK_STROKE);
+
+/* ── Finis ───────────────────────────────────────────────────────────────
+   The crest's foot: the shield's bottom point as a solid ink wedge, with a
+   line cut parallel to each side a band's width in (the frame band and the
+   field it holds), ending in the gilt jewel. The wedge breaks around the
+   jewel a mark stroke clear, as the frame's band breaks around the clasp. */
+const FINIS_BAND = 8;
+const FINIS_ANGLE = (33 * Math.PI) / 180;
+/** Depth of the point (the jewel's centre) below the wedge's top. */
+const FINIS_DEPTH = 20;
+
+function drawFinis() {
+  const half = JEWEL_SIZE / 2;
+  const t = FINIS_BAND / 2;
+  const y = FINIS_DEPTH;
+  // The sides' centre lines meet at the jewel's centre; the outer edges
+  // are half a band outside them, the cuts half a band inside.
+  const reach = y / Math.tan(FINIS_ANGLE);
+  const h = t / Math.sin(FINIS_ANGLE);
+  const v = t / Math.cos(FINIS_ANGLE);
+  const width = 2 * (reach + h);
+  const cx = width / 2;
+  const cut = MARK_STROKE / 2;
+  const notch = half + MARK_STROKE * Math.SQRT2;
+  return {
+    cuts: polyline([
+      [cx - reach + h + cut / Math.sin(FINIS_ANGLE), 0],
+      [cx, y - v - cut / Math.cos(FINIS_ANGLE)],
+      [cx + reach - h - cut / Math.sin(FINIS_ANGLE), 0],
+    ]),
+    height: round(y + half),
+    jewel: [round(cx - half), round(y - half)] as Point,
+    notch: `${polyline([
+      [cx, y - notch],
+      [cx + notch, y],
+      [cx, y + notch],
+      [cx - notch, y],
+    ])}Z`,
+    wedge: `${polyline([
+      [0, 0],
+      [width, 0],
+      [cx, y + v],
+    ])}Z`,
+    width: round(width),
+  };
+}
+
+/** The finis: its size, wedge, cut lines, the jewel's place and the
+    wedge's break around it. */
+export const FINIS = drawFinis();
