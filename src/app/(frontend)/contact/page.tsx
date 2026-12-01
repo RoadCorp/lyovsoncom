@@ -158,7 +158,7 @@ async function ContactPageContent() {
         </GridCardSection>
 
         <HeroStage>
-          <div className="flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
+          <div className="flex h-full flex-col justify-between gap-4">
             <p className="type-eyebrow flex items-center gap-2">
               <MessageSquareText
                 aria-hidden="true"

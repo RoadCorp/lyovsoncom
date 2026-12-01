@@ -1,7 +1,10 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
 import { ActivitiesArchive } from "@/components/ActivitiesArchive";
-import { GridCardActivityLedger } from "@/components/grid";
+import {
+  GridCardActivityLedger,
+  GridCardArchiveTitle,
+} from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
 import { ACTIVITIES_PER_PAGE } from "@/utilities/archive";
@@ -53,8 +56,13 @@ export default async function Page() {
 
   return (
     <>
-      <h1 className="sr-only">All Activities & Consumption</h1>
       <JsonLd data={collectionPageSchema} />
+      <GridCardArchiveTitle
+        description="The books, films, music and games we read, watch, listen to and play."
+        eyebrow="Archive"
+        status={`${totalDocs} ${totalDocs === 1 ? "entry" : "entries"}`}
+        title="Activities & Consumption"
+      />
       <GridCardActivityLedger counts={counts} />
       <ActivitiesArchive activities={docs} lead={true} />
       {totalPages > 1 && page ? (

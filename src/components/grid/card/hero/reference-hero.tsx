@@ -12,7 +12,6 @@ import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { Media } from "@/components/Media";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
-import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
 import { getWholes, groupCredits } from "@/utilities/reference-links";
@@ -22,7 +21,7 @@ import {
   getReferenceMediaTransitionName,
   getReferenceTitleTransitionName,
 } from "@/utilities/view-transitions";
-import { HeroStage, heroTitleProps } from "./hero-stage";
+import { HeroEyebrow, HeroStage, heroTitleProps } from "./hero-stage";
 
 const WWW_PREFIX = /^www\./u;
 
@@ -151,16 +150,17 @@ export const GridCardHeroReference = ({
       </GridCardSection>
 
       <HeroStage>
-        <div className="flex h-full flex-col gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
-          <p className="type-eyebrow flex items-center gap-2">
-            <span className="card-eyebrow">{typeLabel}</span>
+        <div className="flex h-full flex-col gap-4">
+          <HeroEyebrow>
+            <span className="card-eyebrow" key="type">
+              {typeLabel}
+            </span>
             {reference.year ? (
-              <>
-                <Lozenge className="ornament-gilt" size={6} />
-                <span className="tone-muted">{reference.year}</span>
-              </>
+              <span className="tone-muted" key="year">
+                {reference.year}
+              </span>
             ) : null}
-          </p>
+          </HeroEyebrow>
           <div className="flex flex-1 flex-col justify-center gap-3">
             <ViewTransition
               name={getReferenceTitleTransitionName(reference.slug)}

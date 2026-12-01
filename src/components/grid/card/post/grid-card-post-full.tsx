@@ -9,6 +9,7 @@ import { MediaFallback } from "@/components/Media/media-fallback";
 import { PostDrillInLink } from "@/components/post-transitions/post-drill-in-link";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
 import { TopicPillList } from "@/components/topic-pill";
+import { cn } from "@/lib/utils";
 import { dedupeRelationItemsById } from "@/utilities/dedupe-relation-items-by-id";
 import type { PostSummary } from "@/utilities/post-summary";
 import { getPublishedProject } from "@/utilities/public-project";
@@ -75,6 +76,19 @@ export const GridCardPostFull = ({
   const postHref = postRoute(slug);
   const postType = type || "article";
   const projectLink = getProjectLinkData(project);
+  const topicItems = dedupeRelationItemsById(topics)
+    .filter((topic) => typeof topic === "object")
+    .filter((topic) => Boolean(topic.slug));
+  // One topic (or none) doesn't fill a well of its own: it joins the byline
+  // and date in one rail panel the height of both cells.
+  const mergedRail = topicItems.length < 2;
+  const topicPills = (
+    <TopicPillList
+      allTopicsHref={postHref}
+      itemLabel="posts"
+      topics={topicItems}
+    />
+  );
 
   return (
     <PostTransitionBoundary variant="cardShell">
@@ -132,17 +146,23 @@ export const GridCardPostFull = ({
           </PostDrillInLink>
         </GridCardSection>
 
-        <GridCardSection className="surface-rail-panel card-rail-stack card-topic-stack col-start-3 col-end-4 row-start-1 row-end-2">
-          <TopicPillList
-            allTopicsHref={postHref}
-            itemLabel="posts"
-            topics={dedupeRelationItemsById(topics).filter(
-              (topic) => typeof topic === "object"
-            )}
-          />
-        </GridCardSection>
+        {mergedRail ? null : (
+          <GridCardSection className="surface-rail-panel card-rail-stack card-topic-stack col-start-3 col-end-4 row-start-1 row-end-2">
+            {topicPills}
+          </GridCardSection>
+        )}
 
-        <GridCardSection className="surface-rail-panel card-rail-stack card-meta-stack col-start-3 col-end-4 row-start-2 row-end-3">
+        <GridCardSection
+          className={cn(
+            "surface-rail-panel card-rail-stack card-meta-stack col-start-3 col-end-4 row-end-3",
+            mergedRail ? "row-start-1" : "row-start-2"
+          )}
+        >
+          {mergedRail && topicItems.length > 0 ? (
+            <div className="card-topic-stack mb-1 flex flex-col">
+              {topicPills}
+            </div>
+          ) : null}
           {dedupeRelationItemsById(populatedAuthors).map((author) => {
             if (!(typeof author === "object" && author.username)) {
               return null;

@@ -91,7 +91,7 @@ async function NowPageContent() {
 
       <GridCard crest={true} slot="hero">
         <GridCardSection className="surface-title-stage g3:col-start-1 g3:col-end-5 g3:row-start-1 g3:row-end-4 col-start-1 col-end-4 row-start-1 row-end-5">
-          <div className="flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
+          <div className="flex h-full flex-col justify-between gap-4">
             <p className="type-eyebrow flex items-center gap-2">
               <Compass
                 aria-hidden="true"

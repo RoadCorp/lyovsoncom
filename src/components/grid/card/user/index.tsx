@@ -39,13 +39,9 @@ export const GridCardUser = ({ user, className }: Props) => {
   const userName = user?.name || "User";
   const userQuote = user?.quote || "";
   const contactEmail = getKnownLyovsonContactEmail(user?.username);
-  const socialLinks = user?.socialLinks?.slice(0, MAX_SOCIAL_LINKS) || [];
-
-  const gridPositions = [
-    "col-start-1 col-end-2 row-start-6 row-end-7 g3:col-start-4 g3:col-end-5 g3:row-start-3 g3:row-end-4",
-    "col-start-2 col-end-3 row-start-6 row-end-7 g3:col-start-5 g3:col-end-6 g3:row-start-3 g3:row-end-4",
-    "col-start-3 col-end-4 row-start-6 row-end-7 g3:col-start-6 g3:col-end-7 g3:row-start-3 g3:row-end-4",
-  ];
+  const socialLinks = (user?.socialLinks ?? [])
+    .filter((link) => SOCIAL_ICON_MAP[link.platform])
+    .slice(0, MAX_SOCIAL_LINKS);
 
   return (
     <ViewTransition
@@ -58,25 +54,28 @@ export const GridCardUser = ({ user, className }: Props) => {
       update="vt-anchor"
     >
       <GridCard className={className} crest={true} slot="hero">
-        <GridCardSection className={GRID_HERO_PANELS.media}>
-          <Image
-            alt={avatarData.alt}
-            className="h-full w-full rounded-md object-cover"
-            height={400}
-            priority={true}
-            src={avatarData.url}
-            width={400}
-          />
+        <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
+          <div className="media-frame h-full">
+            <Image
+              alt={avatarData.alt}
+              height={400}
+              priority={true}
+              src={avatarData.url}
+              width={400}
+            />
+          </div>
         </GridCardSection>
 
         <GridCardSection
           className={cn(
-            "col-start-1 col-end-4 row-start-4 row-end-6 flex h-full flex-col items-center justify-center",
-            "g3:col-start-4 g3:col-end-7 g3:row-start-1 g3:row-end-3"
+            "g3:col-start-4 g3:col-end-7 g3:row-start-1 col-start-1 col-end-4 row-start-4 flex h-full flex-col items-center justify-center",
+            socialLinks.length > 0
+              ? "g3:row-end-3 row-end-6"
+              : "g3:row-end-4 row-end-7"
           )}
         >
           <div className="mx-auto w-full max-w-3xl space-y-3">
-            <h2 className={"tone-heading text-center text-xl md:text-2xl"}>
+            <h2 className="tone-heading type-display text-center text-balance">
               {userName}
             </h2>
             {userQuote ? (
@@ -103,35 +102,35 @@ export const GridCardUser = ({ user, className }: Props) => {
           </div>
         </GridCardSection>
 
-        {socialLinks.map((link, index) => {
-          const iconConfig = SOCIAL_ICON_MAP[link.platform];
-          if (!iconConfig) {
-            return null;
-          }
+        {socialLinks.length > 0 ? (
+          // One row under the name, its tiles shared out evenly between
+          // however many links there are.
+          <div className="g3:col-start-4 g3:col-end-7 g3:row-start-3 g3:row-end-4 col-start-1 col-end-4 row-start-6 row-end-7 grid auto-cols-fr grid-flow-col gap-(--grid-section-gap)">
+            {socialLinks.map((link) => {
+              const { icon: IconComponent, label } =
+                SOCIAL_ICON_MAP[link.platform];
 
-          const IconComponent = iconConfig.icon;
-
-          return (
-            <GridCardNavItem
-              className={cn(gridPositions[index], "ui-interactive")}
-              key={link.url}
-              variant="static"
-            >
-              <a
-                aria-label={`${userName} on ${iconConfig.label}`}
-                className="group tone-heading flex h-full w-full flex-col items-center justify-center gap-2"
-                href={link.url}
-                rel="noopener"
-                target="_blank"
-              >
-                <IconComponent className="text-current" size={24} />
-                <span className="ui-drawn-title text-sm">
-                  {iconConfig.label}
-                </span>
-              </a>
-            </GridCardNavItem>
-          );
-        })}
+              return (
+                <GridCardNavItem
+                  className="ui-interactive"
+                  key={link.url}
+                  variant="static"
+                >
+                  <a
+                    aria-label={`${userName} on ${label}`}
+                    className="group tone-heading flex h-full w-full flex-col items-center justify-center gap-2"
+                    href={link.url}
+                    rel="noopener"
+                    target="_blank"
+                  >
+                    <IconComponent className="text-current" size={24} />
+                    <span className="ui-drawn-title text-sm">{label}</span>
+                  </a>
+                </GridCardNavItem>
+              );
+            })}
+          </div>
+        ) : null}
       </GridCard>
     </ViewTransition>
   );
