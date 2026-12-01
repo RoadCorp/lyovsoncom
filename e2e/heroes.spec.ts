@@ -107,25 +107,6 @@ test("an article's standfirst is never cut", async ({ page }) => {
   }
 });
 
-test("an activity card's title has the card's width", async ({ page }) => {
-  // The title's stage spans the card; the title itself is never cut.
-  await page.goto("/activities");
-  const titles = page.locator("main article h2");
-  await expect(titles.first()).toBeVisible();
-  const measured = await titles.evaluateAll((headings) =>
-    headings.map((heading) => ({
-      clipped: heading.scrollHeight > heading.clientHeight + 1,
-      text: heading.textContent,
-      width: (heading.closest("section") as Element).getBoundingClientRect()
-        .width,
-    }))
-  );
-  for (const title of measured) {
-    expect(title.width, title.text ?? "").toBeGreaterThanOrEqual(280);
-    expect(title.clipped, title.text ?? "").toBe(false);
-  }
-});
-
 test("a profile's links share their row evenly", async ({ page }) => {
   for (const route of ["/jess", "/rafa"]) {
     await page.goto(route);

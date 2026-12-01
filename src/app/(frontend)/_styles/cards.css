@@ -99,8 +99,6 @@
     white-space: nowrap;
   }
 
-  /* A hairline separates a hero's byline from the text above. */
-
   .hero-back-link {
     display: inline-flex;
     gap: 0.25rem;

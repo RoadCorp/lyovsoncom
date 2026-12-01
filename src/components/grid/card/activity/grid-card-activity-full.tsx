@@ -115,7 +115,7 @@ export const GridCardActivityFull = ({
     <GridCard as="article" className={className} crest={crest}>
       {referenceImage ? (
         <GridCardSection
-          className="col-start-1 col-end-3 row-start-1 row-end-3"
+          className="col-start-1 col-end-3 row-start-1 row-end-4"
           flush={true}
         >
           {/* Pointer shortcut only: the title link is the card's one tab stop. */}
@@ -149,7 +149,7 @@ export const GridCardActivityFull = ({
         </GridCardSection>
       ) : (
         <GridCardSection
-          className="col-start-1 col-end-3 row-start-1 row-end-3"
+          className="col-start-1 col-end-3 row-start-1 row-end-4"
           flush={true}
         >
           <MediaFallback
@@ -159,10 +159,10 @@ export const GridCardActivityFull = ({
         </GridCardSection>
       )}
 
-      <GridCardSection className="surface-title-stage col-start-1 col-end-4 row-start-3 row-end-4 flex h-full flex-col justify-center">
+      <GridCardSection className="surface-title-stage col-start-3 col-end-4 row-start-1 row-end-2 flex h-full flex-col justify-center">
         <IntentLink
           aria-label={`${activityTypeLabel} ${referenceTitle}`}
-          className="group flex h-full flex-col items-center justify-center"
+          className="group block"
           href={activityHref}
           transitionTypes={[transitionTypes.drillIn]}
         >
@@ -172,35 +172,10 @@ export const GridCardActivityFull = ({
             }
             {...frontendViewTransitionClasses.sharedTitle}
           >
-            <h2 className="card-title ui-drawn-title tone-heading text-center text-lg">
+            <h2 className="card-title ui-drawn-title tone-heading text-center text-base">
               {referenceTitle}
             </h2>
           </ViewTransition>
-        </IntentLink>
-      </GridCardSection>
-
-      <GridCardSection
-        className="activity-seal-panel col-start-3 col-end-4 row-start-1 row-end-2 flex h-full flex-col items-center justify-center p-2"
-        data-activity-type={activityType}
-      >
-        <IntentLink
-          aria-hidden="true"
-          className="group flex h-full w-full flex-col items-center justify-center"
-          href={activityHref}
-          tabIndex={-1}
-          transitionTypes={[transitionTypes.drillIn]}
-        >
-          <ActivitySeal
-            activityType={activityType}
-            icon={
-              <ActivityIcon
-                aria-hidden="true"
-                className={iconClassName}
-                data-activity-type={activityType}
-              />
-            }
-            label={activityTypeLabel}
-          />
         </IntentLink>
       </GridCardSection>
 
@@ -224,6 +199,31 @@ export const GridCardActivityFull = ({
           <Calendar aria-hidden="true" className="h-5 w-5" />
           <CardDate dateTime={dateValue} value={dateValue} />
         </div>
+      </GridCardSection>
+
+      <GridCardSection
+        className="activity-seal-panel col-start-3 col-end-4 row-start-3 row-end-4 flex h-full flex-col items-center justify-center p-2"
+        data-activity-type={activityType}
+      >
+        <IntentLink
+          aria-hidden="true"
+          className="group flex h-full w-full flex-col items-center justify-center"
+          href={activityHref}
+          tabIndex={-1}
+          transitionTypes={[transitionTypes.drillIn]}
+        >
+          <ActivitySeal
+            activityType={activityType}
+            icon={
+              <ActivityIcon
+                aria-hidden="true"
+                className={iconClassName}
+                data-activity-type={activityType}
+              />
+            }
+            label={activityTypeLabel}
+          />
+        </IntentLink>
       </GridCardSection>
     </GridCard>
   );
