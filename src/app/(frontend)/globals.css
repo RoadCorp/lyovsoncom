@@ -8,9 +8,12 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Warm cream and aubergine ink by day; near-black and aubergine by night,
-   with dusty mauve accents. The legacy token names (wave-blue, river-blue)
-   now hold the mauve accents.
+/* Burgundy and ivory: burgundy-black ink and merlot on an ivory page by
+   day; ivory on a burgundy-black ground by night; gold is the illumination
+   in both. Burgundy holds OKLCH hue 8-18 (below it turns rose, above it
+   brick), the ivory planes hold chroma at or under 0.02 so they read as
+   paper, not beige, and the gold sits at hue 84, clear of the burgundy.
+   contrast.test.ts holds the identity and every text role to it.
    Mix in Oklab to keep neutral surfaces from picking up intermediate hues. */
 :root {
   /* Type roles. Newsreader sets titles, display and essays; Plex Sans the
@@ -21,23 +24,29 @@
 
   --radius: 0.75rem;
 
-  --paper: oklch(0.905 0.04 75);
-  --paper-warm: oklch(0.87 0.045 70);
-  --foam: oklch(0.958 0.02 85);
-  --ink: oklch(0.282 0.029 316);
-  --wave-blue: oklch(0.45 0.075 350);
-  --river-blue: oklch(0.738 0.037 7);
-  --cedar-gold: oklch(0.76 0.085 75);
-  --boat-coral: oklch(0.69 0.1 38);
-  --lichen-green: oklch(0.49 0.073 150);
-  /* Activity types use the warm half of the palette; darkened on paper so
-     icons stay visible. */
+  /* The named palette. --paper is the ivory page and --foam the paler
+     ivory card (vellum); --ink is burgundy-black for running text and
+     --burgundy the merlot of every colour moment by day (the crest band,
+     the woodcut initial, buttons, labels, links and the accent mixes);
+     --blush is its pale rose; --taupe is the earth neutral that bridges
+     burgundy and ivory; --gold is the leaf; --vermilion, far brighter than
+     burgundy, is kept for errors. */
+  --paper: oklch(0.925 0.015 82);
+  --paper-warm: oklch(0.885 0.018 78);
+  --foam: oklch(0.97 0.009 86);
+  --ink: oklch(0.24 0.042 13);
+  --burgundy: oklch(0.38 0.115 13);
+  --blush: oklch(0.74 0.05 14);
+  --gold: oklch(0.77 0.105 84);
+  --lichen-green: oklch(0.445 0.07 152);
+  /* Activity types: gold, burgundy, green and slate, each deep enough on
+     ivory that icons stay visible. */
   --activity-read: var(--gilt);
-  --activity-watch: color-mix(in oklab, var(--boat-coral) 70%, black 30%);
+  --activity-watch: var(--burgundy);
   --activity-listen: var(--lichen-green);
-  --activity-play: oklch(0.44 0.075 248);
-  --seal-red: oklch(0.49 0.135 28);
-  --storm-gray: oklch(0.49 0.022 320);
+  --activity-play: oklch(0.45 0.065 245);
+  --vermilion: oklch(0.52 0.18 33);
+  --taupe: oklch(0.52 0.022 50);
 
   --background: var(--paper);
   --foreground: var(--ink);
@@ -45,7 +54,7 @@
   --card: var(--foam);
   --card-foreground: var(--foreground);
 
-  --primary: color-mix(in oklab, var(--ink) 68%, var(--wave-blue) 32%);
+  --primary: var(--burgundy);
   --primary-foreground: var(--foam);
   --secondary: var(--surface-3);
   --secondary-foreground: var(--foreground);
@@ -53,36 +62,24 @@
   --accent-foreground: var(--foreground);
   --muted: var(--surface-2);
   --muted-foreground: var(--fg-muted);
-  --destructive: var(--seal-red);
+  --destructive: var(--vermilion);
   --destructive-foreground: var(--foam);
-  --border: oklch(0.8 0.035 68);
-  --input: oklch(0.56 0.03 330);
+  --border: oklch(0.82 0.02 66);
+  --input: oklch(0.55 0.03 30);
   /* Focus is gilt, the illumination colour, in both themes. */
   --ring: var(--gilt);
 
-  --accent-rail: color-mix(in oklab, var(--ink) 60%, var(--wave-blue) 40%);
-  --accent-meta: color-mix(
-    in oklab,
-    var(--wave-blue) 70%,
-    var(--river-blue) 30%
-  );
-  --accent-link: var(--wave-blue);
-  --accent-code: color-mix(
-    in oklab,
-    var(--wave-blue) 80%,
-    var(--river-blue) 20%
-  );
-  --accent-quote: color-mix(in oklab, var(--ink) 82%, var(--wave-blue) 18%);
-  --accent-callout: color-mix(
-    in oklab,
-    var(--cedar-gold) 72%,
-    var(--boat-coral) 28%
-  );
+  --accent-rail: color-mix(in oklab, var(--burgundy) 80%, var(--ink) 20%);
+  --accent-meta: color-mix(in oklab, var(--burgundy) 82%, var(--blush) 18%);
+  --accent-link: var(--burgundy);
+  --accent-code: color-mix(in oklab, var(--burgundy) 88%, var(--blush) 12%);
+  --accent-quote: color-mix(in oklab, var(--burgundy) 70%, var(--ink) 30%);
+  --accent-callout: color-mix(in oklab, var(--gold) 68%, var(--burgundy) 32%);
   --accent-success: var(--lichen-green);
-  --accent-error: var(--seal-red);
+  --accent-error: var(--vermilion);
   --accent-score: var(--gilt);
 
-  --syntax-comment: oklch(0.44 0.02 320);
+  --syntax-comment: oklch(0.44 0.022 40);
   --syntax-keyword: var(--accent-link);
   --syntax-string: var(--success);
   --syntax-number: var(--warning);
@@ -90,12 +87,12 @@
   --syntax-punctuation: var(--fg-body);
 
   --success: var(--accent-success);
-  --warning: oklch(0.49 0.1 75);
-  --info: var(--wave-blue);
+  --warning: oklch(0.46 0.09 76);
+  --info: var(--burgundy);
 
   --surface-1: var(--card);
   --surface-2: var(--paper);
-  --surface-3: color-mix(in oklab, var(--foam) 86%, var(--river-blue) 14%);
+  --surface-3: color-mix(in oklab, var(--foam) 86%, var(--taupe) 14%);
   --surface-accent: color-mix(
     in oklab,
     var(--surface-2) 90%,
@@ -111,44 +108,49 @@
   /* Text roles. Every text colour comes from one of these; the contrast test
      (src/utilities/contrast.test.ts) holds each to WCAG AA on the page, card
      and well planes in both themes. */
-  --fg-heading: color-mix(in oklab, var(--ink) 94%, var(--wave-blue) 6%);
-  --fg-body: color-mix(in oklab, var(--ink) 80%, var(--storm-gray) 20%);
-  --fg-muted: oklch(0.46 0.032 334);
-  --fg-label: color-mix(in oklab, var(--wave-blue) 78%, var(--ink) 22%);
-  --fg-link: var(--wave-blue);
-  --fg-link-visited: color-mix(in oklab, var(--wave-blue) 55%, var(--ink));
+  --fg-heading: color-mix(in oklab, var(--ink) 94%, var(--burgundy) 6%);
+  --fg-body: color-mix(in oklab, var(--ink) 80%, var(--taupe) 20%);
+  --fg-muted: oklch(0.47 0.026 35);
+  --fg-label: var(--burgundy);
+  --fg-link: var(--burgundy);
+  --fg-link-visited: color-mix(in oklab, var(--burgundy) 55%, var(--ink));
 
   /* Gold is illumination. --gilt is for small gold marks and text, deepened
      on paper so it stays legible; --gilt-leaf is a gold-leaf fill for large
      display marks only. */
-  --gilt: oklch(0.49 0.095 72);
+  --gilt: oklch(0.5 0.095 80);
   --gilt-leaf: linear-gradient(
     165deg,
-    oklch(0.88 0.075 88),
-    var(--cedar-gold) 48%,
-    oklch(0.58 0.09 62)
+    oklch(0.9 0.07 94),
+    var(--gold) 48%,
+    oklch(0.58 0.1 70)
   );
 
   /* Gilt laid on an ink ground (the woodcut initial's rule and diamonds):
      the leaf's own gold, which the deepened --gilt can't be on ink. */
-  --gilt-on-ink: var(--cedar-gold);
+  --gilt-on-ink: var(--gold);
+  /* The woodcut initial's block by day (prose.css): merlot, the crest
+     band's colour; by night the block is gold leaf. */
+  --woodcut-ink: var(--burgundy);
 
   /* Logo images designed for white sit on this mat in both themes. */
-  --logo-mat: oklch(0.975 0.008 85);
+  --logo-mat: oklch(0.978 0.006 86);
   /* Pictures' mat (.media-frame): an ink hairline, and the tone pictures
      take on the page (none by day). */
   --media-hairline: color-mix(in oklab, var(--ink) 55%, var(--line-1));
   --media-tone: none;
   /* Captions laid over photographs. */
-  --scrim: color-mix(in oklab, oklch(0.15 0.02 315) 74%, transparent);
-  --scrim-foreground: oklch(0.958 0.02 85);
+  --scrim: color-mix(in oklab, oklch(0.165 0.03 13) 74%, transparent);
+  --scrim-foreground: oklch(0.97 0.009 86);
 
-  /* Ornaments are the crest's woodcut: ink marks (the crest's own ink by
-     day) with gold as illumination, at one stroke scale. --ornament-accent
-     is the mauve kept for focus and hover accents; --ornament-line for
-     hairline dividers that are not marks. */
+  /* Ornaments are the crest's woodcut: ink marks (merlot by day, the
+     crest band's colour) with gold as illumination, at one stroke scale.
+     --ornament-accent is the burgundy kept for focus and hover accents;
+     --ornament-line for hairline dividers that are not marks. --crest-ink
+     colours the crest itself (the nav logo). */
   --mark-stroke: 2px;
-  --ornament-ink: var(--ink);
+  --ornament-ink: var(--burgundy);
+  --crest-ink: var(--ink);
   --ornament-gilt: var(--gilt);
   --ornament-accent: color-mix(
     in oklab,
@@ -156,7 +158,7 @@
     var(--ink) 26%
   );
   /* The lit crest band on its card's hover. */
-  --ornament-ink-lit: color-mix(in oklab, var(--ink) 70%, var(--gilt));
+  --ornament-ink-lit: color-mix(in oklab, var(--burgundy) 70%, var(--gilt));
   --ornament-line: color-mix(
     in oklab,
     var(--line-1) 80%,
@@ -165,7 +167,7 @@
 
   /* Paper grain over the page plane. Monochrome noise, biased light and
      multiplied by day (dark fibres in paper), biased dark and screened by
-     night (pale fleck on aubergine), so the plane's tone barely shifts. */
+     night (pale fleck on burgundy-black), so the plane's tone barely shifts. */
   --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1.1'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1.1'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1.1'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-opacity: 0.055;
   --grain-blend: multiply;
@@ -185,12 +187,8 @@
   --shadow-well:
     inset 0 1px 3px color-mix(in oklab, var(--ink) 11%, transparent),
     inset 0 0 0 1px color-mix(in oklab, var(--ink) 5%, transparent);
-  /* Code sits on vellum inside a warm mat tinted with the code accent. */
-  --surface-code: color-mix(
-    in oklab,
-    var(--surface-emphasis) 88%,
-    var(--accent-code) 12%
-  );
+  /* Code sits on a linen mat (wine by night), toned with taupe. */
+  --surface-code: color-mix(in oklab, var(--paper-warm) 92%, var(--taupe) 8%);
   --shadow-card:
     inset 0 1px 0 color-mix(in oklab, var(--foam) 60%, transparent),
     0 12px 28px -18px color-mix(in oklab, var(--ink) 30%, transparent);
@@ -249,80 +247,64 @@
 }
 
 .dark {
-  --paper: oklch(0.282 0.029 316);
-  --paper-warm: oklch(0.34 0.032 316);
-  --foam: oklch(0.917 0.028 89);
-  --ink: oklch(0.47 0.05 330);
-  --wave-blue: oklch(0.66 0.06 350);
-  --river-blue: oklch(0.79 0.05 5);
-  --cedar-gold: oklch(0.76 0.07 72);
-  --boat-coral: oklch(0.69 0.056 45);
-  --lichen-green: oklch(0.76 0.075 150);
+  --paper: oklch(0.29 0.04 13);
+  --paper-warm: oklch(0.34 0.045 14);
+  --foam: oklch(0.925 0.018 84);
+  --ink: oklch(0.46 0.075 13);
+  --burgundy: oklch(0.62 0.1 13);
+  --blush: oklch(0.82 0.04 22);
+  --gold: oklch(0.78 0.1 84);
+  --lichen-green: oklch(0.76 0.07 152);
   --activity-read: var(--gilt);
-  --activity-watch: var(--boat-coral);
-  --activity-play: oklch(0.8 0.055 230);
-  --seal-red: oklch(0.73 0.12 28);
-  --storm-gray: oklch(0.6 0.022 320);
+  --activity-watch: var(--blush);
+  --activity-play: oklch(0.78 0.05 240);
+  --vermilion: oklch(0.7 0.16 33);
+  --taupe: oklch(0.62 0.02 50);
 
-  --background: oklch(0.15 0.02 315);
+  --background: oklch(0.165 0.03 13);
   --foreground: var(--foam);
 
   --card: var(--surface-1);
 
-  --primary: oklch(0.8 0.05 8);
+  --primary: var(--foam);
   --primary-foreground: var(--background);
   --destructive-foreground: color-mix(
     in oklab,
     var(--background) 88%,
     black 12%
   );
-  --border: oklch(0.36 0.03 316);
-  --input: oklch(0.6 0.03 330);
+  --border: oklch(0.34 0.035 16);
+  --input: oklch(0.6 0.035 20);
 
-  --accent-rail: color-mix(in oklab, var(--ink) 58%, var(--wave-blue) 42%);
-  --accent-meta: color-mix(
-    in oklab,
-    var(--river-blue) 66%,
-    var(--wave-blue) 34%
-  );
-  --accent-link: var(--river-blue);
-  --accent-code: color-mix(
-    in oklab,
-    var(--river-blue) 72%,
-    var(--wave-blue) 28%
-  );
-  --accent-quote: color-mix(in oklab, var(--river-blue) 65%, var(--foam) 35%);
-  --accent-callout: color-mix(
-    in oklab,
-    var(--cedar-gold) 68%,
-    var(--boat-coral) 32%
-  );
+  --accent-rail: color-mix(in oklab, var(--ink) 58%, var(--burgundy) 42%);
+  --accent-meta: color-mix(in oklab, var(--blush) 66%, var(--burgundy) 34%);
+  --accent-link: var(--blush);
+  --accent-code: color-mix(in oklab, var(--blush) 72%, var(--burgundy) 28%);
+  --accent-quote: color-mix(in oklab, var(--blush) 65%, var(--foam) 35%);
+  --accent-callout: color-mix(in oklab, var(--gold) 72%, var(--burgundy) 28%);
   --accent-score: var(--gilt);
-  --syntax-comment: oklch(0.76 0.02 330);
+  --syntax-comment: oklch(0.74 0.02 45);
 
-  --warning: var(--cedar-gold);
-  --info: var(--river-blue);
+  --warning: var(--gold);
+  --info: var(--blush);
 
-  --surface-1: oklch(0.2 0.025 316);
-  --surface-2: oklch(0.225 0.027 316);
-  --surface-3: oklch(0.26 0.03 316);
+  --surface-1: oklch(0.207 0.033 13);
+  --surface-2: oklch(0.23 0.035 13);
+  --surface-3: oklch(0.265 0.038 14);
   --surface-accent: color-mix(
     in oklab,
     var(--surface-2) 88%,
     var(--accent-rail) 12%
   );
-  --fg-heading: color-mix(in oklab, var(--foam) 94%, var(--wave-blue) 6%);
-  --fg-body: oklch(0.84 0.022 82);
-  --fg-muted: oklch(0.71 0.022 50);
-  --fg-label: color-mix(in oklab, var(--river-blue) 66%, var(--wave-blue));
-  --fg-link: var(--river-blue);
-  --fg-link-visited: color-mix(
-    in oklab,
-    var(--river-blue) 60%,
-    var(--wave-blue)
-  );
-  --gilt: var(--cedar-gold);
-  --logo-mat: oklch(0.93 0.012 85);
+  --fg-heading: color-mix(in oklab, var(--foam) 94%, var(--burgundy) 6%);
+  --fg-body: oklch(0.85 0.016 80);
+  --fg-muted: oklch(0.72 0.022 45);
+  --fg-label: var(--gilt);
+  /* By night links stay ivory on their gilt underline. */
+  --fg-link: var(--fg-heading);
+  --fg-link-visited: color-mix(in oklab, var(--blush) 60%, var(--burgundy));
+  --gilt: var(--gold);
+  --logo-mat: oklch(0.93 0.01 86);
   /* By night pictures are toned down: white comes to sRGB 0.82, about the
      body text's lightness (--fg-body, oklch 0.84), so a white screenshot
      is no brighter than the words beside it; the slight contrast lift keeps
@@ -333,14 +315,11 @@
   --jewel-lightness: 0.76;
   --jewel-chroma: 0.11;
 
-  /* By night the marks are gilt on aubergine. */
+  /* By night the marks are gilt on burgundy-black, and the crest ivory. */
   --ornament-ink: var(--gilt);
+  --crest-ink: var(--foam);
   --ornament-ink-lit: color-mix(in oklab, var(--gilt) 72%, var(--foam));
-  --ornament-accent: color-mix(
-    in oklab,
-    var(--river-blue) 74%,
-    var(--cedar-gold) 26%
-  );
+  --ornament-accent: color-mix(in oklab, var(--blush) 74%, var(--gold) 26%);
   --ornament-line: color-mix(
     in oklab,
     var(--line-1) 78%,
@@ -386,6 +365,7 @@
     --ornament-ink: var(--foreground);
     --ornament-accent: var(--foreground);
     --ornament-ink-lit: var(--foreground);
+    --crest-ink: var(--foreground);
     --surface-1: var(--background);
     --card: var(--surface-1);
     --surface-2: var(--background);
@@ -437,6 +417,7 @@
     --ornament-ink: CanvasText;
     --ornament-accent: CanvasText;
     --ornament-ink-lit: Highlight;
+    --crest-ink: CanvasText;
     --surface-1: Canvas;
     --card: Canvas;
     --surface-2: Canvas;
@@ -477,6 +458,7 @@
     --gilt: black;
     --ornament-ink: black;
     --ornament-accent: black;
+    --crest-ink: black;
     --surface-1: white;
     --card: white;
     --surface-2: white;

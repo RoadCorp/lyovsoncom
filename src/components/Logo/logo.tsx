@@ -1,31 +1,34 @@
 import clsx from "clsx";
-import Image from "next/image";
+import { getImageProps } from "next/image";
+import type { CSSProperties } from "react";
 
 interface Props {
   className?: string;
 }
 
-// Render both palette-matched crests (aubergine ink on light, warm cream on
-// dark) and toggle with CSS to avoid a theme flash on first paint.
+const CREST_SIZE = 150;
+
+// The crest is drawn as a mask filled with --crest-ink (burgundy-black by
+// day, ivory by night), so it takes the palette's own ink in both themes,
+// high contrast and forced colours, from one image and with no theme flash.
+// The mask is the image optimizer's 2x rendition at the crest's size.
 export const Logo = ({ className }: Props) => {
+  const { src } = getImageProps({
+    alt: "",
+    height: CREST_SIZE,
+    src: "/crest-dark-simple.webp",
+    width: CREST_SIZE,
+  }).props;
+
   return (
-    <span className={clsx("relative block h-[150px] w-[150px]", className)}>
-      <Image
-        alt="Lyóvson.com crest"
-        className="object-contain dark:hidden"
-        fill={true}
-        priority={true}
-        sizes="150px"
-        src="/crest-dark-simple.webp"
-      />
-      <Image
-        alt=""
-        aria-hidden={true}
-        className="hidden object-contain dark:block"
-        fill={true}
-        sizes="150px"
-        src="/crest-light-simple.webp"
-      />
-    </span>
+    <span
+      aria-label="Lyóvson.com crest"
+      className={clsx(
+        "crest-mark relative block h-[150px] w-[150px]",
+        className
+      )}
+      role="img"
+      style={{ "--crest-mask": `url("${src}")` } as CSSProperties}
+    />
   );
 };

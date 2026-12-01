@@ -206,7 +206,7 @@
     --initial-line: 1lh;
     --initial-em: 1em;
     --initial-cap: 1cap;
-    --initial-block: linear-gradient(var(--ink), var(--ink));
+    --initial-block: linear-gradient(var(--woodcut-ink), var(--woodcut-ink));
     --initial-cut: var(--surface-well);
     --initial-mark: var(--gilt-on-ink);
     /* Block height, the cut letter's font size (its cap is 56% of the
@@ -252,7 +252,7 @@
     --initial-font: calc(var(--initial-size) * 0.56 / 0.715);
     --initial-rule: calc(var(--initial-size) * 0.08);
     --initial-diamond: calc(var(--initial-size) * 0.065);
-    --initial-block: linear-gradient(var(--ink), var(--ink));
+    --initial-block: linear-gradient(var(--woodcut-ink), var(--woodcut-ink));
     --initial-cut: var(--surface-well);
     --initial-mark: var(--gilt-on-ink);
     display: grid;
@@ -385,12 +385,12 @@
     color: var(--fg-heading);
   }
 
-  /* The site's one link: ink text on a 1px gilt underline that thickens
-     on hover. A visited link turns its text and underline to the muted
-     aubergine of --fg-link-visited. */
+  /* The site's one link: burgundy text (ivory by night) on a 1px gilt
+     underline that thickens on hover. A visited link turns its text and
+     underline to the deeper burgundy of --fg-link-visited. */
   .content-prose a:not(.prose-heading-anchor),
   .content-link {
-    color: var(--fg-heading);
+    color: var(--fg-link);
     text-decoration-line: underline;
     text-decoration-thickness: 1px;
     text-decoration-color: var(--gilt);

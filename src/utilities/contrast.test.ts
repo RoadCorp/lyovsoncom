@@ -23,6 +23,14 @@ const TEXT_ROLES = [
   "--fg-link",
   "--fg-link-visited",
   "--gilt",
+  // State messages (.state-*) and activity-type labels are text too.
+  "--info",
+  "--success",
+  "--warning",
+  "--destructive",
+  "--activity-watch",
+  "--activity-listen",
+  "--activity-play",
 ] as const;
 // A rubric tag's resting frame is the tag's only edge (it has no fill), so
 // it is held to the mark bar too.
@@ -32,8 +40,18 @@ const PLANES = {
   card: "--surface-1",
   well: "--surface-well",
 } as const;
-// Text that sits on the code mat (inline code, code chips, prose <pre>).
-const CODE_MAT_TEXT = ["--fg-heading", "--fg-label"] as const;
+// Text that sits on the code mat (inline code, code chips, prose <pre>),
+// including every syntax colour in a code block.
+const CODE_MAT_TEXT = [
+  "--fg-heading",
+  "--fg-label",
+  "--syntax-comment",
+  "--syntax-keyword",
+  "--syntax-string",
+  "--syntax-number",
+  "--syntax-function",
+  "--syntax-punctuation",
+] as const;
 
 function lab(colour: Colour): [number, number, number] {
   return [colour[0], colour[1], colour[2]];
@@ -114,23 +132,108 @@ describe.each(Object.entries(themes))("%s theme", (_theme, tokens) => {
   });
 });
 
-// The woodcut initial by day (prose.css): the letter is cut from an ink
-// block to the well, and its rule and diamonds are gilt laid on the ink.
+// The woodcut initial by day (prose.css): the letter is cut from a merlot
+// block to the well, and its rule and diamonds are gilt laid on the block.
 describe("woodcut initial, light theme", () => {
   const tokens = themes.light;
-  const block = opaque("--ink", tokens);
+  const block = () => opaque("--woodcut-ink", tokens);
 
-  it("the cut letter reads at 4.5:1 on its ink block", () => {
+  it("the cut letter reads at 4.5:1 on its merlot block", () => {
     expect(
-      contrastRatio(lab(opaque("--surface-well", tokens)), lab(block))
+      contrastRatio(lab(opaque("--surface-well", tokens)), lab(block()))
     ).toBeGreaterThanOrEqual(4.5);
   });
 
-  it("the gilt rule and diamonds reach 3:1 on the ink block", () => {
+  it("the gilt rule and diamonds reach 3:1 on the merlot block", () => {
     expect(
-      contrastRatio(lab(opaque("--gilt-on-ink", tokens)), lab(block))
+      contrastRatio(lab(opaque("--gilt-on-ink", tokens)), lab(block()))
     ).toBeGreaterThanOrEqual(3);
   });
+});
+
+/** Lightness, chroma and hue (0-360) of an Oklab colour. */
+function lch(colour: Colour): [number, number, number] {
+  const hue = (Math.atan2(colour[2], colour[1]) * 180) / Math.PI;
+  return [colour[0], Math.hypot(colour[1], colour[2]), (hue + 360) % 360];
+}
+
+// The identity is burgundy and ivory, with gold as illumination. Burgundy,
+// oxblood and merlot references (Pantone 19-1617 Burgundy, Bordeaux #4C1C24,
+// Merlot #73343A, the Merlot Charm merlot #632535) sit at OKLCH hue 5-19;
+// under about 8 a light burgundy turns rose, over about 20 a dark one turns
+// brick or brown. Ivory papers and paints that still read as ivory
+// (Farrow & Ball Pointing and Wimborne White, Stripe Press, the London
+// Review of Books) carry chroma 0.009-0.02; Lime White at 0.029 already
+// reads stone-cream, and the old page at 0.04 read sandy beige.
+const BURGUNDY_HUE = [8, 18] as const;
+const BURGUNDY_MIN_CHROMA = 0.025;
+const IVORY_MAX_CHROMA = 0.02;
+const IVORY_HUE = [70, 95] as const;
+const GOLD_HUE = [76, 92] as const;
+
+describe("burgundy and ivory identity", () => {
+  const inBand = (value: number, [low, high]: readonly [number, number]) =>
+    value >= low && value <= high;
+
+  it.each([
+    ["light", "--ink"],
+    ["light", "--primary"],
+    ["light", "--fg-label"],
+    ["light", "--fg-link"],
+    ["light", "--ornament-ink"],
+    ["dark", "--background"],
+    ["dark", "--surface-1"],
+    ["dark", "--surface-well"],
+  ] as const)("%s %s is burgundy", (theme, name) => {
+    const [, chroma, hue] = lch(opaque(name, themes[theme]));
+    expect(inBand(hue, BURGUNDY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
+    expect(chroma).toBeGreaterThanOrEqual(BURGUNDY_MIN_CHROMA);
+  });
+
+  // Rafa, 2026-12-01: "make light mode carry more burgundy than it does
+  // purple now". Every colour moment of the day theme (the crest band, the
+  // woodcut block, buttons, labels, links, the activity tint and the rail,
+  // meta and quote mixes) must read as burgundy, not near-black: in the band
+  // and at least as saturated as the old aubergine accents were (the old
+  // link mauve, --wave-blue, had chroma 0.075; labels 0.064, buttons 0.042).
+  const OLD_AUBERGINE_ACCENT_CHROMA = 0.075;
+  it.each([
+    "--ornament-ink",
+    "--woodcut-ink",
+    "--primary",
+    "--fg-label",
+    "--fg-link",
+    "--activity-watch",
+    "--accent-rail",
+    "--accent-meta",
+    "--accent-quote",
+  ])("light %s is a burgundy colour moment", (name) => {
+    const [, chroma, hue] = lch(opaque(name, themes.light));
+    expect(inBand(hue, BURGUNDY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
+    expect(chroma).toBeGreaterThanOrEqual(OLD_AUBERGINE_ACCENT_CHROMA);
+  });
+
+  it.each(Object.values(PLANES))("light %s is ivory, not beige", (name) => {
+    const [, chroma, hue] = lch(opaque(name, themes.light));
+    expect(chroma).toBeLessThanOrEqual(IVORY_MAX_CHROMA);
+    expect(inBand(hue, IVORY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
+  });
+
+  it.each(["light", "dark"] as const)("%s gilt is gold", (theme) => {
+    const [, , hue] = lch(opaque("--gilt", themes[theme]));
+    expect(inBand(hue, GOLD_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
+  });
+
+  // Errors are vermilion: past burgundy's band and far more saturated, so
+  // a red message never reads as a burgundy label.
+  it.each(["light", "dark"] as const)(
+    "%s errors stay apart from burgundy",
+    (theme) => {
+      const [, chroma, hue] = lch(opaque("--destructive", themes[theme]));
+      expect(hue).toBeGreaterThanOrEqual(BURGUNDY_HUE[1] + 10);
+      expect(chroma).toBeGreaterThanOrEqual(0.15);
+    }
+  );
 });
 
 describe("palette constant", () => {
