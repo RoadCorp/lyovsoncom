@@ -31,7 +31,8 @@ function tokenColour(page: Page, token: string) {
   }, token);
 }
 
-async function expectGiltFocus(page: Page, selector: string) {
+/** Focus the first match and read its outline: one solid ring, 2px+. */
+async function focusRing(page: Page, selector: string) {
   const target = page.locator(selector).first();
   await expect(target, selector).toBeAttached();
   await target.evaluate((element: HTMLElement) =>
@@ -50,6 +51,11 @@ async function expectGiltFocus(page: Page, selector: string) {
   expect(ring.focusVisible, selector).toBe(true);
   expect(ring.style, selector).toBe("solid");
   expect(ring.width, selector).toBeGreaterThanOrEqual(2);
+  return ring;
+}
+
+async function expectGiltFocus(page: Page, selector: string) {
+  const ring = await focusRing(page, selector);
   expect(ring.colour, selector).toBe(await tokenColour(page, "--gilt"));
   expect(ring.shadow, `${selector} draws no second ring`).toBe("none");
 }
@@ -65,6 +71,20 @@ for (const theme of ["light", "dark"] as const) {
     await expectGiltFocus(page, 'a[aria-label^="View posts about"]');
     await page.goto("/activities");
     await expectGiltFocus(page, '[aria-label="Pagination"] a');
+  });
+
+  // The compact masthead link is itself a burgundy plate; its ring is drawn
+  // outside it, on the card, so it must keep the page's gilt, not the gold
+  // the plate gives what sits inside it.
+  test(`the compact masthead link keeps the gilt ring (${theme})`, async ({
+    page,
+  }) => {
+    await useTheme(page, theme);
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/posts");
+    // The link is a well panel too; its inset shadow is the well's own.
+    const ring = await focusRing(page, ".site-nav-bar-home");
+    expect(ring.colour).toBe(await tokenColour(page, "--gilt"));
   });
 }
 
