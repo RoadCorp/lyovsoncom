@@ -563,15 +563,6 @@
     overflow-wrap: anywhere;
   }
 
-  .surface-thumb {
-    background: linear-gradient(
-      180deg,
-      color-mix(in oklab, var(--surface-3) 95%, var(--accent-rail) 5%),
-      color-mix(in oklab, var(--surface-3) 99%, var(--accent-meta) 1%)
-    );
-    border-radius: calc(var(--radius) - 4px);
-  }
-
   .surface-alert {
     background: linear-gradient(
       140deg,

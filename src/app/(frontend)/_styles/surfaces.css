@@ -138,7 +138,6 @@
   .surface-chip,
   .surface-row,
   .surface-caption,
-  .surface-thumb,
   .surface-alert,
   .surface-emphasis {
     border-color: var(--line-1);
