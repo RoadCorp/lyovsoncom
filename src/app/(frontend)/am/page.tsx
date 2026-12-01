@@ -21,8 +21,10 @@ export default function AmPage() {
         </>
       }
       eyebrow="AM"
+      slot="wideTop"
       title="Armenian Articles"
       titleAs="h1"
+      variant="content"
     />
   );
 }

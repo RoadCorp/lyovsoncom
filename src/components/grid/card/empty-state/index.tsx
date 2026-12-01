@@ -23,6 +23,8 @@ interface GridCardEmptyStateProps {
   slot?: GridSlot;
   title: string;
   titleAs?: "h1" | "h2";
+  /** "content" lets the card grow with longer text instead of staying square. */
+  variant?: "default" | "content";
 }
 
 /** The one empty state: nothing here, why, and where to go instead. */
@@ -36,6 +38,7 @@ export function GridCardEmptyState({
   slot,
   title,
   titleAs: Title = "h2",
+  variant = "default",
 }: GridCardEmptyStateProps) {
   return (
     <GridCard
@@ -43,6 +46,7 @@ export function GridCardEmptyState({
       crest={crest}
       interactive={false}
       slot={slot}
+      variant={variant}
     >
       <GridCardSection className="col-span-full row-span-full flex flex-col items-center justify-center gap-3 px-6 text-center">
         {crest ? null : <EternityKnot className="ornament-gilt" />}
