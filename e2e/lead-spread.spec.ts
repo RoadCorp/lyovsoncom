@@ -9,7 +9,8 @@ import { expect, test } from "@playwright/test";
 const LEAD = "main article.grid-card--crest";
 const NAV = ".site-grid > .grid-slot-nav";
 // --grid-gap
-const GAP = 16;
+// Rows part by --grid-row-gap: the gap and the legends' reach.
+const ROW_GAP = 24;
 // Archives whose first item leads; the stress post (newest, longest title)
 // leads home and /posts.
 const LISTINGS = [
@@ -117,7 +118,9 @@ for (const { cols, width } of WIDTHS) {
       ).toBeLessThan(2);
       // Beside the nav from g3; in the first full row, under it, at g2.
       const top =
-        cols >= 3 ? (nav?.y ?? 0) : (nav?.y ?? 0) + (nav?.height ?? 0) + GAP;
+        cols >= 3
+          ? (nav?.y ?? 0)
+          : (nav?.y ?? 0) + (nav?.height ?? 0) + ROW_GAP;
       expect(Math.abs((lead?.y ?? 0) - top), route).toBeLessThan(1);
       expect(await gridHoles(page, 3), route).toEqual([]);
       expect(await clampedTitle(page), route).toMatchObject({

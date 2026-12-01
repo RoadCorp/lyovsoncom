@@ -6,7 +6,8 @@ import { expect, test } from "@playwright/test";
 // short pages don't stretch, and archives carry a visible heading.
 
 const PHONE = { width: 390, height: 844 };
-const GRID_GAP = 16;
+// Rows part by --grid-row-gap: the gap and the legends' reach.
+const ROW_GAP = 24;
 const POST_PATH = /^\/posts\/[^/]+$/u;
 const RESULT_COUNT = /result/u;
 
@@ -83,23 +84,21 @@ test("the compact nav opens, closes on Escape and returns focus", async ({
 test("on a search page the compact toggle says it closes search", async ({
   page,
 }) => {
-  for (const [route, base] of [
-    ["/search?q=apple", "/"],
-    ["/rafa/search?q=apple", "/rafa"],
-  ] as const) {
+  for (const route of ["/search?q=apple", "/rafa/search?q=apple"]) {
     await page.goto(route);
     const toggle = page.locator("#nav-compact-trigger");
-    // Search holds the nav open, and the toggle leaves search, not a menu.
+    // Search holds the nav open, and the toggle closes the search field.
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     await expect(toggle, route).toHaveAccessibleName("Close search");
     await expect(toggle).toHaveText("Close");
     await toggle.click();
-    await page.waitForURL((url) => url.pathname === base);
+    // The query and its results stay; the toggle is the menu's again.
+    await expect(page).toHaveURL(
+      (url) => `${url.pathname}${url.search}` === route
+    );
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+    await expect(toggle).toHaveText("Menu");
   }
-  // Back on the person's page the menu is open, and the toggle says so.
-  await expect(page.locator("#nav-compact-trigger")).toHaveAccessibleName(
-    "Close menu"
-  );
 });
 
 test("no hero clips its content", async ({ page }) => {
@@ -160,7 +159,7 @@ test("short pages start right under the nav", async ({ page }) => {
     await page.goto(route);
     const navBottom = await bottomOf(page, 'nav[aria-label="Main navigation"]');
     const card = await page.locator("main .grid-card").first().boundingBox();
-    expect((card?.y ?? 0) - navBottom, route).toBeLessThanOrEqual(GRID_GAP + 1);
+    expect((card?.y ?? 0) - navBottom, route).toBeLessThanOrEqual(ROW_GAP + 1);
   }
 });
 

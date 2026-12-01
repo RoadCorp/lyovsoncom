@@ -98,6 +98,11 @@
     align-items: center;
   }
 
+  /* A topic's way back: a 24px target, though its label is small caps. */
+  .archive-head-back {
+    min-height: 1.5rem;
+  }
+
   /* The title stage leaves room for two lines under the eyebrow; let the
      clamp (not the flex parent) truncate, so long titles end in an ellipsis. */
   .surface-title-stage .card-title {
@@ -227,13 +232,14 @@
   }
 
   /* A lead spread's standfirst gives way to its title: from g2, where the
-     spread holds its row's height, it stops at four lines. */
+     spread holds its row's height inside the crest frame's even padding
+     (and, on an archive, under its rubric band), it stops at three lines. */
   @media (min-width: 840px) {
     .lead-dek {
       display: -webkit-box;
       -webkit-box-orient: vertical;
       overflow: hidden;
-      -webkit-line-clamp: 4;
+      -webkit-line-clamp: 3;
     }
   }
 
