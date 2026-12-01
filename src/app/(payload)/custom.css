@@ -109,6 +109,10 @@
 
   --color-bg: var(--site-paper);
   --color-bg-elevated: var(--site-foam);
+  /* Danger text one step deeper than the vermilion fill, so it keeps AA on
+     the hover and danger fills Payload sets it on. */
+  --color-text-danger: var(--ramp-red-700);
+  --color-text-danger-secondary: var(--ramp-red-700);
 
   --admin-surface-1: var(--color-bg);
   --admin-surface-2: var(--color-bg-secondary);
@@ -150,6 +154,9 @@
   --color-bg-elevated: oklch(0.25 0.05 14);
   --color-text: oklch(0.925 0.018 84);
   --color-icon: oklch(0.925 0.018 84);
+  /* Danger text a step lighter than the vermilion fill (same hue). */
+  --color-text-danger: oklch(0.78 0.12 33);
+  --color-text-danger-secondary: oklch(0.78 0.12 33);
 
   --admin-line-2: var(--ramp-grey-500);
   --admin-accent-soft: color-mix(in oklch, var(--color-bg-brand) 16%, var(--color-bg));

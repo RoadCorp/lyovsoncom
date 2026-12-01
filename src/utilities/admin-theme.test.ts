@@ -212,17 +212,28 @@ describe("Payload admin palette matches globals.css", () => {
         white,
         resolveColour("var(--ramp-blue-500)", adminLight),
       ],
-      // Payload's danger pills (version diff deletions, danger chips) set
-      // danger text on the tertiary danger fills.
+      // Payload 4 sets danger text on the danger fills (version-diff
+      // deletions, chips) and on the secondary button (Revoke API key), whose
+      // hover is grey-200 by day and grey-600 by night (ui/dist/css/colors.css).
       [
         "light danger text on danger pill",
-        resolveColour("var(--ramp-red-600)", adminLight),
+        resolveColour("var(--color-text-danger)", adminLight),
         resolveColour("var(--ramp-red-300)", adminLight),
       ],
       [
         "light danger text on pale danger fill",
-        resolveColour("var(--ramp-red-600)", adminLight),
+        resolveColour("var(--color-text-danger)", adminLight),
         resolveColour("var(--ramp-red-200)", adminLight),
+      ],
+      [
+        "light danger text on secondary button hover",
+        resolveColour("var(--color-text-danger)", adminLight),
+        resolveColour("var(--ramp-grey-200)", adminLight),
+      ],
+      [
+        "light danger text on secondary surface",
+        resolveColour("var(--color-text-danger)", adminLight),
+        resolveColour("var(--ramp-grey-100)", adminLight),
       ],
     ];
     for (const [label, fg, bg] of lightPairs) {
@@ -272,18 +283,23 @@ describe("Payload admin palette matches globals.css", () => {
       ],
       [
         "dark danger text on pressed danger fill",
-        resolveColour("var(--ramp-red-400)", adminDark),
+        resolveColour("var(--color-text-danger)", adminDark),
         resolveColour("var(--ramp-pale-red-600)", adminDark),
       ],
       [
         "dark danger text on danger pill",
-        resolveColour("var(--ramp-red-400)", adminDark),
+        resolveColour("var(--color-text-danger)", adminDark),
         resolveColour("var(--ramp-pale-red-700)", adminDark),
       ],
       [
         "dark danger text on deepest danger fill",
-        resolveColour("var(--ramp-red-400)", adminDark),
+        resolveColour("var(--color-text-danger)", adminDark),
         resolveColour("var(--ramp-pale-red-800)", adminDark),
+      ],
+      [
+        "dark danger text on secondary button hover",
+        resolveColour("var(--color-text-danger)", adminDark),
+        resolveColour("var(--ramp-grey-600)", adminDark),
       ],
     ];
     for (const [label, fg, bg] of darkPairs) {
