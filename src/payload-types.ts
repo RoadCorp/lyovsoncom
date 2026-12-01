@@ -738,6 +738,10 @@ export interface Reference {
    */
   image?: (number | null) | Media;
   wikidataId?: string | null;
+  /**
+   * Filled automatically from Wikidata or the title on create; edit or clear as needed
+   */
+  grokipediaUrl?: string | null;
   catalogSource?: ('openLibrary' | 'tmdb' | 'igdb' | 'musicBrainz' | 'itunes' | 'wikidata') | null;
   catalogId?: string | null;
   slug: string;
@@ -1482,6 +1486,7 @@ export interface ReferencesSelect<T extends boolean = true> {
   memberOf?: T;
   image?: T;
   wikidataId?: T;
+  grokipediaUrl?: T;
   catalogSource?: T;
   catalogId?: T;
   slug?: T;

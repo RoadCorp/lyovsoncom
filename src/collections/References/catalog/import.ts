@@ -1,5 +1,6 @@
 import type { Payload } from "payload";
 import type { Lyovson, Reference } from "@/payload-types";
+import { buildGrokipediaUrl } from "@/utilities/grokipedia";
 import type { CatalogItem } from "./shared";
 import { USER_AGENT } from "./shared";
 import type { WikidataLinks } from "./wikidata";
@@ -208,6 +209,27 @@ export async function resolveLinks(
 
 export type ImportedLinks = Awaited<ReturnType<typeof resolveLinks>>;
 
+async function importBestCover(
+  item: CatalogItem,
+  facts: Facts,
+  session: Importer
+) {
+  for (const next of coverSources(item, facts)) {
+    try {
+      const cover = await next();
+      const image = cover && (await saveCover(session, cover));
+      if (image) {
+        return image;
+      }
+    } catch (error) {
+      session.payload.logger.error({
+        err: error,
+        msg: "Catalog cover import failed",
+      });
+    }
+  }
+}
+
 /**
  * The reference fields for a picked result: the catalog's details, its
  * Wikidata item and description when one matches, and the cover in Media
@@ -218,29 +240,14 @@ export async function importCatalogItem(
   withCover: boolean,
   session: Importer
 ) {
-  const { payload } = session;
   const wikidataId = await matchWikidata(item).catch(() => undefined);
   const facts: Facts = wikidataId
     ? await getWikidataFacts(wikidataId).catch(() => ({}))
     : {};
 
-  let image: number | undefined;
-  if (withCover) {
-    for (const next of coverSources(item, facts)) {
-      try {
-        const cover = await next();
-        image = cover && (await saveCover(session, cover));
-      } catch (error) {
-        payload.logger.error({
-          err: error,
-          msg: "Catalog cover import failed",
-        });
-      }
-      if (image) {
-        break;
-      }
-    }
-  }
+  const image = withCover
+    ? await importBestCover(item, facts, session)
+    : undefined;
   const wikidataLinks = facts.links;
   const links = wikidataLinks
     ? await resolveLinks(session, wikidataLinks).catch(() => undefined)
@@ -259,6 +266,7 @@ export async function importCatalogItem(
     ...(description ? { description } : {}),
     ...(image ? { image } : {}),
     ...(links ? { links } : {}),
+    grokipediaUrl: buildGrokipediaUrl(facts.enwikiTitle ?? item.title),
     title: item.title,
     url: item.url,
     wikidataId: wikidataId ?? null,
