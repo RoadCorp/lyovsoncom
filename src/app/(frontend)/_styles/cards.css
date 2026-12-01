@@ -1295,7 +1295,7 @@
     background: linear-gradient(
       180deg,
       color-mix(in oklab, var(--accent-rail) 7%, transparent),
-      color-mix(in oklab, var(--accent-code) 12%, black 16%)
+      color-mix(in oklab, var(--accent-code) 12%, var(--scrim) 22%)
     );
     opacity: 0;
     transition: opacity var(--duration-settle) var(--ease-settle);
