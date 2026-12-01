@@ -354,10 +354,16 @@
      panel's clip would cut a ring drawn outside the link, so the base
      layer's ring is drawn just inside its edge instead (2px ring, 3px in).
      The nav's button tiles (Menu, Close, the bar's toggle) ring the same
-     way, so one focus ring reads alike across the nav. */
+     way, so one focus ring reads alike across the nav; the compact
+     masthead, a plate, keeps its ring outside (above), and the search
+     field's own controls keep the base offset. */
   .fill-link,
-  .site-nav :is(.surface-nav-tile, .surface-nav-stage) {
+  .site-nav :is(.surface-nav-tile, .surface-nav-stage):not(.surface-plate) {
     --ring-offset: calc(-2px - 3px);
+  }
+
+  .nav-search-field form {
+    --ring-offset: initial;
   }
 
   .surface-nav-tile {

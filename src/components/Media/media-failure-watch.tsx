@@ -24,8 +24,12 @@ export function MediaFailureWatch() {
     for (const image of document.querySelectorAll<HTMLImageElement>(
       ".media-frame .media-image"
     )) {
+      // A finished image with no width may be broken, or an SVG with no
+      // size of its own; decoding tells them apart.
       if (image.complete && image.currentSrc && image.naturalWidth === 0) {
-        frameOf(image)?.setAttribute(FAILED, "");
+        image.decode().catch(() => {
+          frameOf(image)?.setAttribute(FAILED, "");
+        });
       }
     }
     const onError = (event: Event) => {
