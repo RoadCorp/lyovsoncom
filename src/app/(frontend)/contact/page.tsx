@@ -210,7 +210,9 @@ async function ContactPageContent() {
       <GridCard frameLabel="Follow & Feeds">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
           <div className="space-y-2 text-center">
-            <h2 className="tone-heading card-title text-lg">Stay in Loop</h2>
+            <h2 className="tone-heading card-title text-lg">
+              Stay in the Loop
+            </h2>
             <Lozenge className="ornament-gilt mx-auto block" size={6} />
             <p className="tone-muted text-xs leading-relaxed">
               Subscribe in any feed reader — no algorithms or newsletters
