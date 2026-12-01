@@ -16,7 +16,7 @@ import { isPopulated } from "@/utilities/relations";
 
 const RECOMMENDATION_LIMIT = 3;
 
-export function buildPostEmbeddingText(post: Post): string {
+function buildPostEmbeddingText(post: Post): string {
   const contentText = extractLexicalText(post.content);
   const topicNames = post.topics
     ?.filter(isPopulated)
@@ -49,7 +49,7 @@ function refreshRecommendationCache(tag: string, profile: "posts") {
   }
 }
 
-export function buildActivityEmbeddingText(activity: Activity): string {
+function buildActivityEmbeddingText(activity: Activity): string {
   const referenceObj = isPopulated(activity.reference)
     ? activity.reference
     : null;

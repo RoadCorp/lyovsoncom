@@ -35,12 +35,12 @@ function escapeRegExp(value: string) {
 
 export const PUBLIC_CONTACT_EMAIL = "hello@lyovson.com";
 
-export const LYOVSON_CONTACT_EMAILS = {
+const LYOVSON_CONTACT_EMAILS = {
   rafa: "rafa@lyovson.com",
   jess: "jess@lyovson.com",
 } as const;
 
-export type KnownLyovsonUsername = keyof typeof LYOVSON_CONTACT_EMAILS;
+type KnownLyovsonUsername = keyof typeof LYOVSON_CONTACT_EMAILS;
 
 export function getKnownLyovsonContactEmail(
   username: string | null | undefined
@@ -105,7 +105,7 @@ export function getCanonicalSiteOrigin() {
   return siteConfig.canonicalOrigin;
 }
 
-export function stripSiteBranding(value: string) {
+function stripSiteBranding(value: string) {
   return value.replace(siteNamePattern, "").trim();
 }
 

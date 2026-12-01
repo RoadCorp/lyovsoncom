@@ -1,5 +1,3 @@
-type ExtractionMode = "newline" | "plain";
-
 function getNestedLexicalContent(content: Record<string, unknown>): unknown {
   if ("root" in content && content.root) {
     return content.root;
@@ -16,7 +14,7 @@ function getNestedLexicalContent(content: Record<string, unknown>): unknown {
   return null;
 }
 
-function extractTextByMode(content: unknown, mode: ExtractionMode): string {
+export function extractLexicalText(content: unknown): string {
   if (!content) {
     return "";
   }
@@ -26,10 +24,7 @@ function extractTextByMode(content: unknown, mode: ExtractionMode): string {
   }
 
   if (Array.isArray(content)) {
-    const extracted = content.map((item) => extractTextByMode(item, mode));
-    return mode === "newline"
-      ? extracted.filter(Boolean).join("\n")
-      : extracted.join(" ");
+    return content.map(extractLexicalText).join(" ");
   }
 
   if (typeof content !== "object") {
@@ -40,40 +35,10 @@ function extractTextByMode(content: unknown, mode: ExtractionMode): string {
     return content.text;
   }
 
-  if (mode === "newline" && "type" in content && content.type === "linebreak") {
-    return "\n";
-  }
-
-  if (
-    mode === "newline" &&
-    "type" in content &&
-    content.type === "paragraph" &&
-    "children" in content &&
-    content.children
-  ) {
-    return extractTextByMode(content.children, mode).trim();
-  }
-
   const nestedContent = getNestedLexicalContent(
     content as Record<string, unknown>
   );
-  return nestedContent ? extractTextByMode(nestedContent, mode) : "";
-}
-
-export function extractLexicalText(content: unknown): string {
-  return extractTextByMode(content, "plain");
-}
-
-/**
- * Extract plain text from Lexical rich text content, preserving line breaks.
- *
- * Useful for poem / verse excerpts where line breaks are meaningful.
- *
- * - Paragraph nodes become newline-delimited blocks
- * - linebreak nodes become '\n'
- */
-export function extractLexicalTextWithNewlines(content: unknown): string {
-  return extractTextByMode(content, "newline");
+  return nestedContent ? extractLexicalText(nestedContent) : "";
 }
 
 /**

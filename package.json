@@ -38,7 +38,6 @@
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cross-env": "^10.1.0",
-    "drizzle-kit": "^0.31.11",
     "drizzle-orm": "^0.45.4",
     "feed": "^6.0.0",
     "graphql": "^16.15.0",

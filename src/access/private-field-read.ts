@@ -8,10 +8,6 @@ import { isLyovson } from "./is-lyovson";
  */
 export const TRUSTED_EMBEDDING_READ = "trustedEmbeddingRead";
 
-/** Hides a field from anonymous REST/GraphQL and access-checked reads. */
-export const authenticatedFieldRead: FieldAccess = ({ req: { user } }) =>
-  isLyovson(user);
-
 /** Embedding and search-text fields: Lyovsons or trusted routes. */
 export const embeddingFieldRead: FieldAccess = ({ req }) =>
   isLyovson(req.user) || req.context?.[TRUSTED_EMBEDDING_READ] === true;

@@ -26,16 +26,16 @@ import type {
 
 const SEARCH_WINDOW_MULTIPLIER = 2;
 
-export const MAX_SEARCH_QUERY_LENGTH = 200;
-export const MIN_SEARCH_LIMIT = 1;
-export const MAX_SEARCH_LIMIT = 50;
+const MAX_SEARCH_QUERY_LENGTH = 200;
+const MIN_SEARCH_LIMIT = 1;
+const MAX_SEARCH_LIMIT = 50;
 
 const searchPostSelect = {
   ...postSummarySelect,
   description: true,
 } as const;
 
-export type SearchPostSummary = PostSummary & Pick<Post, "description">;
+type SearchPostSummary = PostSummary & Pick<Post, "description">;
 
 export type HydratedSearchItem =
   | { type: "activity"; data: Activity }

@@ -9,7 +9,7 @@ type MixedFeedInput =
   | { type: "activity"; data: Activity }
   | { type: "post"; data: PostSummary };
 
-export function getMixedFeedTimestamp(item: MixedFeedInput): number {
+function getMixedFeedTimestamp(item: MixedFeedInput): number {
   let dateValue = "";
 
   if (item.type === "activity") {

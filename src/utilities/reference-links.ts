@@ -58,10 +58,7 @@ export function makerNames(reference: Reference) {
 }
 
 /** "Book 3", "#3" or nothing: where a part sits in its whole. */
-export function placeLabel(row: {
-  label?: string | null;
-  position?: number | null;
-}) {
+function placeLabel(row: { label?: string | null; position?: number | null }) {
   if (row.label) {
     return row.label;
   }
@@ -102,7 +99,7 @@ const byYear = (a: Reference, b: Reference) =>
 
 /** A whole's parts in order: by year, then by position. Positions are often
  * known for only some parts, so they can't lead. */
-export function getParts(reference: Reference): LinkedReference[] {
+function getParts(reference: Reference): LinkedReference[] {
   return joined(reference.parts)
     .map((part) => {
       const row = part.partOf?.find(
@@ -130,7 +127,7 @@ function yearsLabel(start?: number | null, end?: number | null) {
 }
 
 /** A group's members, with their roles and years. */
-export function getMembers(reference: Reference): LinkedReference[] {
+function getMembers(reference: Reference): LinkedReference[] {
   // Someone who left and came back has a row per stint; they show once.
   const members = new Map<number, LinkedReference & { notes: string[] }>();
   for (const row of reference.members ?? []) {

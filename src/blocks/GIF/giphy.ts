@@ -44,7 +44,7 @@ export function formatAspectRatio(width: number, height: number): string {
  * GIPHY's stable media URLs for an id. Search results carry per-request
  * tracking URLs; these canonical ones serve the same files.
  */
-export function giphyMediaUrls(id: string) {
+function giphyMediaUrls(id: string) {
   const base = `https://media.giphy.com/media/${id}`;
   return {
     mp4Url: `${base}/giphy.mp4`,

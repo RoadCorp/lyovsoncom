@@ -1,9 +1,9 @@
 import type { SQL } from "@payloadcms/db-vercel-postgres/drizzle";
 import { sql } from "@payloadcms/db-vercel-postgres/drizzle";
 
-export const SEARCH_RRF_K = 60;
+const SEARCH_RRF_K = 60;
 
-export interface HybridSearchSqlParams {
+interface HybridSearchSqlParams {
   limit: number;
   query: string;
   /** Query embedding as a pgvector literal; null skips semantic ranking. */

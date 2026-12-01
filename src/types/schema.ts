@@ -11,16 +11,13 @@ interface BaseSchema {
 }
 
 // ImageObject for media representations (when used as nested object)
-export interface ImageObjectNested {
+interface ImageObjectNested {
   "@type": "ImageObject";
   caption?: string;
   height?: number;
   url: string;
   width?: number;
 }
-
-// ImageObject for standalone schema (with @context)
-export type ImageObject = BaseSchema & ImageObjectNested;
 
 // Person schema for authors and contributors
 export type PersonSchema = BaseSchema & {
@@ -48,7 +45,7 @@ export type OrganizationSchema = BaseSchema & {
 };
 
 // The site a case study is about (nested, so no @context).
-export interface AboutWebSite {
+interface AboutWebSite {
   "@type": "WebSite";
   creator?: PersonSchema[];
   dateCreated?: string;
@@ -58,7 +55,7 @@ export interface AboutWebSite {
 }
 
 // The writing series a project page collects (nested, so no @context).
-export interface AboutSeries {
+interface AboutSeries {
   "@type": "CreativeWorkSeries";
   author?: PersonSchema[];
   endDate?: string;
@@ -147,7 +144,7 @@ export type WebSiteSchema = BaseSchema & {
 };
 
 // Union type for all schemas
-export type Schema =
+type Schema =
   | ArticleSchema
   | PersonSchema
   | OrganizationSchema

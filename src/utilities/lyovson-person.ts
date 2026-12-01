@@ -7,7 +7,7 @@ type PersonRecord =
   | null
   | undefined;
 
-export function getLyovsonAvatarUrl(person: PersonRecord) {
+function getLyovsonAvatarUrl(person: PersonRecord) {
   const avatar =
     person?.avatar && typeof person.avatar === "object"
       ? (person.avatar as Media)
@@ -54,22 +54,5 @@ export function getLyovsonPersonInput(person: PersonRecord) {
     avatarUrl: getLyovsonAvatarUrl(person),
     bio: person?.quote || undefined,
     sameAs: getLyovsonSameAs(person),
-  };
-}
-
-export function getPersonInputFromUsername(
-  username: string | null | undefined
-) {
-  const knownAuthor = getKnownAuthor(username);
-
-  if (!(username && knownAuthor)) {
-    return null;
-  }
-
-  return {
-    name: knownAuthor.name,
-    username,
-    email: knownAuthor.email,
-    sameAs: [...knownAuthor.sameAs],
   };
 }

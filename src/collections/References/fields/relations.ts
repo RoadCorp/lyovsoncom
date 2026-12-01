@@ -9,7 +9,7 @@ import type {
 // adapts, and who is in a band. Each link is stored once, on the reference
 // it describes; the other side reads it through a join.
 
-export const CREDIT_ROLES = [
+const CREDIT_ROLES = [
   { label: "Author", value: "author" },
   { label: "Creator", value: "creator" },
   { label: "Developer", value: "developer" },
