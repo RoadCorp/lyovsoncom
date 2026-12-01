@@ -114,7 +114,7 @@ async function NowPageContent() {
             </p>
 
             <div className="space-y-3">
-              <h1 className="tone-heading text-2xl leading-tight font-semibold md:text-3xl">
+              <h1 className="tone-heading text-xl md:text-2xl">
                 Now &amp; Lately
               </h1>
               <p className="tone-body text-sm leading-relaxed">
@@ -142,14 +142,14 @@ async function NowPageContent() {
           <CornerKnots inset="sm" variant="triquetra" />
           <div className="flex w-full flex-col items-center gap-3">
             <div className="space-y-1">
-              <p className="tone-heading font-serif text-3xl leading-none font-semibold">
+              <p className="tone-heading font-serif text-2xl leading-none font-semibold">
                 {totalActivities}
               </p>
               <p className="type-eyebrow tone-muted">Logged Entries</p>
             </div>
             <FleuronRule variant="lozenge" />
             <div className="space-y-1">
-              <p className="tone-heading font-serif text-3xl leading-none font-semibold">
+              <p className="tone-heading font-serif text-2xl leading-none font-semibold">
                 {postCount.totalDocs}
               </p>
               <p className="type-eyebrow tone-muted">Published Posts</p>

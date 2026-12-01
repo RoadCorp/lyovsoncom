@@ -40,9 +40,7 @@ async function PageContent({ params }: PageProps) {
         <GridCardSection className="col-span-3 row-span-1 flex items-center justify-center p-5">
           <CornerKnots inset="sm" variant="triquetra" />
           <div className="flex flex-col items-center gap-1.5 text-center">
-            <h2 className="tone-heading text-xl font-bold">
-              Contact {user.name}
-            </h2>
+            <h2 className="tone-heading text-lg">Contact {user.name}</h2>
             <FleuronRule variant="lozenge" />
             <p className="tone-muted text-sm">
               Reach out via public channels below.

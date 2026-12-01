@@ -42,7 +42,7 @@ function renderRating(rating: number) {
     >
       {/* Numeric rating */}
       <div className="flex items-baseline gap-0.5">
-        <span className="review-score-value text-2xl leading-none font-bold tabular-nums">
+        <span className="review-score-value font-serif text-xl leading-none font-semibold tabular-nums">
           {rating}
         </span>
         <span className="tone-muted text-xs">/{RATING_MAX}</span>
@@ -114,8 +114,8 @@ export function GridCardActivityReview({
             />
             <p
               className={cn(
-                "review-note-copy text-note overflow-hidden ps-6 pe-2 text-left font-serif leading-relaxed text-pretty break-words not-italic",
-                "tracking-[-0.01em] whitespace-pre-line"
+                "review-note-copy overflow-hidden ps-6 pe-2 text-left font-serif text-base text-pretty break-words not-italic",
+                "whitespace-pre-line"
               )}
             >
               {excerpt}
@@ -124,7 +124,7 @@ export function GridCardActivityReview({
             {isTruncated && (
               <>
                 <div className="content-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 h-14" />
-                <span className="tone-muted pointer-events-none absolute right-6 bottom-4 text-xs tracking-widest">
+                <span className="tone-muted pointer-events-none absolute right-6 bottom-4 text-xs">
                   ...
                 </span>
               </>

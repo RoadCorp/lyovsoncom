@@ -52,7 +52,7 @@ export default async function TopicsPage() {
         <GridCardSection className="flex flex-col gap-5 p-6">
           <CornerKnots inset="sm" variant="triquetra" />
           <div className="space-y-2">
-            <h1 className="tone-heading text-3xl font-bold">Topics</h1>
+            <h1 className="tone-heading text-2xl">Topics</h1>
             <p className="tone-muted text-sm leading-relaxed">{DESCRIPTION}</p>
           </div>
           <FleuronRule variant="knot" />

@@ -24,7 +24,7 @@ export const Media: React.FC<Props> = (props) => {
     >
       {isVideo ? <VideoMedia {...props} /> : <ImageMedia {...props} />}
       {creditText ? (
-        <span className="text-label bg-scrim text-scrim-foreground pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 px-2 py-1">
+        <span className="text-label bg-scrim text-scrim-foreground pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 px-2 py-1 font-sans">
           {creditText}
         </span>
       ) : null}

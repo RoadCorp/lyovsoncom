@@ -1,19 +1,24 @@
 @layer components {
-  /* Editorial display type: titles and headings in Plex Serif 600, body
-     and meta text stay in Plex Sans. */
-  .card-title,
-  .surface-title-stage :is(h1, h2),
-  .content-prose :is(h2, h3, h4) {
-    font-family: var(--font-display), var(--font-serif), Georgia, serif;
+  /* Display titles (short hero titles, the 404 numeral, a lone project
+     figure): fluid on the grid's width and cut at the top optical size,
+     where Newsreader's contrast is highest. */
+  .type-display {
+    font-family: var(--font-display);
+    font-size: var(--text-display);
+    font-variation-settings: "opsz" 72;
     font-weight: 600;
-    letter-spacing: -0.01em;
+    line-height: var(--text-display--line-height);
   }
 
+  /* Card titles are Newsreader 600 like the headings (globals.css); meta
+     text stays in Plex Sans. */
   .card-title {
     display: -webkit-box;
     -webkit-box-orient: vertical;
     overflow: hidden;
     -webkit-line-clamp: 3;
+    font-family: var(--font-display);
+    font-weight: 600;
     line-height: 1.18;
     text-wrap: balance;
   }
@@ -31,16 +36,13 @@
 
   /* Keep a person's chosen monospace voice (e.g. /rafa) across card titles
      and headings instead of reverting them to display serif. */
-  .font-mono .card-title,
-  .font-mono .surface-title-stage :is(h1, h2),
-  .font-mono .content-prose :is(h2, h3, h4) {
+  .font-mono :is(.card-title, h1, h2, h3, h4) {
     font-family: var(--font-mono);
   }
 
   .surface-title-stage .card-title,
   .surface-title-stage :is(h1, h2, h3) {
     color: var(--fg-heading);
-    letter-spacing: -0.02em;
   }
 
   /* A stage with no eyebrow (activities) has room for a third title line. */
@@ -71,7 +73,7 @@
     font-size: var(--text-label);
     color: var(--fg-muted);
     text-transform: uppercase;
-    letter-spacing: 0.16em;
+    letter-spacing: var(--tracking-label);
     border-radius: 0.375rem;
     transition: color var(--duration-medium) var(--ease-standard);
   }
@@ -92,10 +94,6 @@
 
   .surface-nav-stage {
     background: var(--surface-well);
-  }
-
-  .surface-nav-stage .tone-heading {
-    letter-spacing: -0.02em;
   }
 
   .surface-nav-tile {
@@ -131,7 +129,7 @@
     height: 1.15rem;
     padding-inline: 0.25rem;
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: var(--text-label);
     font-weight: 500;
     line-height: 1;
     color: var(--fg-muted);
@@ -263,12 +261,11 @@
     min-height: var(--grid-topic-pill-min-height);
     padding: var(--grid-topic-pill-padding-block)
       var(--grid-topic-pill-padding-inline);
-    font-size: 0.6875rem;
+    font-size: var(--text-label);
     font-weight: 700;
     line-height: 1.15;
     color: var(--fg-body);
     text-align: center;
-    letter-spacing: 0.03em;
     text-wrap: balance;
     white-space: normal;
   }
@@ -463,8 +460,9 @@
   .type-eyebrow {
     font-family: var(--font-mono);
     font-size: var(--text-label);
+    font-weight: 400;
     text-transform: uppercase;
-    letter-spacing: 0.16em;
+    letter-spacing: var(--tracking-label);
   }
 
   .card-eyebrow {
@@ -517,7 +515,7 @@
 
   .surface-caption-text {
     width: 100%;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     font-style: italic;
     color: var(--fg-muted);
     text-align: center;
@@ -749,7 +747,7 @@
     align-items: center;
     justify-content: center;
     padding: 0.625rem 1rem;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--fg-heading);
     background: var(--surface-2);
     border: 1px solid

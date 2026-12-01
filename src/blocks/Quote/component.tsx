@@ -17,7 +17,7 @@ export function QuoteBlock({ className, quote, attribution }: Props) {
         <blockquote className="m-0">
           <span
             aria-hidden="true"
-            className="quote-block-mark mb-2 block text-2xl leading-none opacity-70"
+            className="quote-block-mark mb-2 block text-xl leading-none opacity-70"
           >
             &ldquo;
           </span>

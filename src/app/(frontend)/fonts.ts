@@ -2,7 +2,9 @@ import localFont from "next/font/local";
 import { cn } from "@/lib/utils";
 
 // Shared by the root layout and app/global-not-found.tsx, which renders its
-// own <html> outside the layout.
+// own <html> outside the layout. globals.css composes these faces into the
+// type roles (--font-sans, --font-serif, --font-display, --font-mono).
+// Sources, subsets and licences: fonts/README.md.
 
 const fontMono = localFont({
   src: [
@@ -37,57 +39,38 @@ const fontMono = localFont({
   preload: false,
 });
 
+// Newsreader sets titles, display and essays. Each file is variable in
+// weight (400–700) and optical size (18–72), so headings get the display cut
+// and body text the text cut from one file. next/font preloads every file of
+// a family or none; the italic is not above the fold on most pages, so
+// neither is preloaded and titles swap in from the metric-matched fallback.
 const fontSerif = localFont({
   src: [
     {
-      path: "./fonts/ibm-plex-serif-400-latin.woff2",
-      weight: "400",
+      path: "./fonts/newsreader-roman-variable-latin.woff2",
+      weight: "400 700",
       style: "normal",
     },
     {
-      path: "./fonts/ibm-plex-serif-500-latin.woff2",
-      weight: "500",
-      style: "normal",
-    },
-    {
-      path: "./fonts/ibm-plex-serif-600-latin.woff2",
-      weight: "600",
-      style: "normal",
+      path: "./fonts/newsreader-italic-variable-latin.woff2",
+      weight: "400 700",
+      style: "italic",
     },
   ],
   variable: "--font-serif",
   display: "swap",
-  fallback: [
-    "ui-serif",
-    "Georgia",
-    "Cambria",
-    "Times New Roman",
-    "Times",
-    "serif",
-  ],
-  preload: false,
-});
-
-// Display face for titles and headings: only Plex Serif 600, preloaded
-// because it is above the fold. Declared for 600–700 so `font-bold` uses
-// this file instead of synthesizing bold from it.
-const fontDisplay = localFont({
-  src: "./fonts/ibm-plex-serif-600-latin.woff2",
-  weight: "600 700",
-  style: "normal",
-  variable: "--font-display",
-  display: "swap",
+  adjustFontFallback: "Times New Roman",
   fallback: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
-  preload: true,
+  preload: false,
 });
 
 // IBM Plex Sans ships as one variable file (weights 100–700). Declaring it
 // once loads it once and gives real bold instead of synthesized weights.
-const fontSans = localFont({
+const fontPlexSans = localFont({
   src: "./fonts/ibm-plex-sans-variable-latin.woff2",
   weight: "100 700",
   style: "normal",
-  variable: "--font-sans",
+  variable: "--font-plex-sans",
   display: "swap",
   fallback: [
     "ui-sans-serif",
@@ -103,9 +86,22 @@ const fontSans = localFont({
   preload: true,
 });
 
+// Armenian appears in image credits, which Plex does not cover. The
+// unicode-range keeps this file from loading unless a page has Armenian.
+const fontArmenian = localFont({
+  src: "./fonts/noto-sans-armenian-variable-armenian.woff2",
+  weight: "400 700",
+  style: "normal",
+  variable: "--font-armenian",
+  display: "swap",
+  declarations: [{ prop: "unicode-range", value: "U+0530-058F, U+FB13-FB17" }],
+  adjustFontFallback: false,
+  preload: false,
+});
+
 export const fontVariables = cn(
   fontMono.variable,
   fontSerif.variable,
-  fontDisplay.variable,
-  fontSans.variable
+  fontPlexSans.variable,
+  fontArmenian.variable
 );

@@ -159,8 +159,8 @@ export function GridCardProjectHighlights({
           ) : null}
           <span
             className={cn(
-              "tone-heading leading-none font-bold tabular-nums",
-              highlights.length > 1 ? "text-4xl" : "text-6xl"
+              "tone-heading font-serif leading-none font-semibold tabular-nums",
+              highlights.length > 1 ? "text-2xl" : "type-display"
             )}
           >
             {highlight.value}
@@ -254,10 +254,9 @@ export function ProjectCaseStudy({
         {sections.map((section, index) => (
           <Fragment key={section.id ?? section.heading}>
             {index > 0 ? <FleuronRule variant="knot" /> : null}
-            <section className="g3:text-[1.125rem] content-measure content-prose [container-type:inline-size] mx-auto w-full">
+            <section className="content-measure content-prose [container-type:inline-size] mx-auto w-full">
               <h2 className="mt-0">{section.heading}</h2>
               <RichText
-                className="g3:text-[1.125rem]"
                 content={section.content}
                 enableGutter={false}
                 enableProse={true}

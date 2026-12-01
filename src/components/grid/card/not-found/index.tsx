@@ -11,7 +11,7 @@ export function GridCardNotFound({ className }: { className?: string }) {
       <GridCardSection className="col-span-3 row-span-3 flex flex-col items-center justify-center gap-3 px-6 text-center">
         <CornerKnots inset="sm" variant="triquetra" />
         <EternityKnot className="ornament-accent" size={24} />
-        <h1 className="tone-heading text-5xl font-bold">404</h1>
+        <h1 className="tone-heading type-display">404</h1>
         <p className="tone-muted">This page could not be found.</p>
         <AppLink
           className="ui-focus-ring rounded-sm text-sm text-(--accent-link) underline underline-offset-4"

@@ -179,7 +179,7 @@ export const GridCardProject = ({
               name={getProjectTitleTransitionName(slug)}
               {...frontendViewTransitionClasses.sharedTitle}
             >
-              <h2 className="card-title tone-heading ui-group-hover-dim text-center text-xl font-bold">
+              <h2 className="card-title tone-heading ui-group-hover-dim text-center text-lg">
                 {name}
               </h2>
             </ViewTransition>
@@ -248,7 +248,7 @@ export const GridCardProjectHero = ({
                 name={getProjectTitleTransitionName(slug)}
                 {...frontendViewTransitionClasses.sharedTitle}
               >
-                <h2 className="tone-heading line-clamp-3 text-center text-2xl font-bold md:text-3xl lg:text-4xl">
+                <h2 className="tone-heading line-clamp-3 text-center text-xl md:text-2xl">
                   {name}
                 </h2>
               </ViewTransition>

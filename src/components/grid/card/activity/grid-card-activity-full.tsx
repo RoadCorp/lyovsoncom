@@ -168,7 +168,7 @@ export const GridCardActivityFull = ({
             }
             {...frontendViewTransitionClasses.sharedTitle}
           >
-            <h2 className="card-title tone-heading ui-group-hover-dim text-center text-sm font-bold">
+            <h2 className="card-title tone-heading ui-group-hover-dim text-center text-base">
               {referenceTitle}
             </h2>
           </ViewTransition>

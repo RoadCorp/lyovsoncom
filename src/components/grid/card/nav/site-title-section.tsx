@@ -24,7 +24,7 @@ export const SiteTitleSection = ({ href }: { href: string }) => {
       >
         <CornerKnots inset="sm" variant="triquetra" />
         <Logo className="nav-crest max-h-28 max-w-28 shrink-0 sm:max-h-[150px] sm:max-w-[150px]" />
-        <span className="tone-heading text-center text-2xl font-bold sm:text-3xl">
+        <span className="tone-heading text-center font-serif text-xl font-semibold sm:text-2xl">
           Lyóvson.com
         </span>
       </AppLink>

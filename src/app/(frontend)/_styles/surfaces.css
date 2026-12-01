@@ -88,13 +88,13 @@
     overflow: hidden;
     text-overflow: ellipsis;
     font-family: var(--font-mono);
-    font-size: 0.6875rem;
+    font-size: var(--text-label);
     font-weight: 700;
     line-height: 1;
     color: var(--fg-label);
     text-align: center;
     text-transform: uppercase;
-    letter-spacing: 0.18em;
+    letter-spacing: var(--tracking-label);
     white-space: nowrap;
     pointer-events: none;
     background: var(--surface-1);
@@ -133,7 +133,7 @@
     left: 0.75rem;
     z-index: 100;
     padding: 0.5rem 0.875rem;
-    font-size: 0.875rem;
+    font-size: var(--text-sm);
     color: var(--fg-heading);
     background: var(--surface-1);
     border: 1px solid var(--line-1);

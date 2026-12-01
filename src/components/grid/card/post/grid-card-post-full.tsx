@@ -128,7 +128,7 @@ export const GridCardPostFull = ({
           >
             <WingedEyebrow postType={postType}>{postType}</WingedEyebrow>
             <PostTransitionBoundary slug={slug} variant="title">
-              <h2 className="card-title tone-heading ui-group-hover-dim text-center text-xl font-bold">
+              <h2 className="card-title tone-heading ui-group-hover-dim text-center text-lg">
                 {title}
               </h2>
             </PostTransitionBoundary>
