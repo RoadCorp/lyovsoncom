@@ -4,7 +4,7 @@ import { ApexLozenge, BraidedFrieze } from "@/components/ornaments";
 import { CopyButton } from "./copy-button";
 
 const codeTheme: PrismTheme = {
-  plain: { color: "var(--text-1)" },
+  plain: { color: "var(--fg-heading)" },
   styles: [
     {
       types: ["comment", "prolog", "doctype", "cdata"],

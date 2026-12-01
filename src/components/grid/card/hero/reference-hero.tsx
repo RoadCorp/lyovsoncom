@@ -134,7 +134,7 @@ export const GridCardHeroReference = ({
               credit={true}
               imgClassName={
                 showsLogo(reference.type)
-                  ? "h-full bg-white object-contain p-8"
+                  ? "h-full bg-logo-mat object-contain p-8"
                   : "h-full object-cover"
               }
               pictureClassName="h-full"
