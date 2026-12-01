@@ -9,6 +9,7 @@ import { CARD_COVER_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { ActivitySeal } from "@/components/ornaments";
 import type { Activity } from "@/payload-types";
+import { getLyovsonFirstName } from "@/utilities/lyovson-person";
 import {
   activityRoute,
   lyovsonRoute,
@@ -188,7 +189,7 @@ export const GridCardActivityFull = ({
           >
             <PenTool aria-hidden="true" className="h-5 w-5" />
             <span className="text-xs font-medium">
-              {participant.name?.replace(" Lyovson", "")}
+              {getLyovsonFirstName(participant.name)}
             </span>
           </AppLink>
         ))}
