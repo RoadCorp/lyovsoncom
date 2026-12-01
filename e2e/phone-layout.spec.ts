@@ -60,19 +60,46 @@ test("the compact nav opens, closes on Escape and returns focus", async ({
 }) => {
   const [post] = await postHrefs(page);
   await page.goto(post);
-  const toggle = page.getByRole("button", { name: "Menu", exact: true });
+  const toggle = page.locator("#nav-compact-trigger");
   const posts = page.getByRole("link", { name: "Posts", exact: true });
   const rafa = page.getByRole("link", { name: "Rafa", exact: true });
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAccessibleName("Menu");
   await expect(posts).toBeHidden();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-expanded", "true");
+  // Open, the toggle says what it does next.
+  await expect(toggle).toHaveAccessibleName("Close menu");
+  await expect(toggle).toHaveText("Close");
   await expect(posts).toBeVisible();
   // Opening moves focus to the panel's first link; Escape brings it back.
   await expect(rafa).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  await expect(toggle).toHaveAccessibleName("Menu");
   await expect(toggle).toBeFocused();
+});
+
+test("on a search page the compact toggle says it closes search", async ({
+  page,
+}) => {
+  for (const [route, base] of [
+    ["/search?q=apple", "/"],
+    ["/rafa/search?q=apple", "/rafa"],
+  ] as const) {
+    await page.goto(route);
+    const toggle = page.locator("#nav-compact-trigger");
+    // Search holds the nav open, and the toggle leaves search, not a menu.
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(toggle, route).toHaveAccessibleName("Close search");
+    await expect(toggle).toHaveText("Close");
+    await toggle.click();
+    await page.waitForURL((url) => url.pathname === base);
+  }
+  // Back on the person's page the menu is open, and the toggle says so.
+  await expect(page.locator("#nav-compact-trigger")).toHaveAccessibleName(
+    "Close menu"
+  );
 });
 
 test("no hero clips its content", async ({ page }) => {
@@ -169,7 +196,7 @@ test("the open compact nav reaches home and both people", async ({ page }) => {
   const [post] = await postHrefs(page);
   for (const route of [post, "/projects", "/rafa/bio", "/jess/contact"]) {
     await page.goto(route);
-    const toggle = page.getByRole("button", { name: "Menu", exact: true });
+    const toggle = page.locator("#nav-compact-trigger");
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
     const nav = page.getByRole("navigation", { name: "Main navigation" });

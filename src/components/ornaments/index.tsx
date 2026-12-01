@@ -123,6 +123,20 @@ export function Finis({ className }: MarkProps) {
 }
 
 /**
+ * The house monogram: the crest's L cut from an ink block (gold leaf by
+ * night) and framed by a gilt rule and diamonds, as an essay's woodcut
+ * initial (prose.css). For a hero that sits beside the nav's crest, so the
+ * crest isn't shown twice. Decorative: the page's title names the site.
+ */
+export function MonogramPlate({ className }: MarkProps) {
+  return (
+    <span aria-hidden="true" className={cn("woodcut-initial", className)}>
+      L
+    </span>
+  );
+}
+
+/**
  * Activity-type seal: the type's icon in a tinted ring, with its label.
  */
 export function ActivitySeal({

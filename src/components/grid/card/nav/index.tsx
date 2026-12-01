@@ -402,6 +402,7 @@ function Navigation({
           <CompactBar
             disabled={!(interactive && ready)}
             logoHref={baseRoute}
+            mode={renderMode}
             onToggle={() => {
               if (isSearchRoute) {
                 closeSearch();
@@ -409,7 +410,6 @@ function Navigation({
                 changeMenuMode(renderMode === "hero" ? "menu" : "hero");
               }
             }}
-            open={renderMode !== "hero"}
           />
         ) : null}
         <div className="site-nav-drawer" id={NAV_PANEL_ID}>
@@ -429,8 +429,8 @@ function Navigation({
                 ),
                 menu: (
                   <MenuMode
-                    compact={compact}
                     openSearch={openSearch}
+                    pathname={pathname}
                     routeContext={routeContext}
                     setMenuMode={changeMenuMode}
                   />

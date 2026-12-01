@@ -17,8 +17,7 @@ import {
 } from "@/components/grid";
 import { IntentLink } from "@/components/intent-link";
 import { JsonLd } from "@/components/json-ld";
-import { Logo } from "@/components/Logo/logo";
-import { Lozenge } from "@/components/ornaments";
+import { Lozenge, MonogramPlate } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -148,7 +147,7 @@ async function ContactPageContent() {
           )}
         >
           <div className="flex flex-col items-center gap-3">
-            <Logo className="h-24 w-24" />
+            <MonogramPlate />
             <span className="card-eyebrow type-eyebrow">Correspondence</span>
             <p className="tone-muted max-w-[26ch] text-xs leading-relaxed">
               Notes, collaborations, reading recommendations, and thoughtful

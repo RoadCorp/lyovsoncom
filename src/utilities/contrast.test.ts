@@ -112,6 +112,25 @@ describe.each(Object.entries(themes))("%s theme", (_theme, tokens) => {
   });
 });
 
+// The woodcut initial by day (prose.css): the letter is cut from an ink
+// block to the well, and its rule and diamonds are gilt laid on the ink.
+describe("woodcut initial, light theme", () => {
+  const tokens = themes.light;
+  const block = opaque("--ink", tokens);
+
+  it("the cut letter reads at 4.5:1 on its ink block", () => {
+    expect(
+      contrastRatio(lab(opaque("--surface-well", tokens)), lab(block))
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it("the gilt rule and diamonds reach 3:1 on the ink block", () => {
+    expect(
+      contrastRatio(lab(opaque("--gilt-on-ink", tokens)), lab(block))
+    ).toBeGreaterThanOrEqual(3);
+  });
+});
+
 describe("palette constant", () => {
   it.each(
     Object.entries(palette).flatMap(([theme, colours]) =>

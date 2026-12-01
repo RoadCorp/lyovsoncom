@@ -3,6 +3,8 @@ import { expect, test } from "@playwright/test";
 
 // The theme button announces its state, e.g. "Theme: Auto. Switch to Dark".
 const THEME_BUTTON_NAME = /^Theme: /u;
+// The current tile's mark-stroke frame, in a computed box-shadow.
+const MARK_STROKE_FRAME = / 0px 0px 0px 2px inset/u;
 
 test("initial shell exposes usable navigation before dynamic content", async ({
   page,
@@ -190,4 +192,108 @@ test("the narrow menu stays usable in both themes and restores keyboard focus", 
   await expect(
     page.getByRole("button", { name: "Search", exact: true })
   ).toBeFocused();
+});
+
+test("the open menu marks the current page, reaches Contact and closes from its corner", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/projects");
+  const menu = page.getByRole("button", { name: "Menu", exact: true });
+  await menu.click();
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const projects = nav.getByRole("link", { name: "Projects", exact: true });
+  await expect(projects).toHaveAttribute("aria-current", "page");
+  await expect(nav.locator("[aria-current]")).toHaveCount(1);
+  // The current tile is framed at the mark stroke, as pagination's page.
+  const frame = await projects
+    .locator("xpath=ancestor::section[1]")
+    .evaluate((tile) => getComputedStyle(tile).boxShadow);
+  expect(frame).toMatch(MARK_STROKE_FRAME);
+  await expect(
+    nav.getByRole("link", { name: "Contact", exact: true })
+  ).toHaveAttribute("href", "/contact");
+  const close = nav.getByRole("button", { name: "Close menu", exact: true });
+  const box = await close.boundingBox();
+  // WCAG 2.5.8: a 24px target at least.
+  expect(box?.width ?? 0).toBeGreaterThanOrEqual(24);
+  expect(box?.height ?? 0).toBeGreaterThanOrEqual(24);
+  await close.click();
+  await expect(projects).toBeHidden();
+  await expect(menu).toBeFocused();
+  // M opens it again (focus moves to its first link) and Escape closes it.
+  await page.keyboard.press("m");
+  await expect(close).toBeVisible();
+  await expect(
+    nav.getByRole("link", { name: "Posts", exact: true })
+  ).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(close).toBeHidden();
+});
+
+test("the colophon's actions share the label's capitals", async ({ page }) => {
+  await page.goto("/posts");
+  const href = await page
+    .locator('main a[href^="/posts/"]')
+    .first()
+    .getAttribute("href");
+  await page.goto(href ?? "/posts");
+  const copy = page.getByRole("button", { name: "Copy link", exact: true });
+  await expect(copy).toBeVisible();
+  expect(
+    await copy.evaluate((button) => getComputedStyle(button).textTransform)
+  ).toBe("uppercase");
+});
+
+test("preloads Newsreader's roman for first-screen titles and not its italic", async ({
+  page,
+}) => {
+  const response = await page.goto("/");
+  // Next sends font preloads as a Link header (and may also write tags).
+  const header = response?.headers().link ?? "";
+  const preloads = [...header.split(",")]
+    .filter((entry) => entry.includes("rel=preload") && entry.includes("font"))
+    .map((entry) => entry.slice(entry.indexOf("<") + 1, entry.indexOf(">")));
+  const faces = await page.evaluate((linked) => {
+    const preloaded = new Set([
+      ...linked.map((href) => new URL(href, location.href).href),
+      ...[...document.querySelectorAll('link[rel="preload"][as="font"]')].map(
+        (link) => (link as HTMLLinkElement).href
+      ),
+    ]);
+    const found: { preloaded: boolean; style: string }[] = [];
+    for (const sheet of document.styleSheets) {
+      let rules: CSSRuleList;
+      try {
+        rules = sheet.cssRules;
+      } catch {
+        continue;
+      }
+      for (const rule of rules) {
+        if (
+          rule instanceof CSSFontFaceRule &&
+          rule.style.getPropertyValue("font-family").includes("Newsreader") &&
+          !rule.style.getPropertyValue("font-family").includes("Fallback")
+        ) {
+          const src = rule.style.getPropertyValue("src");
+          // The first url(...) of the src descriptor, unquoted, resolved
+          // against its stylesheet.
+          const url = src
+            .slice(src.indexOf("url(") + 4, src.indexOf(")"))
+            .replaceAll('"', "");
+          found.push({
+            preloaded: preloaded.has(
+              new URL(url, sheet.href ?? location.href).href
+            ),
+            style: rule.style.getPropertyValue("font-style"),
+          });
+        }
+      }
+    }
+    return found;
+  }, preloads);
+  expect(faces.toSorted((a, b) => a.style.localeCompare(b.style))).toEqual([
+    { preloaded: false, style: "italic" },
+    { preloaded: true, style: "normal" },
+  ]);
 });

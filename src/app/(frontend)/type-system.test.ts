@@ -16,6 +16,8 @@ const SRC_LIST = /src: \[(?<entries>[\s\S]*?)\n {2}\],/u;
 const FILE = /(?:path|src): "(?<value>[^"]+)"/u;
 const STYLE = /style: "(?<value>[^"]+)"/u;
 const WEIGHT = /weight: "(?<value>[^"]+)"/u;
+const CSS_FAMILY = /prop: "font-family", value: "(?<value>[^"]+)"/u;
+const PRELOAD = /preload: (?<value>true|false)/u;
 const TEXT_TOKEN = /^\s*--text-(?<name>[a-z0-9]+):/gmu;
 const FONT_SIZE = /font-size:\s*(?<value>[^;]+);/gu;
 const LETTER_SPACING = /letter-spacing:\s*(?<value>[^;]+);/gu;
@@ -104,8 +106,11 @@ function fontWeights(file: string): { min: number; max: number } {
 }
 
 interface Face {
+  /** Calls sharing a font-family declaration are one CSS family. */
+  cssFamily: string;
   family: string;
   path: string;
+  preload: boolean;
   style: string;
   weight: string;
 }
@@ -126,8 +131,10 @@ function declaredFaces(): Face[] {
       const file = field(chunk, FILE);
       if (file) {
         faces.push({
+          cssFamily: field(top, CSS_FAMILY) || family,
           family,
           path: file,
+          preload: field(top, PRELOAD) === "true",
           style: field(chunk, STYLE) || field(top, STYLE),
           weight: field(chunk, WEIGHT) || field(top, WEIGHT),
         });
@@ -154,12 +161,22 @@ describe("font declarations", () => {
     }
   );
 
+  const serifFamily = faces.find(
+    (face) => face.family === "--font-serif"
+  )?.cssFamily;
+  const serif = faces.filter((face) => face.cssFamily === serifFamily);
+
   it("loads a real italic for the serif, which sets essays and captions", () => {
-    const serif = faces.filter((face) => face.family === "--font-serif");
     expect(serif.map((face) => face.style).sort()).toEqual([
       "italic",
       "normal",
     ]);
+  });
+
+  it("preloads the serif's roman, which sets first-screen titles, and not its italic", () => {
+    expect(
+      Object.fromEntries(serif.map((face) => [face.style, face.preload]))
+    ).toEqual({ italic: false, normal: true });
   });
 });
 

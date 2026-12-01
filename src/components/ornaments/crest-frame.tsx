@@ -12,6 +12,10 @@ import {
   KNOT_CROSSING_STROKE,
   KNOT_SIZE,
   knotPaths,
+  TURN_BAND_PATH,
+  TURN_CROSSING_STROKE,
+  TURN_SIZE,
+  turnPaths,
 } from "./knot-geometry";
 
 /** A crest corner: the triquetra and ring cut from the frame's corner block. */
@@ -51,6 +55,43 @@ function CornerKnot({ end = false }: { end?: boolean }) {
   );
 }
 
+/** A bottom corner: the band turning on the card's radius, braid and all. */
+function CornerTurn({ end = false }: { end?: boolean }) {
+  const mask = useId();
+  const turn = turnPaths();
+  return (
+    <svg
+      aria-hidden="true"
+      className={end ? "crest-turn crest-turn--end" : "crest-turn"}
+      focusable="false"
+      height={TURN_SIZE}
+      viewBox={`0 0 ${TURN_SIZE} ${TURN_SIZE}`}
+      width={TURN_SIZE}
+    >
+      <mask
+        height={TURN_SIZE}
+        id={mask}
+        maskUnits="userSpaceOnUse"
+        width={TURN_SIZE}
+        x="0"
+        y="0"
+      >
+        <path d={TURN_BAND_PATH} fill="#fff" />
+        <g fill="none">
+          <path d={turn.strands} stroke="#000" strokeWidth={MARK_STROKE} />
+          <path
+            d={turn.over}
+            stroke="#fff"
+            strokeWidth={TURN_CROSSING_STROKE}
+          />
+          <path d={turn.over} stroke="#000" strokeWidth={MARK_STROKE} />
+        </g>
+      </mask>
+      <path d={TURN_BAND_PATH} fill="currentColor" mask={`url(#${mask})`} />
+    </svg>
+  );
+}
+
 /* The clasp and jewel sizes, for the band's breaks around them. */
 const FRAME_STYLE = {
   "--crest-clasp": `${CLASP_SIZE}px`,
@@ -60,7 +101,8 @@ const FRAME_STYLE = {
 /**
  * The crest's frame on a page's main card (`GridCard crest`): one braided
  * ink band of constant width all round, as the crest's, with a triquetra
- * knot set into each top corner where the band turns, broken at the top by
+ * knot set into each top corner and the braid carried round each bottom
+ * corner where the band turns, broken at the top by
  * the gilt eternity clasp and at the bottom by the gilt jewel. The bands
  * are drawn in ornaments.css; the card's padding clears the band and the
  * corner blocks, so nothing sits on the content.
@@ -71,7 +113,8 @@ export function CrestFrame() {
       <span className="crest-band crest-band--top" />
       <span className="crest-band crest-band--sides" />
       <span className="crest-band crest-band--bottom" />
-      <span className="crest-turns" />
+      <CornerTurn />
+      <CornerTurn end />
       <CornerKnot />
       <CornerKnot end />
       <svg

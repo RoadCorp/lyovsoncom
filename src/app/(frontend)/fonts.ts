@@ -42,25 +42,32 @@ const fontMono = localFont({
 // Newsreader sets titles, display and essays. Each file is variable in
 // weight (400–700) and optical size (18–72), so headings get the display cut
 // and body text the text cut from one file. next/font preloads every file of
-// a family or none; the italic is not above the fold on most pages, so
-// neither is preloaded and titles swap in from the metric-matched fallback.
+// a family call or none, so the roman and italic are two calls joined into
+// one CSS family by their font-family declaration (written out in each,
+// as next/font takes only literals): the roman, which sets the
+// titles on every first screen, is preloaded (74 KB); the italic (83 KB) is
+// not, and loads only where a page sets italic. --font-serif names the
+// shared family and the roman's metric-matched fallback.
 const fontSerif = localFont({
-  src: [
-    {
-      path: "./fonts/newsreader-roman-variable-latin.woff2",
-      weight: "400 700",
-      style: "normal",
-    },
-    {
-      path: "./fonts/newsreader-italic-variable-latin.woff2",
-      weight: "400 700",
-      style: "italic",
-    },
-  ],
+  src: "./fonts/newsreader-roman-variable-latin.woff2",
+  weight: "400 700",
+  style: "normal",
+  declarations: [{ prop: "font-family", value: "Newsreader" }],
   variable: "--font-serif",
   display: "swap",
   adjustFontFallback: "Times New Roman",
   fallback: ["ui-serif", "Georgia", "Cambria", "Times New Roman", "serif"],
+  preload: true,
+});
+
+const fontSerifItalic = localFont({
+  src: "./fonts/newsreader-italic-variable-latin.woff2",
+  weight: "400 700",
+  style: "italic",
+  declarations: [{ prop: "font-family", value: "Newsreader" }],
+  variable: "--font-serif-italic",
+  display: "swap",
+  adjustFontFallback: false,
   preload: false,
 });
 
@@ -102,6 +109,7 @@ const fontArmenian = localFont({
 export const fontVariables = cn(
   fontMono.variable,
   fontSerif.variable,
+  fontSerifItalic.variable,
   fontPlexSans.variable,
   fontArmenian.variable
 );

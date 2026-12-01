@@ -143,6 +143,48 @@ test("a profile's links share their row evenly", async ({ page }) => {
   }
 });
 
+test("a portfolio hero mounts its screenshot whole; a series hero fills its frame", async ({
+  page,
+}) => {
+  // Portfolio work: the whole picture, contained in the panel at its own
+  // ratio. A writing series: cover art edge to edge.
+  const expected = {
+    "/projects/concerned-eu": { objectFit: "contain", whole: true },
+    "/projects/x-files": { fills: true, objectFit: "cover" },
+  } as const;
+  for (const viewport of [DESKTOP, PHONE]) {
+    await page.setViewportSize(viewport);
+    for (const [route, want] of Object.entries(expected)) {
+      await page.goto(route);
+      const image = page.locator(`${HERO} .grid-hero-media .media-frame img`);
+      await expect(image).toBeVisible();
+      await expect
+        .poll(() => image.evaluate((img: HTMLImageElement) => img.complete))
+        .toBe(true);
+      const fit = await image.evaluate((img: HTMLImageElement) => {
+        const box = img.getBoundingClientRect();
+        const frame = (
+          img.closest(".grid-hero-media") as Element
+        ).getBoundingClientRect();
+        const sides = ["left", "right", "top", "bottom"] as const;
+        const inside =
+          box.left >= frame.left - 0.5 &&
+          box.right <= frame.right + 0.5 &&
+          box.top >= frame.top - 0.5 &&
+          box.bottom <= frame.bottom + 0.5;
+        const ratio =
+          box.width / box.height / (img.naturalWidth / img.naturalHeight);
+        return {
+          fills: sides.every((side) => Math.abs(box[side] - frame[side]) < 1.5),
+          objectFit: getComputedStyle(img).objectFit,
+          whole: inside && Math.abs(ratio - 1) < 0.02,
+        };
+      });
+      expect(fit, `${route} at ${viewport.width}`).toMatchObject(want);
+    }
+  }
+});
+
 test("the activities archive leads with its title", async ({ page }) => {
   await page.goto("/activities");
   await expect(page.locator("h1")).toHaveCount(1);

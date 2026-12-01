@@ -129,8 +129,16 @@
     oklch(0.58 0.09 62)
   );
 
+  /* Gilt laid on an ink ground (the woodcut initial's rule and diamonds):
+     the leaf's own gold, which the deepened --gilt can't be on ink. */
+  --gilt-on-ink: var(--cedar-gold);
+
   /* Logo images designed for white sit on this mat in both themes. */
   --logo-mat: oklch(0.975 0.008 85);
+  /* Pictures' mat (.media-frame): an ink hairline, and the tone pictures
+     take on the page (none by day). */
+  --media-hairline: color-mix(in oklab, var(--ink) 55%, var(--line-1));
+  --media-tone: none;
   /* Captions laid over photographs. */
   --scrim: color-mix(in oklab, oklch(0.15 0.02 315) 74%, transparent);
   --scrim-foreground: oklch(0.958 0.02 85);
@@ -313,6 +321,11 @@
   );
   --gilt: var(--cedar-gold);
   --logo-mat: oklch(0.93 0.012 85);
+  /* By night pictures are toned down: white comes to sRGB 0.82, about the
+     body text's lightness (--fg-body, oklch 0.84), so a white screenshot
+     is no brighter than the words beside it; the slight contrast lift keeps
+     its mid-tones apart. */
+  --media-tone: brightness(0.8) contrast(1.08);
 
   /* By night the marks are gilt on aubergine. */
   --ornament-ink: var(--gilt);
@@ -471,6 +484,7 @@
     --shadow-emboss: 0 0 transparent;
     --shadow-card: 0 0 transparent;
     --shadow-well: 0 0 transparent;
+    --media-tone: none;
   }
 }
 
@@ -630,6 +644,13 @@
 
   a:focus-visible {
     border-radius: calc(var(--radius) - 6px);
+  }
+
+  /* Browsers reset a button's case; preflight inherits its font and
+     tracking but not this, so a button set in an uppercase label (the
+     colophon's Copy link) would break the line's case. */
+  button {
+    text-transform: inherit;
   }
 
   /* The root paints the page colour; body stays transparent so the fixed
