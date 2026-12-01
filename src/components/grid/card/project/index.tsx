@@ -91,6 +91,19 @@ function ProjectCardRail({
 }
 
 /**
+ * Portfolio work shows its screenshot whole on a mat (on the card and its
+ * hero alike, so the shared-media transition never crops mid-way); a writing
+ * series fills its frame with cover art.
+ */
+function hasProjectRail(project: ProjectCardData) {
+  const stack = project.stack?.filter(Boolean) ?? [];
+  return (
+    project.kind !== "series" &&
+    (stack.length > 0 || Boolean(formatProjectYears(project)))
+  );
+}
+
+/**
  * The card's picture. A site's screenshot is mounted whole, so its wordmark
  * is never cropped; a series' cover art fills its frame.
  */
@@ -176,8 +189,7 @@ export const GridCardProject = ({
     project.kind === "series" ? "Writing series" : getProjectHost(project.url);
   // Portfolio work gets the post card's rail; a writing series keeps the
   // full-width image.
-  const hasRail =
-    project.kind !== "series" && (stack.length > 0 || Boolean(years));
+  const hasRail = hasProjectRail(project);
   const mediaPlacement = hasRail
     ? "col-start-1 col-end-3 row-start-1 row-end-3"
     : "col-start-1 col-end-4 row-start-1 row-end-3";
@@ -233,6 +245,52 @@ export const GridCardProject = ({
   );
 };
 
+function ProjectHeroMedia({
+  image,
+  mounted,
+  slug,
+}: {
+  image: ProjectCardData["image"];
+  mounted: boolean;
+  slug: string;
+}) {
+  if (!image || typeof image === "string") {
+    return (
+      <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
+        <MediaFallback icon={BriefcaseBusiness} label="Project" />
+      </GridCardSection>
+    );
+  }
+  return (
+    <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
+      <ViewTransition
+        name={getProjectMediaTransitionName(slug)}
+        {...frontendViewTransitionClasses.sharedMedia}
+      >
+        <Media
+          className={cn(
+            "media-frame flex h-full items-center justify-center",
+            mounted && "media-frame--mounted"
+          )}
+          imgClassName={
+            mounted
+              ? "h-auto max-h-full w-auto max-w-full object-contain"
+              : "h-full object-cover"
+          }
+          pictureClassName={
+            mounted
+              ? "flex h-full w-full items-center justify-center"
+              : "h-full"
+          }
+          priority={true}
+          resource={image}
+          size={CARD_FULL_IMAGE_SIZE}
+        />
+      </ViewTransition>
+    </GridCardSection>
+  );
+}
+
 export const GridCardProjectHero = ({
   className,
   project,
@@ -255,27 +313,11 @@ export const GridCardProjectHero = ({
       enter="vt-enter"
     >
       <GridCard className={className} crest={true} slot="hero">
-        {image && typeof image !== "string" ? (
-          <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
-            <ViewTransition
-              name={getProjectMediaTransitionName(slug)}
-              {...frontendViewTransitionClasses.sharedMedia}
-            >
-              <Media
-                className="media-frame flex h-full items-center justify-center"
-                imgClassName="h-full object-cover"
-                pictureClassName="h-full"
-                priority={true}
-                resource={image}
-                size={CARD_FULL_IMAGE_SIZE}
-              />
-            </ViewTransition>
-          </GridCardSection>
-        ) : (
-          <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
-            <MediaFallback icon={BriefcaseBusiness} label="Project" />
-          </GridCardSection>
-        )}
+        <ProjectHeroMedia
+          image={image}
+          mounted={hasProjectRail(project)}
+          slug={slug}
+        />
 
         <HeroStage>
           <div className="flex h-full flex-col items-center justify-center">
