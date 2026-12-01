@@ -232,7 +232,7 @@ export const GridCardProjectHero = ({
         )}
 
         <HeroStage>
-          <div className="flex h-full flex-col items-center justify-center px-6 py-5 md:px-8 md:py-6">
+          <div className="flex h-full flex-col items-center justify-center">
             <div className="mx-auto w-full max-w-3xl space-y-4">
               <ViewTransition
                 name={getProjectTitleTransitionName(slug)}

@@ -7,7 +7,6 @@ import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
-import { Lozenge } from "@/components/ornaments";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
 import { TopicPillList } from "@/components/topic-pill";
 import { cn } from "@/lib/utils";
@@ -25,12 +24,12 @@ import {
   projectRoute,
   transitionTypes,
 } from "@/utilities/routes";
-import { HeroStage, heroTitleProps } from "./hero-stage";
+import { HeroEyebrow, HeroStage, heroTitleProps } from "./hero-stage";
 
 function PostHeroDescription({ description }: { description: string }) {
   return (
     <PostTransitionBoundary variant="dek">
-      <p className="hero-dek tone-muted text-base">{description}</p>
+      <p className="tone-muted text-base">{description}</p>
     </PostTransitionBoundary>
   );
 }
@@ -59,30 +58,21 @@ function PostHeroEyebrow({ post }: { post: Post }) {
   const postType = post.type || "article";
   const readingMinutes = estimateReadingTimeMinutes(post.content);
   return (
-    <p className="type-eyebrow flex min-w-0 flex-wrap items-center gap-x-1.5 gap-y-1">
-      <span
-        className="card-eyebrow whitespace-nowrap"
-        data-post-type={postType}
-      >
+    <HeroEyebrow>
+      <span className="card-eyebrow" data-post-type={postType} key="type">
         {postType}
       </span>
       {post.publishedAt ? (
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <Lozenge className="ornament-gilt" size={6} />
-          <time className="tone-muted" dateTime={post.publishedAt}>
-            {formatShortDate(post.publishedAt)}
-          </time>
-        </span>
+        <time className="tone-muted" dateTime={post.publishedAt} key="date">
+          {formatShortDate(post.publishedAt)}
+        </time>
       ) : null}
       {readingMinutes ? (
-        <span className="inline-flex items-center gap-1.5 whitespace-nowrap">
-          <Lozenge className="ornament-gilt" size={6} />
-          <span className="tone-muted">
-            {formatReadingTime(readingMinutes)}
-          </span>
+        <span className="tone-muted" key="reading">
+          {formatReadingTime(readingMinutes)}
         </span>
       ) : null}
-    </p>
+    </HeroEyebrow>
   );
 }
 
@@ -173,7 +163,7 @@ export const GridCardHero = ({
         )}
 
         <HeroStage>
-          <div className="flex h-full flex-col gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
+          <div className="flex h-full flex-col gap-4">
             <div className="flex items-center justify-between gap-3">
               <PostHeroEyebrow post={post} />
               <HeroBackLink href={postsRoute()} label="Posts" />
