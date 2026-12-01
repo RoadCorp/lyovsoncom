@@ -284,19 +284,19 @@ test("the colophon's actions share the label's capitals", async ({ page }) => {
   ).toBe("uppercase");
   // Where the system share sheet exists (Safari) one button opens it;
   // elsewhere the share links say where they go and that they open a tab.
-  if (await page.evaluate(() => typeof navigator.share === "function")) {
-    await expect(
-      page.getByRole("button", { name: "Share…", exact: true })
-    ).toBeVisible();
-  } else {
-    for (const name of ["Share on X", "LinkedIn"]) {
-      await expect(
+  const sheet = await page.evaluate(
+    () => typeof navigator.share === "function"
+  );
+  const shares = sheet
+    ? [page.getByRole("button", { name: "Share…", exact: true })]
+    : ["Share on X", "LinkedIn"].map((name) =>
         page.getByRole("link", {
           name: `${name} (opens in a new tab)`,
           exact: true,
         })
-      ).toBeVisible();
-    }
+      );
+  for (const share of shares) {
+    await expect(share).toBeVisible();
   }
   await expect(
     page.getByRole("link", { name: "Subscribe", exact: true })
