@@ -599,6 +599,14 @@
         from var(--topic) var(--jewel-lightness) var(--jewel-chroma) h
       );
     }
+
+    /* A tool's mark is fine line work at a label's size: its hue is cut
+       deeper by day and lit brighter by night than a diamond's. */
+    .rubric-jewel[data-tinted][data-mark] {
+      color: oklch(
+        from var(--topic) var(--jewel-mark-lightness) var(--jewel-mark-chroma) h
+      );
+    }
   }
 
   [data-activity-type="read"] {
@@ -619,6 +627,16 @@
   [data-activity-type="play"] {
     --activity-tint: var(--activity-play);
     color: var(--activity-play);
+  }
+
+  [data-activity-type="visit"] {
+    --activity-tint: var(--activity-visit);
+    color: var(--activity-visit);
+  }
+
+  [data-activity-type="learn"] {
+    --activity-tint: var(--activity-learn);
+    color: var(--activity-learn);
   }
 
   /* Heraldic activity seal plaque and book-spine row accents. By day the
@@ -892,6 +910,21 @@
     gap: 0.5rem 0.75rem;
     align-items: center;
     justify-content: center;
+  }
+
+  /* Four links or more don't hold one line on a phone, and a wrapped line
+     would start on a lone lozenge: there they are set two by two, parted
+     by the grid's gap, not by lozenges. */
+  @media (width < 840px) {
+    .link-line:has(> li:nth-child(4)) {
+      display: grid;
+      grid-template-columns: repeat(2, auto);
+      justify-content: center;
+    }
+
+    .link-line:has(> li:nth-child(4)) .link-line-sep {
+      display: none;
+    }
   }
 
   /* A tally: counts or keys over their labels in equal columns, parted by

@@ -33,6 +33,8 @@ const LEDGER_LAYOUTS: Record<number, string> = {
   2: "[--grid-internal-cols:2] g2:[--grid-internal-cols:1] g2:[--grid-internal-rows:2]",
   3: "[--grid-internal-cols:3] g2:[--grid-internal-cols:1] g2:[--grid-internal-rows:3]",
   4: "[--grid-internal-cols:4] g2:[--grid-internal-cols:2] g2:[--grid-internal-rows:2]",
+  5: "[--grid-internal-cols:5] g2:[--grid-internal-cols:2] g2:[--grid-internal-rows:3]",
+  6: "[--grid-internal-cols:6] g2:[--grid-internal-cols:2] g2:[--grid-internal-rows:3]",
 };
 
 export const GridCardActivityLedger = ({

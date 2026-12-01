@@ -89,7 +89,8 @@ export const GridCardUser = ({ user, className }: Props) => {
                 <Lozenge className="ornament-gilt mx-auto block" size={6} />
                 <p
                   className={cn(
-                    "tone-muted text-center text-base leading-relaxed",
+                    // Balanced, so a trailing emoji never ends alone.
+                    "tone-muted text-center text-base leading-relaxed text-balance",
                     voice
                   )}
                 >

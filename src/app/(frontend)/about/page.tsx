@@ -52,8 +52,9 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
       ? (profile.avatar as Media)
       : null;
 
+  // The legend names the card's role; the heading names the person.
   return (
-    <GridCard frameLabel={profile.name}>
+    <GridCard frameLabel="Co-author">
       <GridCardSection className="surface-title-stage col-span-full row-span-full flex flex-col items-center justify-between gap-4 text-center">
         <div className="flex flex-1 flex-col items-center justify-center gap-3">
           {avatarMedia?.url ? (

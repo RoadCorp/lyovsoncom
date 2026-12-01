@@ -50,8 +50,9 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
   const contactEmail = getLyovsonContactEmail(profile.username);
   const socialLinks = (profile.socialLinks || []).slice(0, MAX_SOCIAL_LINKS);
 
+  // The legend names the card's role; the heading names the person.
   return (
-    <GridCard frameLabel={profile.name}>
+    <GridCard frameLabel="Direct line">
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
         <div className="space-y-2 text-center">
           <IntentLink
@@ -110,7 +111,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
             links={[
               {
                 href: lyovsonContactRoute(profile.username),
-                text: "Direct card",
+                text: "Full contact page",
               },
             ]}
           />
@@ -163,8 +164,12 @@ async function ContactPageContent() {
             <div className="space-y-3">
               <h1 className="tone-heading text-xl md:text-2xl">Write to Us</h1>
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
+                {/* A pill, as the Copy beside it and every hero's action. */}
                 <a
-                  className={buttonVariants({ variant: "raised", size: "row" })}
+                  className={buttonVariants({
+                    variant: "raised",
+                    size: "pill",
+                  })}
                   href={`mailto:${PUBLIC_CONTACT_EMAIL}`}
                 >
                   <Mail aria-hidden="true" className="h-4 w-4" />

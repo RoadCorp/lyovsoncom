@@ -1,5 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { GridCard } from "@/components/grid/card";
+import { ClampWords } from "@/components/grid/card/caption";
 import {
   HeroEyebrow,
   heroTitleProps,
@@ -87,7 +88,8 @@ export function GridCardLead({
                   typeset && "max-w-[46ch]"
                 )}
               >
-                {dek}
+                {/* Whole words, so the clamp never ends inside one. */}
+                {typeof dek === "string" ? <ClampWords text={dek} /> : dek}
               </p>
             ) : null}
           </div>

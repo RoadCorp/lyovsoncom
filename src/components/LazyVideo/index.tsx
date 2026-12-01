@@ -16,6 +16,14 @@ interface LazyVideoProps {
 // Attach video sources near the viewport, pause when React hides the content
 // and resume when it shows it again. A video whose sources all fail gets
 // data-failed, so its container can hide it.
+
+/**
+ * A media fragment just past the start: without a poster, WebKit loads only
+ * metadata and paints nothing until playback, which reduced motion or a
+ * low-power device never starts. Asking for a time makes it decode the
+ * first frame, so the frame shows instead of a blank box.
+ */
+export const FIRST_FRAME = "#t=0.001";
 export const LazyVideo = ({
   mp4Src,
   webmSrc,
@@ -27,6 +35,7 @@ export const LazyVideo = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const frame = poster ? "" : FIRST_FRAME;
   // GIFs are short loops; with reduced motion, show the poster and controls.
   const reduceMotion = usePrefersReducedMotion();
 
@@ -87,14 +96,14 @@ export const LazyVideo = ({
           {webmSrc && (
             <source
               onError={mp4Src ? undefined : () => setFailed(true)}
-              src={webmSrc}
+              src={`${webmSrc}${frame}`}
               type="video/webm"
             />
           )}
           {mp4Src && (
             <source
               onError={() => setFailed(true)}
-              src={mp4Src}
+              src={`${mp4Src}${frame}`}
               type="video/mp4"
             />
           )}
