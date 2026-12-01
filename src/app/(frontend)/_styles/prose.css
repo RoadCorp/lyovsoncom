@@ -105,6 +105,42 @@
     color: var(--accent-link);
   }
 
+  /* Contents on a phone: a closed disclosure between hairlines at the head
+     of the essay; its chevron turns as it opens. */
+  .toc-disclosure {
+    margin-bottom: 1.5rem;
+    border-block: 1px solid
+      color-mix(in oklab, var(--ornament-line) 76%, transparent);
+  }
+
+  .toc-disclosure-summary {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--fg-heading);
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .toc-disclosure-summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .toc-disclosure-chevron {
+    margin-inline-start: auto;
+    color: var(--fg-label);
+    transition: rotate var(--duration-settle) var(--ease-settle);
+  }
+
+  .toc-disclosure[open] .toc-disclosure-chevron {
+    rotate: 180deg;
+  }
+
+  .toc-disclosure-body {
+    padding-block: 0.25rem 1rem;
+  }
+
   /* Reading progress: a hairline at the top of the viewport, drawn by the
      page's scroll timeline on the compositor, with no script. Without
      scroll timelines, or with reduced motion, there is no bar. */
@@ -568,7 +604,6 @@
     .surface-card {
       --grid-frame-padding: 0.5rem;
       --grid-section-gap: 0.5rem;
-      --grid-section-padding: 0.5rem;
       --grid-rail-padding-block: 0.3125rem;
       --grid-rail-padding-inline: 0.375rem;
       --grid-meta-gap: 0.25rem;

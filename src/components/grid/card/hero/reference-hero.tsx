@@ -22,7 +22,7 @@ import {
   getReferenceMediaTransitionName,
   getReferenceTitleTransitionName,
 } from "@/utilities/view-transitions";
-import { HeroStage, heroTitleSize } from "./hero-stage";
+import { HeroStage, heroTitleProps } from "./hero-stage";
 
 const WWW_PREFIX = /^www\./u;
 
@@ -169,8 +169,9 @@ export const GridCardHeroReference = ({
               <h1
                 className={cn(
                   "tone-heading text-balance",
-                  heroTitleSize(reference.title)
+                  heroTitleProps(reference.title).className
                 )}
+                style={heroTitleProps(reference.title).style}
               >
                 {reference.title}
               </h1>

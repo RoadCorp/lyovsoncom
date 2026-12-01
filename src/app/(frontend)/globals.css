@@ -221,7 +221,10 @@
   --grid-internal-rows: 3;
   --grid-frame-padding: 0.75rem;
   --grid-section-gap: 0.625rem;
-  --grid-section-padding: 1.125rem;
+  /* One fluid inset for every section well: 10px on a phone, growing with
+     the grid's width to 18px once a card reaches its 400px unit. The grid is
+     the cards' query container, and below g2 a card is the grid's width. */
+  --grid-section-padding: clamp(0.625rem, 2.5cqi, 1.125rem);
   --frame-label-min-width: 5.25rem;
   --frame-label-padding-inline: 0.8rem;
   --grid-rail-padding-block: 0.8125rem;
@@ -514,6 +517,28 @@
   /* One tracking, for uppercase labels; everything else is set solid. */
   --tracking-*: initial;
   --tracking-label: 0.16em;
+}
+
+/* The hero title's size, which needs the title's length, so it is set where
+   that length is (--hero-title-chars, from hero-stage.tsx). Set text keeps a
+   near-constant area: size falls with the square root of the length and
+   scales with the title stage's width, from display size (36px) for short
+   titles to lg (20px) for the longest; about 30 characters fill two lines,
+   65 three, 110 four. */
+.type-hero-title {
+  --text-hero: var(--text-xl);
+  --text-hero--line-height: 1.08;
+}
+
+@supports (width: calc(1px * sqrt(4))) {
+  .type-hero-title {
+    --text-hero: clamp(
+      var(--text-lg),
+      59cqi /
+      sqrt(var(--hero-title-chars, 30)),
+      2.25rem
+    );
+  }
 }
 
 @theme inline {

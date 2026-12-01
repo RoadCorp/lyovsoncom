@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
+import { GridCardArchiveTitle } from "@/components/grid";
 import { GridCardProject } from "@/components/grid/card/project";
 import { JsonLd } from "@/components/json-ld";
 import { generateCollectionPageSchema } from "@/utilities/generate-json-ld";
@@ -34,8 +35,13 @@ export default async function Page() {
 
   return (
     <>
-      <h1 className="sr-only">Projects & Research</h1>
       <JsonLd data={collectionPageSchema} />
+      <GridCardArchiveTitle
+        description="Websites, case studies and ongoing series."
+        eyebrow="Studio"
+        status={`${response.length} ${response.length === 1 ? "project" : "projects"}`}
+        title="Projects & Research"
+      />
       {response.map((project, index) => (
         <GridCardProject
           crest={index === 0}

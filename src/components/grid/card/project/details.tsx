@@ -111,7 +111,7 @@ export function GridCardProjectStack({ stack }: { stack: string[] }) {
 
   return (
     <GridCard frameLabel="Stack">
-      <GridCardSection className="surface-rail-panel col-start-1 col-end-4 row-start-1 row-end-4 flex items-center p-4">
+      <GridCardSection className="surface-rail-panel col-start-1 col-end-4 row-start-1 row-end-4 flex items-center">
         <ul
           aria-label="Built with"
           className="grid w-full grid-cols-2 content-center gap-2"
@@ -145,7 +145,7 @@ export function GridCardProjectHighlights({
       {highlights.map((highlight, index) => (
         <GridCardSection
           className={cn(
-            "surface-title-stage relative flex flex-col items-center justify-center gap-2 px-3 text-center",
+            "surface-title-stage relative flex flex-col items-center justify-center gap-2 text-center",
             // An odd last highlight spans the bottom row.
             highlights.length === 3 && index === 2 && "col-span-2"
           )}

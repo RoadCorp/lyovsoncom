@@ -1,24 +1,23 @@
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { cn } from "@/lib/utils";
 
-export const LONG_HERO_TITLE = 50;
-const VERY_LONG_HERO_TITLE = 80;
-
 /**
- * The hero title panel has a fixed height, so long titles step down a size
- * instead of overflowing it (they are page headings, so they aren't clamped).
+ * The hero title's size eases down continuously as the title lengthens and
+ * as its stage narrows (`.type-hero-title`, globals.css); the title's length
+ * is its one input from here.
  */
-export function heroTitleSize(title: string | null | undefined) {
-  const length = title?.length ?? 0;
-  if (length > VERY_LONG_HERO_TITLE) {
-    return "text-lg";
-  }
-  if (length > LONG_HERO_TITLE) {
-    return "text-xl";
-  }
-  return "type-display";
+export function heroTitleProps(title: string | null | undefined): {
+  className: string;
+  style: CSSProperties;
+} {
+  return {
+    className: "type-hero-title",
+    style: {
+      "--hero-title-chars": Math.max(title?.length ?? 0, 1),
+    } as CSSProperties,
+  };
 }
 
 interface HeroStageProps {

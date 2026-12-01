@@ -49,7 +49,7 @@ export const GridCardPostLedger = ({
       className={cn(className)}
       frameLabel={activeType ? "Format · Filtered" : "Formats"}
     >
-      <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-2 p-4">
+      <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-2">
         <div className="flex flex-col gap-2">
           {visibleTypes.map((type) => {
             const Icon = POST_TYPE_ICONS[type];

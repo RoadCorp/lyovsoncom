@@ -9,6 +9,7 @@ export const SiteTitleSection = ({ href }: { href: string }) => {
       className={
         "surface-nav-stage col-start-1 col-end-4 row-start-1 row-end-3 flex flex-col"
       }
+      flush={true}
     >
       <AppLink
         className={

@@ -1,7 +1,7 @@
 import { connection } from "next/server";
 import { ViewTransition } from "react";
 import { ArchiveItems } from "@/components/archive-items";
-import { GridCardEmptyState } from "@/components/grid";
+import { GridCardArchiveTitle, GridCardEmptyState } from "@/components/grid";
 import { normalizeSearchQuery } from "@/search/query";
 import {
   hydrateSearchResults,
@@ -140,10 +140,17 @@ async function SearchResults({
 
     return (
       <>
-        <h1 className="sr-only">{headingText}</h1>
-        <p className="sr-only" role="status">
-          {sortedItems.length} results for {normalizedQuery} in {scopeText}.
-        </p>
+        <GridCardArchiveTitle
+          announce={true}
+          eyebrow={`Search · ${scopeText}`}
+          status={`${sortedItems.length} ${sortedItems.length === 1 ? "result" : "results"}`}
+          title={
+            <>
+              <span className="sr-only">Search results for </span>
+              <q>{normalizedQuery}</q>
+            </>
+          }
+        />
         <ArchiveItems items={sortedItems} lead={!scopeUsername} />
       </>
     );

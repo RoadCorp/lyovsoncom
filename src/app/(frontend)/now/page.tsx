@@ -126,7 +126,7 @@ async function NowPageContent() {
           </div>
         </GridCardSection>
 
-        <GridCardSection className="surface-rail-panel g3:col-start-5 g3:col-end-7 g3:row-start-1 g3:row-end-4 relative col-start-1 col-end-4 row-start-5 row-end-7 flex flex-col items-center justify-center gap-4 px-5 py-4 text-center">
+        <GridCardSection className="surface-rail-panel g3:col-start-5 g3:col-end-7 g3:row-start-1 g3:row-end-4 relative col-start-1 col-end-4 row-start-5 row-end-7 flex flex-col items-center justify-center gap-4 text-center">
           <div className="flex w-full flex-col items-center gap-3">
             <div className="space-y-1">
               <p className="tone-heading font-serif text-2xl leading-none font-semibold">

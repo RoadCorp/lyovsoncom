@@ -25,22 +25,12 @@ import {
   projectRoute,
   transitionTypes,
 } from "@/utilities/routes";
-import { HeroStage, heroTitleSize, LONG_HERO_TITLE } from "./hero-stage";
+import { HeroStage, heroTitleProps } from "./hero-stage";
 
-function PostHeroDescription({
-  description,
-  title,
-}: {
-  description: string;
-  title: string | null | undefined;
-}) {
-  // A long title leaves room for two summary lines instead of three.
-  const lines = (title?.length ?? 0) > LONG_HERO_TITLE ? 2 : 3;
+function PostHeroDescription({ description }: { description: string }) {
   return (
     <PostTransitionBoundary variant="dek">
-      <p className="hero-dek tone-muted text-base" data-lines={lines}>
-        {description}
-      </p>
+      <p className="hero-dek tone-muted text-base">{description}</p>
     </PostTransitionBoundary>
   );
 }
@@ -193,17 +183,15 @@ export const GridCardHero = ({
                 <h1
                   className={cn(
                     "tone-heading text-balance",
-                    heroTitleSize(post.title)
+                    heroTitleProps(post.title).className
                   )}
+                  style={heroTitleProps(post.title).style}
                 >
                   {post.title}
                 </h1>
               </PostTransitionBoundary>
               {post.description ? (
-                <PostHeroDescription
-                  description={post.description}
-                  title={post.title}
-                />
+                <PostHeroDescription description={post.description} />
               ) : null}
             </div>
             <PostHeroFooter post={post} />

@@ -74,6 +74,34 @@ function getHeroLinks(routeContext: NavRouteContext): {
   };
 }
 
+/**
+ * HeroMode's links for the compact nav (an inner page below g2), where the
+ * bar's toggle opens the tile grid straight from HeroMode: one row of the
+ * same tiles above the grid, so home and both people stay a tap away.
+ */
+export const CompactHeroLinks = ({
+  routeContext,
+}: {
+  routeContext: NavRouteContext;
+}) => {
+  const { left, right } = getHeroLinks(routeContext);
+
+  return (
+    <div className="site-nav-people">
+      <GridCardNavItem
+        className="surface-nav-tile"
+        href={left.href}
+        id="nav-compact-first-link"
+        variant="link"
+      >
+        {left.icon}
+        <span>{left.label}</span>
+      </GridCardNavItem>
+      <HeroModeLink className="surface-nav-tile" link={right} />
+    </div>
+  );
+};
+
 export const HeroMode = ({
   disabled = false,
   logoHref,

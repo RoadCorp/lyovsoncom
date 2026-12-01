@@ -38,7 +38,7 @@ async function PageContent({ params }: PageProps) {
       <h1 className="sr-only">{user.name} contact</h1>
 
       <GridCard interactive={false} slot="cardBelowHero">
-        <GridCardSection className="col-span-3 row-span-1 flex items-center justify-center p-5">
+        <GridCardSection className="col-span-3 row-span-1 flex items-center justify-center">
           <div className="flex flex-col items-center gap-1.5 text-center">
             <h2 className="tone-heading text-lg">Contact {user.name}</h2>
             <Lozenge className="ornament-gilt mx-auto block" size={6} />
@@ -48,7 +48,7 @@ async function PageContent({ params }: PageProps) {
           </div>
         </GridCardSection>
 
-        <GridCardSection className="col-span-3 row-span-2 p-4">
+        <GridCardSection className="col-span-3 row-span-2">
           <ul className="flex h-full flex-col justify-center gap-2">
             <li>
               <Link

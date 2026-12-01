@@ -47,7 +47,11 @@ export const GridCardNavItem = ({
 }: GridCardNavItemProps) => {
   if (props.variant === "link") {
     return (
-      <GridCardSection className={cn("group ui-interactive", className)}>
+      // Flush: the link fills the tile, so the whole tile is the target.
+      <GridCardSection
+        className={cn("group ui-interactive", className)}
+        flush={true}
+      >
         <AppLink
           className="tone-heading flex h-full w-full items-center justify-center"
           href={props.href}

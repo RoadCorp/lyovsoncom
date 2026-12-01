@@ -58,7 +58,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
 
   return (
     <GridCard frameLabel={profile.name}>
-      <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
+      <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
         <div className="space-y-2 text-center">
           <IntentLink
             className="card-title ui-drawn-title tone-heading text-lg"
@@ -143,7 +143,7 @@ async function ContactPageContent() {
       <GridCard crest={true} slot="hero">
         <GridCardSection
           className={cn(
-            "surface-nav-stage relative flex flex-col items-center justify-center gap-3 px-6 py-6 text-center",
+            "surface-nav-stage relative flex flex-col items-center justify-center gap-3 text-center",
             GRID_HERO_PANELS.media
           )}
         >
@@ -208,7 +208,7 @@ async function ContactPageContent() {
       {jess ? <PersonContactCard profile={jess} /> : null}
 
       <GridCard frameLabel="Follow & Feeds">
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
           <div className="space-y-2 text-center">
             <h2 className="tone-heading card-title text-lg">
               Stay in the Loop

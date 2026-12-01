@@ -70,8 +70,9 @@ export function getPostRailItemClass(
 ): string {
   const base = "w-full g3:col-auto g3:row-auto";
 
+  // Phones read the contents from a disclosure at the head of the essay.
   if (role === "contents") {
-    return `${base} g2:col-start-1 g2:col-end-2 g2:row-start-2`;
+    return `${base} hidden g2:block g2:col-start-1 g2:col-end-2 g2:row-start-2`;
   }
 
   if (role === "references") {

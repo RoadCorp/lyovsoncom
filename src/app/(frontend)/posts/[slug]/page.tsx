@@ -11,6 +11,7 @@ import {
   GridCardSection,
   GridCardTableOfContents,
   getPostRailItemClass,
+  TableOfContentsDisclosure,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { OptionalErrorBoundary } from "@/components/optional-error-boundary";
@@ -203,7 +204,10 @@ async function PostPageContent({ params: paramsPromise }: Args) {
           slot="bodyBelowHero"
           variant="content"
         >
-          <GridCardSection className="[container-type:inline-size] p-6">
+          <GridCardSection className="[container-type:inline-size]">
+            {hasContents ? (
+              <TableOfContentsDisclosure headings={headings} />
+            ) : null}
             <RichText
               className={cn(isArticle && "content-prose--article")}
               content={post.content}

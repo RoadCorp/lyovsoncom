@@ -48,7 +48,7 @@ export function GridCardEmptyState({
       slot={slot}
       variant={variant}
     >
-      <GridCardSection className="col-span-full row-span-full flex flex-col items-center justify-center gap-3 px-6 text-center">
+      <GridCardSection className="col-span-full row-span-full flex flex-col items-center justify-center gap-3 text-center">
         {crest ? null : <EternityKnot className="ornament-gilt" />}
         {eyebrow ? (
           <p className="card-eyebrow type-eyebrow">{eyebrow}</p>
