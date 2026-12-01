@@ -57,26 +57,47 @@
     position: relative;
   }
 
+  /* The section link: a 24px target (WCAG 2.2, 2.5.8) beside the
+     heading. Pointers that hover reveal it on the heading's hover; touch
+     shows it faintly all the time; focus always shows it. */
   .prose-heading-anchor {
-    display: inline-block;
-    margin-inline-start: 0.45rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    margin-inline-start: 0.3rem;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     font-weight: 500;
+    line-height: 1;
     vertical-align: middle;
     color: var(--ornament-accent);
     text-decoration: none;
     border-radius: 0.25rem;
-    opacity: 0;
+    opacity: 0.55;
     transition:
-      opacity var(--duration-medium) var(--ease-standard),
-      color var(--duration-medium) var(--ease-standard);
+      opacity var(--duration-settle) var(--ease-settle),
+      color var(--duration-settle) var(--ease-settle);
   }
 
-  .prose-heading:hover .prose-heading-anchor,
   .prose-heading:focus-within .prose-heading-anchor,
   .prose-heading-anchor:focus-visible {
-    opacity: 0.85;
+    opacity: 1;
+  }
+
+  @media (hover: hover) {
+    .prose-heading-anchor {
+      opacity: 0;
+    }
+
+    .prose-heading:hover .prose-heading-anchor {
+      opacity: 1;
+    }
+
+    .prose-heading-anchor:hover {
+      color: var(--gilt);
+    }
   }
 
   .toc-link--active {
@@ -84,27 +105,46 @@
     color: var(--accent-link);
   }
 
+  /* Reading progress: a hairline at the top of the viewport, drawn by the
+     page's scroll timeline on the compositor, with no script. Without
+     scroll timelines, or with reduced motion, there is no bar. */
   .reading-progress-track {
     position: fixed;
     top: 0;
     right: 0;
     left: 0;
     z-index: 50;
+    display: none;
     height: 2px;
     pointer-events: none;
     background: color-mix(in oklab, var(--ornament-line) 24%, transparent);
   }
 
-  .reading-progress-bar {
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(
-      90deg,
-      var(--ornament-accent),
-      var(--accent-link)
-    );
-    transform-origin: left center;
-    will-change: transform;
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .reading-progress-track {
+        display: block;
+      }
+    }
+
+    .reading-progress-bar {
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, var(--ornament-accent), var(--gilt));
+      transform-origin: left center;
+      animation: reading-progress linear both;
+      animation-timeline: scroll(root block);
+    }
+  }
+
+  @keyframes reading-progress {
+    from {
+      scale: 0 1;
+    }
+
+    to {
+      scale: 1 1;
+    }
   }
 
   /* The woodcut initial: the letter cut out of an ink block (gold leaf by
@@ -276,26 +316,33 @@
     color: var(--fg-heading);
   }
 
-  .content-prose a,
+  /* The site's one link: ink text on a 1px gilt underline that thickens
+     on hover. A visited link turns its text and underline to the muted
+     aubergine of --fg-link-visited. */
+  .content-prose a:not(.prose-heading-anchor),
   .content-link {
-    color: var(--fg-link);
-    text-decoration: underline;
-    text-decoration-thickness: 0.08em;
-    text-decoration-color: color-mix(in oklab, currentColor 58%, transparent);
+    color: var(--fg-heading);
+    text-decoration-line: underline;
+    text-decoration-thickness: 1px;
+    text-decoration-color: var(--gilt);
     text-underline-offset: 0.2em;
     transition:
-      color var(--duration-medium) var(--ease-standard),
-      text-decoration-color var(--duration-medium) var(--ease-standard);
+      color var(--duration-settle) var(--ease-settle),
+      text-decoration-color var(--duration-settle) var(--ease-settle),
+      text-decoration-thickness var(--duration-settle) var(--ease-settle);
   }
 
-  .content-prose a:visited,
+  .content-prose a:not(.prose-heading-anchor):visited,
   .content-link:visited {
     color: var(--fg-link-visited);
+    text-decoration-color: var(--fg-link-visited);
   }
 
-  .content-prose a:hover,
-  .content-link:hover {
-    text-decoration-color: currentColor;
+  @media (hover: hover) {
+    .content-prose a:not(.prose-heading-anchor):hover,
+    .content-link:hover {
+      text-decoration-thickness: 2px;
+    }
   }
 
   .content-prose ul,
@@ -382,21 +429,13 @@
 
   .surface-code {
     background: var(--surface-code);
-    border-color: color-mix(
-      in oklab,
-      var(--line-1) 68%,
-      var(--accent-code) 32%
-    );
+    border-color: var(--line-code);
   }
 
   .surface-code-chip {
     color: var(--fg-label);
     background: var(--surface-code);
-    border-color: color-mix(
-      in oklab,
-      var(--line-1) 68%,
-      var(--accent-code) 32%
-    );
+    border-color: var(--line-code);
   }
 
   .surface-quote {

@@ -32,6 +32,6 @@ Three newer rules are scoped rather than disabled (Biome 2.6 / Ultracite 8.3):
 - [`noImportCycles`](https://biomejs.dev/linter/rules/no-import-cycles/) is off only for `src/components/RichText` and the block components. Rich text renders blocks, and blocks render nested rich text (captions, banners, quotes). Every use is inside a render, so load order cannot leave a value undefined. Elsewhere the rule stays on: grid cards import `GridCard` and `GridCardSection` from their own modules, not the `@/components/grid` barrel.
 - [`noComponentHookFactories`](https://biomejs.dev/linter/rules/no-component-hook-factories/) is off only for the three route factories (`create-entity-archive-page`, `create-paginated-archive-page`, `create-lyovson-feed-page`). Each runs once at module scope in a page file, so the components it returns are stable rather than rebuilt on every render.
 
-`globals.css` keeps a second `:root` block, with a suppression comment, so the view-transition timings sit beside the transitions they drive.
+`transitions.css` keeps a second `:root` block for the view-transition slide offset, so it sits beside the transitions it drives; their timings come from the motion tokens in `globals.css`.
 
 The existing exclusions also cover Shadcn primitives, Payload scaffolding, and one-off maintenance scripts. They are not a claim that those files have been linted. Review changes to them directly; never exclude application code simply to make lint pass.

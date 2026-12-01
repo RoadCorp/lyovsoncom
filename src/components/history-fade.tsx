@@ -4,7 +4,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 
 const FADE_ATTRIBUTE = "data-history-fade";
-// Matches the 120ms animation in globals.css, plus a frame of slack.
+// The fade runs in the fast duration (100ms, globals.css), plus slack.
 const FADE_CLEANUP_MS = 160;
 
 /**
@@ -24,7 +24,7 @@ export function shouldFadeNavigation(
 
 /**
  * Back and Forward restore the previous page without a view transition, so
- * it used to appear abruptly. Fade the page content in over 120ms instead.
+ * it used to appear abruptly. Fade the page content in, fast, instead.
  * The attribute is set in a layout effect so the restored page never paints
  * at full opacity first.
  */

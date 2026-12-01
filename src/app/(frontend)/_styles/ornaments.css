@@ -45,6 +45,19 @@
     pointer-events: none;
     forced-color-adjust: none;
     border-radius: inherit;
+    transition: color var(--duration-settle) var(--ease-settle);
+  }
+
+  /* The crest card's band covers its border, so its hover lights the band
+     and the knots, clasp and jewel drawn in it. */
+  @media (hover: hover) {
+    .grid-card--crest:is(
+        :has(.surface-title-stage a:hover, a[aria-hidden="true"]:hover),
+        .ui-interactive:hover > *
+      )
+      > .crest-frame {
+      color: var(--ornament-ink-lit);
+    }
   }
 
   .crest-band,
@@ -285,7 +298,8 @@
 
   @media (prefers-reduced-motion: no-preference) {
     .ornament-pending-active {
-      animation: ornament-pulse 1.3s var(--ease-standard) infinite;
+      animation: ornament-pulse calc(var(--duration-page) * 4)
+        var(--ease-settle) infinite;
     }
   }
 }

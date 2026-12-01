@@ -87,7 +87,7 @@ export function TableOfContentsList({
             <a
               aria-current={isActive ? "location" : undefined}
               className={cn(
-                "ui-focus-ring ui-meta-link items-start gap-2.5 leading-snug",
+                "ui-meta-link items-start gap-2.5 leading-snug",
                 heading.level === 2
                   ? "tone-heading text-sm font-medium"
                   : "tone-muted text-xs",

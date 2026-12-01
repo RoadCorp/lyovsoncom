@@ -2,6 +2,7 @@ import type { ComponentType } from "react";
 import { GridCard } from "@/components/grid/card";
 import { GridCardNavItem } from "@/components/grid/card/nav/grid-card-nav-item";
 import { LinkedInIcon } from "@/components/linked-in-icon";
+import { cn } from "@/lib/utils";
 import type { SocialIconProps } from "@/utilities/social-icons";
 import {
   AppleMusicIcon,
@@ -88,13 +89,13 @@ export function GridCardUserSocial({ className }: { className?: string }) {
 
         return (
           <GridCardNavItem
-            className={GRID_POSITIONS[index]}
+            className={cn(GRID_POSITIONS[index], "ui-interactive")}
             key={link.name}
             variant="static"
           >
             <a
               aria-label={`Visit ${link.name} profile`}
-              className="ui-focus-ring ui-hover-dim ui-interactive tone-heading block"
+              className="tone-heading flex h-full w-full items-center justify-center"
               href={link.url}
               rel="noopener noreferrer"
               target="_blank"

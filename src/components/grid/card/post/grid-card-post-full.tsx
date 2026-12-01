@@ -115,7 +115,7 @@ export const GridCardPostFull = ({
 
         <GridCardSection className="surface-title-stage col-start-1 col-end-4 row-start-3 row-end-4 flex h-full flex-col justify-center pt-5">
           <PostDrillInLink
-            className="ui-focus-ring group flex h-full flex-col items-center justify-center gap-1.5"
+            className="group flex h-full flex-col items-center justify-center gap-1.5"
             href={postHref}
           >
             <span
@@ -125,7 +125,7 @@ export const GridCardPostFull = ({
               {postType}
             </span>
             <PostTransitionBoundary slug={slug} variant="title">
-              <h2 className="card-title tone-heading ui-group-hover-dim text-center text-lg">
+              <h2 className="card-title ui-drawn-title tone-heading text-center text-lg">
                 {title}
               </h2>
             </PostTransitionBoundary>
@@ -151,7 +151,7 @@ export const GridCardPostFull = ({
             return (
               <AppLink
                 aria-label={`View ${author.name}'s profile`}
-                className={"ui-meta-link ui-focus-ring ui-interactive"}
+                className="ui-meta-link"
                 href={lyovsonRoute(author.username)}
                 key={author.id}
                 prefetch={false}
@@ -174,7 +174,7 @@ export const GridCardPostFull = ({
           {projectLink ? (
             <AppLink
               aria-label={`View ${projectLink.label} project`}
-              className="ui-meta-link ui-focus-ring ui-interactive"
+              className="ui-meta-link"
               href={projectLink.href}
               prefetch={false}
             >

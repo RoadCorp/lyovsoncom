@@ -3,6 +3,7 @@
 import { Home, RefreshCcw } from "lucide-react";
 import Link from "next/link";
 import { GridCardEmptyState } from "@/components/grid";
+import { buttonVariants } from "@/components/ui/button";
 
 export default function OfflinePage() {
   return (
@@ -13,12 +14,15 @@ export default function OfflinePage() {
       titleAs="h1"
     >
       <div className="flex flex-wrap items-center justify-center gap-2 pt-2">
-        <Link className="ui-action-button ui-focus-ring" href="/">
+        <Link
+          className={buttonVariants({ variant: "raised", size: "pill" })}
+          href="/"
+        >
           <Home aria-hidden="true" className="h-4 w-4" />
           Home
         </Link>
         <button
-          className="ui-action-button ui-focus-ring"
+          className={buttonVariants({ variant: "raised", size: "pill" })}
           onClick={() => window.location.reload()}
           type="button"
         >

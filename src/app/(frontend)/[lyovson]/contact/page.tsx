@@ -5,6 +5,7 @@ import type { Metadata } from "next/types";
 import { GridCard, GridCardSection } from "@/components/grid";
 import { Lozenge } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
+import { buttonVariants } from "@/components/ui/button";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
 import { getLyovsonContactEmail } from "@/utilities/site-config";
 import { SOCIAL_ICON_MAP } from "@/utilities/social-icons";
@@ -51,7 +52,11 @@ async function PageContent({ params }: PageProps) {
           <ul className="flex h-full flex-col justify-center gap-2">
             <li>
               <Link
-                className="ui-inline-action ui-focus-ring ui-interactive text-sm"
+                className={buttonVariants({
+                  variant: "raised",
+                  size: "row",
+                  className: "w-full font-normal",
+                })}
                 href={`mailto:${contactEmail}`}
               >
                 <Mail aria-hidden="true" className="h-5 w-5" />
@@ -70,7 +75,11 @@ async function PageContent({ params }: PageProps) {
               return (
                 <li key={link.url}>
                   <a
-                    className="ui-inline-action ui-focus-ring ui-interactive text-sm"
+                    className={buttonVariants({
+                      variant: "raised",
+                      size: "row",
+                      className: "w-full font-normal",
+                    })}
                     href={link.url}
                     rel="noopener"
                     target="_blank"

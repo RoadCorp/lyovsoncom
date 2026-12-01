@@ -2,7 +2,7 @@
 
 import { Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
-import { cn } from "@/lib/utils";
+import { buttonVariants } from "@/components/ui/button";
 
 const COPIED_RESET_MS = 2000;
 
@@ -42,10 +42,11 @@ export function CopyEmailButton({
   return (
     <>
       <button
-        className={cn(
-          "ui-action-button ui-focus-ring cursor-pointer",
-          className
-        )}
+        className={buttonVariants({
+          variant: "raised",
+          size: "pill",
+          className,
+        })}
         onClick={handleCopy}
         type="button"
       >

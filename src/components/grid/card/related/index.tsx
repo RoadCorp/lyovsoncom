@@ -41,7 +41,7 @@ export const GridCardRelatedPosts = ({
           <PostDrillInLink
             aria-label={`Read related post: ${post.title}`}
             className={cn(
-              "ui-focus-ring group ui-interactive col-start-1 col-end-4",
+              "group ui-interactive col-start-1 col-end-4",
               rowClass
             )}
             href={postRoute(post.slug)}
@@ -67,7 +67,7 @@ export const GridCardRelatedPosts = ({
                 ) : null}
                 <div className="col-start-2 col-end-4 row-start-1 row-end-2 grid items-center pe-3">
                   <PostTransitionBoundary slug={post.slug} variant="title">
-                    <h2 className="tone-heading ui-group-hover-dim font-medium">
+                    <h2 className="ui-drawn-title tone-heading font-medium">
                       {post.title}
                     </h2>
                   </PostTransitionBoundary>

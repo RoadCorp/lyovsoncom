@@ -101,7 +101,7 @@ export function GIFBlock(props: GIFBlockType) {
           )}
           {giphyUrl && (
             <a
-              className="tone-muted text-sm underline-offset-4 hover:underline"
+              className="content-link text-sm"
               href={giphyUrl}
               rel="noopener noreferrer"
               target="_blank"

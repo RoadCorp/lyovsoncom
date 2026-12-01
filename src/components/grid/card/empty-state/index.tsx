@@ -77,10 +77,7 @@ export function GridCardNotFound() {
       title="404"
       titleAs="h1"
     >
-      <AppLink
-        className="ui-focus-ring rounded-sm text-sm text-(--accent-link) underline underline-offset-4"
-        href={homeRoute()}
-      >
+      <AppLink className="content-link text-sm" href={homeRoute()}>
         Go to the homepage
       </AppLink>
     </GridCardEmptyState>

@@ -93,7 +93,7 @@ export function GridCardActivitiesPreview({
             return (
               <IntentLink
                 aria-label={`View activity: ${referenceTitle}`}
-                className="ui-focus-ring group ui-interactive col-start-1 col-end-4"
+                className="group ui-interactive col-start-1 col-end-4"
                 href={href}
                 key={activity.id}
                 transitionTypes={[transitionTypes.drillIn]}
@@ -123,7 +123,7 @@ export function GridCardActivitiesPreview({
                     <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
                       <ReferenceIcon
                         aria-hidden="true"
-                        className="tone-heading ui-group-hover-dim h-8 w-8"
+                        className="tone-heading h-8 w-8"
                       />
                     </div>
                   )}
@@ -137,7 +137,7 @@ export function GridCardActivitiesPreview({
                       }
                       {...frontendViewTransitionClasses.sharedTitle}
                     >
-                      <h2 className="tone-heading ui-group-hover-dim truncate font-medium">
+                      <h2 className="ui-drawn-title tone-heading truncate font-medium">
                         {referenceTitle}
                       </h2>
                     </ViewTransition>

@@ -54,7 +54,7 @@ function HeroBackLink({ href, label }: { href: string; label: string }) {
   return (
     <IntentLink
       aria-label={`Back to ${label.toLowerCase()}`}
-      className="hero-back-link ui-focus-ring"
+      className="hero-back-link"
       href={href}
       transitionTypes={[transitionTypes.navBack]}
     >
@@ -113,7 +113,7 @@ function PostHeroFooter({ post }: { post: Post }) {
         {authors.map((author, index) => (
           <span key={author.id}>
             <AppLink
-              className="ui-focus-ring tone-heading font-medium underline-offset-4 hover:underline"
+              className="content-link font-medium"
               href={lyovsonRoute(author.username as string)}
               prefetch={false}
             >
@@ -126,7 +126,7 @@ function PostHeroFooter({ post }: { post: Post }) {
           <>
             <span>in</span>
             <AppLink
-              className="ui-focus-ring tone-heading font-medium underline-offset-4 hover:underline"
+              className="content-link font-medium"
               href={projectRoute(project.slug)}
               prefetch={false}
             >

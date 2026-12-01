@@ -114,7 +114,7 @@ export function XPostBlock(props: XPostBlockType) {
             Loading X post…
           </p>
           <a
-            className="ui-focus-ring content-link text-sm"
+            className="content-link text-sm"
             href={`https://x.com/i/status/${props.postId}`}
             rel="noopener"
             target="_blank"

@@ -48,7 +48,7 @@ export function PostColophonActions({
       )}
     >
       <button
-        className="ui-meta-link ui-focus-ring inline-flex cursor-pointer items-center gap-1.5 px-1.5 py-0.5"
+        className="ui-meta-link inline-flex cursor-pointer items-center gap-1.5 px-1.5 py-0.5"
         onClick={handleCopy}
         type="button"
       >
@@ -66,7 +66,7 @@ export function PostColophonActions({
       <Lozenge className="ornament-gilt" size={6} />
 
       <a
-        className="ui-meta-link ui-focus-ring inline-flex items-center gap-1.5 px-1 py-0.5"
+        className="ui-meta-link inline-flex items-center gap-1.5 px-1 py-0.5"
         href="/feed.xml"
       >
         <Rss aria-hidden="true" className="h-3 w-3" />
@@ -76,7 +76,7 @@ export function PostColophonActions({
       <Lozenge className="ornament-gilt" size={6} />
 
       <a
-        className="ui-meta-link ui-focus-ring inline-flex items-center gap-1 px-1 py-0.5"
+        className="ui-meta-link inline-flex items-center gap-1 px-1 py-0.5"
         href="/atom.xml"
       >
         <span>Atom</span>
@@ -85,7 +85,7 @@ export function PostColophonActions({
       <Lozenge className="ornament-gilt" size={6} />
 
       <a
-        className="ui-meta-link ui-focus-ring inline-flex items-center gap-1 px-1 py-0.5"
+        className="ui-meta-link inline-flex items-center gap-1 px-1 py-0.5"
         href="/feed.json"
       >
         <span>JSON</span>

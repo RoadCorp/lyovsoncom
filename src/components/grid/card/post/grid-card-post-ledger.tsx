@@ -67,7 +67,7 @@ export const GridCardPostLedger = ({
                     : `Filter posts by ${label} (${count})`
                 }
                 className={cn(
-                  "surface-row ui-interactive ui-focus-ring group relative flex items-center justify-between gap-3 px-4 py-3",
+                  "surface-row ui-interactive group relative flex items-center justify-between gap-3 px-4 py-3",
                   isActive && "activity-seal-panel--active"
                 )}
                 href={href}

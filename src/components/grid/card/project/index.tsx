@@ -19,6 +19,7 @@ import { MediaFallback } from "@/components/Media/media-fallback";
 import { Lozenge } from "@/components/ornaments";
 import { TechPill } from "@/components/tech-pill";
 import { TopicPill } from "@/components/topic-pill";
+import { buttonVariants } from "@/components/ui/button";
 import type { Project } from "@/payload-types";
 import type { ProjectCardData } from "@/utilities/get-projects";
 import {
@@ -128,7 +129,7 @@ export const GridCardProject = ({
     >
       <IntentLink
         aria-label={`View ${name} project`}
-        className="ui-focus-ring group ui-interactive"
+        className="group ui-interactive"
         href={projectHref}
         transitionTypes={[transitionTypes.drillIn]}
       >
@@ -172,7 +173,7 @@ export const GridCardProject = ({
               name={getProjectTitleTransitionName(slug)}
               {...frontendViewTransitionClasses.sharedTitle}
             >
-              <h2 className="card-title tone-heading ui-group-hover-dim text-center text-lg">
+              <h2 className="card-title ui-drawn-title tone-heading text-center text-lg">
                 {name}
               </h2>
             </ViewTransition>
@@ -262,7 +263,10 @@ export const GridCardProjectHero = ({
                 <div className="flex justify-center">
                   <a
                     aria-label={`Visit ${host} (opens in a new tab)`}
-                    className="ui-action-button ui-focus-ring ui-interactive"
+                    className={buttonVariants({
+                      variant: "raised",
+                      size: "pill",
+                    })}
                     href={project.url}
                     rel="noopener"
                     target="_blank"

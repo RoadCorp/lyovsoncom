@@ -1,6 +1,7 @@
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata, Viewport } from "next";
 import type React from "react";
+import { ENTERED_SESSION_SCRIPT } from "@/components/first-load-entrance";
 import { Grid, GridCardNav } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Providers } from "@/providers";
@@ -28,13 +29,17 @@ export default function RootLayout({
             __html: LEGACY_BROWSER_CLEANUP_SCRIPT,
           }}
         />
+        <script
+          // biome-ignore lint/security/noDangerouslySetInnerHtml: Controlled inline script that marks a repeat load in the visit before first paint
+          dangerouslySetInnerHTML={{ __html: ENTERED_SESSION_SCRIPT }}
+        />
         {/* Performance hints */}
         <link href="//vercel.live" rel="dns-prefetch" />
         <link href="//vitals.vercel-insights.com" rel="dns-prefetch" />
       </head>
       <body>
         <JsonLd data={getSiteEntitySchemas()} />
-        <a className="skip-link ui-focus-ring" href="#main-content">
+        <a className="skip-link" href="#main-content">
           Skip to content
         </a>
         <Providers>

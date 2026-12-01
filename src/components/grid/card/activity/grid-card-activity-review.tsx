@@ -145,14 +145,11 @@ export function GridCardActivityReview({
       >
         {username ? (
           <AppLink
-            className="ui-focus-ring group flex flex-col items-center gap-1"
+            className="group flex flex-col items-center gap-1"
             href={lyovsonRoute(username)}
             prefetch={false}
           >
-            <User
-              aria-hidden="true"
-              className="tone-heading ui-group-hover-dim h-5 w-5"
-            />
+            <User aria-hidden="true" className="tone-heading h-5 w-5" />
             <span className="tone-muted text-xs capitalize">
               {name.replace(" Lyovson", "")}
             </span>

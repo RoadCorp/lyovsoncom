@@ -20,6 +20,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Logo } from "@/components/Logo/logo";
 import { Lozenge } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { generateBreadcrumbSchema } from "@/utilities/generate-json-ld";
 import type { PublicProfile } from "@/utilities/get-lyovson-profile";
@@ -60,7 +61,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
         <div className="space-y-2 text-center">
           <IntentLink
-            className="ui-focus-ring tone-heading card-title text-lg hover:underline"
+            className="card-title ui-drawn-title tone-heading text-lg"
             href={lyovsonRoute(profile.username)}
             transitionTypes={[transitionTypes.section]}
           >
@@ -72,7 +73,11 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
         <ul className="flex flex-col gap-2">
           <li>
             <a
-              className="ui-inline-action ui-focus-ring ui-interactive text-sm"
+              className={buttonVariants({
+                variant: "raised",
+                size: "row",
+                className: "w-full font-normal",
+              })}
               href={`mailto:${contactEmail}`}
             >
               <Mail aria-hidden="true" className="h-4 w-4" />
@@ -88,7 +93,11 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
             return (
               <li key={link.url}>
                 <a
-                  className="ui-inline-action ui-focus-ring ui-interactive text-sm"
+                  className={buttonVariants({
+                    variant: "raised",
+                    size: "row",
+                    className: "w-full font-normal",
+                  })}
                   href={link.url}
                   rel="noopener"
                   target="_blank"
@@ -103,7 +112,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
 
         <div className="border-border/60 flex items-center justify-center border-t pt-3">
           <AppLink
-            className="ui-meta-link ui-focus-ring type-eyebrow"
+            className="ui-meta-link type-eyebrow"
             href={lyovsonContactRoute(profile.username)}
             prefetch={false}
           >
@@ -164,7 +173,7 @@ async function ContactPageContent() {
               <h1 className="tone-heading text-xl md:text-2xl">Write to Us</h1>
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
-                  className="ui-inline-action ui-focus-ring ui-interactive text-sm font-medium"
+                  className={buttonVariants({ variant: "raised", size: "row" })}
                   href={`mailto:${PUBLIC_CONTACT_EMAIL}`}
                 >
                   <Mail aria-hidden="true" className="h-4 w-4" />
@@ -176,14 +185,14 @@ async function ContactPageContent() {
 
             <div className="hero-footer flex flex-wrap items-center gap-x-4 gap-y-2 pt-3">
               <AppLink
-                className="ui-meta-link ui-focus-ring type-eyebrow"
+                className="ui-meta-link type-eyebrow"
                 href={aboutRoute()}
                 prefetch={false}
               >
                 <span>About</span>
               </AppLink>
               <AppLink
-                className="ui-meta-link ui-focus-ring type-eyebrow"
+                className="ui-meta-link type-eyebrow"
                 href={nowRoute()}
                 prefetch={false}
               >
@@ -213,7 +222,7 @@ async function ContactPageContent() {
 
           <div className="border-border/60 flex items-center justify-center border-t pt-3">
             <AppLink
-              className="ui-meta-link ui-focus-ring type-eyebrow"
+              className="ui-meta-link type-eyebrow"
               href={privacyPolicyRoute()}
               prefetch={false}
             >
