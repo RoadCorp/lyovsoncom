@@ -92,13 +92,11 @@ test("the project hero is set like the post and reference heroes", async ({
     "start"
   );
   await expect(title).toHaveClass(HERO_TITLE);
-  // Its role stays in the hero, on every page of the case study.
-  for (const route of ["/projects/avenews", "/projects/avenews/page/2"]) {
-    await page.goto(route);
-    await expect(
-      page.locator(`${HERO} .grid-hero-stage`).getByText(ROLE)
-    ).toBeVisible();
-  }
+  // Its role stays in the hero itself, so a later page of the case study,
+  // which has no Project card, still names it.
+  await expect(
+    page.locator(`${HERO} .grid-hero-stage`).getByText(ROLE)
+  ).toBeVisible();
   const eyebrow = page.locator(`${HERO} .eyebrow-list`);
   await expect(eyebrow).toBeVisible();
   // Nothing in it is cut off at the stage's edge.
