@@ -56,3 +56,14 @@ export function getLyovsonPersonInput(person: PersonRecord) {
     sameAs: getLyovsonSameAs(person),
   };
 }
+
+const WHITESPACE_RE = /\s+/u;
+
+/**
+ * The given name alone, for places that sit beside the family name already.
+ * Taking the first word works for both spellings of the surname (Lyovson,
+ * Lyóvson) and for any accent encoding.
+ */
+export function getLyovsonFirstName(name?: string | null) {
+  return name?.trim().split(WHITESPACE_RE)[0] ?? "";
+}

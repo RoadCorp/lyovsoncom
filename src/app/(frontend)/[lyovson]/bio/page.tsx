@@ -16,6 +16,7 @@ import {
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
 import {
   getLyovsonDisplayName,
+  getLyovsonFirstName,
   getLyovsonPersonInput,
 } from "@/utilities/lyovson-person";
 import { absoluteUrl } from "@/utilities/routes";
@@ -97,7 +98,7 @@ export async function generateMetadata({
     canonicalPath: `/${username}/bio`,
     openGraphType: "profile",
     profile: {
-      firstName: name.split(" ")[0],
+      firstName: getLyovsonFirstName(name),
       lastName: name.split(" ").slice(1).join(" ") || undefined,
       username,
     },

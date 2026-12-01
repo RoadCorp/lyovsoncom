@@ -5,6 +5,7 @@ import { GridCardSection } from "@/components/grid/card/section";
 import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Lyovson } from "@/payload-types";
+import { getLyovsonFirstName } from "@/utilities/lyovson-person";
 import { lyovsonRoute } from "@/utilities/routes";
 
 interface ActivityReview {
@@ -151,14 +152,14 @@ export function GridCardActivityReview({
           >
             <User aria-hidden="true" className="tone-heading h-5 w-5" />
             <span className="tone-muted text-xs capitalize">
-              {name.replace(" Lyovson", "")}
+              {getLyovsonFirstName(name)}
             </span>
           </AppLink>
         ) : (
           <div className="flex flex-col items-center gap-1">
             <User aria-hidden="true" className="tone-heading h-5 w-5" />
             <span className="tone-muted text-xs capitalize">
-              {name.replace(" Lyovson", "")}
+              {getLyovsonFirstName(name)}
             </span>
           </div>
         )}

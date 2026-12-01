@@ -84,13 +84,18 @@
     justify-content: center;
     min-width: var(--frame-label-min-width);
     max-width: calc(100% - 2rem);
-    padding: 0.2rem var(--frame-label-padding-inline);
-    overflow: hidden;
+    /* The label's line height leaves room for accents above the capitals
+       (the Ó in LYÓVSON); the block padding gives that room back so the
+       pill keeps its height. Only the width is clipped. */
+    padding: calc(0.2rem - (var(--text-label--line-height) - 1) * 0.5em)
+      var(--frame-label-padding-inline);
+    overflow-x: clip;
+    overflow-y: visible;
     text-overflow: ellipsis;
     font-family: var(--font-mono);
     font-size: var(--text-label);
     font-weight: 700;
-    line-height: 1;
+    line-height: var(--text-label--line-height);
     color: var(--fg-label);
     text-align: center;
     text-transform: uppercase;

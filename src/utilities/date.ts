@@ -1,18 +1,36 @@
-const SHORT_DATE_FORMAT = {
-  year: "2-digit",
-  month: "short",
+// Every date on the site is the stored UTC day. Pages are cached for days, so
+// labels stay absolute (no "3 days ago") and the year has four digits so
+// "01 Dec 2026" can't be read as 26 December.
+const SHORT_DATE_FORMATTER = new Intl.DateTimeFormat("en-GB", {
   day: "2-digit",
-} as const;
+  month: "short",
+  timeZone: "UTC",
+  year: "numeric",
+});
 
-export function formatShortDate(value?: string | null) {
+const MONTH_YEAR_FORMATTER = new Intl.DateTimeFormat("en-GB", {
+  month: "short",
+  timeZone: "UTC",
+  year: "numeric",
+});
+
+function parseDate(value?: string | Date | null) {
   if (!value) {
     return null;
   }
 
   const date = new Date(value);
-  if (Number.isNaN(date.getTime())) {
-    return null;
-  }
+  return Number.isNaN(date.getTime()) ? null : date;
+}
 
-  return date.toLocaleDateString("en-GB", SHORT_DATE_FORMAT);
+/** "01 Dec 2026" */
+export function formatShortDate(value?: string | Date | null) {
+  const date = parseDate(value);
+  return date ? SHORT_DATE_FORMATTER.format(date) : null;
+}
+
+/** "Dec 2026" */
+export function formatMonthYear(value?: string | Date | null) {
+  const date = parseDate(value);
+  return date ? MONTH_YEAR_FORMATTER.format(date) : null;
 }
