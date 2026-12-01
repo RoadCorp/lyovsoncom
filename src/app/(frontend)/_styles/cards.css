@@ -920,6 +920,7 @@
       display: grid;
       grid-template-columns: repeat(2, auto);
       justify-content: center;
+      justify-items: center;
     }
 
     .link-line:has(> li:nth-child(4)) .link-line-sep {
