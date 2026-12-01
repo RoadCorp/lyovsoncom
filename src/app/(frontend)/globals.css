@@ -376,6 +376,8 @@
     --fg-body: var(--foreground);
     --fg-muted: var(--foreground);
     --fg-label: var(--foreground);
+    --fg-link: var(--foreground);
+    --fg-link-visited: var(--foreground);
     --gilt: var(--foreground);
     --ornament-ink: var(--foreground);
     --ornament-accent: var(--foreground);
@@ -480,6 +482,8 @@
     --fg-body: black;
     --fg-muted: black;
     --fg-label: black;
+    --fg-link: black;
+    --fg-link-visited: black;
     --gilt: black;
     --ornament-ink: black;
     --ornament-accent: black;
