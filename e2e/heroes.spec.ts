@@ -311,3 +311,14 @@ test("every ledger label is legible", async ({ page }) => {
     expect(failures, theme).toEqual([]);
   }
 });
+
+test("forced colours drop the mat's blur", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/references/ted-lasso");
+  const mat = page.locator(`${HERO} .grid-hero-media .media-mat`);
+  await expect(mat).toHaveCount(1);
+  await expect(mat).toBeHidden();
+  await expect(
+    page.locator(`${HERO} .grid-hero-media .media-image`)
+  ).toBeVisible();
+});

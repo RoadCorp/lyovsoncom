@@ -149,7 +149,10 @@
      itself sits an inset in, lifted by a soft ink shadow. */
   --media-mat-filter: blur(24px) saturate(1.15);
   --media-mat-opacity: 0.55;
-  --media-mat-inset: var(--grid-section-gap);
+  /* The inset scales with the frame (6% of its short side, cqmin) up to
+     the grid's section gap, so a cover in a 120px row thumbnail keeps its
+     size and one in a hero still has room for its shadow. */
+  --media-mat-inset: min(var(--grid-section-gap), 6cqmin);
   --shadow-media-mat:
     0 1px 2px color-mix(in oklab, var(--ink) 14%, transparent),
     0 10px 24px -10px color-mix(in oklab, var(--ink) 38%, transparent);

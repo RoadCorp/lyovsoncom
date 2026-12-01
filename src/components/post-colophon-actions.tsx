@@ -167,7 +167,7 @@ export function PostColophonActions({
 
       <Lozenge className={SEPARATOR_CLASS} size={6} />
 
-      <a className={cn(ACTION_CLASS, "tone-muted")} href={subscribeRoute()}>
+      <a className={ACTION_CLASS} href={subscribeRoute()}>
         <Rss aria-hidden="true" className="h-3 w-3" />
         <span>Subscribe</span>
       </a>

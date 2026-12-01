@@ -282,6 +282,18 @@ test("the colophon's actions share the label's capitals", async ({ page }) => {
   expect(
     await copy.evaluate((button) => getComputedStyle(button).textTransform)
   ).toBe("uppercase");
+  // The share links say where they go, once, and that they open a tab.
+  for (const name of ["Share on X", "LinkedIn"]) {
+    await expect(
+      page.getByRole("link", {
+        name: `${name} (opens in a new tab)`,
+        exact: true,
+      })
+    ).toBeVisible();
+  }
+  await expect(
+    page.getByRole("link", { name: "Subscribe", exact: true })
+  ).toHaveAttribute("href", "/contact#follow-and-feeds");
 });
 
 test("preloads Newsreader's roman for first-screen titles and not its italic", async ({

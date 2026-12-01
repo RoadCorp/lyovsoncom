@@ -1368,11 +1368,11 @@
   /* Forced colours and print drop the blur: the picture sits whole on the
      frame's plain ground. */
   @media (forced-colors: active), print {
-    .media-frame .media-mat {
+    .media-frame:is([data-fit], [data-fit-g2]) .media-mat {
       display: none;
     }
 
-    .media-frame .media-image {
+    .media-frame:is([data-fit], [data-fit-g2]) .media-image {
       box-shadow: none;
     }
   }
