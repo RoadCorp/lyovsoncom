@@ -67,3 +67,15 @@ const WHITESPACE_RE = /\s+/u;
 export function getLyovsonFirstName(name?: string | null) {
   return name?.trim().split(WHITESPACE_RE)[0] ?? "";
 }
+
+/**
+ * A person's own voice, set on their profile card's name and intro and on
+ * their bio, never on the listings in their section: the house sans is no
+ * voice of its own, so it adds no class.
+ */
+export function getLyovsonVoiceClass(font?: Lyovson["font"]) {
+  if (font === "mono") {
+    return "font-mono";
+  }
+  return font === "serif" ? "font-serif" : undefined;
+}

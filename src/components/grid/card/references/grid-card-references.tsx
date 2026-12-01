@@ -107,7 +107,7 @@ export const GridCardReferences = ({
                 </p>
               ) : null}
               <div className="flex items-center gap-2">
-                <span className="surface-chip surface-tag">{typeLabel}</span>
+                <span className="rubric-tag">{typeLabel}</span>
               </div>
             </div>
             <span aria-hidden="true" className="activity-spine" />

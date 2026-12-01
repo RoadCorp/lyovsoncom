@@ -16,7 +16,7 @@ import { Media } from "@/components/Media";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { Lozenge } from "@/components/ornaments";
-import { TechPill } from "@/components/tech-pill";
+import { TechTag } from "@/components/tech-tag";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import type { Project } from "@/payload-types";
@@ -138,7 +138,7 @@ function GridCardProjectLead({
         stack.length > 0 ? (
           <footer className="flex flex-wrap gap-1.5 pt-2">
             {stack.map((item) => (
-              <TechPill key={item} name={item} />
+              <TechTag key={item} name={item} />
             ))}
           </footer>
         ) : null

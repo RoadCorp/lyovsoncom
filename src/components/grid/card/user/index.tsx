@@ -9,6 +9,7 @@ import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/payload-types";
 import type { PublicProfile } from "@/utilities/get-lyovson-profile";
+import { getLyovsonVoiceClass } from "@/utilities/lyovson-person";
 import { getKnownLyovsonContactEmail } from "@/utilities/site-config";
 import { SOCIAL_ICON_MAP } from "@/utilities/social-icons";
 
@@ -38,6 +39,8 @@ export const GridCardUser = ({ user, className }: Props) => {
 
   const userName = user?.name || "User";
   const userQuote = user?.quote || "";
+  // Their own voice sets the name and intro; the rest is the house type.
+  const voice = getLyovsonVoiceClass(user?.font);
   const contactEmail = getKnownLyovsonContactEmail(user?.username);
   const socialLinks = (user?.socialLinks ?? [])
     .filter((link) => SOCIAL_ICON_MAP[link.platform])
@@ -75,14 +78,22 @@ export const GridCardUser = ({ user, className }: Props) => {
           )}
         >
           <div className="mx-auto w-full max-w-3xl space-y-3">
-            <h2 className="tone-heading type-display text-center text-balance">
+            <h2
+              className={cn(
+                "tone-heading type-display text-center text-balance",
+                voice
+              )}
+            >
               {userName}
             </h2>
             {userQuote ? (
               <>
                 <Lozenge className="ornament-gilt mx-auto block" size={6} />
                 <p
-                  className={"tone-muted text-center text-base leading-relaxed"}
+                  className={cn(
+                    "tone-muted text-center text-base leading-relaxed",
+                    voice
+                  )}
                 >
                   {userQuote}
                 </p>

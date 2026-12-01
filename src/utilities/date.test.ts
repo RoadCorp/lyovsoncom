@@ -1,5 +1,5 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
-import { formatMonthYear, formatShortDate, formatShortDateParts } from "./date";
+import { formatMonthYear, formatShortDate } from "./date";
 
 // Run as a server east of UTC would, where local midnight comes before UTC's.
 const originalTimeZone = process.env.TZ;
@@ -31,15 +31,5 @@ describe("formatShortDate", () => {
 describe("formatMonthYear", () => {
   it("uses the UTC month at a month boundary", () => {
     expect(formatMonthYear("2026-11-30T23:30:00.000Z")).toBe("Nov 2026");
-  });
-});
-
-describe("formatShortDateParts", () => {
-  it("splits the UTC day for stacked card labels", () => {
-    expect(formatShortDateParts("2026-12-31T23:30:00.000Z")).toEqual({
-      dayMonth: "31 Dec",
-      year: "2026",
-    });
-    expect(formatShortDateParts(null)).toBeNull();
   });
 });

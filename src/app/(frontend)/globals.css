@@ -203,6 +203,13 @@
   --shadow-well-hover:
     inset 0 1px 3px color-mix(in oklab, var(--ink) 11%, transparent),
     inset 0 0 0 1px var(--line-strong);
+  /* A rubric tag's frame at rest: the ornament ink (gilt by night) eased
+     halfway into the hairline, so hover's full ink still reads as a step. */
+  --rubric-line: color-mix(in oklab, var(--ornament-ink) 50%, var(--line-1));
+  /* The jewel a topic's or a tool's hue is cut to (.rubric-jewel): deep
+     enough on paper to read as garnet, sapphire or emerald. */
+  --jewel-lightness: 0.5;
+  --jewel-chroma: 0.13;
   /* Code chips and blocks: the hairline tinted with the code accent. */
   --line-code: color-mix(in oklab, var(--line-1) 68%, var(--accent-code) 32%);
 
@@ -235,9 +242,9 @@
   --grid-section-padding: clamp(0.625rem, 2.5cqi, 1.125rem);
   --frame-label-min-width: 5.25rem;
   --frame-label-padding-inline: 0.8rem;
-  --grid-topic-pill-min-height: 1.75rem;
-  --grid-topic-pill-padding-block: 0.25rem;
-  --grid-topic-pill-padding-inline: 0.5rem;
+  --rubric-tag-min-height: 1.75rem;
+  --rubric-tag-padding-block: 0.25rem;
+  --rubric-tag-padding-inline: 0.4rem;
   color-scheme: light;
 }
 
@@ -321,6 +328,10 @@
      is no brighter than the words beside it; the slight contrast lift keeps
      its mid-tones apart. */
   --media-tone: brightness(0.8) contrast(1.08);
+
+  /* By night the jewels are lit, as stones are against the dark. */
+  --jewel-lightness: 0.76;
+  --jewel-chroma: 0.11;
 
   /* By night the marks are gilt on aubergine. */
   --ornament-ink: var(--gilt);

@@ -143,7 +143,7 @@ Unused template components and UI primitives were removed during the September 6
 | `src/components/RichText/index.tsx`                                  | C09     | server-compatible / helper                      |
 | `src/components/RichText/node-format.tsx`                            | C09     | server-compatible / helper                      |
 | `src/components/RichText/serialize.tsx`                              | C09     | server-compatible / helper                      |
-| `src/components/topic-pill.tsx`                                      | C07     | server-compatible / helper                      |
+| `src/components/topic-tag.tsx`                                       | C07     | server-compatible / helper                      |
 | `src/components/admin/icon.tsx`                                      | C15     | client                                          |
 | `src/components/admin/login-text.tsx`                                | C15     | server-compatible / helper                      |
 | `src/components/admin/logo.tsx`                                      | C15     | client                                          |

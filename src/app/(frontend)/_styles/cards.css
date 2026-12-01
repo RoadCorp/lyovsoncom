@@ -174,12 +174,6 @@
     --initial-size: clamp(4rem, 22cqi, 5.5rem);
   }
 
-  /* Keep a person's chosen monospace voice (e.g. /rafa) across card titles
-     and headings instead of reverting them to display serif. */
-  .font-mono :is(.card-title, h1, h2, h3, h4) {
-    font-family: var(--font-mono);
-  }
-
   .surface-title-stage .card-title,
   .surface-title-stage :is(h1, h2, h3) {
     color: var(--fg-heading);
@@ -461,50 +455,53 @@
       scale var(--duration-settle) var(--ease-settle);
   }
 
-  .topic-pill,
-  .surface-tag {
-    min-height: var(--grid-topic-pill-min-height);
-    padding: var(--grid-topic-pill-padding-block)
-      var(--grid-topic-pill-padding-inline);
+  /* Rubric tags: topics, a stack's tools and type labels, set as a
+     printer's rubric. Small capitals in the interface sans, in a hairline
+     frame with nearly square corners, drawn in ink by day and gilt by
+     night, on no fill of their own. The trailing tracking is taken back
+     from the inline-end padding, so the label sits centred. A name too
+     long for its tag (a stack card's narrow cell) wraps inside the frame. */
+  .rubric-tag {
+    display: inline-flex;
+    gap: 0.4rem;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--rubric-tag-min-height);
+    padding-block: var(--rubric-tag-padding-block);
+    padding-inline: var(--rubric-tag-padding-inline)
+      calc(var(--rubric-tag-padding-inline) - var(--tracking-label));
+    font-family: var(--font-sans);
     font-size: var(--text-label);
-    font-weight: 700;
-    line-height: 1.15;
-    color: var(--fg-body);
+    font-weight: 500;
+    line-height: var(--text-label--line-height);
+    color: var(--fg-heading);
     text-align: center;
+    text-transform: uppercase;
+    letter-spacing: var(--tracking-label);
     text-wrap: balance;
-    white-space: normal;
+    border: 1px solid var(--rubric-line);
+    border-radius: 0.125rem;
+    transition: border-color var(--duration-settle) var(--ease-settle);
   }
 
-  /* Topic colours from the CMS, harmonised: only the hue is kept, at the
-     palette's lightness and chroma, then blended into the ink and warm paper
-     so any colour an editor picks reads as a dusty tone of the palette and
-     text contrast stays high (6.9:1 or more). */
-  @supports (color: oklch(from red l c h)) {
-    .topic-pill {
-      color: color-mix(
-        in oklab,
-        oklch(from var(--topic, var(--accent-meta)) 0.4 0.09 h) 70%,
-        var(--ink)
-      );
-      background: color-mix(
-        in oklab,
-        oklch(from var(--topic, var(--accent-meta)) 0.86 0.06 h) 45%,
-        var(--paper-warm)
-      );
-      border-color: transparent;
-      box-shadow: none;
-    }
+  .rubric-tag-link {
+    border-radius: 0.125rem;
+  }
 
-    .dark .topic-pill {
-      color: color-mix(
-        in oklab,
-        oklch(from var(--topic, var(--accent-meta)) 0.86 0.07 h) 65%,
-        var(--foam)
-      );
-      background: color-mix(
-        in oklab,
-        oklch(from var(--topic, var(--accent-meta)) 0.38 0.05 h) 45%,
-        var(--paper-warm)
+  /* The jewel: a topic's or a tool's colour, its hue alone cut at the
+     palette's jewel lightness and chroma (--jewel-lightness, --jewel-
+     chroma), so any colour an editor picks is a jewel of the palette.
+     Untinted, it is gilt. */
+  .rubric-jewel {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: var(--gilt);
+  }
+
+  @supports (color: oklch(from red l c h)) {
+    .rubric-jewel[data-tinted] {
+      color: oklch(
+        from var(--topic) var(--jewel-lightness) var(--jewel-chroma) h
       );
     }
   }
@@ -645,12 +642,6 @@
 
   .card-eyebrow[data-post-type="review"] {
     color: var(--gilt);
-  }
-
-  .surface-tag {
-    color: var(--fg-label);
-    text-transform: uppercase;
-    white-space: nowrap;
   }
 
   .surface-row {
@@ -807,9 +798,9 @@
       box-shadow: var(--shadow-well-hover);
     }
 
-    /* A topic pill is drawn borderless; it takes the hairline. */
-    a:hover > .topic-pill {
-      box-shadow: inset 0 0 0 1px var(--line-strong);
+    /* A rubric tag's hairline darkens to ink (gilt by night). */
+    a:hover > .rubric-tag {
+      border-color: var(--line-strong);
     }
 
     .group:hover .ui-drawn-title,

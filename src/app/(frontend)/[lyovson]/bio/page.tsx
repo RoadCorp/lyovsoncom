@@ -9,6 +9,7 @@ import { JsonLd } from "@/components/json-ld";
 import { Finis } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import RichText from "@/components/RichText";
+import { cn } from "@/lib/utils";
 import {
   generatePersonSchema,
   generateProfilePageSchema,
@@ -18,6 +19,7 @@ import {
   getLyovsonDisplayName,
   getLyovsonFirstName,
   getLyovsonPersonInput,
+  getLyovsonVoiceClass,
 } from "@/utilities/lyovson-person";
 import { absoluteUrl } from "@/utilities/routes";
 import {
@@ -59,7 +61,13 @@ async function PageContent({ params }: PageProps) {
 
       {user.bio ? (
         <GridCard interactive={false} slot="bodyBelowHero" variant="content">
-          <GridCardSection className="[container-type:inline-size]">
+          {/* The bio is in its author's own voice. */}
+          <GridCardSection
+            className={cn(
+              "[container-type:inline-size]",
+              getLyovsonVoiceClass(user.font)
+            )}
+          >
             <RichText
               content={user.bio}
               enableGutter={false}

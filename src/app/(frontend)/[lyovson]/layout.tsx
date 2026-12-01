@@ -10,14 +10,6 @@ interface LayoutProps {
   params: Promise<{ lyovson: string }>;
 }
 
-type FontClass = "font-sans" | "font-serif" | "font-mono";
-
-const fontMap: Record<string, FontClass> = {
-  sans: "font-sans",
-  serif: "font-serif",
-  mono: "font-mono",
-};
-
 export async function generateStaticParams() {
   return getLyovsonStaticParams();
 }
@@ -31,13 +23,12 @@ async function AuthorLayout({ children, params }: LayoutProps) {
     return notFound();
   }
 
-  const fontClass = fontMap[lyovson.font || "sans"] || "font-sans";
-
+  // The profile's voice is set on its card and bio, not on the listings.
   return (
-    <div className={`contents ${fontClass}`}>
+    <>
       <GridCardUser user={lyovson} />
       {children}
-    </div>
+    </>
   );
 }
 

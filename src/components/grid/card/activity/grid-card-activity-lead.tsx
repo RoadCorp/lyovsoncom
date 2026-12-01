@@ -1,7 +1,5 @@
-import { Calendar, PenTool } from "lucide-react";
 import { ViewTransition } from "react";
-import { AppLink } from "@/components/app-link";
-import { CardDate } from "@/components/card-date";
+import { CardByline } from "@/components/grid/card/caption";
 import { GridCardLead, leadTitleProps } from "@/components/grid/card/lead";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
@@ -52,12 +50,18 @@ export function GridCardActivityLead({
 
   const referenceTitle = reference?.title ?? UNKNOWN_ACTIVITY_REFERENCE_TITLE;
   const image = getActivityReferenceImage(reference);
-  const { dateValue } = getActivityDateMeta(activity);
+  const { dateLabel, dateValue } = getActivityDateMeta(activity);
   const typeLabel = getActivityTypeLabel(activity.activityType, {
     finishedAt: activity.finishedAt,
   });
   const titleProps = leadTitleProps(referenceTitle);
   const TypeIcon = getActivityTypeIcon(activity.activityType);
+  const people = getUniqueParticipants(activity).map((participant) => ({
+    firstName: getLyovsonFirstName(participant.name) || participant.username,
+    href: lyovsonRoute(participant.username),
+    id: participant.id,
+    name: participant.name,
+  }));
 
   return (
     <GridCardLead
@@ -75,29 +79,16 @@ export function GridCardActivityLead({
             {reference.creator}
           </span>
         ) : null,
+        dateValue ? (
+          <time className="tone-muted" dateTime={dateValue} key="date">
+            {dateLabel}
+          </time>
+        ) : null,
       ].filter(Boolean)}
       footer={
         <footer className="flex items-end justify-between gap-4 pt-2">
-          <div className="tone-muted flex flex-wrap items-center gap-x-4 gap-y-2">
-            {getUniqueParticipants(activity).map((participant) => (
-              <AppLink
-                aria-label={`View ${participant.name}'s profile`}
-                className="ui-meta-link"
-                href={lyovsonRoute(participant.username)}
-                key={participant.id}
-                prefetch={false}
-              >
-                <PenTool aria-hidden="true" className="h-4 w-4" />
-                <span className="text-xs font-medium">
-                  {getLyovsonFirstName(participant.name)}
-                </span>
-              </AppLink>
-            ))}
-            <span className="flex items-center gap-2 text-xs">
-              <Calendar aria-hidden="true" className="h-4 w-4" />
-              <CardDate dateTime={dateValue} value={dateValue} />
-            </span>
-          </div>
+          {/* The square cards' caption byline: "by Rafa and Jess". */}
+          <CardByline people={people} />
           {/* The activity's seal, its type already named in the eyebrow. */}
           <span
             aria-hidden="true"
