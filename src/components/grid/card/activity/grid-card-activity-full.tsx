@@ -1,6 +1,7 @@
 import { Calendar, PenTool } from "lucide-react";
 import { ViewTransition } from "react";
 import { AppLink } from "@/components/app-link";
+import { CardDate } from "@/components/card-date";
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
 import { IntentLink } from "@/components/intent-link";
@@ -101,7 +102,7 @@ export const GridCardActivityFull = ({
   const referenceTitle =
     referenceObj?.title ?? UNKNOWN_ACTIVITY_REFERENCE_TITLE;
   const referenceImage = getActivityReferenceImage(referenceObj);
-  const { dateLabel, dateValue } = getActivityDateMeta(activity);
+  const { dateValue } = getActivityDateMeta(activity);
   const activityTypeLabel = getActivityTypeLabel(activityType, {
     finishedAt: activity.finishedAt,
   });
@@ -196,9 +197,7 @@ export const GridCardActivityFull = ({
 
         <div className="tone-muted flex items-center gap-2 text-xs">
           <Calendar aria-hidden="true" className="h-5 w-5" />
-          {dateLabel ? (
-            <time dateTime={dateValue ?? undefined}>{dateLabel}</time>
-          ) : null}
+          <CardDate dateTime={dateValue} value={dateValue} />
         </div>
       </GridCardSection>
 

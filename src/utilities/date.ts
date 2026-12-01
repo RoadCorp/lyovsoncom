@@ -29,6 +29,21 @@ export function formatShortDate(value?: string | Date | null) {
   return date ? SHORT_DATE_FORMATTER.format(date) : null;
 }
 
+/**
+ * { dayMonth: "01 Dec", year: "2026" }, for the narrow card meta panels, where
+ * the year sits under the day as a small label instead of wrapping by chance.
+ */
+export function formatShortDateParts(value?: string | Date | null) {
+  const date = parseDate(value);
+  if (!date) {
+    return null;
+  }
+  const parts = SHORT_DATE_FORMATTER.formatToParts(date);
+  const part = (type: Intl.DateTimeFormatPartTypes) =>
+    parts.find((entry) => entry.type === type)?.value ?? "";
+  return { dayMonth: `${part("day")} ${part("month")}`, year: part("year") };
+}
+
 /** "Dec 2026" */
 export function formatMonthYear(value?: string | Date | null) {
   const date = parseDate(value);
