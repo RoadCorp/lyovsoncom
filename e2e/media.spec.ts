@@ -30,6 +30,14 @@ test.beforeEach(async ({ page }) => {
     if (url.pathname === "/fixture.js") {
       return route.fulfill({ contentType: "text/javascript", body: bundle });
     }
+    // A real one-second H.264 clip: the video must load and autoplay before
+    // hiding it has anything to pause.
+    if (url.pathname === "/fixture.mp4") {
+      return route.fulfill({
+        contentType: "video/mp4",
+        path: "e2e/fixtures/fixture.mp4",
+      });
+    }
     if (url.hostname === "media-fixture.test" && url.pathname === "/") {
       return route.fulfill({
         contentType: "text/html",
@@ -48,9 +56,14 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("Activity hiding pauses an observed lazy video", async ({ page }) => {
+  const video = page.locator("video");
   await expect(page.locator("video source")).toHaveCount(1);
+  // Hide it only once autoplay has started, so there is playback to pause.
+  await expect
+    .poll(() => video.evaluate((element: HTMLVideoElement) => !element.paused))
+    .toBe(true);
   await page.getByRole("button", { name: "Toggle activity" }).click();
-  await expect(page.locator("video")).toHaveAttribute("data-paused", "true");
+  await expect(video).toHaveAttribute("data-paused", "true");
 });
 
 test("returning to a hidden YouTube player requires another deliberate play", async ({
