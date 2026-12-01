@@ -144,7 +144,7 @@ export function Pagination({
       <GridCard
         aria-label="Pagination"
         as="nav"
-        className={cn("w-[var(--grid-card-1x1)]", className)}
+        className={cn("w-(--grid-card-1x1)", className)}
         interactive={false}
       >
         {gridCells.map((cell, index) => {

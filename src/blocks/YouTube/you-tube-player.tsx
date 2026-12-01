@@ -59,7 +59,7 @@ export const YouTubePlayer: React.FC<YouTubePlayerProps> = ({
       ) : (
         <button
           aria-label="Play video"
-          className="ui-focus-ring ui-hover-group group relative block h-full w-full"
+          className="ui-focus-ring group relative block h-full w-full"
           onClick={() => setIsLoaded(true)}
           type="button"
         >

@@ -236,7 +236,7 @@ function renderRichTextBlock(
           imgClassName="m-0 w-full rounded-lg"
           key={key}
           {...block}
-          captionClassName="mx-auto max-w-[48rem] tone-muted text-center"
+          captionClassName="mx-auto max-w-3xl tone-muted text-center"
           disableInnerContainer={true}
           enableGutter={false}
         />

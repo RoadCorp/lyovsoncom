@@ -294,7 +294,7 @@ export function ProjectGallery({
   return (
     <section
       aria-label="Gallery"
-      className={cn("grid w-full grid-cols-2 gap-[var(--grid-gap)]", className)}
+      className={cn("grid w-full grid-cols-2 gap-(--grid-gap)", className)}
     >
       {figures.map((item) => {
         const portrait = isPortrait(item.image);

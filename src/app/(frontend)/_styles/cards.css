@@ -464,9 +464,7 @@
     pointer-events: none;
     background-color: var(--activity-tint, var(--ornament-accent));
     opacity: 0.56;
-    transition:
-      opacity var(--duration-medium) var(--ease-standard),
-      width var(--duration-medium) var(--ease-standard);
+    transition: opacity var(--duration-medium) var(--ease-standard);
   }
 
   .group:hover .activity-spine,
@@ -738,16 +736,12 @@
   }
 
   .group:hover .ui-group-hover-dim,
-  .group:focus-visible .ui-group-hover-dim,
-  .ui-hover-group:hover .ui-group-hover-dim,
-  .ui-hover-group:focus-visible .ui-group-hover-dim {
+  .group:focus-visible .ui-group-hover-dim {
     color: var(--text-3);
   }
 
   .group:hover .ui-group-hover-bright,
-  .group:focus-visible .ui-group-hover-bright,
-  .ui-hover-group:hover .ui-group-hover-bright,
-  .ui-hover-group:focus-visible .ui-group-hover-bright {
+  .group:focus-visible .ui-group-hover-bright {
     color: var(--text-1);
   }
 
@@ -906,9 +900,7 @@
   }
 
   .group:hover .media-overlay,
-  .group:focus-visible .media-overlay,
-  .ui-hover-group:hover .media-overlay,
-  .ui-hover-group:focus-visible .media-overlay {
+  .group:focus-visible .media-overlay {
     opacity: 1;
   }
 
@@ -952,9 +944,7 @@
   }
 
   .group:hover .media-play-button,
-  .group:focus-visible .media-play-button,
-  .ui-hover-group:hover .media-play-button,
-  .ui-hover-group:focus-visible .media-play-button {
+  .group:focus-visible .media-play-button {
     border-color: color-mix(
       in oklab,
       var(--line-1) 62%,
@@ -963,9 +953,7 @@
   }
 
   .group:hover .media-play-halo,
-  .group:focus-visible .media-play-halo,
-  .ui-hover-group:hover .media-play-halo,
-  .ui-hover-group:focus-visible .media-play-halo {
+  .group:focus-visible .media-play-halo {
     opacity: 1;
   }
 
@@ -1010,13 +998,11 @@
       transform: scale(0.992);
     }
 
-    .group:hover .media-frame img,
-    .ui-hover-group:hover .media-frame img {
+    .group:hover .media-frame img {
       transform: scale(1.025);
     }
 
-    .group:hover .media-play-button,
-    .ui-hover-group:hover .media-play-button {
+    .group:hover .media-play-button {
       transform: scale(1.04);
     }
   }

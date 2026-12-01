@@ -101,7 +101,7 @@ export const GridCardReferences = ({
               ) : null}
               {credit ? (
                 <p
-                  className="tone-muted line-clamp-2 text-[0.6875rem]"
+                  className="tone-muted text-label line-clamp-2"
                   title={credit}
                 >
                   {credit}

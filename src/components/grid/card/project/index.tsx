@@ -82,7 +82,7 @@ function ProjectCardRail({
         {client ? (
           <div className="tone-muted flex items-center gap-2 text-xs">
             <Building2 aria-hidden="true" className="h-5 w-5 shrink-0" />
-            <span className="line-clamp-2 text-[0.6875rem] leading-tight">
+            <span className="text-label line-clamp-2 leading-tight">
               {client}
             </span>
           </div>

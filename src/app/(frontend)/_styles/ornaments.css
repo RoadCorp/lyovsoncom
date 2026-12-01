@@ -143,7 +143,9 @@
     overflow: hidden;
   }
 
-  .ornament-braid-rail::before {
+  /* Article blockquotes wear the same braid rail. */
+  .ornament-braid-rail::before,
+  .content-prose > blockquote::before {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
@@ -182,7 +184,8 @@
       transition: opacity var(--duration-medium) var(--ease-standard);
     }
 
-    .ornament-braid-rail::after {
+    .ornament-braid-rail::after,
+    .content-prose > blockquote::after {
       position: absolute;
       inset-block: 0.25rem;
       inset-inline-start: 0.1rem;

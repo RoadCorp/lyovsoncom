@@ -84,7 +84,7 @@ export function Code({
               <span className="table-row" key={line.offset}>
                 <span
                   aria-hidden="true"
-                  className="tone-muted table-cell min-w-[3rem] pr-4 text-right select-none"
+                  className="tone-muted table-cell min-w-12 pr-4 text-right select-none"
                 >
                   {line.number}
                 </span>

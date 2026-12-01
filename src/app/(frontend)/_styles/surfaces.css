@@ -151,7 +151,7 @@
     contain: layout paint style;
     overflow: clip;
     background: var(--surface-1);
-    border-radius: var(--radius);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-card);
     isolation: isolate;
   }

@@ -56,7 +56,7 @@ function ExternalLink({
 }) {
   return (
     <a
-      className="docs-link"
+      className="content-link"
       href={href}
       rel="noopener noreferrer"
       target="_blank"
