@@ -62,6 +62,7 @@ export async function getSitemapData() {
         visibility: { equals: "public" },
       },
       select: {
+        activityType: true,
         slug: true,
         updatedAt: true,
         finishedAt: true,

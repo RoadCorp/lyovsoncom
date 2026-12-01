@@ -13,6 +13,7 @@ const PROJECT = "/projects/lyovson-com";
 const LICENCE_CREDIT = /Wikimedia Commons|Public domain|CC BY/u;
 const TILE_COUNT = /\((?<count>\d+)\)/u;
 const EMAIL = /@/u;
+const NOINDEX = /noindex/u;
 
 // Reduced motion: the first-load entrance would move cards mid-measure.
 test.use({ reducedMotion: "reduce", viewport: DESKTOP });
@@ -271,4 +272,31 @@ test("the topic index's plate is framed once, as every archive's", async ({
   await expect(page.locator(".surface-card:has(h1) .crest-frame")).toHaveCount(
     0
   );
+});
+
+test("an activity type with nothing logged stays out of the index", async ({
+  page,
+}) => {
+  // The ledger shows a tile for every type with a public entry.
+  await page.goto("/activities");
+  const logged = new Set(
+    await page
+      .getByRole("navigation", { name: "Filter activities by type" })
+      .getByRole("link")
+      .evaluateAll((links) => links.map((link) => link.getAttribute("href")))
+  );
+  const paths = ["read", "watch", "listen", "play", "visit", "learn"].map(
+    (type) => `/activities/type/${type}`
+  );
+  const sitemap = await (await page.request.get("/sitemap.xml")).text();
+  expect(paths.filter((path) => sitemap.includes(`${path}</loc>`))).toEqual(
+    paths.filter((path) => logged.has(path))
+  );
+  for (const path of paths.filter((entry) => !logged.has(entry))) {
+    await page.goto(path);
+    await expect(page.locator('meta[name="robots"]'), path).toHaveAttribute(
+      "content",
+      NOINDEX
+    );
+  }
 });
