@@ -82,7 +82,7 @@ function ProjectCardRail({
         {client ? (
           <div className="tone-muted flex items-center gap-2 text-xs">
             <Building2 aria-hidden="true" className="h-5 w-5 shrink-0" />
-            <span className="line-clamp-2 text-[0.6875rem] leading-tight">
+            <span className="text-label line-clamp-2 leading-tight">
               {client}
             </span>
           </div>
@@ -242,7 +242,7 @@ export const GridCardProjectHero = ({
           cornerInset="sm"
           cornerVariant="triquetra"
         >
-          <div className="relative z-1 flex h-full flex-col items-center justify-center px-6 py-5 md:px-8 md:py-6">
+          <div className="flex h-full flex-col items-center justify-center px-6 py-5 md:px-8 md:py-6">
             <div className="mx-auto w-full max-w-3xl space-y-4">
               <ViewTransition
                 name={getProjectTitleTransitionName(slug)}

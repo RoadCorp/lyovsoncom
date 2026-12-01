@@ -138,7 +138,6 @@
   .surface-chip,
   .surface-row,
   .surface-caption,
-  .surface-thumb,
   .surface-alert,
   .surface-emphasis {
     border-color: var(--line-1);
@@ -152,7 +151,7 @@
     contain: layout paint style;
     overflow: clip;
     background: var(--surface-1);
-    border-radius: var(--radius);
+    border-radius: var(--radius-xl);
     box-shadow: var(--shadow-card);
     isolation: isolate;
   }
@@ -289,11 +288,13 @@
         color-mix(in oklab, var(--surface-2) 94%, var(--accent-rail) 6%)
       );
     border-radius: calc(var(--radius) - 4px);
+    isolation: isolate;
   }
 
   .media-fallback-frame {
     position: absolute;
     inset: 0.45rem;
+    z-index: -1;
     pointer-events: none;
     border: 1px solid color-mix(in oklab, var(--ornament-line) 72%, transparent);
     border-radius: calc(var(--radius) - 7px);

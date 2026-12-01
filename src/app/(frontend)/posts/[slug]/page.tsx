@@ -243,7 +243,7 @@ async function PostPageContent({ params: paramsPromise }: Args) {
             <OptionalErrorBoundary title="Unable to load recommended posts.">
               <Suspense
                 fallback={
-                  <div className="surface-panel surface-loading h-[var(--grid-card-1x1)] w-[var(--grid-card-1x1)] animate-pulse rounded-xl">
+                  <div className="surface-panel surface-loading h-(--grid-card-1x1) w-(--grid-card-1x1) animate-pulse rounded-xl">
                     <Skeleton className="surface-chip h-full w-full" />
                   </div>
                 }

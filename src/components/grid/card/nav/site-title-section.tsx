@@ -13,7 +13,7 @@ export const SiteTitleSection = ({ href }: { href: string }) => {
     >
       <AppLink
         className={
-          "ui-focus-ring ui-crest-link relative flex h-full flex-col items-center justify-center"
+          "ui-focus-ring ui-crest-link relative isolate flex h-full flex-col items-center justify-center"
         }
         href={href}
         pendingHintClassName="absolute top-3 left-1/2 -translate-x-1/2"

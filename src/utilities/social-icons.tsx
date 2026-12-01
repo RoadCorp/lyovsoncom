@@ -45,7 +45,7 @@ export function AppleMusicIcon(props: SocialIconProps) {
   return <SimpleIconSvg icon={siApplemusic} {...props} />;
 }
 
-export function FacebookIcon(props: SocialIconProps) {
+function FacebookIcon(props: SocialIconProps) {
   return <SimpleIconSvg icon={siFacebook} {...props} />;
 }
 

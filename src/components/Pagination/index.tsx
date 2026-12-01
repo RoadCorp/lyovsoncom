@@ -144,7 +144,7 @@ export function Pagination({
       <GridCard
         aria-label="Pagination"
         as="nav"
-        className={cn("w-[var(--grid-card-1x1)]", className)}
+        className={cn("w-(--grid-card-1x1)", className)}
         interactive={false}
       >
         {gridCells.map((cell, index) => {
@@ -162,10 +162,7 @@ export function Pagination({
                 key={cell.key}
               >
                 <div className="ornament-lattice" />
-                <ApexLozenge
-                  className="ornament-muted relative z-1"
-                  size={10}
-                />
+                <ApexLozenge className="ornament-muted" size={10} />
               </GridCardSection>
             );
           }
@@ -192,7 +189,7 @@ export function Pagination({
                 >
                   <span
                     aria-current="page"
-                    className="surface-emphasis pointer-events-none absolute inset-0 flex items-center justify-center rounded-[inherit]"
+                    className="surface-emphasis pointer-events-none absolute inset-0 isolate flex items-center justify-center rounded-[inherit]"
                   >
                     <CornerKnots className="ornament-accent" variant="ticks" />
                     {cell.label}

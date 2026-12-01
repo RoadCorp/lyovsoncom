@@ -77,7 +77,7 @@ async function XPostContent({ postId, ...block }: XPostBlockType) {
   const normalizedTweet = tweet ? normalizeTweetForEmbed(tweet) : null;
 
   return (
-    <figure className="surface-block reveal-stagger-2 content-block flex flex-col overflow-hidden">
+    <figure className="surface-block content-block flex flex-col overflow-hidden">
       <div className={cn("flex justify-center", contentPaddingClassName)}>
         <div className="xpost-embed w-full max-w-lg">
           {normalizedTweet ? (

@@ -67,7 +67,7 @@ function BodySkeleton({
 }) {
   return (
     <GridCard
-      className={cn("surface-card-loading h-[var(--grid-card-1x1)]", className)}
+      className={cn("surface-card-loading h-(--grid-card-1x1)", className)}
       interactive={false}
       slot={slot}
       variant="content"

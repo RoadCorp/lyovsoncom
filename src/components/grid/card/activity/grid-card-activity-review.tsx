@@ -131,12 +131,10 @@ export function GridCardActivityReview({
             )}
           </div>
         ) : (
-          <div className="relative flex h-full flex-col items-center justify-center gap-2.5 px-6 py-6">
+          <div className="relative isolate flex h-full flex-col items-center justify-center gap-2.5 px-6 py-6">
             <div className="ornament-lattice" />
-            <EternityKnot className="ornament-muted relative z-1" size={18} />
-            <p className="review-note-empty relative z-1 text-sm italic">
-              No note
-            </p>
+            <EternityKnot className="ornament-muted" size={18} />
+            <p className="review-note-empty text-sm italic">No note</p>
           </div>
         )}
       </GridCardSection>
@@ -150,7 +148,7 @@ export function GridCardActivityReview({
         <CornerKnots className="ornament-corner--rest" variant="ticks" />
         {username ? (
           <AppLink
-            className="ui-focus-ring group relative z-1 flex flex-col items-center gap-1"
+            className="ui-focus-ring group flex flex-col items-center gap-1"
             href={lyovsonRoute(username)}
             prefetch={false}
           >
@@ -163,7 +161,7 @@ export function GridCardActivityReview({
             </span>
           </AppLink>
         ) : (
-          <div className="relative z-1 flex flex-col items-center gap-1">
+          <div className="flex flex-col items-center gap-1">
             <User aria-hidden="true" className="tone-heading h-5 w-5" />
             <span className="tone-muted text-xs capitalize">
               {name.replace(" Lyovson", "")}
@@ -179,9 +177,9 @@ export function GridCardActivityReview({
       >
         <CornerKnots className="ornament-corner--subtle" variant="ticks" />
         {rating === null ? (
-          <EternityKnot className="ornament-muted relative z-1" size={18} />
+          <EternityKnot className="ornament-muted" size={18} />
         ) : (
-          <div className="relative z-1">{renderRating(rating)}</div>
+          <div>{renderRating(rating)}</div>
         )}
       </GridCardSection>
     </GridCard>

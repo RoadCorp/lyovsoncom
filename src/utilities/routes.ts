@@ -14,7 +14,7 @@ interface ActivityLinkInput {
   reference?: number | { slug?: string | null } | null;
 }
 
-export const UNKNOWN_ACTIVITY_DATE_SLUG = "unknown";
+const UNKNOWN_ACTIVITY_DATE_SLUG = "unknown";
 
 export const transitionTypes = {
   drillIn: "drill-in",
@@ -74,10 +74,6 @@ export function aboutRoute() {
 
 export function nowRoute() {
   return typedRoute("/now");
-}
-
-export function amRoute() {
-  return typedRoute("/am");
 }
 
 export function contactRoute() {
@@ -278,15 +274,15 @@ export function lyovsonPageRoute(username: string, pageNumber: number) {
     : typedRoute(`/${username}/page/${pageNumber}`);
 }
 
-export function searchRoute() {
+function searchRoute() {
   return typedRoute("/search");
 }
 
-export function lyovsonSearchRoute(username: string) {
+function lyovsonSearchRoute(username: string) {
   return typedRoute(`/${username}/search`);
 }
 
-export function searchPageRoute(scopeUsername?: string | null) {
+function searchPageRoute(scopeUsername?: string | null) {
   return scopeUsername ? lyovsonSearchRoute(scopeUsername) : searchRoute();
 }
 

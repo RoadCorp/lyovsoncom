@@ -388,5 +388,3 @@ function Navigation({
     </ViewTransition>
   );
 }
-
-export { GridCardNavItem } from "./grid-card-nav-item";

@@ -51,12 +51,12 @@ export default async function TopicsPage() {
       <GridCard interactive={false} slot="wideTop" variant="content">
         <GridCardSection className="flex flex-col gap-5 p-6">
           <CornerKnots inset="sm" variant="triquetra" />
-          <div className="relative z-1 space-y-2">
+          <div className="space-y-2">
             <h1 className="tone-heading text-3xl font-bold">Topics</h1>
             <p className="tone-muted text-sm leading-relaxed">{DESCRIPTION}</p>
           </div>
-          <FleuronRule className="relative z-1" variant="knot" />
-          <ul className="relative z-1 flex flex-wrap gap-2">
+          <FleuronRule variant="knot" />
+          <ul className="flex flex-wrap gap-2">
             {topics.map((topic) => (
               <li key={topic.id}>
                 <AppLink

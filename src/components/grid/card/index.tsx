@@ -68,7 +68,7 @@ export const GridCard = <T extends ElementType = "div">({
   const resolvedStyle = resolveCardStyle(cols, rows, style);
 
   const cardClassName = cn(
-    "surface-card grid-card rounded-xl",
+    "surface-card grid-card",
     variant === "default" ? "grid-card--default" : "grid-card--content",
     frameLabel && "surface-card-framed",
     interactive && "ui-interactive",

@@ -242,7 +242,7 @@ export function ActivitySeal({
 }) {
   return (
     <div
-      className="activity-seal-content relative z-1 flex flex-col items-center justify-center gap-1.5 text-center"
+      className="activity-seal-content flex flex-col items-center justify-center gap-1.5 text-center"
       data-activity-type={activityType ?? undefined}
     >
       <span aria-hidden="true" className="activity-seal-ring">

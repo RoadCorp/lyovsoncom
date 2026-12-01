@@ -7,9 +7,6 @@
  * collide across breakpoints.
  */
 
-export const GRID_UNIT_PX = 400;
-export const GRID_GAP_PX = 16;
-
 export const GRID_BREAKPOINTS = {
   g1: { minWidth: 420, cols: 1 },
   g2: { minWidth: 840, cols: 2 },
@@ -18,8 +15,6 @@ export const GRID_BREAKPOINTS = {
   g5: { minWidth: 2100, cols: 5 },
   g6: { minWidth: 2520, cols: 6 },
 } as const;
-
-export type GridBreakpoint = keyof typeof GRID_BREAKPOINTS;
 
 export const GRID_SLOTS = {
   nav: "grid-slot-nav",
@@ -178,7 +173,7 @@ export const GRID_SLOT_GEOMETRY: Record<
   },
 };
 
-export function rectanglesOverlap(a: GridRect, b: GridRect): boolean {
+function rectanglesOverlap(a: GridRect, b: GridRect): boolean {
   return (
     a.colStart < b.colEnd &&
     b.colStart < a.colEnd &&

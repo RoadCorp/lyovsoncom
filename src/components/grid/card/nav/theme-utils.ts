@@ -1,4 +1,4 @@
-export const THEME_ORDER = ["system", "light", "dark"] as const;
+const THEME_ORDER = ["system", "light", "dark"] as const;
 export type ThemeChoice = (typeof THEME_ORDER)[number];
 export type ResolvedTheme = "dark" | "light";
 

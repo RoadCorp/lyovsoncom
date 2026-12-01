@@ -14,8 +14,11 @@
     opacity: 0.72;
   }
 
+  /* Ornaments sit behind content: hosts establish a stacking context
+     (surfaces set isolation), so z-index -1 paints them above the host's
+     background and below everything inside it. */
   .ornament-corner {
-    z-index: 1;
+    z-index: -1;
     color: var(--ornament-ink);
     opacity: 0.62;
     transition:
@@ -79,7 +82,7 @@
     position: absolute;
     inset-inline: 0;
     top: 0;
-    z-index: 1;
+    z-index: -1;
     height: 0.5rem;
     background-color: color-mix(
       in oklab,
@@ -134,6 +137,7 @@
   .ornament-lattice {
     position: absolute;
     inset: 0;
+    z-index: -1;
     pointer-events: none;
   }
 
@@ -143,7 +147,9 @@
     overflow: hidden;
   }
 
-  .ornament-braid-rail::before {
+  /* Article blockquotes wear the same braid rail. */
+  .ornament-braid-rail::before,
+  .content-prose > blockquote::before {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
@@ -182,7 +188,8 @@
       transition: opacity var(--duration-medium) var(--ease-standard);
     }
 
-    .ornament-braid-rail::after {
+    .ornament-braid-rail::after,
+    .content-prose > blockquote::after {
       position: absolute;
       inset-block: 0.25rem;
       inset-inline-start: 0.1rem;

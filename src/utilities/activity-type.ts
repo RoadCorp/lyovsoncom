@@ -9,7 +9,7 @@ export const ACTIVITY_FILTER_TYPES = [
 
 export type ActivityFilterType = (typeof ACTIVITY_FILTER_TYPES)[number];
 
-export const ACTIVITY_TYPE_LABELS: Record<Activity["activityType"], string> = {
+const ACTIVITY_TYPE_LABELS: Record<Activity["activityType"], string> = {
   read: "Read",
   watch: "Watched",
   listen: "Listened to",
@@ -18,7 +18,7 @@ export const ACTIVITY_TYPE_LABELS: Record<Activity["activityType"], string> = {
   learn: "Learned",
 };
 
-export const ACTIVITY_TYPE_IN_PROGRESS_LABELS: Record<
+const ACTIVITY_TYPE_IN_PROGRESS_LABELS: Record<
   Activity["activityType"],
   string
 > = {

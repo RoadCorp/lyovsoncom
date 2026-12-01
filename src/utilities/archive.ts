@@ -23,7 +23,7 @@ export function parsePageNumber(value: number | string): number | null {
   return pageNumber;
 }
 
-export function getTotalPages(totalItems: number, pageSize: number): number {
+function getTotalPages(totalItems: number, pageSize: number): number {
   if (totalItems <= 0) {
     return 0;
   }

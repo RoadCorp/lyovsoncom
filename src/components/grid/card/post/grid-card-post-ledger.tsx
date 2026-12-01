@@ -51,7 +51,7 @@ export const GridCardPostLedger = ({
     >
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-2 p-4">
         <CornerKnots className="ornament-corner--rest" variant="ticks" />
-        <div className="relative z-1 flex flex-col gap-2">
+        <div className="flex flex-col gap-2">
           {visibleTypes.map((type) => {
             const Icon = POST_TYPE_ICONS[type];
             const label = POST_TYPE_LABELS[type];

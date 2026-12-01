@@ -407,25 +407,6 @@ export function generateCollectionPageSchema(
   };
 }
 
-/**
- * Get the organization schema for the site
- *
- * Returns the pre-configured Organization schema that represents the site publisher.
- * This is reused across all article schemas and can be used standalone for site-level
- * structured data.
- *
- * @returns Complete OrganizationSchema object for Lyovson.com
- *
- * @example
- * ```typescript
- * const orgSchema = getOrganizationSchema();
- * // Use in site-wide JSON-LD or reference in other schemas
- * ```
- */
-export function getOrganizationSchema(): OrganizationSchema {
-  return organizationData;
-}
-
 export function getSiteEntitySchemas(): [WebSiteSchema, OrganizationSchema] {
   return [websiteData, organizationData];
 }

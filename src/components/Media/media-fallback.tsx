@@ -19,10 +19,8 @@ export function MediaFallback({ icon: Icon, label }: MediaFallbackProps) {
       <div className="ornament-lattice" />
       <div className="media-fallback-frame" />
       <CornerKnots className="ornament-corner--subtle" inset="sm" />
-      <Icon className="relative z-1 h-12 w-12" strokeWidth={1.25} />
-      {label ? (
-        <span className="type-eyebrow relative z-1">{label}</span>
-      ) : null}
+      <Icon className="h-12 w-12" strokeWidth={1.25} />
+      {label ? <span className="type-eyebrow">{label}</span> : null}
     </div>
   );
 }

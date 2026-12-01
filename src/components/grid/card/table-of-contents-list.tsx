@@ -78,7 +78,7 @@ export function TableOfContentsList({
   }, [headings]);
 
   return (
-    <ol className="relative z-1 flex flex-col gap-2">
+    <ol className="flex flex-col gap-2">
       {headings.map((heading) => {
         const isActive = activeId === heading.id;
 

@@ -215,11 +215,11 @@ export function GridCardRelatedProjects({
                   size={CARD_THUMBNAIL_IMAGE_SIZE}
                 />
               ) : (
-                <div className="relative col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
+                <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
                   <div className="ornament-lattice" />
                   <BriefcaseBusiness
                     aria-hidden="true"
-                    className="tone-muted relative z-1 h-8 w-8"
+                    className="tone-muted h-8 w-8"
                   />
                 </div>
               )}
@@ -294,7 +294,7 @@ export function ProjectGallery({
   return (
     <section
       aria-label="Gallery"
-      className={cn("grid w-full grid-cols-2 gap-[var(--grid-gap)]", className)}
+      className={cn("grid w-full grid-cols-2 gap-(--grid-gap)", className)}
     >
       {figures.map((item) => {
         const portrait = isPortrait(item.image);

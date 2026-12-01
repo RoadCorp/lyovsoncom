@@ -2,7 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { Lyovson, LyovsonsSelect } from "@/payload-types";
 import { getPayloadClient } from "@/utilities/payload-client";
 
-export const publicProfileSelect = {
+const publicProfileSelect = {
   name: true,
   username: true,
   avatar: true,

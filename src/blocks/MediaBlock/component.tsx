@@ -33,7 +33,7 @@ export function MediaBlock(props: Props) {
   return (
     <figure
       className={cn(
-        "surface-block reveal-stagger-1 content-block flex flex-col overflow-hidden",
+        "surface-block content-block flex flex-col overflow-hidden",
         className
       )}
     >

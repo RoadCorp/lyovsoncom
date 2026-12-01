@@ -236,27 +236,21 @@ function renderRichTextBlock(
           imgClassName="m-0 w-full rounded-lg"
           key={key}
           {...block}
-          captionClassName="mx-auto max-w-[48rem] tone-muted text-center"
+          captionClassName="mx-auto max-w-3xl tone-muted text-center"
           disableInnerContainer={true}
           enableGutter={false}
         />
       );
     case "banner":
-      return <BannerBlock className="reveal-stagger-2" key={key} {...block} />;
+      return <BannerBlock key={key} {...block} />;
     case "code":
-      return (
-        <CodeBlock
-          className="reveal-stagger-2 font-mono"
-          key={key}
-          {...block}
-        />
-      );
+      return <CodeBlock className="font-mono" key={key} {...block} />;
     case "youtube":
       return <YouTubeBlock key={key} {...block} />;
     case "xpost":
       return <XPostBlock key={key} {...block} />;
     case "quote":
-      return <QuoteBlock className="reveal-stagger-2" key={key} {...block} />;
+      return <QuoteBlock key={key} {...block} />;
     case "gif":
       return <GIFBlock key={key} {...block} />;
     default:

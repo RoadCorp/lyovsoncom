@@ -24,19 +24,19 @@ export function getRequestUserAgent(headers: Headers) {
   return headers.get("user-agent") || "";
 }
 
-export function isAiCrawlerUserAgent(userAgent: string) {
+function isAiCrawlerUserAgent(userAgent: string) {
   return AI_CRAWLER_USER_AGENT_PATTERN.test(userAgent);
 }
 
-export function isScriptedClientUserAgent(userAgent: string) {
+function isScriptedClientUserAgent(userAgent: string) {
   return SCRIPTED_CLIENT_USER_AGENT_PATTERN.test(userAgent);
 }
 
-export function isVerifiedSearchCrawlerUserAgent(userAgent: string) {
+function isVerifiedSearchCrawlerUserAgent(userAgent: string) {
   return VERIFIED_SEARCH_CRAWLER_USER_AGENT_PATTERN.test(userAgent);
 }
 
-export function isSocialPreviewUserAgent(userAgent: string) {
+function isSocialPreviewUserAgent(userAgent: string) {
   return SOCIAL_PREVIEW_USER_AGENT_PATTERN.test(userAgent);
 }
 
@@ -44,11 +44,11 @@ export function isHostileProbePath(pathname: string) {
   return HOSTILE_PROBE_PATH_PATTERN.test(pathname);
 }
 
-export function isExpensivePublicPath(pathname: string) {
+function isExpensivePublicPath(pathname: string) {
   return EXPENSIVE_PUBLIC_PATH_PATTERN.test(pathname);
 }
 
-export function isBotRestrictedPath(pathname: string) {
+function isBotRestrictedPath(pathname: string) {
   return BOT_RESTRICTED_PATH_PATTERN.test(pathname);
 }
 

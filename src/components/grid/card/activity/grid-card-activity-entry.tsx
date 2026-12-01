@@ -82,12 +82,10 @@ export function GridCardActivityEntry({
             />
           </div>
         ) : (
-          <div className="relative flex h-full w-full flex-col items-center justify-center gap-2.5">
+          <div className="relative isolate flex h-full w-full flex-col items-center justify-center gap-2.5">
             <div className="ornament-lattice" />
-            <EternityKnot className="ornament-muted relative z-1" size={18} />
-            <p className="tone-muted relative z-1 text-center text-sm italic">
-              No notes
-            </p>
+            <EternityKnot className="ornament-muted" size={18} />
+            <p className="tone-muted text-center text-sm italic">No notes</p>
           </div>
         )}
       </GridCardSection>
@@ -118,7 +116,7 @@ export function GridCardActivityEntry({
           participant.username ? (
             <AppLink
               aria-label={`View ${participant.name}'s profile`}
-              className="ui-meta-link ui-focus-ring relative z-1 flex flex-col items-center gap-0.5"
+              className="ui-meta-link ui-focus-ring flex flex-col items-center gap-0.5"
               href={lyovsonRoute(participant.username)}
               key={participant.id}
               prefetch={false}
@@ -136,7 +134,7 @@ export function GridCardActivityEntry({
         <CornerKnots className="ornament-corner--rest" variant="ticks" />
         {finishDateParts ? (
           <time
-            className="relative z-1 flex flex-col items-center gap-1"
+            className="flex flex-col items-center gap-1"
             dateTime={finishDateParts.iso}
           >
             <span className="tone-heading text-2xl leading-none font-bold tabular-nums">

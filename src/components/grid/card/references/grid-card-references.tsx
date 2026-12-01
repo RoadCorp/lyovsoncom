@@ -22,12 +22,7 @@ export interface GridCardReferencesProps {
   references: Array<number | Reference>;
 }
 
-const MAX_STAGGER_INDEX = 6;
 export const MAX_VISIBLE_REFERENCES = 3;
-
-function getStaggerClass(index: number): string {
-  return `reveal-stagger-${Math.min(index + 1, MAX_STAGGER_INDEX)}`;
-}
 
 export const GridCardReferences = ({
   references,
@@ -58,7 +53,6 @@ export const GridCardReferences = ({
           .filter(Boolean)
           .join(", ");
         const rowClass = GRID_CARD_ROWS[index];
-        const staggerClass = getStaggerClass(index);
 
         const imageObj =
           typeof reference.image === "object" && reference.image !== null
@@ -84,11 +78,11 @@ export const GridCardReferences = ({
                 size={CARD_THUMBNAIL_IMAGE_SIZE}
               />
             ) : (
-              <div className="relative col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
+              <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
                 <div className="ornament-lattice" />
                 <IconComponent
                   aria-hidden="true"
-                  className="tone-muted ui-group-hover-bright relative z-1 h-8 w-8"
+                  className="tone-muted ui-group-hover-bright h-8 w-8"
                 />
               </div>
             )}
@@ -107,7 +101,7 @@ export const GridCardReferences = ({
               ) : null}
               {credit ? (
                 <p
-                  className="tone-muted line-clamp-2 text-[0.6875rem]"
+                  className="tone-muted text-label line-clamp-2"
                   title={credit}
                 >
                   {credit}
@@ -127,8 +121,7 @@ export const GridCardReferences = ({
             aria-label={`View reference: ${reference.title}`}
             className={cn(
               "ui-focus-ring group ui-interactive col-start-1 col-end-4",
-              rowClass,
-              staggerClass
+              rowClass
             )}
             href={referenceRoute(reference.slug)}
             key={reference.id}

@@ -122,7 +122,3 @@ export const bioEditorConfig: Config["editor"] = lexicalEditor({
     ];
   },
 });
-
-// Type exports for better IDE autocomplete and type checking
-export type RichEditorConfig = typeof richEditorConfig;
-export type BioEditorConfig = typeof bioEditorConfig;

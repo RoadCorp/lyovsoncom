@@ -80,7 +80,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
           edges="bottom"
           variant="ticks"
         />
-        <div className="relative z-1 flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-3">
           {avatarMedia?.url ? (
             <div className="media-frame h-16 w-16 overflow-hidden rounded-full">
               <Image
@@ -169,7 +169,7 @@ async function AboutPageContent() {
         >
           <div className="ornament-lattice" />
           <CornerKnots inset="md" variant="triquetra" />
-          <div className="relative z-1 flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-3">
             <Logo className="h-28 w-28" />
             <WingedEyebrow>Family Archive</WingedEyebrow>
             <p className="tone-muted max-w-[26ch] text-xs leading-relaxed">
@@ -179,7 +179,7 @@ async function AboutPageContent() {
         </GridCardSection>
 
         <HeroStage>
-          <div className="relative z-1 flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
+          <div className="flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
             <p className="type-eyebrow flex items-center gap-2">
               <span className="card-eyebrow">About</span>
               <ApexLozenge className="ornament-accent" size={9} />
@@ -242,7 +242,7 @@ async function AboutPageContent() {
           <div className="ornament-lattice" />
           <CornerKnots inset="sm" variant="triquetra" />
 
-          <div className="relative z-1 flex flex-1 flex-col items-center justify-center gap-3">
+          <div className="flex flex-1 flex-col items-center justify-center gap-3">
             <div className="grid w-full grid-cols-3 gap-2">
               <div className="surface-row flex flex-col items-center gap-1 py-3">
                 <span className="tone-heading font-serif text-2xl leading-none font-semibold">
@@ -272,7 +272,7 @@ async function AboutPageContent() {
             </p>
           </div>
 
-          <div className="border-border/60 relative z-1 flex items-center justify-center border-t pt-3">
+          <div className="border-border/60 flex items-center justify-center border-t pt-3">
             <IntentLink
               className="ui-meta-link ui-focus-ring type-eyebrow"
               href={nowRoute()}
@@ -289,14 +289,14 @@ async function AboutPageContent() {
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
           <CornerKnots className="ornament-corner--rest" variant="ticks" />
 
-          <div className="relative z-1 space-y-2.5">
+          <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Feeds &amp; Formats</h2>
             <FeedLinksGrid />
           </div>
 
           <FleuronRule variant="lozenge" />
 
-          <div className="relative z-1 space-y-2">
+          <div className="space-y-2">
             <h2 className="type-eyebrow card-eyebrow">Keyboard Shortcuts</h2>
             <dl className="tone-muted grid grid-cols-3 gap-2 text-xs">
               <div className="surface-row flex flex-col items-center gap-1 py-2">
@@ -326,7 +326,7 @@ async function AboutPageContent() {
             </dl>
           </div>
 
-          <div className="border-border/60 relative z-1 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
+          <div className="border-border/60 flex flex-wrap items-center justify-between gap-3 border-t pt-3">
             <AppLink
               className="ui-meta-link ui-focus-ring type-eyebrow"
               href={contactRoute()}
@@ -351,7 +351,7 @@ async function AboutPageContent() {
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
           <CornerKnots className="ornament-corner--rest" variant="ticks" />
 
-          <div className="relative z-1 space-y-2.5">
+          <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Type Specimen</h2>
             <p className="tone-heading font-serif text-xl leading-snug font-semibold">
               IBM Plex Serif
@@ -366,7 +366,7 @@ async function AboutPageContent() {
 
           <FleuronRule variant="lozenge" />
 
-          <div className="relative z-1 space-y-1.5">
+          <div className="space-y-1.5">
             <h2 className="type-eyebrow card-eyebrow">Architecture</h2>
             <p className="tone-muted text-xs leading-relaxed">
               Built on a 400px archival card grid with Next.js, Payload CMS,
@@ -380,7 +380,7 @@ async function AboutPageContent() {
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
           <CornerKnots className="ornament-corner--rest" variant="ticks" />
           {/* TMDB's terms require attribution with its notice and logo. */}
-          <div className="relative z-1 space-y-3">
+          <div className="space-y-3">
             <h2 className="type-eyebrow card-eyebrow">Media Metadata</h2>
             <Image
               alt="TMDB"
@@ -398,7 +398,7 @@ async function AboutPageContent() {
 
           <FleuronRule variant="lozenge" />
 
-          <div className="relative z-1 space-y-1.5">
+          <div className="space-y-1.5">
             <h2 className="type-eyebrow card-eyebrow">Catalog Sources</h2>
             <p className="tone-muted text-xs leading-relaxed">
               Books, albums, and games pull reference metadata from Open

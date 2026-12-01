@@ -39,7 +39,7 @@ async function PageContent({ params }: PageProps) {
       <GridCard interactive={false} slot="cardBelowHero">
         <GridCardSection className="col-span-3 row-span-1 flex items-center justify-center p-5">
           <CornerKnots inset="sm" variant="triquetra" />
-          <div className="relative z-1 flex flex-col items-center gap-1.5 text-center">
+          <div className="flex flex-col items-center gap-1.5 text-center">
             <h2 className="tone-heading text-xl font-bold">
               Contact {user.name}
             </h2>

@@ -86,7 +86,7 @@ function comparableValue(kind: TrackedFieldKind, value: unknown): unknown {
  * A field counts as changed only when its embedding-relevant value differs
  * from the stored document; fields missing from a partial update are unchanged.
  */
-export function hasTrackedFieldChanges(
+function hasTrackedFieldChanges(
   data: Record<string, unknown>,
   original: Record<string, unknown> | null,
   trackedFields: Readonly<Record<string, TrackedFieldKind>>

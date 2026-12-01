@@ -56,7 +56,7 @@ function ExternalLink({
 }) {
   return (
     <a
-      className="docs-link"
+      className="content-link"
       href={href}
       rel="noopener noreferrer"
       target="_blank"
@@ -75,7 +75,7 @@ export default async function AIDocsPage() {
       <GridCard slot="wideStack" variant="content">
         <GridCardSection className={DOCS_SECTION_CLASS_NAME}>
           <CornerKnots inset="sm" variant="triquetra" />
-          <div className="content-prose relative z-1">
+          <div className="content-prose">
             <h1>Crawler Access Policy</h1>
             <p>
               Automated clients should use cached public pages, feeds, sitemap,

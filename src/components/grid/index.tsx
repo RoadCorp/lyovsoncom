@@ -53,10 +53,10 @@ export {
   GridCardHeroReference,
   HeroStage,
 } from "./card/hero";
-export { GridCardNav, GridCardNavItem } from "./card/nav";
+export { GridCardNav } from "./card/nav";
 export { GridCardNotFound } from "./card/not-found";
 export { GridCardPostFull, GridCardPostLedger } from "./card/post";
-export { GridCardProject, GridCardProjectHero } from "./card/project";
+export { GridCardProjectHero } from "./card/project";
 export { GridCardReferences } from "./card/references";
 export { GridCardRelatedPosts } from "./card/related";
 export { GridCardSection } from "./card/section";
@@ -64,12 +64,9 @@ export { GridCardTableOfContents } from "./card/table-of-contents";
 export { GridCardUser } from "./card/user";
 export { GridCardUserSocial } from "./card/user-social";
 export {
-  GRID_BREAKPOINTS,
   GRID_CARD_ROWS,
   GRID_HERO_PANELS,
   GRID_SLOTS,
-  type GridBreakpoint,
-  type GridSlot,
   getPostRailItemClass,
 } from "./layout";
 export { SkeletonCard, SkeletonGrid } from "./skeleton";

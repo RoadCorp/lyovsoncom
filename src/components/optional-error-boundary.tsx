@@ -14,7 +14,7 @@ function OptionalErrorBoundaryImpl(
   const title = props.title || "Unable to load this section right now.";
 
   return (
-    <div className="surface-panel flex h-[var(--grid-card-1x1)] w-[var(--grid-card-1x1)] flex-col items-center justify-center gap-4 rounded-xl p-6 text-center">
+    <div className="surface-panel flex h-(--grid-card-1x1) w-(--grid-card-1x1) flex-col items-center justify-center gap-4 rounded-xl p-6 text-center">
       <p className="tone-muted text-sm">{title}</p>
       <button
         className="ui-action-button ui-focus-ring ui-interactive"

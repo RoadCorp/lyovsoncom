@@ -65,7 +65,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
         <CornerKnots className="ornament-corner--rest" variant="ticks" />
 
-        <div className="relative z-1 space-y-2 text-center">
+        <div className="space-y-2 text-center">
           <IntentLink
             className="ui-focus-ring tone-heading card-title text-xl hover:underline"
             href={lyovsonRoute(profile.username)}
@@ -76,7 +76,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
           <FleuronRule variant="lozenge" />
         </div>
 
-        <ul className="relative z-1 flex flex-col gap-2">
+        <ul className="flex flex-col gap-2">
           <li>
             <a
               className="ui-inline-action ui-focus-ring ui-interactive text-sm"
@@ -108,7 +108,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
           })}
         </ul>
 
-        <div className="border-border/60 relative z-1 flex items-center justify-center border-t pt-3">
+        <div className="border-border/60 flex items-center justify-center border-t pt-3">
           <AppLink
             className="ui-meta-link ui-focus-ring type-eyebrow"
             href={lyovsonContactRoute(profile.username)}
@@ -147,7 +147,7 @@ async function ContactPageContent() {
         >
           <div className="ornament-lattice" />
           <CornerKnots inset="md" variant="triquetra" />
-          <div className="relative z-1 flex flex-col items-center gap-3">
+          <div className="flex flex-col items-center gap-3">
             <Logo className="h-24 w-24" />
             <WingedEyebrow>Correspondence</WingedEyebrow>
             <p className="tone-muted max-w-[26ch] text-xs leading-relaxed">
@@ -158,7 +158,7 @@ async function ContactPageContent() {
         </GridCardSection>
 
         <HeroStage>
-          <div className="relative z-1 flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
+          <div className="flex h-full flex-col justify-between gap-4 px-6 pt-6 pb-5 md:px-7 md:pt-7 md:pb-6">
             <p className="type-eyebrow flex items-center gap-2">
               <MessageSquareText
                 aria-hidden="true"
@@ -213,7 +213,7 @@ async function ContactPageContent() {
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 p-6">
           <CornerKnots className="ornament-corner--rest" variant="ticks" />
 
-          <div className="relative z-1 space-y-2 text-center">
+          <div className="space-y-2 text-center">
             <h2 className="tone-heading card-title text-xl">Stay in Loop</h2>
             <FleuronRule variant="lozenge" />
             <p className="tone-muted text-xs leading-relaxed">
@@ -222,9 +222,9 @@ async function ContactPageContent() {
             </p>
           </div>
 
-          <FeedLinksGrid className="relative z-1" jsonLabel="JSON" />
+          <FeedLinksGrid jsonLabel="JSON" />
 
-          <div className="border-border/60 relative z-1 flex items-center justify-center border-t pt-3">
+          <div className="border-border/60 flex items-center justify-center border-t pt-3">
             <AppLink
               className="ui-meta-link ui-focus-ring type-eyebrow"
               href={privacyPolicyRoute()}
