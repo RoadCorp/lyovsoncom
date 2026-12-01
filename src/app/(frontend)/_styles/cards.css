@@ -1270,6 +1270,13 @@
     display: none;
   }
 
+  /* The frame isolates its layers, so the mat (z-index -1, after the
+     picture in the document) sits above the frame's ground and beneath the
+     picture and its credit. */
+  .media-frame:is([data-fit], [data-fit-g2]) {
+    isolation: isolate;
+  }
+
   .media-frame[data-fit="mat"] {
     container-type: size;
   }
@@ -1277,6 +1284,7 @@
   .media-frame[data-fit="mat"] .media-mat {
     position: absolute;
     inset: 0;
+    z-index: -1;
     display: block;
     pointer-events: none;
     object-position: var(--media-focus, 50% 50%);
@@ -1341,6 +1349,7 @@
     .media-frame[data-fit-g2="mat"] .media-mat {
       position: absolute;
       inset: 0;
+      z-index: -1;
       display: block;
       pointer-events: none;
       object-position: var(--media-focus, 50% 50%);
@@ -1446,12 +1455,12 @@
   }
 
   @media (hover: hover) {
-    .group:hover .media-frame .media-image,
+    .group:hover .media-frame img:not(.media-mat),
     article.surface-card:has(
         :is(.surface-title-stage a, .card-caption-title):hover
       )
       .media-frame
-      .media-image {
+      img:not(.media-mat) {
       filter: none;
     }
   }
@@ -1462,12 +1471,12 @@
       transform: translateY(-2px);
     }
 
-    .group:hover .media-frame .media-image,
+    .group:hover .media-frame img:not(.media-mat),
     article.surface-card:has(
         :is(.surface-title-stage a, .card-caption-title):hover
       )
       .media-frame
-      .media-image {
+      img:not(.media-mat) {
       scale: 1.02;
     }
 

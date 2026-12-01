@@ -35,6 +35,7 @@ const activity = {
 
 const FRAME = /<div class="[^"]*media-frame[^"]*"[^>]*>/gu;
 const MAT = /<img[^>]*class="media-mat"[^>]*>/gu;
+const MAIN = /<img[^>]*class="media-image"[^>]*>/u;
 const SRCSET = /srcSet="(?<srcset>[^"]+)"/u;
 
 function frames(html: string) {
@@ -72,7 +73,10 @@ describe("one fit rule for every picture", () => {
       />
     );
     const [mat] = html.match(MAT) ?? [];
-    const main = html.slice(html.indexOf("media-image") - 400);
+    const [main = ""] = html.match(MAIN) ?? [];
+    // The picture comes first, so its request starts at its own priority
+    // and the mat shares it.
+    expect(html.indexOf(main)).toBeLessThan(html.indexOf(mat ?? ""));
     expect(mat).toContain('alt=""');
     expect(mat).toContain('aria-hidden="true"');
     // Never fetched ahead of the picture itself.
@@ -80,7 +84,7 @@ describe("one fit rule for every picture", () => {
     const matSrcset = mat?.match(SRCSET)?.groups?.srcset;
     expect(matSrcset).toBeTruthy();
     expect(matSrcset).toBe(main.match(SRCSET)?.groups?.srcset);
-    expect(html).toContain('fetchPriority="high"');
+    expect(main).toContain('fetchPriority="high"');
   });
 
   it("fills a frame of the picture's shape, with no mat", () => {

@@ -57,7 +57,9 @@ export const ImageMedia: React.FC<MediaProps & { mat?: boolean }> = (props) => {
 
   // The mat: the same picture again, blurred and dimmed behind it. Built
   // from the same props, so its src and srcset are the main image's and the
-  // browser fetches the file once; it is never preloaded on its own.
+  // browser fetches the file once; it is never preloaded on its own. It
+  // follows the picture in the document, so the picture's request (at its
+  // fetch priority) starts first and the mat shares it.
   const backdrop = mat
     ? getImageProps({ ...shared, alt: "", fetchPriority: "auto" }).props
     : null;
@@ -69,8 +71,14 @@ export const ImageMedia: React.FC<MediaProps & { mat?: boolean }> = (props) => {
         pictureClassName
       )}
     >
+      <NextImage
+        {...shared}
+        alt={alt || ""}
+        className={cn("media-image", imgClassName)}
+        fetchPriority={priority ? "high" : "auto"}
+      />
       {backdrop ? (
-        // biome-ignore lint/performance/noImgElement: a decorative copy of the NextImage beside it, with its exact src and srcset.
+        // biome-ignore lint/performance/noImgElement: a decorative copy of the NextImage before it, with its exact src and srcset.
         <img
           {...backdrop}
           alt=""
@@ -80,12 +88,6 @@ export const ImageMedia: React.FC<MediaProps & { mat?: boolean }> = (props) => {
           width={backdrop.width}
         />
       ) : null}
-      <NextImage
-        {...shared}
-        alt={alt || ""}
-        className={cn("media-image", imgClassName)}
-        fetchPriority={priority ? "high" : "auto"}
-      />
     </picture>
   );
 };
