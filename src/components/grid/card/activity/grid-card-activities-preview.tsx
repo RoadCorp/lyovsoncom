@@ -25,8 +25,11 @@ import {
   UNKNOWN_ACTIVITY_REFERENCE_TITLE,
 } from "./shared";
 
+// Home's rail and pagination sit beneath the posts' lead spread.
 export const HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME =
-  GRID_SLOTS.activitiesPreviewRail;
+  GRID_SLOTS.activitiesRailBelowLead;
+export const HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME =
+  GRID_SLOTS.activitiesPaginationBelowLead;
 export const LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME =
   GRID_SLOTS.activitiesPreviewRail;
 export const ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME =

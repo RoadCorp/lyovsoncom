@@ -9,6 +9,7 @@ import {
   GRID_BREAKPOINTS,
   GRID_CARD_ROWS,
   GRID_HERO_PANELS,
+  GRID_LEAD_PANELS,
   GRID_SLOT_GEOMETRY,
   GRID_SLOTS,
   getPostRailItemClass,
@@ -263,6 +264,36 @@ describe("grid layout geometry", () => {
     expect(violations).toEqual([]);
   });
 
+  it("keeps listings that open on a lead spread collision-free on g2+", () => {
+    const violations = (["g2", "g3", "g4"] as const).flatMap((bp) => [
+      ...getLayoutViolations(
+        "archive-lead",
+        [
+          { name: "nav", rect: GRID_SLOT_GEOMETRY.nav[bp] },
+          { name: "lead", rect: GRID_SLOT_GEOMETRY.lead[bp] },
+        ],
+        bp
+      ),
+      ...getLayoutViolations(
+        "home-lead-with-activities-rail",
+        [
+          { name: "nav", rect: GRID_SLOT_GEOMETRY.nav[bp] },
+          { name: "lead", rect: GRID_SLOT_GEOMETRY.lead[bp] },
+          {
+            name: "activitiesRailBelowLead",
+            rect: GRID_SLOT_GEOMETRY.activitiesRailBelowLead[bp],
+          },
+          {
+            name: "activitiesPaginationBelowLead",
+            rect: GRID_SLOT_GEOMETRY.activitiesPaginationBelowLead[bp],
+          },
+        ],
+        bp
+      ),
+    ]);
+    expect(violations).toEqual([]);
+  });
+
   it("defines every GRID_SLOTS and GRID_HERO_PANELS class in _styles/grid.css imported by globals.css", () => {
     const globalsCss = readFileSync(
       resolve(process.cwd(), "src/app/(frontend)/globals.css"),
@@ -278,6 +309,7 @@ describe("grid layout geometry", () => {
     for (const className of [
       ...Object.values(GRID_SLOTS),
       ...Object.values(GRID_HERO_PANELS),
+      ...Object.values(GRID_LEAD_PANELS),
     ]) {
       expect(
         gridCss,

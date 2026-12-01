@@ -34,8 +34,6 @@ import {
 export interface GridCardActivityProps {
   activity: Activity;
   className?: string;
-  /** The page's lead item wears the crest frame. */
-  crest?: boolean;
   loading?: "lazy" | "eager";
   /** False when another card on the page already morphs into this hub. */
   morph?: boolean;
@@ -48,7 +46,9 @@ interface ParticipantLinkData {
   username: string;
 }
 
-function getUniqueParticipants(activity: Activity): ParticipantLinkData[] {
+export function getUniqueParticipants(
+  activity: Activity
+): ParticipantLinkData[] {
   if (
     !(Array.isArray(activity.participants) && activity.participants.length > 0)
   ) {
@@ -86,7 +86,6 @@ function getUniqueParticipants(activity: Activity): ParticipantLinkData[] {
 export const GridCardActivityFull = ({
   activity,
   className,
-  crest,
   loading,
   morph = true,
   priority,
@@ -112,7 +111,7 @@ export const GridCardActivityFull = ({
   const iconClassName = "tone-heading h-5 w-5";
 
   return (
-    <GridCard as="article" className={className} crest={crest}>
+    <GridCard as="article" className={className}>
       {referenceImage ? (
         <GridCardSection
           className="col-start-1 col-end-3 row-start-1 row-end-4"

@@ -1,5 +1,7 @@
 import { ViewTransition } from "react";
 import { GridCardActivityFull, GridCardPostFull } from "@/components/grid";
+import { GridCardActivityLead } from "@/components/grid/card/activity/grid-card-activity-lead";
+import { GridCardPostLead } from "@/components/grid/card/post/grid-card-post-lead";
 import type { Activity } from "@/payload-types";
 import type { PostSummary } from "@/utilities/post-summary";
 import {
@@ -14,8 +16,9 @@ export type ArchiveItem =
 interface ArchiveItemsProps {
   items: ArchiveItem[];
   /**
-   * The first item is the page's main card and wears the crest frame. Set
-   * where the archive is the page's content, not under a hero.
+   * The first item is the page's main card: a two-unit spread in the crest
+   * frame (`GridCardLead`). Set where the archive is the page's content, not
+   * under a hero.
    */
   lead?: boolean;
 }
@@ -38,26 +41,33 @@ export function toArchiveItems(
 }
 
 function ArchiveCard({
-  crest,
   item,
+  lead,
   morph,
   priority,
 }: {
-  crest: boolean;
   item: ArchiveItem;
+  lead: boolean;
   morph: boolean;
   priority: boolean;
 }) {
   switch (item.type) {
     case "post":
-      return (
-        <GridCardPostFull crest={crest} post={item.data} priority={priority} />
+      return lead ? (
+        <GridCardPostLead post={item.data} priority={priority} />
+      ) : (
+        <GridCardPostFull post={item.data} priority={priority} />
       );
     case "activity":
-      return (
+      return lead ? (
+        <GridCardActivityLead
+          activity={item.data}
+          morph={morph}
+          priority={priority}
+        />
+      ) : (
         <GridCardActivityFull
           activity={item.data}
-          crest={crest}
           morph={morph}
           priority={priority}
         />
@@ -91,8 +101,8 @@ export function ArchiveItems({ items, lead = false }: ArchiveItemsProps) {
         {...frontendViewTransitionClasses.archiveCard}
       >
         <ArchiveCard
-          crest={lead && index === 0}
           item={item}
+          lead={lead && index === 0}
           morph={morph}
           priority={index === 0}
         />

@@ -17,8 +17,6 @@ import { lyovsonRoute, postRoute, projectRoute } from "@/utilities/routes";
 
 export interface GridCardPostProps {
   className?: string;
-  /** The page's lead item wears the crest frame. */
-  crest?: boolean;
   loading?: "lazy" | "eager";
   post: PostSummary;
   priority?: boolean;
@@ -54,7 +52,6 @@ function getProjectLinkData(
 export const GridCardPostFull = ({
   post,
   className,
-  crest,
   loading,
   priority,
 }: GridCardPostProps) => {
@@ -92,7 +89,7 @@ export const GridCardPostFull = ({
 
   return (
     <PostTransitionBoundary variant="cardShell">
-      <GridCard as="article" className={className} crest={crest}>
+      <GridCard as="article" className={className}>
         {featuredImage && typeof featuredImage !== "string" ? (
           <GridCardSection
             className="col-start-1 col-end-3 row-start-1 row-end-3"

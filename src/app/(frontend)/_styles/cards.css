@@ -69,6 +69,22 @@
     color: var(--fg-heading);
   }
 
+  /* A lead spread's standfirst gives way to its title: from g2, where the
+     spread holds its row's height, it stops at four lines. */
+  @media (min-width: 840px) {
+    .lead-dek {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      -webkit-line-clamp: 4;
+    }
+  }
+
+  /* A lead set as type alone centres its byline and topics too. */
+  .lead-typeset .hero-footer > * {
+    justify-content: center;
+  }
+
   /* A stage with no eyebrow (activities) has room for a third title line. */
   .surface-title-stage > a > .card-title:only-child {
     -webkit-line-clamp: 3;

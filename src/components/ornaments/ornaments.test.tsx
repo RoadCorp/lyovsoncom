@@ -86,10 +86,12 @@ describe("ornaments", () => {
     const html = renderToStaticMarkup(
       <ArchiveItems items={toArchiveItems(posts(25), "post")} lead={true} />
     );
-    const ornaments = html.match(ORNAMENT_RE) ?? [];
-    // One crest frame on the lead card; the 24 others carry no marks.
-    expect(ornaments).toHaveLength(1);
+    // One crest frame, on the lead spread; the 24 cards after it carry no
+    // marks.
     expect(html.match(/class="crest-frame"/gu)).toHaveLength(1);
+    const [lead, ...rest] = html.split("</article>");
+    expect(lead).toContain("crest-frame");
+    expect(rest.join("").match(ORNAMENT_RE) ?? []).toHaveLength(0);
   });
 
   it("leaves no opacity tiers on ornaments", () => {

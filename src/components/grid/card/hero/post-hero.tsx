@@ -53,31 +53,40 @@ function HeroBackLink({ href, label }: { href: string; label: string }) {
   );
 }
 
-/** Type, date, and reading time above the title. */
-function PostHeroEyebrow({ post }: { post: Post }) {
+/**
+ * Type, date and, where the body is at hand, reading time: the eyebrow over
+ * a post's title, on its hero and on a listing's lead.
+ */
+export function postEyebrowItems(
+  post: Pick<Post, "publishedAt" | "type"> & Partial<Pick<Post, "content">>
+) {
   const postType = post.type || "article";
-  const readingMinutes = estimateReadingTimeMinutes(post.content);
-  return (
-    <HeroEyebrow>
-      <span className="card-eyebrow" data-post-type={postType} key="type">
-        {postType}
+  const readingMinutes = post.content
+    ? estimateReadingTimeMinutes(post.content)
+    : null;
+  return [
+    <span className="card-eyebrow" data-post-type={postType} key="type">
+      {postType}
+    </span>,
+    post.publishedAt ? (
+      <time className="tone-muted" dateTime={post.publishedAt} key="date">
+        {formatShortDate(post.publishedAt)}
+      </time>
+    ) : null,
+    readingMinutes ? (
+      <span className="tone-muted" key="reading">
+        {formatReadingTime(readingMinutes)}
       </span>
-      {post.publishedAt ? (
-        <time className="tone-muted" dateTime={post.publishedAt} key="date">
-          {formatShortDate(post.publishedAt)}
-        </time>
-      ) : null}
-      {readingMinutes ? (
-        <span className="tone-muted" key="reading">
-          {formatReadingTime(readingMinutes)}
-        </span>
-      ) : null}
-    </HeroEyebrow>
-  );
+    ) : null,
+  ].filter(Boolean);
 }
 
-/** Byline and topics at the foot of the title panel. */
-function PostHeroFooter({ post }: { post: Post }) {
+/** Byline and topics at the foot of a hero's or a lead's title panel. */
+export function PostHeroFooter({
+  post,
+}: {
+  post: Pick<Post, "populatedAuthors" | "project" | "topics">;
+}) {
   const authors = dedupeRelationItemsById(post.populatedAuthors).filter(
     (author) => typeof author === "object" && author.username
   );
@@ -165,7 +174,7 @@ export const GridCardHero = ({
         <HeroStage>
           <div className="flex h-full flex-col gap-4">
             <div className="flex items-center justify-between gap-3">
-              <PostHeroEyebrow post={post} />
+              <HeroEyebrow>{postEyebrowItems(post)}</HeroEyebrow>
               <HeroBackLink href={postsRoute()} label="Posts" />
             </div>
             <div className="flex flex-1 flex-col justify-center gap-3">

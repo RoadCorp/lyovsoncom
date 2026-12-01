@@ -6,6 +6,8 @@ import { getPayloadClient } from "@/utilities/payload-client";
 export const postSummarySelect = {
   title: true,
   slug: true,
+  // A lead spread sets the standfirst under the title.
+  description: true,
   featuredImage: true,
   type: true,
   topics: true,
