@@ -19,7 +19,7 @@ export function GridCardEmptyState({
       <GridCardSection className="col-span-3 row-span-3 flex flex-col items-center justify-center gap-3 px-6 text-center">
         <CornerKnots inset="sm" variant="triquetra" />
         <EternityKnot className="ornament-accent" size={22} />
-        <h2 className="tone-heading text-2xl font-bold">{title}</h2>
+        <h2 className="tone-heading text-xl">{title}</h2>
         <p className="tone-muted text-sm leading-relaxed">{description}</p>
       </GridCardSection>
     </GridCard>

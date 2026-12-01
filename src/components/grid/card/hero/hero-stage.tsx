@@ -14,12 +14,12 @@ const VERY_LONG_HERO_TITLE = 80;
 export function heroTitleSize(title: string | null | undefined) {
   const length = title?.length ?? 0;
   if (length > VERY_LONG_HERO_TITLE) {
-    return "text-lg leading-snug md:text-xl";
+    return "text-lg";
   }
   if (length > LONG_HERO_TITLE) {
-    return "text-[1.5rem] leading-[1.18] md:text-[1.625rem]";
+    return "text-xl";
   }
-  return "text-[1.625rem] leading-[1.12] md:text-[2rem]";
+  return "type-display";
 }
 
 interface HeroStageProps {

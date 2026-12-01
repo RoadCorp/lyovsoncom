@@ -1,47 +1,56 @@
 @layer components {
+  /* Essays are set in Newsreader at 17–19px (fluid on the body's
+     container), about 65 characters a line. */
   .content-prose {
-    font-size: 1.02rem;
-    line-height: 1.75;
+    font-family: var(--font-serif);
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
     color: var(--fg-body);
+  }
+
+  .content-prose p {
+    text-wrap: pretty;
+  }
+
+  /* A person's monospace voice (/rafa) carries into their essays. */
+  .font-mono .content-prose {
+    font-family: var(--font-mono);
   }
 
   :where(.content-prose > * + *) {
     margin-top: 1rem;
   }
 
-  .content-prose h1,
-  .content-prose h2,
-  .content-prose h3,
-  .content-prose h4,
-  .content-prose h5,
-  .content-prose h6 {
+  .content-prose :is(h1, h2, h3, h4, h5, h6) {
     font-weight: 600;
-    line-height: 1.25;
     color: var(--fg-heading);
-    letter-spacing: -0.015em;
     text-wrap: balance;
   }
 
   .content-prose h1 {
     margin-top: 0;
-    font-size: clamp(1.8rem, 4vw, 2.4rem);
+    font-size: var(--text-2xl);
+    line-height: var(--text-2xl--line-height);
   }
 
   .content-prose h2 {
     padding-bottom: 0.4rem;
-    margin-top: 1.8rem;
-    font-size: clamp(1.4rem, 3.9cqi, 1.8rem);
+    margin-top: 1.8em;
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
     border-bottom: 1px solid var(--ornament-line);
   }
 
   .content-prose h3 {
-    margin-top: 1.4rem;
-    font-size: clamp(1.15rem, 2.95cqi, 1.35rem);
+    margin-top: 1.4em;
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
   }
 
   .content-prose h4 {
-    margin-top: 1.2rem;
-    font-size: 1.1em;
+    margin-top: 1.2em;
+    font-size: var(--text-prose);
+    line-height: var(--text-prose--line-height);
   }
 
   .prose-heading {
@@ -52,7 +61,7 @@
     display: inline-block;
     margin-inline-start: 0.45rem;
     font-family: var(--font-mono);
-    font-size: 0.72em;
+    font-size: var(--text-sm);
     font-weight: 500;
     vertical-align: middle;
     color: var(--ornament-accent);
@@ -98,20 +107,140 @@
     will-change: transform;
   }
 
+  /* The woodcut initial: the letter cut out of an ink block (gold leaf by
+     night), framed like the crest by an inner rule with a diamond on its top
+     and bottom. The letter stays real text; the frame is its background.
+
+     The block spans exactly three lines (two in a narrow column): its top
+     on the first line's cap height, its bottom on the third line's
+     baseline. initial-letter can't draw that: it sizes the glyph, not the
+     box, to the lines, and padding grows the box past them. So the initial
+     is a float whose geometry comes from the paragraph's own line height
+     and cap height, plus Newsreader's ascent (0.735em) and its cap height at
+     the 72pt optical size (0.715em). Engines size a floated first letter
+     differently: Blink and WebKit by its line-height, Gecko by the glyph's
+     ink. A line-height of 0.96 puts the cap's top at the top of the
+     content box in both, so only Gecko's bottom padding differs. */
+  .content-prose--article > p:first-of-type {
+    --initial-lines: 3;
+    --initial-line: 1lh;
+    --initial-em: 1em;
+    --initial-cap: 1cap;
+    --initial-block: linear-gradient(var(--ink), var(--ink));
+    --initial-cut: var(--surface-well);
+    /* Block height, the cut letter's font size (its cap is 56% of the
+       block), the frame inset and the diamonds' half-width (floored so
+       the two-line initial's diamonds still read as diamonds). */
+    --initial-size: calc(
+      (var(--initial-lines) - 1) *
+      var(--initial-line) +
+      var(--initial-cap)
+    );
+    --initial-font: calc(var(--initial-size) * 0.56 / 0.715);
+    --initial-pad: calc(
+      (var(--initial-size) - 0.715 * var(--initial-font)) /
+      2
+    );
+    --initial-rule: max(3px, calc(var(--initial-size) * 0.08));
+    --initial-diamond: max(3.5px, calc(var(--initial-size) * 0.065));
+    /* Contain the float, so a short first paragraph doesn't pull the next
+       one beside the block. */
+    display: flow-root;
+  }
+
+  .dark .content-prose--article > p:first-of-type {
+    --initial-block:
+      linear-gradient(
+        115deg,
+        transparent 30%,
+        color-mix(in oklab, var(--foam) 34%, transparent) 46%,
+        transparent 62%
+      ),
+      var(--gilt-leaf);
+  }
+
   .content-prose--article > p:first-of-type::first-letter {
     float: inline-start;
-    padding: 0.32rem 0.55rem 0.24rem;
-    margin-inline-end: 0.65rem;
-    margin-top: 0.18rem;
-    font-family: var(--font-display), var(--font-serif), Georgia, serif;
-    font-size: 3.15rem;
+    padding: var(--initial-pad) calc(var(--initial-pad) * 0.8)
+      calc(var(--initial-pad) - 0.245 * var(--initial-font));
+    margin-block-start: calc(
+      (var(--initial-line) - var(--initial-em)) /
+      2 +
+      0.735 *
+      var(--initial-em) -
+      var(--initial-cap)
+    );
+    margin-inline-end: calc(var(--initial-line) * 0.45);
+    font-family: var(--font-display);
+    font-size: var(--initial-font);
+    font-variation-settings: "opsz" 72;
     font-weight: 600;
-    line-height: 0.86;
-    color: var(--fg-heading);
-    background: var(--surface-well);
-    border: 1px solid var(--ornament-line);
-    border-radius: calc(var(--radius) - 6px);
-    box-shadow: var(--shadow-emboss);
+    line-height: 0.96;
+    color: var(--initial-cut);
+    background:
+      linear-gradient(var(--initial-cut) 0 0) left var(--initial-rule) top
+      var(--initial-rule) / calc(100% - 2 * var(--initial-rule)) 1px no-repeat,
+      linear-gradient(var(--initial-cut) 0 0) left var(--initial-rule) bottom
+      var(--initial-rule) / calc(100% - 2 * var(--initial-rule)) 1px no-repeat,
+      linear-gradient(var(--initial-cut) 0 0) left var(--initial-rule) top
+      var(--initial-rule) / 1px calc(100% - 2 * var(--initial-rule)) no-repeat,
+      linear-gradient(var(--initial-cut) 0 0) right var(--initial-rule) top
+      var(--initial-rule) / 1px calc(100% - 2 * var(--initial-rule)) no-repeat,
+      /* Each diamond is four triangles meeting on the rule. */
+      linear-gradient(to bottom right, transparent 50%, var(--initial-cut) 0)
+      left calc(50% - var(--initial-diamond) / 2) top
+      calc(var(--initial-rule) + 0.5px - var(--initial-diamond)) /
+      var(--initial-diamond) var(--initial-diamond) no-repeat,
+      linear-gradient(to bottom left, transparent 50%, var(--initial-cut) 0)
+      left calc(50% + var(--initial-diamond) / 2) top
+      calc(var(--initial-rule) + 0.5px - var(--initial-diamond)) /
+      var(--initial-diamond) var(--initial-diamond) no-repeat,
+      linear-gradient(to top right, transparent 50%, var(--initial-cut) 0) left
+      calc(50% - var(--initial-diamond) / 2) top
+      calc(var(--initial-rule) + 0.5px) / var(--initial-diamond)
+      var(--initial-diamond) no-repeat,
+      linear-gradient(to top left, transparent 50%, var(--initial-cut) 0) left
+      calc(50% + var(--initial-diamond) / 2) top
+      calc(var(--initial-rule) + 0.5px) / var(--initial-diamond)
+      var(--initial-diamond) no-repeat,
+      linear-gradient(to bottom right, transparent 50%, var(--initial-cut) 0)
+      left calc(50% - var(--initial-diamond) / 2) bottom
+      calc(var(--initial-rule) + 0.5px) / var(--initial-diamond)
+      var(--initial-diamond) no-repeat,
+      linear-gradient(to bottom left, transparent 50%, var(--initial-cut) 0)
+      left calc(50% + var(--initial-diamond) / 2) bottom
+      calc(var(--initial-rule) + 0.5px) / var(--initial-diamond)
+      var(--initial-diamond) no-repeat,
+      linear-gradient(to top right, transparent 50%, var(--initial-cut) 0) left
+      calc(50% - var(--initial-diamond) / 2) bottom
+      calc(var(--initial-rule) + 0.5px - var(--initial-diamond)) /
+      var(--initial-diamond) var(--initial-diamond) no-repeat,
+      linear-gradient(to top left, transparent 50%, var(--initial-cut) 0) left
+      calc(50% + var(--initial-diamond) / 2) bottom
+      calc(var(--initial-rule) + 0.5px - var(--initial-diamond)) /
+      var(--initial-diamond) var(--initial-diamond) no-repeat,
+      var(--initial-block);
+  }
+
+  /* Gecko sizes the float to the glyph's ink, which ends on the baseline. */
+  @supports (-moz-appearance: none) {
+    .content-prose--article > p:first-of-type::first-letter {
+      padding-block-end: var(--initial-pad);
+    }
+  }
+
+  /* Narrow columns: a two-line initial, and hyphenation to keep the
+     ragged edge even. */
+  @container (max-width: 30rem) {
+    .content-prose--article > p:first-of-type {
+      --initial-lines: 2;
+    }
+
+    @supports (hyphens: auto) {
+      .content-prose p {
+        hyphens: auto;
+      }
+    }
   }
 
   .content-prose li::marker {
@@ -234,7 +363,7 @@
   .content-prose :not(pre) > code,
   .content-inline-code {
     padding: 0.12em 0.42em;
-    font-size: 0.9em;
+    font-size: var(--text-code);
     color: var(--fg-label);
     background: var(--surface-code);
     border: 1px solid
@@ -246,6 +375,8 @@
     padding: 1rem;
     margin: 1.25rem 0;
     overflow-x: auto;
+    font-size: var(--text-sm);
+    line-height: var(--text-sm--line-height);
     color: var(--fg-heading);
     background: var(--surface-code);
     border: 1px solid
@@ -254,10 +385,10 @@
     box-shadow: var(--shadow-surface), var(--shadow-emboss);
   }
 
-  /* Text keeps a readable measure (about 70 characters a line); figures,
-     embeds and code still fill the card. */
+  /* Text keeps a readable measure (about 65 characters of Newsreader a
+     line); figures, embeds and code still fill the card. */
   .content-measure {
-    --prose-measure: 33em;
+    --prose-measure: 30em;
   }
 
   .content-measure > :is(p, ul, ol, h2, h3, h4, blockquote, hr) {
@@ -331,8 +462,6 @@
   }
 
   .docs-shell {
-    font-size: 1rem;
-    line-height: 1.72;
     color: var(--fg-body);
   }
 
@@ -357,11 +486,6 @@
     color: var(--fg-heading);
   }
 
-  .docs-shell h1,
-  .docs-shell h2 {
-    letter-spacing: -0.018em;
-  }
-
   .docs-shell h2 {
     padding-bottom: 0.5rem;
     border-bottom: 1px solid
@@ -370,7 +494,6 @@
 
   .docs-shell h4 {
     color: var(--fg-label);
-    letter-spacing: 0.01em;
   }
 
   .docs-shell ul,
@@ -472,9 +595,14 @@
       border-inline-start: 3px solid ButtonText !important;
     }
 
-    .activity-seal-ring,
-    .content-prose--article > p:first-of-type::first-letter {
+    .activity-seal-ring {
       border-color: ButtonText !important;
+    }
+
+    .content-prose--article > p:first-of-type::first-letter {
+      color: CanvasText !important;
+      background: none !important;
+      border: 1px solid CanvasText;
     }
   }
 
@@ -501,7 +629,7 @@
   --tweet-border: 1px solid
     color-mix(in oklab, var(--line-1) 52%, var(--accent-meta) 48%);
   --tweet-font-family: var(--font-sans);
-  --tweet-body-font-size: 1rem;
+  --tweet-body-font-size: var(--text-base);
   --tweet-font-color: var(--fg-heading);
   --tweet-font-color-secondary: var(--fg-muted);
   --tweet-bg-color: var(--surface-2);

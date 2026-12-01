@@ -67,7 +67,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
 
         <div className="space-y-2 text-center">
           <IntentLink
-            className="ui-focus-ring tone-heading card-title text-xl hover:underline"
+            className="ui-focus-ring tone-heading card-title text-lg hover:underline"
             href={lyovsonRoute(profile.username)}
             transitionTypes={[transitionTypes.section]}
           >
@@ -170,9 +170,7 @@ async function ContactPageContent() {
             </p>
 
             <div className="space-y-3">
-              <h1 className="tone-heading text-2xl leading-tight font-semibold md:text-3xl">
-                Write to Us
-              </h1>
+              <h1 className="tone-heading text-xl md:text-2xl">Write to Us</h1>
               <div className="flex flex-wrap items-center gap-2.5 pt-1">
                 <a
                   className="ui-inline-action ui-focus-ring ui-interactive text-sm font-medium"
@@ -214,7 +212,7 @@ async function ContactPageContent() {
           <CornerKnots className="ornament-corner--rest" variant="ticks" />
 
           <div className="space-y-2 text-center">
-            <h2 className="tone-heading card-title text-xl">Stay in Loop</h2>
+            <h2 className="tone-heading card-title text-lg">Stay in Loop</h2>
             <FleuronRule variant="lozenge" />
             <p className="tone-muted text-xs leading-relaxed">
               Subscribe in any feed reader — no algorithms or newsletters

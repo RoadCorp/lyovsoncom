@@ -38,10 +38,7 @@ function PostHeroDescription({
   const lines = (title?.length ?? 0) > LONG_HERO_TITLE ? 2 : 3;
   return (
     <PostTransitionBoundary variant="dek">
-      <p
-        className="hero-dek tone-muted text-note leading-relaxed"
-        data-lines={lines}
-      >
+      <p className="hero-dek tone-muted text-base" data-lines={lines}>
         {description}
       </p>
     </PostTransitionBoundary>

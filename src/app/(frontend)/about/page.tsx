@@ -93,7 +93,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
             </div>
           ) : null}
           <IntentLink
-            className="ui-focus-ring tone-heading card-title text-xl hover:underline"
+            className="ui-focus-ring tone-heading card-title text-lg hover:underline"
             href={lyovsonRoute(profile.username)}
             transitionTypes={[transitionTypes.section]}
           >
@@ -187,9 +187,7 @@ async function AboutPageContent() {
             </p>
 
             <div className="space-y-3">
-              <h1 className="tone-heading text-2xl leading-tight font-semibold md:text-3xl">
-                Lyóvson.com
-              </h1>
+              <h1 className="tone-heading text-xl md:text-2xl">Lyóvson.com</h1>
               <p className="tone-body text-sm leading-relaxed">
                 A shared home for our essays, notes, reviews, studio projects,
                 and the books, films, music, and games we keep coming back to.
@@ -245,19 +243,19 @@ async function AboutPageContent() {
           <div className="flex flex-1 flex-col items-center justify-center gap-3">
             <div className="grid w-full grid-cols-3 gap-2">
               <div className="surface-row flex flex-col items-center gap-1 py-3">
-                <span className="tone-heading font-serif text-2xl leading-none font-semibold">
+                <span className="tone-heading font-serif text-xl leading-none font-semibold">
                   {postCount.totalDocs}
                 </span>
                 <span className="type-eyebrow tone-muted">Posts</span>
               </div>
               <div className="surface-row flex flex-col items-center gap-1 py-3">
-                <span className="tone-heading font-serif text-2xl leading-none font-semibold">
+                <span className="tone-heading font-serif text-xl leading-none font-semibold">
                   {activityCount.totalDocs}
                 </span>
                 <span className="type-eyebrow tone-muted">Logs</span>
               </div>
               <div className="surface-row flex flex-col items-center gap-1 py-3">
-                <span className="tone-heading font-serif text-2xl leading-none font-semibold">
+                <span className="tone-heading font-serif text-xl leading-none font-semibold">
                   {projectCount}
                 </span>
                 <span className="type-eyebrow tone-muted">Projects</span>
@@ -353,14 +351,15 @@ async function AboutPageContent() {
 
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Type Specimen</h2>
-            <p className="tone-heading font-serif text-xl leading-snug font-semibold">
-              IBM Plex Serif
+            <p className="tone-heading font-serif text-lg font-semibold">
+              Newsreader
             </p>
             <p className="tone-body text-sm">
-              IBM Plex Sans for readable essays &amp; notes
+              Newsreader for titles &amp; essays, IBM Plex Sans for the
+              interface
             </p>
             <p className="type-eyebrow tone-muted">
-              IBM Plex Mono · Labels &amp; Metadata
+              IBM Plex Mono · Labels &amp; Code
             </p>
           </div>
 

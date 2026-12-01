@@ -16,9 +16,7 @@ export default function FrontendError({ error, retry }: ErrorInfo) {
       <CornerKnots inset="sm" variant="triquetra" />
       <EternityKnot className="ornament-accent" size={24} />
       <div className="space-y-2">
-        <h1 className="tone-heading text-2xl font-bold">
-          Something went wrong
-        </h1>
+        <h1 className="tone-heading text-xl">Something went wrong</h1>
         <p className="tone-muted text-sm">
           {error instanceof Error && error.message
             ? error.message

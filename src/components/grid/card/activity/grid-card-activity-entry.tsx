@@ -137,7 +137,7 @@ export function GridCardActivityEntry({
             className="flex flex-col items-center gap-1"
             dateTime={finishDateParts.iso}
           >
-            <span className="tone-heading text-2xl leading-none font-bold tabular-nums">
+            <span className="tone-heading font-serif text-xl leading-none font-semibold tabular-nums">
               {finishDateParts.day}
             </span>
             <FleuronRule className="max-w-12" variant="lozenge" />
