@@ -148,7 +148,7 @@
 
   /* Pagination's current page: framed at the mark stroke and pointed
      with a gilt lozenge. */
-  .pagination-current {
+  .pagination-current.surface-emphasis {
     border-color: transparent;
     box-shadow: inset 0 0 0 var(--mark-stroke) var(--ornament-ink);
   }
