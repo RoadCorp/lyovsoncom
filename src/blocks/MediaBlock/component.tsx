@@ -1,5 +1,6 @@
 import type { StaticImageData } from "next/image";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { MediaBlock as MediaBlockProps } from "@/payload-types";
@@ -41,11 +42,8 @@ export function MediaBlock(props: Props) {
         <Media
           className="media-frame flex h-full items-center justify-center"
           credit={true}
-          imgClassName={cn(
-            "h-full object-cover",
-            hasCaption && "rounded-lg",
-            imgClassName
-          )}
+          frame={MEDIA_FRAMES.image}
+          imgClassName={cn(hasCaption && "rounded-lg", imgClassName)}
           pictureClassName="mt-0 mb-0"
           resource={media}
           src={staticImage}

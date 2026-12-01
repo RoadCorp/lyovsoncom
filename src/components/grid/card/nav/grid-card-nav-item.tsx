@@ -27,7 +27,11 @@ type GridCardNavItemLinkProps = GridCardNavItemBaseProps & {
 type GridCardNavItemButtonProps = GridCardNavItemBaseProps &
   Pick<
     ComponentPropsWithoutRef<"button">,
-    "aria-controls" | "aria-expanded" | "aria-label" | "aria-pressed"
+    | "aria-controls"
+    | "aria-expanded"
+    | "aria-keyshortcuts"
+    | "aria-label"
+    | "aria-pressed"
   > & {
     variant: "button";
     onClick: MouseEventHandler<HTMLButtonElement>;
@@ -89,6 +93,7 @@ export const GridCardNavItem = ({
       <GridCardSection
         aria-controls={props["aria-controls"]}
         aria-expanded={props["aria-expanded"]}
+        aria-keyshortcuts={props["aria-keyshortcuts"]}
         aria-label={props["aria-label"]}
         aria-pressed={props["aria-pressed"]}
         className={cn(

@@ -5,6 +5,7 @@ import {
   GridCardCaptioned,
 } from "@/components/grid/card/caption";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { PostDrillInLink } from "@/components/post-transitions/post-drill-in-link";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
@@ -96,8 +97,7 @@ export const GridCardPostFull = ({
               <PostTransitionBoundary slug={slug} variant="media">
                 <Media
                   className="media-frame flex h-full items-center justify-center"
-                  imgClassName="h-full object-cover"
-                  pictureClassName="h-full"
+                  frame={MEDIA_FRAMES.caption}
                   resource={featuredImage}
                   size={CARD_FULL_IMAGE_SIZE}
                   {...(loading ? { loading } : {})}

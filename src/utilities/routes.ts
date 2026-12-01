@@ -80,6 +80,13 @@ export function contactRoute() {
   return typedRoute("/contact");
 }
 
+/** The anchor of /contact's "Follow & Feeds" card, where readers subscribe. */
+export const FOLLOW_AND_FEEDS_ID = "follow-and-feeds";
+
+export function subscribeRoute() {
+  return `${contactRoute()}#${FOLLOW_AND_FEEDS_ID}`;
+}
+
 export function privacyPolicyRoute() {
   return typedRoute("/privacy-policy");
 }

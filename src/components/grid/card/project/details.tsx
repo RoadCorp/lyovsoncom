@@ -5,6 +5,7 @@ import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_CARD_ROWS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import {
   CARD_FULL_IMAGE_SIZE,
   CARD_THUMBNAIL_IMAGE_SIZE,
@@ -199,8 +200,7 @@ export function GridCardRelatedProjects({
               {typeof project.image === "object" && project.image ? (
                 <Media
                   className="media-frame flex h-full items-center justify-center"
-                  imgClassName="h-full object-cover"
-                  pictureClassName="row-start-1 row-end-2 col-start-1 col-end-2 h-full"
+                  frame={MEDIA_FRAMES.thumbnail}
                   resource={project.image}
                   size={CARD_THUMBNAIL_IMAGE_SIZE}
                 />
@@ -295,7 +295,7 @@ export function ProjectGallery({
             <Media
               alt={item.alt}
               className="media-frame flex items-center justify-center"
-              imgClassName="rounded-lg object-cover"
+              frame={MEDIA_FRAMES.image}
               resource={item.image}
               size={portrait ? CARD_FULL_IMAGE_SIZE : CARD_WIDE_IMAGE_SIZE}
             />

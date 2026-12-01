@@ -5,6 +5,7 @@ import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
@@ -152,8 +153,7 @@ export const GridCardHero = ({
             <PostTransitionBoundary slug={post.slug} variant="media">
               <Media
                 className="media-frame flex h-full items-center justify-center"
-                imgClassName="h-full object-cover"
-                pictureClassName="h-full"
+                frame={MEDIA_FRAMES.hero}
                 priority={true}
                 resource={post.featuredImage}
                 size={CARD_FULL_IMAGE_SIZE}

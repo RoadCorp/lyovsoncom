@@ -87,10 +87,12 @@ function getMenuLinks(routeContext: NavRouteContext): MenuLink[] {
 }
 
 /**
- * The tile grid: the archives and pages, then Search, Contact (the site's
- * own, or the person's ornament where their contact sits above) and the
- * theme. Close is the seal on the card's corner, as the compact bar's
- * toggle is on a phone, so the grid holds every destination.
+ * The tile grid: the archives and pages, then Search, Close and Contact (the
+ * site's own, or the person's ornament where their contact sits above).
+ * Close takes the bottom-centre tile, where Menu opened it, so a misclick is
+ * undone where it was made; on the compact phone nav the bar's toggle
+ * closes instead, and the tile holds the theme. Otherwise the theme is the
+ * seal on the card's corner, a small utility with its `T` shortcut.
  */
 export const MenuMode = ({
   openSearch,
@@ -190,9 +192,30 @@ export const MenuMode = ({
         </ViewTransition>
         <span>Search</span>
       </GridCardNavItem>
+      {/* Shares its name with search's Close tile, so opening search from
+          the menu carries Close across instead of cutting. */}
+      <ViewTransition
+        default="none"
+        name="nav-close-control"
+        share="vt-control"
+      >
+        <GridCardNavItem
+          aria-keyshortcuts="M Escape"
+          aria-label="Close menu"
+          className="surface-nav-tile max-g2:[.site-nav--compact_&]:hidden col-start-2 col-end-3 row-start-3 row-end-4"
+          id="nav-menu-close"
+          onClick={() => setMenuMode("hero")}
+          shortcut="M"
+          variant="button"
+        >
+          <X aria-hidden="true" className="h-7 w-7" />
+          <span>Close</span>
+        </GridCardNavItem>
+      </ViewTransition>
+      <ThemeSwitcher className="surface-nav-tile max-g2:[.site-nav--compact_&]:flex col-start-2 col-end-3 row-start-3 row-end-4 hidden" />
       {routeContext.mode === "global" ? (
         <GridCardNavItem
-          className="surface-nav-tile col-start-2 col-end-3 row-start-3 row-end-4"
+          className="surface-nav-tile col-start-3 col-end-4 row-start-3 row-end-4"
           current={currentFor(contactRoute(), pathname)}
           href={contactRoute()}
           variant="link"
@@ -203,29 +226,12 @@ export const MenuMode = ({
       ) : (
         <GridCardSection
           aria-hidden="true"
-          className="surface-nav-tile relative col-start-2 col-end-3 row-start-3 row-end-4 flex items-center justify-center"
+          className="surface-nav-tile relative col-start-3 col-end-4 row-start-3 row-end-4 flex items-center justify-center"
         >
           <EternityKnot className="ornament-gilt" />
         </GridCardSection>
       )}
-      <ThemeSwitcher className="surface-nav-tile" />
-      {/* Shares its name with search's Close tile, so opening search from
-          the menu morphs the seal into the tile instead of cutting. */}
-      <ViewTransition
-        default="none"
-        name="nav-close-control"
-        share="vt-control"
-      >
-        <button
-          aria-keyshortcuts="M Escape"
-          aria-label="Close menu"
-          className="nav-close-seal ui-interactive"
-          onClick={() => setMenuMode("hero")}
-          type="button"
-        >
-          <X aria-hidden="true" className="h-3.5 w-3.5" />
-        </button>
-      </ViewTransition>
+      <ThemeSwitcher variant="seal" />
     </>
   );
 };

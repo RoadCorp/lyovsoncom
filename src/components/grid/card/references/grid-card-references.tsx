@@ -8,6 +8,7 @@ import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_CARD_ROWS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_THUMBNAIL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
@@ -68,12 +69,8 @@ export const GridCardReferences = ({
             {imageObj ? (
               <Media
                 className="media-frame flex h-full items-center justify-center"
-                imgClassName={
-                  showsLogo(reference.type)
-                    ? "h-full bg-logo-mat object-contain p-3"
-                    : "h-full object-cover"
-                }
-                pictureClassName="row-start-1 row-end-2 col-start-1 col-end-2 h-full"
+                frame={MEDIA_FRAMES.thumbnail}
+                logo={showsLogo(reference.type)}
                 resource={imageObj}
                 size={CARD_THUMBNAIL_IMAGE_SIZE}
               />

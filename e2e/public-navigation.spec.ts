@@ -194,7 +194,7 @@ test("the narrow menu stays usable in both themes and restores keyboard focus", 
   ).toBeFocused();
 });
 
-test("the open menu marks the current page, reaches Contact and closes from its corner", async ({
+test("the open menu marks the current page, reaches Contact and closes where it opened", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -213,11 +213,14 @@ test("the open menu marks the current page, reaches Contact and closes from its 
   await expect(
     nav.getByRole("link", { name: "Contact", exact: true })
   ).toHaveAttribute("href", "/contact");
+  // The theme is the corner seal: named, with a 24px target at least
+  // (WCAG 2.5.8).
+  const theme = nav.getByRole("button", { name: THEME_BUTTON_NAME });
+  await expect(theme).toHaveCount(1);
+  const seal = await theme.boundingBox();
+  expect(seal?.width ?? 0).toBeGreaterThanOrEqual(24);
+  expect(seal?.height ?? 0).toBeGreaterThanOrEqual(24);
   const close = nav.getByRole("button", { name: "Close menu", exact: true });
-  const box = await close.boundingBox();
-  // WCAG 2.5.8: a 24px target at least.
-  expect(box?.width ?? 0).toBeGreaterThanOrEqual(24);
-  expect(box?.height ?? 0).toBeGreaterThanOrEqual(24);
   await close.click();
   await expect(projects).toBeHidden();
   await expect(menu).toBeFocused();
@@ -229,6 +232,29 @@ test("the open menu marks the current page, reaches Contact and closes from its 
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(close).toBeHidden();
+});
+
+test("Close takes the tile its opener held, in every menu", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  const boxOf = async (name: string) => {
+    const control = nav.getByRole("button", { name, exact: true });
+    await expect(control).toBeVisible();
+    return control.boundingBox();
+  };
+  // The global menu, a person's menu (/rafa has different tiles) and
+  // search, opened from the menu's Search tile.
+  for (const route of ["/projects", "/rafa/bio"]) {
+    await page.goto(route);
+    const opener = await boxOf("Menu");
+    await nav.getByRole("button", { name: "Menu", exact: true }).click();
+    expect(await boxOf("Close menu"), route).toEqual(opener);
+    const search = await boxOf("Search");
+    await nav.getByRole("button", { name: "Search", exact: true }).click();
+    expect(await boxOf("Close"), route).toEqual(search);
+  }
 });
 
 test("the colophon's actions share the label's capitals", async ({ page }) => {

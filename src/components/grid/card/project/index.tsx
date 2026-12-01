@@ -13,12 +13,13 @@ import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
+import type { MediaFrame } from "@/components/Media/fit";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { Lozenge } from "@/components/ornaments";
 import { TechTag } from "@/components/tech-tag";
 import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import type { Project } from "@/payload-types";
 import type { ProjectCardData } from "@/utilities/get-projects";
 import {
@@ -37,29 +38,21 @@ import {
 const CARD_STACK = 3;
 
 /**
- * Portfolio work shows its screenshot whole on a mat (on the card, the lead
- * and the hero alike, so the shared-media transition never crops mid-way);
- * a writing series fills its frame with cover art.
- */
-function showsScreenshot(project: Pick<ProjectCardData, "kind">) {
-  return project.kind !== "series";
-}
-
-/**
- * A project's picture. A site's screenshot is mounted whole, so its wordmark
- * is never cropped; a series' cover art fills its frame.
+ * A project's picture, fitted to its frame by the fit rule (Media/fit.ts):
+ * a site's screenshot or a series' cover art fills a frame of its own shape
+ * and otherwise sits whole on its mat, so no wordmark is cropped.
  */
 function ProjectPicture({
+  frame,
   image,
   loading,
-  mounted,
   priority,
   size,
   slug,
 }: {
+  frame: MediaFrame;
   image: Exclude<ProjectCardData["image"], number | null | undefined>;
   loading?: "lazy" | "eager";
-  mounted: boolean;
   priority?: boolean;
   size: string;
   slug: string;
@@ -70,18 +63,8 @@ function ProjectPicture({
       {...frontendViewTransitionClasses.sharedMedia}
     >
       <Media
-        className={cn(
-          "media-frame flex h-full items-center justify-center",
-          mounted && "media-frame--mounted"
-        )}
-        imgClassName={
-          mounted
-            ? "h-auto max-h-full w-auto max-w-full object-contain"
-            : "h-full object-cover object-top"
-        }
-        pictureClassName={
-          mounted ? "flex h-full w-full items-center justify-center" : "h-full"
-        }
+        className="media-frame flex h-full items-center justify-center"
+        frame={frame}
         resource={image}
         size={size}
         {...(loading ? { loading } : {})}
@@ -154,8 +137,8 @@ function GridCardProjectLead({
             transitionTypes={[transitionTypes.drillIn]}
           >
             <ProjectPicture
+              frame={MEDIA_FRAMES.lead}
               image={image}
-              mounted={showsScreenshot(project)}
               priority={priority}
               size={CARD_FULL_IMAGE_SIZE}
               slug={slug}
@@ -253,9 +236,9 @@ export const GridCardProject = ({
               transitionTypes={[transitionTypes.drillIn]}
             >
               <ProjectPicture
+                frame={MEDIA_FRAMES.caption}
                 image={image}
                 loading={loading}
-                mounted={showsScreenshot(project)}
                 priority={priority}
                 size={CARD_FULL_IMAGE_SIZE}
                 slug={slug}
@@ -290,11 +273,9 @@ export const GridCardProject = ({
 
 function ProjectHeroMedia({
   image,
-  mounted,
   slug,
 }: {
   image: ProjectCardData["image"];
-  mounted: boolean;
   slug: string;
 }) {
   if (!image || typeof image === "string") {
@@ -311,20 +292,8 @@ function ProjectHeroMedia({
         {...frontendViewTransitionClasses.sharedMedia}
       >
         <Media
-          className={cn(
-            "media-frame flex h-full items-center justify-center",
-            mounted && "media-frame--mounted"
-          )}
-          imgClassName={
-            mounted
-              ? "h-auto max-h-full w-auto max-w-full object-contain"
-              : "h-full object-cover"
-          }
-          pictureClassName={
-            mounted
-              ? "flex h-full w-full items-center justify-center"
-              : "h-full"
-          }
+          className="media-frame flex h-full items-center justify-center"
+          frame={MEDIA_FRAMES.hero}
           priority={true}
           resource={image}
           size={CARD_FULL_IMAGE_SIZE}
@@ -356,11 +325,7 @@ export const GridCardProjectHero = ({
       enter="vt-enter"
     >
       <GridCard className={className} crest={true} slot="hero">
-        <ProjectHeroMedia
-          image={image}
-          mounted={showsScreenshot(project)}
-          slug={slug}
-        />
+        <ProjectHeroMedia image={image} slug={slug} />
 
         <HeroStage>
           <div className="flex h-full flex-col items-center justify-center">

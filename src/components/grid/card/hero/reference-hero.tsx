@@ -10,6 +10,7 @@ import { getActivityReferenceIcon } from "@/components/grid/card/activity/shared
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { cn } from "@/lib/utils";
@@ -130,12 +131,8 @@ export const GridCardHeroReference = ({
             <Media
               className="media-frame flex h-full items-center justify-center"
               credit={true}
-              imgClassName={
-                showsLogo(reference.type)
-                  ? "h-full bg-logo-mat object-contain p-8"
-                  : "h-full object-cover"
-              }
-              pictureClassName="h-full"
+              frame={MEDIA_FRAMES.hero}
+              logo={showsLogo(reference.type)}
               priority={true}
               resource={image}
               size={CARD_FULL_IMAGE_SIZE}

@@ -147,6 +147,12 @@
     aspect-ratio: 1 / 1;
   }
 
+  /* On a phone a picture's frame takes the picture's own shape (within a
+     book cover and a banner, Media/fit.ts), so the panel follows it. */
+  .grid-hero-media:has(> .media-frame[data-shape]) {
+    aspect-ratio: auto;
+  }
+
   /* The title stage is the query container for the hero title's size. */
   .grid-hero-stage {
     grid-row: 4 / 7;
