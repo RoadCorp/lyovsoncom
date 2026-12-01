@@ -7,7 +7,8 @@ import type {
 } from "react";
 import type { GridSlot } from "@/components/grid/layout";
 import { GRID_SLOTS } from "@/components/grid/layout";
-import { ApexLozenge } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
+import { CrestFrame } from "@/components/ornaments/crest-frame";
 import { cn } from "@/lib/utils";
 
 interface GridCardBaseProps<T extends ElementType> {
@@ -16,6 +17,11 @@ interface GridCardBaseProps<T extends ElementType> {
   className?: string;
   /** Override internal grid column count (`--grid-internal-cols`). */
   cols?: number;
+  /**
+   * The crest's frame: for the page's main card only, once per page (the
+   * post, project or profile hero, or an archive's lead item).
+   */
+  crest?: boolean;
   frameLabel?: ReactNode;
   interactive?: boolean;
   role?: AriaRole;
@@ -55,6 +61,7 @@ export const GridCard = <T extends ElementType = "div">({
   children,
   className,
   cols,
+  crest,
   frameLabel,
   interactive = false,
   role,
@@ -71,6 +78,7 @@ export const GridCard = <T extends ElementType = "div">({
     "surface-card grid-card",
     variant === "default" ? "grid-card--default" : "grid-card--content",
     frameLabel && "surface-card-framed",
+    crest && "grid-card--crest",
     interactive && "ui-interactive",
     slot && GRID_SLOTS[slot],
     className
@@ -83,11 +91,12 @@ export const GridCard = <T extends ElementType = "div">({
       style={resolvedStyle}
       {...(rest as ComponentPropsWithoutRef<T>)}
     >
+      {crest ? <CrestFrame /> : null}
       {frameLabel ? (
         <div className="surface-card-legend">
-          <ApexLozenge className="ornament-accent opacity-75" size={9} />
+          <Lozenge className="ornament-gilt" size={6} />
           <span className="min-w-0 truncate">{frameLabel}</span>
-          <ApexLozenge className="ornament-accent opacity-75" size={9} />
+          <Lozenge className="ornament-gilt" size={6} />
         </div>
       ) : null}
       {children}

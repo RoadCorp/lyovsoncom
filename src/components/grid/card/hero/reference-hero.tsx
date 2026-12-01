@@ -12,7 +12,7 @@ import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { Media } from "@/components/Media";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
-import { ApexLozenge } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
 import { getWholes, groupCredits } from "@/utilities/reference-links";
@@ -122,7 +122,7 @@ export const GridCardHeroReference = ({
   const host = reference.url ? linkHost(reference.url) : null;
 
   return (
-    <GridCard className={className} slot="hero">
+    <GridCard className={className} crest={true} slot="hero">
       <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
         <ViewTransition
           name={getReferenceMediaTransitionName(reference.slug)}
@@ -157,7 +157,7 @@ export const GridCardHeroReference = ({
             <span className="card-eyebrow">{typeLabel}</span>
             {reference.year ? (
               <>
-                <ApexLozenge className="ornament-accent" size={9} />
+                <Lozenge className="ornament-gilt" size={6} />
                 <span className="tone-muted">{reference.year}</span>
               </>
             ) : null}

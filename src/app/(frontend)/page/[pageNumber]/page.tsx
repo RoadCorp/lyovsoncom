@@ -20,7 +20,7 @@ const archive = createPaginatedArchivePage({
   getItemUrl: (post) => (post.slug ? postUrl(post.slug) : null),
   getPage: getPaginatedPosts,
   perPage: POSTS_PER_PAGE,
-  renderItems: (posts) => <CollectionArchive posts={posts} />,
+  renderItems: (posts) => <CollectionArchive lead={true} posts={posts} />,
   routes: { index: homeRoute, page: homepageRoute },
   seo: {
     image: {

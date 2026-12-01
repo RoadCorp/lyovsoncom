@@ -50,7 +50,7 @@ export default async function Page() {
       <h1 className="sr-only">All Posts & Articles</h1>
       <JsonLd data={collectionPageSchema} />
       <GridCardPostLedger counts={counts} />
-      <CollectionArchive posts={docs} />
+      <CollectionArchive lead={true} posts={docs} />
       {totalPages > 1 && page ? (
         <Pagination
           getPageHref={(pageNumber) => postsPageRoute(pageNumber)}

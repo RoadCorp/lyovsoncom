@@ -2,7 +2,7 @@ import { Quote, Star, StarHalf, User } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
-import { CornerKnots, EternityKnot, FleuronRule } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Lyovson } from "@/payload-types";
 import { lyovsonRoute } from "@/utilities/routes";
@@ -47,7 +47,7 @@ function renderRating(rating: number) {
         </span>
         <span className="tone-muted text-xs">/{RATING_MAX}</span>
       </div>
-      <FleuronRule className="max-w-16" variant="lozenge" />
+      <Lozenge className="ornament-gilt mx-auto block" size={6} />
       <div className="flex items-center justify-center gap-0.5">
         {buildStarKeys("full", fullStars).map((starKey) => (
           <Star
@@ -132,8 +132,6 @@ export function GridCardActivityReview({
           </div>
         ) : (
           <div className="relative isolate flex h-full flex-col items-center justify-center gap-2.5 px-6 py-6">
-            <div className="ornament-lattice" />
-            <EternityKnot className="ornament-muted" size={18} />
             <p className="review-note-empty text-sm italic">No note</p>
           </div>
         )}
@@ -145,7 +143,6 @@ export function GridCardActivityReview({
           "surface-rail-panel col-start-1 col-end-2 row-start-3 row-end-4 flex h-full flex-col items-center justify-center gap-1"
         }
       >
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
         {username ? (
           <AppLink
             className="ui-focus-ring group flex flex-col items-center gap-1"
@@ -175,9 +172,8 @@ export function GridCardActivityReview({
           "review-score-panel col-start-2 col-end-4 row-start-3 row-end-4 flex h-full flex-col items-center justify-center"
         }
       >
-        <CornerKnots className="ornament-corner--subtle" variant="ticks" />
         {rating === null ? (
-          <EternityKnot className="ornament-muted" size={18} />
+          <p className="review-note-empty text-sm italic">No rating</p>
         ) : (
           <div>{renderRating(rating)}</div>
         )}

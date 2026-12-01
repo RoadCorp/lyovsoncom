@@ -23,7 +23,9 @@ const archive = createPaginatedArchivePage({
   getItemUrl: activityUrl,
   getPage: getPaginatedActivities,
   perPage: ACTIVITIES_PER_PAGE,
-  renderItems: (activities) => <ActivitiesArchive activities={activities} />,
+  renderItems: (activities) => (
+    <ActivitiesArchive activities={activities} lead={true} />
+  ),
   routes: { index: activitiesRoute, page: activitiesPageRoute },
 });
 

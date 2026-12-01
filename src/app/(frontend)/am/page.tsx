@@ -1,16 +1,28 @@
 import type { Metadata } from "next";
-import { PlaceholderPageCard } from "@/components/placeholder-page-card";
+import { GridCardEmptyState } from "@/components/grid";
 import { buildSeoMetadata } from "@/utilities/seo-metadata";
 
 export const prefetch = "partial";
 
 export default function AmPage() {
   return (
-    <PlaceholderPageCard
-      description="A future section for Armenian articles and writing published on Lyóvson.com."
+    <GridCardEmptyState
+      crest={true}
+      description={
+        <>
+          <p>
+            A future section for Armenian articles and writing published on
+            Lyóvson.com.
+          </p>
+          <p>
+            The page exists now so the main menu links to a real destination
+            while the content model and publishing flow are prepared.
+          </p>
+        </>
+      }
       eyebrow="AM"
-      note="This placeholder marks the planned Armenian articles section. The page exists now so the redesigned main menu can link to a real destination while the content model and publishing flow are still being prepared."
       title="Armenian Articles"
+      titleAs="h1"
     />
   );
 }

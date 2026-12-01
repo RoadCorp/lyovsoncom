@@ -13,6 +13,11 @@ export type ArchiveItem =
 
 interface ArchiveItemsProps {
   items: ArchiveItem[];
+  /**
+   * The first item is the page's main card and wears the crest frame. Set
+   * where the archive is the page's content, not under a hero.
+   */
+  lead?: boolean;
 }
 
 export function toArchiveItems(
@@ -33,21 +38,26 @@ export function toArchiveItems(
 }
 
 function ArchiveCard({
+  crest,
   item,
   morph,
   priority,
 }: {
+  crest: boolean;
   item: ArchiveItem;
   morph: boolean;
   priority: boolean;
 }) {
   switch (item.type) {
     case "post":
-      return <GridCardPostFull post={item.data} priority={priority} />;
+      return (
+        <GridCardPostFull crest={crest} post={item.data} priority={priority} />
+      );
     case "activity":
       return (
         <GridCardActivityFull
           activity={item.data}
+          crest={crest}
           morph={morph}
           priority={priority}
         />
@@ -57,7 +67,7 @@ function ArchiveCard({
   }
 }
 
-export function ArchiveItems({ items }: ArchiveItemsProps) {
+export function ArchiveItems({ items, lead = false }: ArchiveItemsProps) {
   // Activities share their reference's transition names, which must be unique
   // on a page, so only the first activity of each reference morphs.
   const seenReferences = new Set<number>();
@@ -80,7 +90,12 @@ export function ArchiveItems({ items }: ArchiveItemsProps) {
         name={getArchiveCardTransitionName(item.type, item.data.id)}
         {...frontendViewTransitionClasses.archiveCard}
       >
-        <ArchiveCard item={item} morph={morph} priority={index === 0} />
+        <ArchiveCard
+          crest={lead && index === 0}
+          item={item}
+          morph={morph}
+          priority={index === 0}
+        />
       </ViewTransition>
     );
   });

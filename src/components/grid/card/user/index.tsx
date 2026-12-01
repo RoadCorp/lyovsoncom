@@ -5,7 +5,7 @@ import { GridCard } from "@/components/grid/card";
 import { GridCardNavItem } from "@/components/grid/card/nav/grid-card-nav-item";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
-import { CornerKnots, FleuronRule } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/payload-types";
 import type { PublicProfile } from "@/utilities/get-lyovson-profile";
@@ -57,7 +57,7 @@ export const GridCardUser = ({ user, className }: Props) => {
       share="vt-anchor"
       update="vt-anchor"
     >
-      <GridCard className={className} slot="hero">
+      <GridCard className={className} crest={true} slot="hero">
         <GridCardSection className={GRID_HERO_PANELS.media}>
           <Image
             alt={avatarData.alt}
@@ -75,14 +75,13 @@ export const GridCardUser = ({ user, className }: Props) => {
             "g3:col-start-4 g3:col-end-7 g3:row-start-1 g3:row-end-3"
           )}
         >
-          <CornerKnots inset="sm" variant="triquetra" />
           <div className="mx-auto w-full max-w-3xl space-y-3">
             <h2 className={"tone-heading text-center text-xl md:text-2xl"}>
               {userName}
             </h2>
             {userQuote ? (
               <>
-                <FleuronRule className="max-w-36" variant="knot" />
+                <Lozenge className="ornament-gilt mx-auto block" size={6} />
                 <p
                   className={"tone-muted text-center text-base leading-relaxed"}
                 >

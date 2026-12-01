@@ -84,7 +84,9 @@ describe("stored rich text", () => {
         },
       })
     );
-    expect(html).toContain("<hr/>");
+    expect(html).toContain(
+      '<div class="knot-rule"><hr class="knot-rule-line"/>'
+    );
     expect(html).toContain('href="https://example.com"');
     expect(html).toContain("example.com</a>");
   });

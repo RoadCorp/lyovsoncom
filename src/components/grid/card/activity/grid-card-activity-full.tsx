@@ -7,7 +7,7 @@ import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
 import { CARD_COVER_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
-import { ActivitySeal, CornerKnots } from "@/components/ornaments";
+import { ActivitySeal } from "@/components/ornaments";
 import type { Activity } from "@/payload-types";
 import {
   activityRoute,
@@ -32,6 +32,8 @@ import {
 export interface GridCardActivityProps {
   activity: Activity;
   className?: string;
+  /** The page's lead item wears the crest frame. */
+  crest?: boolean;
   loading?: "lazy" | "eager";
   /** False when another card on the page already morphs into this hub. */
   morph?: boolean;
@@ -82,6 +84,7 @@ function getUniqueParticipants(activity: Activity): ParticipantLinkData[] {
 export const GridCardActivityFull = ({
   activity,
   className,
+  crest,
   loading,
   morph = true,
   priority,
@@ -107,7 +110,7 @@ export const GridCardActivityFull = ({
   const iconClassName = "tone-heading ui-group-hover-dim h-5 w-5";
 
   return (
-    <GridCard as="article" className={className}>
+    <GridCard as="article" className={className} crest={crest}>
       {referenceImage ? (
         <GridCardSection
           className="col-start-1 col-end-3 row-start-1 row-end-4"
@@ -155,7 +158,6 @@ export const GridCardActivityFull = ({
       )}
 
       <GridCardSection className="surface-title-stage col-start-3 col-end-4 row-start-1 row-end-2 flex h-full flex-col justify-center">
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
         <IntentLink
           aria-label={`${activityTypeLabel} ${referenceTitle}`}
           className="ui-focus-ring group block"
@@ -203,8 +205,6 @@ export const GridCardActivityFull = ({
         className="activity-seal-panel col-start-3 col-end-4 row-start-3 row-end-4 flex h-full flex-col items-center justify-center p-2"
         data-activity-type={activityType}
       >
-        <div className="ornament-lattice" />
-        <CornerKnots className="ornament-corner--subtle" variant="ticks" />
         <IntentLink
           aria-hidden="true"
           className="group flex h-full w-full flex-col items-center justify-center"

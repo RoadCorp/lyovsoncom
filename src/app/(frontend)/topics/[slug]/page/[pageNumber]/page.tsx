@@ -20,6 +20,7 @@ const archive = createEntityArchivePage({
   entity: "topics",
   getEntity: getTopic,
   getPage: getPaginatedTopicPosts,
+  lead: true,
   param: "slug",
   perPage: TOPIC_POSTS_PER_PAGE,
   renderPage: ({ jsonLd, name, pageNumber, pagination, posts }) => (

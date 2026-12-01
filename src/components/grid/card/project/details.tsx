@@ -17,7 +17,7 @@ import {
   CARD_THUMBNAIL_IMAGE_SIZE,
   CARD_WIDE_IMAGE_SIZE,
 } from "@/components/Media/image-sizes";
-import { FleuronRule } from "@/components/ornaments";
+import { Finis, KnotRule, Lozenge } from "@/components/ornaments";
 import RichText from "@/components/RichText";
 import { TechPill } from "@/components/tech-pill";
 import { cn } from "@/lib/utils";
@@ -74,7 +74,7 @@ export function GridCardProjectFacts({ project }: { project: Project }) {
     <GridCard frameLabel="Project" rows={facts.length}>
       {facts.map(({ href, icon: Icon, term, value }) => (
         <GridCardSection
-          className="surface-row ornament-braid-rail col-start-1 col-end-4 flex items-center gap-3 ps-7 pe-4"
+          className="surface-row col-start-1 col-end-4 flex items-center gap-3 px-4"
           key={term}
         >
           <Icon aria-hidden="true" className="card-eyebrow h-5 w-5 shrink-0" />
@@ -165,7 +165,7 @@ export function GridCardProjectHighlights({
           >
             {highlight.value}
           </span>
-          <FleuronRule variant="lozenge" />
+          <Lozenge className="ornament-gilt mx-auto block" size={6} />
           <span className="card-eyebrow type-eyebrow">{highlight.label}</span>
         </GridCardSection>
       ))}
@@ -216,7 +216,6 @@ export function GridCardRelatedProjects({
                 />
               ) : (
                 <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
-                  <div className="ornament-lattice" />
                   <BriefcaseBusiness
                     aria-hidden="true"
                     className="tone-muted h-8 w-8"
@@ -253,7 +252,7 @@ export function ProjectCaseStudy({
       <div className="flex flex-col gap-10 p-6">
         {sections.map((section, index) => (
           <Fragment key={section.id ?? section.heading}>
-            {index > 0 ? <FleuronRule variant="knot" /> : null}
+            {index > 0 ? <KnotRule /> : null}
             <section className="content-measure content-prose [container-type:inline-size] mx-auto w-full">
               <h2 className="mt-0">{section.heading}</h2>
               <RichText
@@ -264,7 +263,7 @@ export function ProjectCaseStudy({
             </section>
           </Fragment>
         ))}
-        <FleuronRule variant="finis" />
+        <Finis />
       </div>
     </GridCard>
   );

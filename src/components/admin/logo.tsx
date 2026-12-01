@@ -45,7 +45,7 @@ export default function AdminLogo() {
               "linear-gradient(90deg, transparent, var(--color-border))",
           }}
         />
-        <EternityKnot size={14} />
+        <EternityKnot />
         <span
           style={{
             flex: 1,

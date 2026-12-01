@@ -1,6 +1,5 @@
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
-import { CornerKnots } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
 import { TableOfContentsList } from "./table-of-contents-list";
@@ -30,7 +29,6 @@ export const GridCardTableOfContents = ({
       variant="content"
     >
       <GridCardSection className="surface-rail-panel relative p-5">
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
         <TableOfContentsList headings={headings} />
       </GridCardSection>
     </GridCard>

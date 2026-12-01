@@ -1,28 +1,21 @@
 "use client";
 
 import type { ErrorInfo } from "next/error";
-import { GRID_SLOTS } from "@/components/grid/layout";
-import { CornerKnots, EternityKnot } from "@/components/ornaments";
-import { cn } from "@/lib/utils";
+import { GridCardEmptyState } from "@/components/grid";
 
 export default function FrontendError({ error, retry }: ErrorInfo) {
   return (
-    <div
-      className={cn(
-        "surface-card flex flex-col items-center justify-center gap-5 p-8 text-center",
-        GRID_SLOTS.hero
-      )}
+    <GridCardEmptyState
+      crest={true}
+      description={
+        error instanceof Error && error.message
+          ? error.message
+          : "The page failed to render."
+      }
+      slot="hero"
+      title="Something went wrong"
+      titleAs="h1"
     >
-      <CornerKnots inset="sm" variant="triquetra" />
-      <EternityKnot className="ornament-accent" size={24} />
-      <div className="space-y-2">
-        <h1 className="tone-heading text-xl">Something went wrong</h1>
-        <p className="tone-muted text-sm">
-          {error instanceof Error && error.message
-            ? error.message
-            : "The page failed to render."}
-        </p>
-      </div>
       <button
         className="ui-action-button ui-focus-ring ui-interactive"
         onClick={retry}
@@ -30,6 +23,6 @@ export default function FrontendError({ error, retry }: ErrorInfo) {
       >
         Try again
       </button>
-    </div>
+    </GridCardEmptyState>
   );
 }

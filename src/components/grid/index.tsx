@@ -46,14 +46,13 @@ export {
   HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
   LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "./card/activity";
-export { GridCardEmptyState } from "./card/empty-state";
+export { GridCardEmptyState, GridCardNotFound } from "./card/empty-state";
 export {
   GridCardHero,
   GridCardHeroReference,
   HeroStage,
 } from "./card/hero";
 export { GridCardNav } from "./card/nav";
-export { GridCardNotFound } from "./card/not-found";
 export { GridCardPostFull, GridCardPostLedger } from "./card/post";
 export { GridCardProjectHero } from "./card/project";
 export { GridCardReferences } from "./card/references";

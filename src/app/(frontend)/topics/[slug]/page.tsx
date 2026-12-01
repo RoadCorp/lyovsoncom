@@ -91,7 +91,7 @@ async function PageContent({ params: paramsPromise }: PageProps) {
       <h1 className="sr-only">{topicName}</h1>
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
-      <CollectionArchive posts={posts} />
+      <CollectionArchive lead={true} posts={posts} />
       {totalPages > 1 && page ? (
         <Pagination
           getPageHref={(pageNumber) => topicPageRoute(slug, pageNumber)}

@@ -16,13 +16,7 @@ import {
   CARD_FULL_IMAGE_SIZE,
 } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
-import {
-  ApexLozenge,
-  BraidedFrieze,
-  CornerKnots,
-  FleuronRule,
-  WingedEyebrow,
-} from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { TechPill } from "@/components/tech-pill";
 import { TopicPill } from "@/components/topic-pill";
 import type { Project } from "@/payload-types";
@@ -168,13 +162,9 @@ export const GridCardProject = ({
           ) : null}
 
           <GridCardSection className="surface-title-stage col-start-1 col-end-4 row-start-3 row-end-4 flex h-full flex-col items-center justify-center gap-1.5 pt-5">
-            <BraidedFrieze />
-            <CornerKnots
-              className="ornament-corner--rest"
-              edges="bottom"
-              variant="ticks"
-            />
-            {eyebrow ? <WingedEyebrow>{eyebrow}</WingedEyebrow> : null}
+            {eyebrow ? (
+              <span className="card-eyebrow type-eyebrow">{eyebrow}</span>
+            ) : null}
             <ViewTransition
               name={getProjectTitleTransitionName(slug)}
               {...frontendViewTransitionClasses.sharedTitle}
@@ -214,7 +204,7 @@ export const GridCardProjectHero = ({
       {...frontendViewTransitionClasses.anchor}
       enter="vt-enter"
     >
-      <GridCard className={className} slot="hero">
+      <GridCard className={className} crest={true} slot="hero">
         {image && typeof image !== "string" ? (
           <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
             <ViewTransition
@@ -237,11 +227,7 @@ export const GridCardProjectHero = ({
           </GridCardSection>
         )}
 
-        <HeroStage
-          cornerClassName="ornament-corner--subtle"
-          cornerInset="sm"
-          cornerVariant="triquetra"
-        >
+        <HeroStage>
           <div className="flex h-full flex-col items-center justify-center px-6 py-5 md:px-8 md:py-6">
             <div className="mx-auto w-full max-w-3xl space-y-4">
               <ViewTransition
@@ -256,13 +242,13 @@ export const GridCardProjectHero = ({
                 <p className="card-eyebrow type-eyebrow flex flex-wrap items-center justify-center gap-2 text-center">
                   {project.role ? <span>{project.role}</span> : null}
                   {project.role && years ? (
-                    <ApexLozenge className="ornament-accent" size={9} />
+                    <Lozenge className="ornament-gilt" size={6} />
                   ) : null}
                   {years ? <span>{years}</span> : null}
                 </p>
               ) : null}
               {description ? (
-                <FleuronRule className="max-w-36" variant="knot" />
+                <Lozenge className="ornament-gilt mx-auto block" size={6} />
               ) : null}
               {description ? (
                 <p className="tone-muted text-left text-base leading-relaxed">

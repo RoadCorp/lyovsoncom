@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
 import { GridCard, GridCardSection } from "@/components/grid";
-import { CornerKnots, FleuronRule } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
 import { getLyovsonContactEmail } from "@/utilities/site-config";
@@ -38,10 +38,9 @@ async function PageContent({ params }: PageProps) {
 
       <GridCard interactive={false} slot="cardBelowHero">
         <GridCardSection className="col-span-3 row-span-1 flex items-center justify-center p-5">
-          <CornerKnots inset="sm" variant="triquetra" />
           <div className="flex flex-col items-center gap-1.5 text-center">
             <h2 className="tone-heading text-lg">Contact {user.name}</h2>
-            <FleuronRule variant="lozenge" />
+            <Lozenge className="ornament-gilt mx-auto block" size={6} />
             <p className="tone-muted text-sm">
               Reach out via public channels below.
             </p>

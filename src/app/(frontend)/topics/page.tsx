@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { AppLink } from "@/components/app-link";
 import { GridCard, GridCardSection } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
-import { CornerKnots, FleuronRule } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { TopicPill } from "@/components/topic-pill";
 import {
   generateBreadcrumbSchema,
@@ -50,12 +50,11 @@ export default async function TopicsPage() {
       <JsonLd data={breadcrumbSchema} />
       <GridCard interactive={false} slot="wideTop" variant="content">
         <GridCardSection className="flex flex-col gap-5 p-6">
-          <CornerKnots inset="sm" variant="triquetra" />
           <div className="space-y-2">
             <h1 className="tone-heading text-2xl">Topics</h1>
             <p className="tone-muted text-sm leading-relaxed">{DESCRIPTION}</p>
           </div>
-          <FleuronRule variant="knot" />
+          <Lozenge className="ornament-gilt mx-auto block" size={6} />
           <ul className="flex flex-wrap gap-2">
             {topics.map((topic) => (
               <li key={topic.id}>

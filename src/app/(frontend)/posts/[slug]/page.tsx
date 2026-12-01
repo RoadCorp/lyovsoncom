@@ -14,7 +14,7 @@ import {
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { OptionalErrorBoundary } from "@/components/optional-error-boundary";
-import { FleuronRule } from "@/components/ornaments";
+import { Finis } from "@/components/ornaments";
 import { PostColophonActions } from "@/components/post-colophon-actions";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
@@ -210,7 +210,7 @@ async function PostPageContent({ params: paramsPromise }: Args) {
               enableGutter={false}
               enableProse={true}
             />
-            <FleuronRule variant="finis" />
+            <Finis />
             <PostColophonActions url={canonicalUrl} />
           </GridCardSection>
         </GridCard>

@@ -3,7 +3,7 @@ import { Camera, FileText, Headphones, Star, Video } from "lucide-react";
 import { GridCard } from "@/components/grid/card";
 import { GridCardSection } from "@/components/grid/card/section";
 import { IntentLink } from "@/components/intent-link";
-import { ApexLozenge, CornerKnots } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { PostTypeCounts } from "@/utilities/get-post";
 import type { PostFilterType } from "@/utilities/post-type";
@@ -50,7 +50,6 @@ export const GridCardPostLedger = ({
       frameLabel={activeType ? "Format · Filtered" : "Formats"}
     >
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-2 p-4">
-        <CornerKnots className="ornament-corner--rest" variant="ticks" />
         <div className="flex flex-col gap-2">
           {visibleTypes.map((type) => {
             const Icon = POST_TYPE_ICONS[type];
@@ -80,7 +79,7 @@ export const GridCardPostLedger = ({
                     aria-hidden="true"
                     className={cn(
                       "h-4 w-4 shrink-0",
-                      isActive ? "ornament-accent" : "tone-muted"
+                      isActive ? "ornament-gilt" : "tone-muted"
                     )}
                   />
                   <span
@@ -93,7 +92,7 @@ export const GridCardPostLedger = ({
                 <span className="type-eyebrow tone-muted flex items-center gap-1.5">
                   {isActive ? (
                     <>
-                      <ApexLozenge className="ornament-accent" size={8} />
+                      <Lozenge className="ornament-gilt" size={6} />
                       <span>All</span>
                     </>
                   ) : null}

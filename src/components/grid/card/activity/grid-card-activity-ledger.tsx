@@ -2,7 +2,7 @@ import { GridCard } from "@/components/grid/card";
 import { getActivityTypeIcon } from "@/components/grid/card/activity/shared";
 import { GridCardSection } from "@/components/grid/card/section";
 import { IntentLink } from "@/components/intent-link";
-import { ActivitySeal, CornerKnots } from "@/components/ornaments";
+import { ActivitySeal } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { ActivityFilterType } from "@/utilities/activity-type";
 import {
@@ -60,11 +60,6 @@ export const GridCardActivityLedger = ({
             flush={true}
             key={type}
           >
-            <div className="ornament-lattice" />
-            <CornerKnots
-              className={isActive ? "ornament-corner" : "ornament-corner--rest"}
-              variant="ticks"
-            />
             <IntentLink
               aria-current={isActive ? "page" : undefined}
               aria-label={

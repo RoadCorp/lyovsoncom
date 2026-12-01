@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { ApexLozenge } from "@/components/ornaments";
+import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
 
@@ -96,21 +96,19 @@ export function TableOfContentsList({
               href={`#${heading.id}`}
             >
               {heading.level === 2 ? (
-                <ApexLozenge
+                <Lozenge
                   className={cn(
-                    "ornament-accent mt-1.5 shrink-0 transition-opacity",
-                    isActive ? "opacity-100" : "opacity-55"
+                    "mt-1.5",
+                    isActive ? "ornament-gilt" : "ornament-ink"
                   )}
-                  size={8}
+                  size={6}
                 />
               ) : (
                 <span
                   aria-hidden="true"
                   className={cn(
-                    "mt-1.5 inline-block h-px w-2 shrink-0 bg-current transition-opacity",
-                    isActive
-                      ? "ornament-accent opacity-100"
-                      : "ornament-muted opacity-70"
+                    "mt-2 inline-block h-0.5 w-2 shrink-0 bg-current",
+                    isActive ? "ornament-gilt" : "ornament-ink"
                   )}
                 />
               )}

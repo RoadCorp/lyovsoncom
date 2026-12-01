@@ -326,16 +326,6 @@
 
   /* Heraldic activity wax-seal plaque and book-spine row accents. */
   .activity-seal-panel {
-    --ornament-lattice: color-mix(
-      in oklab,
-      var(--activity-tint, var(--ornament-accent)) 22%,
-      transparent
-    );
-    --ornament-ink: color-mix(
-      in oklab,
-      var(--activity-tint, var(--ornament-accent)) 68%,
-      var(--line-1) 32%
-    );
     background:
       radial-gradient(
         circle at 50% 42%,
@@ -375,6 +365,7 @@
     opacity: 0.92;
   }
 
+  /* The seal: the type's icon in a ring cut at the mark stroke. */
   .activity-seal-ring {
     position: relative;
     display: inline-flex;
@@ -382,46 +373,19 @@
     justify-content: center;
     width: 2.5rem;
     height: 2.5rem;
-    color: var(--activity-tint, var(--ornament-accent));
+    color: var(--activity-tint, var(--ornament-ink));
     background: color-mix(
       in oklab,
-      var(--activity-tint, var(--ornament-accent)) 10%,
+      var(--activity-tint, var(--ornament-ink)) 10%,
       transparent
     );
-    border: 1.25px solid
-      color-mix(
-        in oklab,
-        var(--activity-tint, var(--ornament-accent)) 68%,
-        var(--line-1) 32%
-      );
+    border: var(--mark-stroke) solid currentColor;
     border-radius: 999px;
-    box-shadow: 0 0 0 3px
-      color-mix(
-        in oklab,
-        var(--activity-tint, var(--ornament-accent)) 9%,
-        transparent
-      );
-    transition:
-      transform var(--duration-medium) var(--ease-snappy),
-      box-shadow var(--duration-medium) var(--ease-standard);
-  }
-
-  .activity-seal-ring::after {
-    position: absolute;
-    inset: 2.5px;
-    pointer-events: none;
-    content: "";
-    border: 1px dashed
-      color-mix(
-        in oklab,
-        var(--activity-tint, var(--ornament-accent)) 52%,
-        transparent
-      );
-    border-radius: 999px;
+    transition: transform var(--duration-medium) var(--ease-snappy);
   }
 
   .activity-seal-label {
-    color: var(--activity-tint, var(--ornament-accent));
+    color: var(--activity-tint, var(--ornament-ink));
   }
 
   .activity-spine {
@@ -441,12 +405,6 @@
   }
 
   .review-score-panel {
-    --ornament-ink: color-mix(
-      in oklab,
-      var(--accent-score) 66%,
-      var(--line-1) 34%
-    );
-    --ornament-accent: var(--accent-score);
     background:
       radial-gradient(
         circle at 50% 45%,
@@ -543,7 +501,7 @@
 
   .surface-alert-info {
     --ornament-accent: var(--info);
-    --ornament-rail-bg: color-mix(in oklab, var(--info) 12%, transparent);
+    --ornament-rail: var(--info);
     background: linear-gradient(
       135deg,
       color-mix(in oklab, var(--info) 14%, var(--surface-2)),
@@ -554,7 +512,7 @@
 
   .surface-alert-success {
     --ornament-accent: var(--success);
-    --ornament-rail-bg: color-mix(in oklab, var(--success) 12%, transparent);
+    --ornament-rail: var(--success);
     background: linear-gradient(
       135deg,
       color-mix(in oklab, var(--success) 14%, var(--surface-2)),
@@ -565,7 +523,7 @@
 
   .surface-alert-warning {
     --ornament-accent: var(--warning);
-    --ornament-rail-bg: color-mix(in oklab, var(--warning) 13%, transparent);
+    --ornament-rail: var(--warning);
     background: linear-gradient(
       135deg,
       color-mix(in oklab, var(--warning) 16%, var(--surface-2)),
@@ -576,11 +534,7 @@
 
   .surface-alert-error {
     --ornament-accent: var(--destructive);
-    --ornament-rail-bg: color-mix(
-      in oklab,
-      var(--destructive) 13%,
-      transparent
-    );
+    --ornament-rail: var(--destructive);
     background: linear-gradient(
       135deg,
       color-mix(in oklab, var(--destructive) 16%, var(--surface-2)),

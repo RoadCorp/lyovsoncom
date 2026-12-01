@@ -135,9 +135,13 @@
   --scrim: color-mix(in oklab, oklch(0.15 0.02 315) 74%, transparent);
   --scrim-foreground: oklch(0.958 0.02 85);
 
-  /* Heraldic ornaments are drawn in the crest's single ink; mauve is kept
-     for their focus and hover accent. */
-  --ornament-ink: color-mix(in oklab, var(--ink) 62%, var(--paper));
+  /* Ornaments are the crest's woodcut: ink marks (the crest's own ink by
+     day) with gold as illumination, at one stroke scale. --ornament-accent
+     is the mauve kept for focus and hover accents; --ornament-line for
+     hairline dividers that are not marks. */
+  --mark-stroke: 2px;
+  --ornament-ink: var(--ink);
+  --ornament-gilt: var(--gilt);
   --ornament-accent: color-mix(
     in oklab,
     var(--accent-meta) 74%,
@@ -146,10 +150,8 @@
   --ornament-line: color-mix(
     in oklab,
     var(--line-1) 80%,
-    var(--ornament-ink) 20%
+    color-mix(in oklab, var(--ink) 62%, var(--paper)) 20%
   );
-  --ornament-lattice: color-mix(in oklab, var(--ornament-ink) 22%, transparent);
-  --ornament-rail-bg: color-mix(in oklab, var(--accent-quote) 8%, transparent);
 
   /* Paper grain over the page plane. Monochrome noise, biased light and
      multiplied by day (dark fibres in paper), biased dark and screened by
@@ -295,7 +297,8 @@
   --gilt: var(--cedar-gold);
   --logo-mat: oklch(0.93 0.012 85);
 
-  --ornament-ink: color-mix(in oklab, var(--foam) 52%, var(--background));
+  /* By night the marks are gilt on aubergine. */
+  --ornament-ink: var(--gilt);
   --ornament-accent: color-mix(
     in oklab,
     var(--river-blue) 74%,
@@ -304,10 +307,8 @@
   --ornament-line: color-mix(
     in oklab,
     var(--line-1) 78%,
-    var(--ornament-ink) 22%
+    color-mix(in oklab, var(--foam) 52%, var(--background)) 22%
   );
-  --ornament-lattice: color-mix(in oklab, var(--ornament-ink) 26%, transparent);
-  --ornament-rail-bg: color-mix(in oklab, var(--accent-quote) 11%, transparent);
 
   --grain-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0.33 0.33 0.33 0 0 0 0 0 0 1'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='3' intercept='-1.5'/%3E%3CfeFuncG type='linear' slope='3' intercept='-1.5'/%3E%3CfeFuncB type='linear' slope='3' intercept='-1.5'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --grain-blend: screen;
@@ -345,7 +346,6 @@
     --gilt: var(--foreground);
     --ornament-ink: var(--foreground);
     --ornament-accent: var(--foreground);
-    --ornament-lattice: transparent;
     --surface-1: var(--background);
     --card: var(--surface-1);
     --surface-2: var(--background);
