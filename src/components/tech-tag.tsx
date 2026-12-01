@@ -45,7 +45,7 @@ export function TechTag({
     <span
       className={cn(
         "rubric-tag",
-        size === "lg" && "w-full justify-start gap-2 px-3 py-2",
+        size === "lg" && "w-full justify-start gap-2 px-3 py-2 text-left",
         className
       )}
     >

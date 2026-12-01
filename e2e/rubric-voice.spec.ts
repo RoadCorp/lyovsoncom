@@ -103,3 +103,21 @@ for (const route of ["/activities", "/posts"]) {
     expect(icons).toBe(0);
   });
 }
+
+test("a long tool name wraps inside its stack tag", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/projects/audit-stress-case-study");
+  const tag = page
+    .locator('a[aria-label$="website (opens in a new tab)"] > span')
+    .first();
+  await expect(tag).toBeVisible();
+  // The longest known tool name, set in the stack card's narrowest cell.
+  const spill = await tag.evaluate((element) => {
+    const label = element.lastElementChild as HTMLElement;
+    label.textContent = "Vercel AI Gateway";
+    const frame = element.getBoundingClientRect();
+    const text = label.getBoundingClientRect();
+    return Math.max(text.right - frame.right, frame.left - text.left);
+  });
+  expect(spill).toBeLessThanOrEqual(0);
+});

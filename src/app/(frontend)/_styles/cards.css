@@ -459,7 +459,8 @@
      printer's rubric. Small capitals in the interface sans, in a hairline
      frame with nearly square corners, drawn in ink by day and gilt by
      night, on no fill of their own. The trailing tracking is taken back
-     from the inline-end padding, so the label sits centred. */
+     from the inline-end padding, so the label sits centred. A name too
+     long for its tag (a stack card's narrow cell) wraps inside the frame. */
   .rubric-tag {
     display: inline-flex;
     gap: 0.4rem;
@@ -474,9 +475,10 @@
     font-weight: 500;
     line-height: var(--text-label--line-height);
     color: var(--fg-heading);
+    text-align: center;
     text-transform: uppercase;
     letter-spacing: var(--tracking-label);
-    white-space: nowrap;
+    text-wrap: balance;
     border: 1px solid var(--rubric-line);
     border-radius: 0.125rem;
     transition: border-color var(--duration-settle) var(--ease-settle);
