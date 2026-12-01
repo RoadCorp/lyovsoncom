@@ -143,6 +143,19 @@
      take on the page (none by day). */
   --media-hairline: color-mix(in oklab, var(--ink) 55%, var(--line-1));
   --media-tone: none;
+  /* The mat behind a picture shown whole (Media/fit.ts): its own colours,
+     blurred past recognition and laid thin over the frame's paper, so it
+     reads as a tint of the picture, never a second picture; the picture
+     itself sits an inset in, lifted by a soft ink shadow. */
+  --media-mat-filter: blur(24px) saturate(1.15);
+  --media-mat-opacity: 0.55;
+  /* The inset scales with the frame (6% of its short side, cqmin) up to
+     the grid's section gap, so a cover in a 120px row thumbnail keeps its
+     size and one in a hero still has room for its shadow. */
+  --media-mat-inset: min(var(--grid-section-gap), 6cqmin);
+  --shadow-media-mat:
+    0 1px 2px color-mix(in oklab, var(--ink) 14%, transparent),
+    0 10px 24px -10px color-mix(in oklab, var(--ink) 38%, transparent);
   /* Captions laid over photographs. */
   --scrim: color-mix(in oklab, oklch(0.18 0.042 14) 74%, transparent);
   --scrim-foreground: oklch(0.97 0.009 86);
@@ -327,6 +340,12 @@
      is no brighter than the words beside it; the slight contrast lift keeps
      its mid-tones apart. */
   --media-tone: brightness(0.8) contrast(1.08);
+  /* By night the mat is dimmed further, under the toned picture, so it
+     stays a glow on the wine and never lifts above the text beside it. */
+  --media-mat-filter: blur(24px) saturate(1.1) brightness(0.55);
+  --media-mat-opacity: 0.6;
+  --shadow-media-mat:
+    0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -10px rgb(0 0 0 / 0.65);
 
   /* By night the jewels are lit, as stones are against the dark. */
   --jewel-lightness: 0.76;
@@ -406,6 +425,7 @@
     --shadow-emboss: 0 0 transparent;
     --shadow-card: 0 0 transparent;
     --shadow-card-press: 0 0 transparent;
+    --shadow-media-mat: 0 0 0 1px var(--foreground);
     --shadow-well: inset 0 0 0 1px var(--foreground);
     --shadow-well-hover: inset 0 0 0 2px var(--foreground);
     --line-code: var(--foreground);
@@ -513,6 +533,7 @@
     --shadow-emboss: 0 0 transparent;
     --shadow-card: 0 0 transparent;
     --shadow-well: 0 0 transparent;
+    --shadow-media-mat: none;
     --media-tone: none;
   }
 }

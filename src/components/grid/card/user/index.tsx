@@ -1,13 +1,16 @@
-import { Mail } from "lucide-react";
-import Image from "next/image";
+import { Mail, UserRound } from "lucide-react";
 import { ViewTransition } from "react";
 import { GridCard } from "@/components/grid/card";
 import { GridCardNavItem } from "@/components/grid/card/nav/grid-card-nav-item";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
+import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
+import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
+import { MediaFallback } from "@/components/Media/media-fallback";
 import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
-import type { Media } from "@/payload-types";
+import type { Media as MediaDoc } from "@/payload-types";
 import type { PublicProfile } from "@/utilities/get-lyovson-profile";
 import { getLyovsonVoiceClass } from "@/utilities/lyovson-person";
 import { getKnownLyovsonContactEmail } from "@/utilities/site-config";
@@ -20,22 +23,14 @@ interface Props {
   user?: PublicProfile;
 }
 
-interface AvatarData {
-  alt: string;
-  url: string;
-}
-
 export const GridCardUser = ({ user, className }: Props) => {
   // Extract avatar data with type guard
-  const avatarMedia: Media | null =
+  const avatarMedia: MediaDoc | null =
     user?.avatar && typeof user.avatar === "object"
-      ? (user.avatar as Media)
+      ? (user.avatar as MediaDoc)
       : null;
 
-  const avatarData: AvatarData = {
-    url: avatarMedia?.url || "/placeholder-avatar.png",
-    alt: user?.name || "User avatar",
-  };
+  const avatarAlt = user?.name || "User avatar";
 
   const userName = user?.name || "User";
   const userQuote = user?.quote || "";
@@ -58,15 +53,18 @@ export const GridCardUser = ({ user, className }: Props) => {
     >
       <GridCard className={className} crest={true} slot="hero">
         <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
-          <div className="media-frame h-full">
-            <Image
-              alt={avatarData.alt}
-              height={400}
+          {avatarMedia ? (
+            <Media
+              alt={avatarAlt}
+              className="media-frame flex h-full items-center justify-center"
+              frame={MEDIA_FRAMES.hero}
               priority={true}
-              src={avatarData.url}
-              width={400}
+              resource={avatarMedia}
+              size={CARD_FULL_IMAGE_SIZE}
             />
-          </div>
+          ) : (
+            <MediaFallback icon={UserRound} label="Portrait" />
+          )}
         </GridCardSection>
 
         <GridCardSection

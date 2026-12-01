@@ -112,8 +112,11 @@ for (const width of [1440, 390]) {
         const ornaments = [...element.querySelectorAll(selector)].map((node) =>
           node.getBoundingClientRect()
         );
+        // A picture's mat is decorative and clipped to its frame.
         const content = [...element.querySelectorAll("*")]
-          .filter((node) => !frame?.contains(node))
+          .filter(
+            (node) => !(frame?.contains(node) || node.matches(".media-mat"))
+          )
           .map((node) => node.getBoundingClientRect())
           .filter((box) => box.width > 0 && box.height > 0);
         return ornaments.flatMap((o) =>

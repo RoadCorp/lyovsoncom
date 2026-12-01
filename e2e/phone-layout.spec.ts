@@ -137,6 +137,9 @@ test("a post's contents are a closed disclosure above the essay", async ({
       has: page.locator('nav[aria-label="Table of contents"]'),
     });
     await expect(details).toHaveCount(1);
+    // Measured once streamed in: until React swaps it in, the markup waits
+    // in a hidden container with no boxes.
+    await expect(details.locator("summary")).toBeVisible();
     expect(
       await details.evaluate((el) => (el as HTMLDetailsElement).open)
     ).toBe(false);

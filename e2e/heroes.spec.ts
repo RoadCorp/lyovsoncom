@@ -1,4 +1,4 @@
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
 // Heroes and lead cards: one padding in a hero's stage, so it keeps the
@@ -12,6 +12,7 @@ const DESKTOP = { width: 1440, height: 900 };
 const PHONE = { width: 390, height: 844 };
 const POST_PATH = /^\/posts\/[^/]+$/u;
 const LAUREL = "/posts/laurel-the-woman-who-collects-worlds";
+const TED_LASSO = /^Ted Lasso$/u;
 const MIN_TEXT_CONTRAST = 4.5;
 // The streamed page swaps its loading skeleton for the hero.
 const HERO = ".grid-slot-hero:not(.surface-card-loading)";
@@ -139,49 +140,93 @@ test("a profile's links share their row evenly", async ({ page }) => {
     expect(
       await portrait.evaluate((panel) => getComputedStyle(panel).paddingTop)
     ).toBe("0px");
-    await expect(portrait.locator(".media-frame img")).toBeVisible();
+    await expect(portrait.locator(".media-frame .media-image")).toBeVisible();
   }
 });
 
-test("a portfolio hero mounts its screenshot whole; a series hero fills its frame", async ({
+/** Where a picture sits in a frame: filling it, and/or whole (uncropped). */
+async function fitIn(page: Page, image: string | Locator, frame: string) {
+  const img = (typeof image === "string" ? page.locator(image) : image).first();
+  await img.scrollIntoViewIfNeeded();
+  await expect(img).toBeVisible();
+  await expect
+    .poll(() => img.evaluate((el: HTMLImageElement) => el.complete))
+    .toBe(true);
+  return img.evaluate((el: HTMLImageElement, frameSelector) => {
+    const box = el.getBoundingClientRect();
+    const bounds = (
+      el.closest(frameSelector) as Element
+    ).getBoundingClientRect();
+    const sides = ["left", "right", "top", "bottom"] as const;
+    const inside =
+      box.left >= bounds.left - 0.5 &&
+      box.right <= bounds.right + 0.5 &&
+      box.top >= bounds.top - 0.5 &&
+      box.bottom <= bounds.bottom + 0.5;
+    const ratio = box.width / box.height / (el.naturalWidth / el.naturalHeight);
+    const fit = getComputedStyle(el).objectFit;
+    return {
+      fills: sides.every((side) => Math.abs(box[side] - bounds[side]) < 1.5),
+      // Whole: inside the frame at its own ratio, or covering a frame of
+      // exactly its own shape.
+      whole:
+        inside &&
+        (fit === "contain" || fit === "cover") &&
+        Math.abs(ratio - 1) < 0.02,
+    };
+  }, frame);
+}
+
+test("one fit rule: a picture fills a frame of its shape, else sits whole on its mat", async ({
   page,
 }) => {
-  // Portfolio work: the whole picture, contained in the panel at its own
-  // ratio. A writing series: cover art edge to edge.
+  // A 1.9 screenshot: a phone hero takes its shape; the square g2+ panel
+  // shows it whole on its mat. A square cover fills the square panel.
   const expected = {
-    "/projects/concerned-eu": { objectFit: "contain", whole: true },
-    "/projects/x-files": { fills: true, objectFit: "cover" },
+    "/projects/concerned-eu": { whole: true },
+    "/projects/x-files": { fills: true },
   } as const;
   for (const viewport of [DESKTOP, PHONE]) {
     await page.setViewportSize(viewport);
     for (const [route, want] of Object.entries(expected)) {
       await page.goto(route);
-      const image = page.locator(`${HERO} .grid-hero-media .media-frame img`);
-      await expect(image).toBeVisible();
-      await expect
-        .poll(() => image.evaluate((img: HTMLImageElement) => img.complete))
-        .toBe(true);
-      const fit = await image.evaluate((img: HTMLImageElement) => {
-        const box = img.getBoundingClientRect();
-        const frame = (
-          img.closest(".grid-hero-media") as Element
-        ).getBoundingClientRect();
-        const sides = ["left", "right", "top", "bottom"] as const;
-        const inside =
-          box.left >= frame.left - 0.5 &&
-          box.right <= frame.right + 0.5 &&
-          box.top >= frame.top - 0.5 &&
-          box.bottom <= frame.bottom + 0.5;
-        const ratio =
-          box.width / box.height / (img.naturalWidth / img.naturalHeight);
-        return {
-          fills: sides.every((side) => Math.abs(box[side] - frame[side]) < 1.5),
-          objectFit: getComputedStyle(img).objectFit,
-          whole: inside && Math.abs(ratio - 1) < 0.02,
-        };
-      });
+      const fit = await fitIn(
+        page,
+        `${HERO} .grid-hero-media .media-image`,
+        ".grid-hero-media"
+      );
       expect(fit, `${route} at ${viewport.width}`).toMatchObject(want);
     }
+  }
+});
+
+test("the hero and the archive card show the same cover whole", async ({
+  page,
+}) => {
+  for (const viewport of [DESKTOP, PHONE]) {
+    await page.setViewportSize(viewport);
+    await page.goto("/references/ted-lasso");
+    const hero = await fitIn(
+      page,
+      `${HERO} .grid-hero-media .media-image`,
+      ".grid-hero-media"
+    );
+    expect(hero, `hero at ${viewport.width}`).toMatchObject({ whole: true });
+    // The same cover on its archive card.
+    await page.goto("/activities");
+    const entry = page
+      .locator("main article")
+      .filter({ has: page.locator("h2", { hasText: TED_LASSO }) });
+    const card = await fitIn(
+      page,
+      entry.locator(".card-caption-media .media-image"),
+      ".card-caption-media"
+    );
+    expect(card, `card at ${viewport.width}`).toMatchObject({ whole: true });
+    // The mat behind it is decorative.
+    await expect(
+      entry.locator(".card-caption-media .media-mat")
+    ).toHaveAttribute("aria-hidden", "true");
   }
 });
 
@@ -265,4 +310,62 @@ test("every ledger label is legible", async ({ page }) => {
     }, MIN_TEXT_CONTRAST);
     expect(failures, theme).toEqual([]);
   }
+});
+
+test("forced colours drop the mat's blur", async ({ page }) => {
+  await page.emulateMedia({ forcedColors: "active" });
+  await page.goto("/references/ted-lasso");
+  const mat = page.locator(`${HERO} .grid-hero-media .media-mat`);
+  await expect(mat).toHaveCount(1);
+  await expect(mat).toBeHidden();
+  await expect(
+    page.locator(`${HERO} .grid-hero-media .media-image`)
+  ).toBeVisible();
+});
+
+test("a mat shows exactly where its frame's fit is the mat, at every width", async ({
+  page,
+}) => {
+  for (const viewport of [PHONE, { width: 1300, height: 900 }]) {
+    await page.setViewportSize(viewport);
+    for (const route of ["/", "/projects", "/activities", "/posts"]) {
+      await page.goto(route);
+      const wrong = await page.evaluate((width) => {
+        return [...document.querySelectorAll(".media-frame[data-fit]")].flatMap(
+          (frame) => {
+            const fit =
+              width >= 840
+                ? (frame.getAttribute("data-fit-g2") ??
+                  frame.getAttribute("data-fit"))
+                : frame.getAttribute("data-fit");
+            const mat = frame.querySelector(".media-mat");
+            const shown = mat
+              ? getComputedStyle(mat).display !== "none"
+              : false;
+            const wanted =
+              fit === "mat" && frame.getAttribute("data-ground") !== "logo";
+            return shown === wanted ? [] : [`${fit} ${shown}`];
+          }
+        );
+      }, viewport.width);
+      expect(wrong, `${route} at ${viewport.width}`).toEqual([]);
+    }
+  }
+});
+
+test("by night a logo and its white ground take the night tone together", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() => localStorage.setItem("theme", "dark"));
+  await page.goto("/posts/first-things-first-x-articles");
+  const logo = page.locator('.media-frame[data-ground="logo"] .media-image');
+  await expect(logo.first()).toBeAttached();
+  const look = await logo.first().evaluate((img) => {
+    const style = getComputedStyle(img);
+    return { filter: style.filter, ground: style.backgroundColor };
+  });
+  // The white ground is the picture's own, so the tone dims both.
+  expect(look.filter).toContain("brightness");
+  expect(look.ground).not.toBe("rgba(0, 0, 0, 0)");
 });

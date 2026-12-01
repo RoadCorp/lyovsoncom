@@ -215,7 +215,7 @@ async function PostPageContent({ params: paramsPromise }: Args) {
               enableProse={true}
             />
             <Finis />
-            <PostColophonActions url={canonicalUrl} />
+            <PostColophonActions title={post.title} url={canonicalUrl} />
           </GridCardSection>
         </GridCard>
       </PostTransitionBoundary>

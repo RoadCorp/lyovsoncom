@@ -23,6 +23,7 @@ import {
   aboutRoute,
   absoluteUrl,
   contactRoute,
+  FOLLOW_AND_FEEDS_ID,
   homeRoute,
   lyovsonContactRoute,
   lyovsonRoute,
@@ -189,7 +190,11 @@ async function ContactPageContent() {
       {rafa ? <PersonContactCard profile={rafa} /> : null}
       {jess ? <PersonContactCard profile={jess} /> : null}
 
-      <GridCard frameLabel="Follow & Feeds">
+      <GridCard
+        className="scroll-mt-(--grid-gap)"
+        frameLabel="Follow & Feeds"
+        id={FOLLOW_AND_FEEDS_ID}
+      >
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
           <div className="space-y-2 text-center">
             <h2 className="tone-heading card-title text-lg">

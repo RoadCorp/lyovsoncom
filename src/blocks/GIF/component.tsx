@@ -1,5 +1,6 @@
 import { LazyVideo } from "@/components/LazyVideo";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { Media as MediaType } from "@/payload-types";
@@ -64,7 +65,8 @@ export function GIFBlock(props: GIFBlockType) {
         <div className="media-frame overflow-hidden rounded-lg">
           {isImage ? (
             <Media
-              imgClassName="h-auto object-cover"
+              className="block"
+              frame={MEDIA_FRAMES.image}
               pictureClassName="mt-0 mb-0"
               resource={media ?? undefined}
             />

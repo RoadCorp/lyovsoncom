@@ -4,6 +4,7 @@ import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_SLOTS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_THUMBNAIL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
@@ -116,8 +117,7 @@ export function GridCardActivitiesPreview({
                     >
                       <Media
                         className="media-frame flex h-full items-center justify-center"
-                        imgClassName="object-cover h-full"
-                        pictureClassName="row-start-1 row-end-2 col-start-1 col-end-2 h-full"
+                        frame={MEDIA_FRAMES.thumbnail}
                         resource={referenceImage}
                         size={CARD_THUMBNAIL_IMAGE_SIZE}
                       />

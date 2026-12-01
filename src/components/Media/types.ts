@@ -2,6 +2,7 @@ import type { StaticImageData } from "next/image";
 import type { ElementType, Ref } from "react";
 
 import type { Media as MediaType } from "@/payload-types";
+import type { MediaFrame } from "./fit";
 
 export interface Props {
   alt?: string;
@@ -9,9 +10,17 @@ export interface Props {
   /** Overlay the resource's licence credit on the image. */
   credit?: boolean;
   fill?: boolean; // for NextImage only
+  /**
+   * The frame's shape (`MEDIA_FRAMES`), from which the fit rule decides
+   * whether the picture fills it or sits whole on its own mat. The
+   * picture's own shape when left out.
+   */
+  frame?: MediaFrame;
   htmlElement?: ElementType | null;
   imgClassName?: string;
   loading?: "lazy" | "eager"; // for NextImage only
+  /** A logo made for a white ground: always whole, on the logo mat. */
+  logo?: boolean;
   onClick?: () => void;
   onLoad?: () => void;
   pictureClassName?: string;

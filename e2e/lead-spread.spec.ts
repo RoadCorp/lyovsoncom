@@ -162,7 +162,7 @@ test("the stress post and the long book title lead whole", async ({ page }) => {
   );
   await page.goto("/activities");
   // A portrait cover is mounted whole, never cropped to the spread.
-  const cover = page.locator(`${LEAD} .grid-lead-media img`).first();
+  const cover = page.locator(`${LEAD} .grid-lead-media .media-image`).first();
   await expect(cover).toBeVisible();
   expect(await cover.evaluate((img) => getComputedStyle(img).objectFit)).toBe(
     "contain"

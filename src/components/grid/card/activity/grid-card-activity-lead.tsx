@@ -3,6 +3,7 @@ import { CardByline } from "@/components/grid/card/caption";
 import { GridCardLead, leadTitleProps } from "@/components/grid/card/lead";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import type { Activity } from "@/payload-types";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
@@ -118,10 +119,9 @@ export function GridCardActivityLead({
               {...frontendViewTransitionClasses.sharedMedia}
             >
               <Media
-                className="media-frame media-frame--mounted flex h-full items-center justify-center"
+                className="media-frame flex h-full items-center justify-center"
                 credit={true}
-                imgClassName="h-auto max-h-full w-auto max-w-full object-contain"
-                pictureClassName="flex h-full w-full items-center justify-center"
+                frame={MEDIA_FRAMES.lead}
                 resource={image}
                 size={CARD_FULL_IMAGE_SIZE}
                 {...(priority ? { priority } : {})}

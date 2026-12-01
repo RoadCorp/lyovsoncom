@@ -7,6 +7,7 @@ import {
 } from "@/components/grid/card/caption";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
+import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import type { Activity } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
@@ -167,13 +168,12 @@ export const GridCardActivityFull = ({
               }
               {...frontendViewTransitionClasses.sharedMedia}
             >
-              {/* Covers are portrait, square or wide: mounted whole on the
-                  mat, never cropped, as on the lead and the hero. */}
+              {/* Covers are portrait, square or wide: the fit rule shows a
+                  cover whole on its mat, as on the lead and the hero. */}
               <Media
-                className="media-frame media-frame--mounted flex h-full items-center justify-center"
+                className="media-frame flex h-full items-center justify-center"
                 credit={true}
-                imgClassName="h-auto max-h-full w-auto max-w-full object-contain"
-                pictureClassName="flex h-full w-full items-center justify-center"
+                frame={MEDIA_FRAMES.caption}
                 resource={referenceImage}
                 size={CARD_FULL_IMAGE_SIZE}
                 {...(loading ? { loading } : {})}

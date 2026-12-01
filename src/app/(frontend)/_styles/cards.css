@@ -408,16 +408,16 @@
     }
   }
 
-  /* The open menu's close: a seal set on the card's top-right corner,
-     centred on its curve and cut from the frame by a page-coloured ring, as
-     a frame label sits on its top edge. Below g2 the compact bar's toggle
-     closes the menu instead. */
+  /* The theme: a seal set on the nav card's top-right corner, centred on
+     its curve and cut from the frame by a page-coloured ring, as a frame
+     label sits on its top edge. Below g2 the compact nav's menu holds the
+     theme as a tile instead (menu-mode.tsx). */
   .site-nav[data-open] {
     contain: layout style;
     overflow: visible;
   }
 
-  .nav-close-seal {
+  .nav-theme-seal {
     --seal-size: 1.75rem;
     --seal-offset: calc(
       var(--radius-xl) *
@@ -443,14 +443,14 @@
   }
 
   @media (hover: hover) {
-    .nav-close-seal:hover {
+    .nav-theme-seal:hover {
       color: var(--fg-heading);
       border-color: var(--line-strong);
     }
   }
 
   @media (width < 840px) {
-    .site-nav--compact .nav-close-seal {
+    .site-nav--compact .nav-theme-seal {
       display: none;
     }
   }
@@ -1241,28 +1241,153 @@
 
   /* By night pictures are toned down to the page (--media-tone), so a white
      website screenshot doesn't glare; hovering one brings it to full. */
-  .media-frame img {
+  .media-frame .media-image {
+    object-position: var(--media-focus, 50% 50%);
     filter: var(--media-tone);
     transition:
       scale var(--duration-page) var(--ease-settle),
       filter var(--duration-settle) var(--ease-settle);
   }
 
-  /* A mounted picture (website screenshots on project cards) is shown
-     whole on the frame's mat, never cropped, wearing the mat itself. */
-  .media-frame--mounted {
-    padding: var(--grid-section-gap);
+  /* One fit rule for every picture (Media/fit.ts): a picture that crops by
+     less than 12% fills its frame at its focal point; any other sits whole
+     on a mat of its own colours, a blurred, dimmed copy of itself. A frame
+     that can flex takes the picture's own shape (data-shape). */
+  .media-picture {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    place-items: center;
+    width: 100%;
+    height: 100%;
   }
 
-  .media-frame--mounted::after {
+  .media-frame[data-shape] {
+    aspect-ratio: var(--media-frame-ratio, var(--media-ratio));
+  }
+
+  /* Hidden wherever the picture fills; outranks the blanket img rule. */
+  .media-frame .media-mat {
     display: none;
   }
 
-  .media-frame--mounted img {
+  /* The frame isolates its layers, so the mat (z-index -1, after the
+     picture in the document) sits above the frame's ground and beneath the
+     picture and its credit. */
+  .media-frame:is([data-fit], [data-fit-g2]) {
+    isolation: isolate;
+  }
+
+  .media-frame[data-fit="mat"] {
+    container-type: size;
+  }
+
+  .media-frame[data-fit="mat"] .media-mat {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    display: block;
+    pointer-events: none;
+    object-position: var(--media-focus, 50% 50%);
+    opacity: var(--media-mat-opacity);
+    filter: var(--media-mat-filter);
+    scale: 1.15;
+  }
+
+  /* Whole, at the largest size the frame's inset allows, with a soft
+     shadow lifting it off the mat. */
+  .media-frame[data-fit="mat"] .media-image {
+    position: relative;
+    width: min(
+      100cqw -
+      2 *
+      var(--media-mat-inset),
+      (100cqh - 2 * var(--media-mat-inset)) *
+      var(--media-ratio, 1)
+    );
+    height: auto;
+    aspect-ratio: var(--media-ratio, auto);
+    object-fit: contain;
     border-radius: calc(var(--radius) - 8px);
-    box-shadow:
-      0 0 0 1px var(--paper),
-      0 0 0 2px var(--media-hairline);
+    box-shadow: var(--shadow-media-mat);
+  }
+
+  /* A logo made for a white ground sits whole on the logo mat, unblurred:
+     the mat is the picture's own ground, so the night tone (and the hover
+     that lifts it) takes the white with the logo, as on any picture. */
+  .media-frame[data-ground="logo"] .media-image {
+    --media-mat-inset: clamp(0.75rem, 10cqmin, 2rem);
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    padding: var(--media-mat-inset);
+    object-fit: contain;
+    background: var(--logo-mat);
+    border-radius: inherit;
+    box-shadow: none;
+  }
+
+  @media (min-width: 840px) {
+    .media-frame[data-shape="base"] {
+      aspect-ratio: auto;
+    }
+
+    .media-frame[data-fit-g2="mat"] {
+      container-type: size;
+    }
+
+    .media-frame[data-fit-g2="fill"] .media-mat {
+      display: none;
+    }
+
+    .media-frame[data-fit-g2="fill"] .media-image {
+      position: static;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: auto;
+      object-fit: cover;
+      border-radius: inherit;
+      box-shadow: none;
+    }
+
+    .media-frame[data-fit-g2="mat"] .media-mat {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      display: block;
+      pointer-events: none;
+      object-position: var(--media-focus, 50% 50%);
+      opacity: var(--media-mat-opacity);
+      filter: var(--media-mat-filter);
+      scale: 1.15;
+    }
+
+    .media-frame[data-fit-g2="mat"] .media-image {
+      position: relative;
+      width: min(
+        100cqw -
+        2 *
+        var(--media-mat-inset),
+        (100cqh - 2 * var(--media-mat-inset)) *
+        var(--media-ratio, 1)
+      );
+      height: auto;
+      aspect-ratio: var(--media-ratio, auto);
+      object-fit: contain;
+      border-radius: calc(var(--radius) - 8px);
+      box-shadow: var(--shadow-media-mat);
+    }
+  }
+
+  /* Forced colours and print drop the blur: the picture sits whole on the
+     frame's plain ground. */
+  @media (forced-colors: active), print {
+    .media-frame:is([data-fit], [data-fit-g2]) .media-mat {
+      display: none;
+    }
+
+    .media-frame:is([data-fit], [data-fit-g2]) .media-image {
+      box-shadow: none;
+    }
   }
 
   .media-overlay {
@@ -1333,12 +1458,12 @@
   }
 
   @media (hover: hover) {
-    .group:hover .media-frame img,
+    .group:hover .media-frame img:not(.media-mat),
     article.surface-card:has(
         :is(.surface-title-stage a, .card-caption-title):hover
       )
       .media-frame
-      img {
+      img:not(.media-mat) {
       filter: none;
     }
   }
@@ -1349,12 +1474,12 @@
       transform: translateY(-2px);
     }
 
-    .group:hover .media-frame img,
+    .group:hover .media-frame img:not(.media-mat),
     article.surface-card:has(
         :is(.surface-title-stage a, .card-caption-title):hover
       )
       .media-frame
-      img {
+      img:not(.media-mat) {
       scale: 1.02;
     }
 

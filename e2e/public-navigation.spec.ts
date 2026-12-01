@@ -194,7 +194,7 @@ test("the narrow menu stays usable in both themes and restores keyboard focus", 
   ).toBeFocused();
 });
 
-test("the open menu marks the current page, reaches Contact and closes from its corner", async ({
+test("the open menu marks the current page, reaches Contact and closes where it opened", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -213,11 +213,14 @@ test("the open menu marks the current page, reaches Contact and closes from its 
   await expect(
     nav.getByRole("link", { name: "Contact", exact: true })
   ).toHaveAttribute("href", "/contact");
+  // The theme is the corner seal: named, with a 24px target at least
+  // (WCAG 2.5.8).
+  const theme = nav.getByRole("button", { name: THEME_BUTTON_NAME });
+  await expect(theme).toHaveCount(1);
+  const seal = await theme.boundingBox();
+  expect(seal?.width ?? 0).toBeGreaterThanOrEqual(24);
+  expect(seal?.height ?? 0).toBeGreaterThanOrEqual(24);
   const close = nav.getByRole("button", { name: "Close menu", exact: true });
-  const box = await close.boundingBox();
-  // WCAG 2.5.8: a 24px target at least.
-  expect(box?.width ?? 0).toBeGreaterThanOrEqual(24);
-  expect(box?.height ?? 0).toBeGreaterThanOrEqual(24);
   await close.click();
   await expect(projects).toBeHidden();
   await expect(menu).toBeFocused();
@@ -229,6 +232,42 @@ test("the open menu marks the current page, reaches Contact and closes from its 
   ).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(close).toBeHidden();
+});
+
+test("Close takes the tile its opener held, in every menu", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  // A control's tile, relative to the nav card (search's input may scroll
+  // the page).
+  const boxOf = async (name: string) => {
+    const control = nav.getByRole("button", { name, exact: true });
+    // Enabled: the hydrated nav, not the streamed shell it replaces.
+    await expect(control).toBeEnabled();
+    const [box, card] = await Promise.all([
+      control.boundingBox(),
+      nav.boundingBox(),
+    ]);
+    return {
+      height: Math.round(box?.height ?? 0),
+      width: Math.round(box?.width ?? 0),
+      x: Math.round((box?.x ?? 0) - (card?.x ?? 0)),
+      y: Math.round((box?.y ?? 0) - (card?.y ?? 0)),
+    };
+  };
+  // The global menu, a person's menu (/rafa has different tiles) and
+  // search, opened from the menu's Search tile.
+  for (const route of ["/projects", "/rafa/bio"]) {
+    await page.goto(route);
+    const opener = await boxOf("Menu");
+    await nav.getByRole("button", { name: "Menu", exact: true }).click();
+    // Polled: the controls trade places in a view transition.
+    await expect.poll(() => boxOf("Close menu"), route).toEqual(opener);
+    const search = await boxOf("Search");
+    await nav.getByRole("button", { name: "Search", exact: true }).click();
+    await expect.poll(() => boxOf("Close"), route).toEqual(search);
+  }
 });
 
 test("the colophon's actions share the label's capitals", async ({ page }) => {
@@ -243,6 +282,25 @@ test("the colophon's actions share the label's capitals", async ({ page }) => {
   expect(
     await copy.evaluate((button) => getComputedStyle(button).textTransform)
   ).toBe("uppercase");
+  // Where the system share sheet exists (Safari) one button opens it;
+  // elsewhere the share links say where they go and that they open a tab.
+  const sheet = await page.evaluate(
+    () => typeof navigator.share === "function"
+  );
+  const shares = sheet
+    ? [page.getByRole("button", { name: "Share…", exact: true })]
+    : ["Share on X", "LinkedIn"].map((name) =>
+        page.getByRole("link", {
+          name: `${name} (opens in a new tab)`,
+          exact: true,
+        })
+      );
+  for (const share of shares) {
+    await expect(share).toBeVisible();
+  }
+  await expect(
+    page.getByRole("link", { name: "Subscribe", exact: true })
+  ).toHaveAttribute("href", "/contact#follow-and-feeds");
 });
 
 test("preloads Newsreader's roman for first-screen titles and not its italic", async ({
