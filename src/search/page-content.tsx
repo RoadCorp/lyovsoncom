@@ -261,7 +261,6 @@ async function SearchResults({
     const relatedItems = hydrated.filter(
       (item) => !directKeys.has(`${item.type}-${item.data.id}`)
     );
-    const lead = !scopeUsername;
     const primaryItems = directItems.length > 0 ? directItems : relatedItems;
     const secondaryRelated = directItems.length > 0 ? relatedItems : [];
 
@@ -270,6 +269,7 @@ async function SearchResults({
         <GridCardArchiveTitle
           announce={true}
           className="grid-width-3"
+          crest={!scopeUsername}
           description={
             directItems.length === 0
               ? "No exact word matches — showing related entries by meaning."
@@ -277,6 +277,7 @@ async function SearchResults({
           }
           eyebrow={eyebrow}
           headingId="archive-search-heading"
+          slot={scopeUsername ? undefined : "wideTop"}
           status={formatSearchStatus(directItems.length, relatedItems.length)}
           title={
             <>
@@ -286,13 +287,12 @@ async function SearchResults({
           }
         >
           <ArchiveSearchForm
-            compact={true}
             initialQuery={normalizedQuery}
             scopeLabel={scopeText}
             scopeUsername={scopeUsername}
           />
         </GridCardArchiveTitle>
-        <ArchiveItems items={primaryItems} lead={lead} />
+        <ArchiveItems items={primaryItems} lead={false} />
         {secondaryRelated.length > 0 ? (
           <>
             <SearchRelatedHeading count={secondaryRelated.length} />
@@ -308,16 +308,13 @@ async function SearchResults({
     ) {
       return (
         <SearchEmptyState
-          description={
-            scopeUsername
-              ? `No posts or activities matched "${normalizedQuery}" for ${scopeText}.`
-              : `No posts or activities matched "${normalizedQuery}".`
-          }
+          description={`${error.message}. Shorten your search terms and try again.`}
           eyebrow={eyebrow}
-          query={normalizedQuery}
+          query={normalizedQuery.slice(0, 200)}
+          scopeLabel={scopeText}
           scopeUsername={scopeUsername}
-          status="0 results"
-          title="Nothing Found"
+          status="Invalid query"
+          title="Query Too Long"
         />
       );
     }

@@ -15,6 +15,7 @@ import { getPayloadClient } from "@/utilities/payload-client";
 import type { PostSummary } from "@/utilities/post-summary";
 import { postSummarySelect } from "@/utilities/post-summary";
 import { activitiesRoute, activityRoute, postRoute } from "@/utilities/routes";
+import { MAX_SEARCH_QUERY_LENGTH } from "./query";
 import { parseHybridSearchRows } from "./rows";
 import { hybridSearchSql } from "./sql";
 import type {
@@ -26,7 +27,6 @@ import type {
 
 const SEARCH_WINDOW_MULTIPLIER = 2;
 
-const MAX_SEARCH_QUERY_LENGTH = 200;
 const MIN_SEARCH_LIMIT = 1;
 const MAX_SEARCH_LIMIT = 50;
 

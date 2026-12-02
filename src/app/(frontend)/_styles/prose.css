@@ -1156,9 +1156,10 @@
 
     /* Allow long multi-paragraph dialogue quotes to flow cleanly across A4
        sheets instead of leaving half-blank pages, while keeping individual
-       paragraphs intact. */
+       paragraphs intact. Higher specificity overrides .content-prose figure. */
     .surface-quote,
-    .content-prose blockquote {
+    .content-prose blockquote,
+    .content-prose figure.surface-quote {
       break-inside: auto;
     }
 
@@ -1301,9 +1302,10 @@
   }
 
   .content-prose figure .media-frame {
-    width: auto;
+    width: fit-content;
     max-width: 100%;
     aspect-ratio: auto;
+    margin-inline: auto;
   }
 
   .content-prose figure img {

@@ -66,7 +66,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
               <span className="media-picture">
                 <Image
                   alt=""
-                  className="media-image h-full w-full object-cover"
+                  className="media-image h-full w-full object-cover object-top"
                   height={80}
                   src={avatarMedia.url}
                   width={80}
