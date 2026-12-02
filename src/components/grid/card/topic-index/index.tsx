@@ -47,8 +47,9 @@ export function GridCardTopicIndex({ topics }: { topics: TopicIndexEntry[] }) {
   return (
     <GridCard
       as="section"
-      className="grid-width-3"
+      className="grid-width-3 topic-index-card"
       frameLabel={first === last ? first.name : `${first.name} – ${last.name}`}
+      variant="content"
     >
       <GridCardSection className="col-span-full row-span-full flex">
         <ol className="topic-index">

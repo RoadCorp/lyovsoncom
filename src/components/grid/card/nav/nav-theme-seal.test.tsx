@@ -40,6 +40,7 @@ const BUTTON_TAG = /<button\b[^>]*>/gu;
 const ARIA_LABEL = /aria-label="(?<label>[^"]+)"/u;
 const ARIA_SHORTCUT = /aria-keyshortcuts="(?<keys>[^"]+)"/u;
 const SEAL_SIZE = /\.nav-theme-seal\s*\{[^}]*--seal-size:\s*(?<value>[^;]+);/su;
+const SEAL_BLOCK = /\.nav-theme-seal\s*\{[^}]*\}/su;
 const UNCLIPPED_NAV = /^\s*\.site-nav\s*\{[^}]*overflow:\s*visible;/msu;
 
 function themeButtons(html: string) {
@@ -76,7 +77,7 @@ describe("masthead theme seal", () => {
     expect(html).toContain('id="nav-compact-trigger"');
   });
 
-  it("does not duplicate the corner seal inside MenuMode", () => {
+  it("does not duplicate any theme button inside MenuMode and fills the compact slot with an ornament", () => {
     const html = renderToStaticMarkup(
       <MenuMode
         openSearch={vi.fn()}
@@ -85,11 +86,15 @@ describe("masthead theme seal", () => {
         setMenuMode={vi.fn()}
       />
     );
-    const sealButtons = themeButtons(html).filter((tag) =>
-      tag.includes("nav-theme-seal")
-    );
-    expect(sealButtons).toHaveLength(0);
+    expect(themeButtons(html)).toHaveLength(0);
     expect(html).toContain('id="nav-menu-close"');
+    expect(html).toContain("ornament-gilt");
+  });
+
+  it("positions the corner seal on the card's corner arc rather than inset onto the tile", () => {
+    const sealBlock = CARDS_CSS.match(SEAL_BLOCK)?.[0];
+    expect(sealBlock).toBeDefined();
+    expect(sealBlock).not.toContain("var(--grid-frame-padding)");
   });
 
   it("sizes the seal to a 44px target and leaves the nav card unclipped", () => {

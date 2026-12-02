@@ -11,7 +11,11 @@ import { extractLexicalText } from "@/utilities/extract-lexical-text";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
 import { activityAnchor, lyovsonRoute } from "@/utilities/routes";
 import { getUniqueParticipants } from "./grid-card-activity-full";
-import { getActivityDateMeta, getActivityTypeLabel } from "./shared";
+import {
+  getActivityDateMeta,
+  getActivityReference,
+  getActivityTypeLabel,
+} from "./shared";
 
 /** Notes up to this length fill the card at the display size. */
 const SHORT_NOTE_CHARS = 90;
@@ -116,9 +120,11 @@ function EntryCentre({
 export function GridCardActivityEntry({
   activity,
   className,
+  referenceTitle,
 }: {
   activity: Activity;
   className?: string;
+  referenceTitle?: string;
 }) {
   const activityLabel = getActivityTypeLabel(activity.activityType, {
     finishedAt: activity.finishedAt,
@@ -126,18 +132,22 @@ export function GridCardActivityEntry({
   const format = activity.format ? FORMAT_LABELS[activity.format] : null;
   const finishDateParts = getFinishDateParts(activity);
   const { dateLabel, dateValue } = getActivityDateMeta(activity);
+  const workTitle = referenceTitle ?? getActivityReference(activity)?.title;
   // Without notes the finish day is the entry's centre; the label line
   // doesn't repeat it.
   const datedInBody = !activity.notes && finishDateParts !== null;
+  const entryLabel = dateLabel
+    ? `${activityLabel}, ${dateLabel}`
+    : activityLabel;
 
   return (
     <GridCard
-      aria-label={dateLabel ? `${activityLabel}, ${dateLabel}` : activityLabel}
+      aria-label={workTitle ? `${workTitle}: ${entryLabel}` : entryLabel}
       as="article"
       // Content height on a phone, so a short note doesn't float in an
       // empty square; the grid's square from g2.
       className={cn(
-        "g2:min-h-(--grid-card-1x1) min-h-72 scroll-mt-24 target:ring-2 target:ring-current",
+        "g2:min-h-(--grid-card-1x1) target:ring-ring min-h-72 scroll-mt-24 target:ring-2",
         className
       )}
       id={activityAnchor(activity)}
@@ -164,6 +174,9 @@ export function GridCardActivityEntry({
 
         <div className="register-entry-body">
           <EternityKnot className="ornament-gilt" />
+          {workTitle ? (
+            <h2 className="register-entry-title">{workTitle}</h2>
+          ) : null}
           <EntryCentre activity={activity} finish={finishDateParts} />
         </div>
 

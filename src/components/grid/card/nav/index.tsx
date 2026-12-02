@@ -464,7 +464,7 @@ function Navigation({
             }
           </div>
         </div>
-        <ThemeSwitcher variant="seal" />
+        <ThemeSwitcher />
       </GridCard>
     </ViewTransition>
   );

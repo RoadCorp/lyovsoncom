@@ -255,7 +255,7 @@ export const GRID_SLOT_GEOMETRY: Record<
     g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 5 },
     g2: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
     g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
-    g4: { colStart: 4, colEnd: 5, rowStart: 1, rowEnd: 2 },
+    g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
   },
 };
 

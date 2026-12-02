@@ -122,7 +122,11 @@ export const GridCardHeroReference = ({
   const host = reference.url ? linkHost(reference.url) : null;
 
   return (
-    <GridCard className={className} crest={true} slot="hero">
+    <GridCard
+      className={cn("grid-width-3", className)}
+      crest={true}
+      slot="hero"
+    >
       <GridCardSection className={GRID_HERO_PANELS.media} flush={true}>
         <ViewTransition
           name={getReferenceMediaTransitionName(reference.slug)}

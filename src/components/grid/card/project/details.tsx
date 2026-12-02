@@ -237,10 +237,12 @@ export function ProjectCaseStudy({
 }) {
   return (
     <GridCard as="article" className={className} variant="content">
-      <div className="flex flex-col gap-10 p-6">
+      <div className="flex flex-col gap-(--grid-section-gap) p-6">
         {sections.map((section, index) => (
           <Fragment key={section.id ?? section.heading}>
-            {index > 0 ? <KnotRule /> : null}
+            {index > 0 ? (
+              <KnotRule className="my-(--grid-section-gap) w-full" />
+            ) : null}
             <section className="content-measure content-prose [container-type:inline-size] mx-auto w-full">
               <h2 className="mt-0">{section.heading}</h2>
               <RichText

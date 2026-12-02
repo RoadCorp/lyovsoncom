@@ -1,6 +1,7 @@
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { GridCardActivitiesPreview } from "@/components/grid/card/activity/grid-card-activities-preview";
 import { GridCardActivityFull } from "@/components/grid/card/activity/grid-card-activity-full";
 import { GridCardPostFull } from "@/components/grid/card/post/grid-card-post-full";
 import { GridCardProject } from "@/components/grid/card/project";
@@ -81,6 +82,7 @@ const TAB_STOP = /tabindex="-1"/u;
 const HREF = /href="(?<href>[^"]*)"/u;
 const DEK = /class="card-dek"[^>]*>(?<markup>.*?)<\/p>/u;
 const TAG = /<[^>]+>/gu;
+const EYEBROW_TIME = /<time[^>]*class="[^"]*\btype-eyebrow\b[^"]*"/u;
 
 function render(card: ReactElement) {
   const html = renderToStaticMarkup(card);
@@ -164,5 +166,12 @@ describe("square archive cards", () => {
       <GridCardPostFull post={{ ...post, description: null }} />
     );
     expect(html).not.toContain("card-dek");
+  });
+
+  it("sets activity rail dates in mono eyebrow style matching cards", () => {
+    const html = renderToStaticMarkup(
+      <GridCardActivitiesPreview activities={[activity([])]} />
+    );
+    expect(html).toMatch(EYEBROW_TIME);
   });
 });

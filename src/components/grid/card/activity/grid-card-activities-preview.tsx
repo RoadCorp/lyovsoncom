@@ -165,7 +165,7 @@ export function GridCardActivitiesPreview({
                               drops beneath the type, without the lozenge. */}
                           <Lozenge className="@max-[13rem]:hidden" size={6} />
                           <time
-                            className="whitespace-nowrap"
+                            className="type-eyebrow whitespace-nowrap"
                             dateTime={dateValue ?? undefined}
                           >
                             {dateLabel}

@@ -76,7 +76,9 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
             {profile.name}
           </IntentLink>
           {profile.quote ? (
-            <p className="card-dek max-w-[28ch] text-pretty">{profile.quote}</p>
+            <p className="card-dek line-clamp-none max-w-[28ch] text-balance">
+              {profile.quote}
+            </p>
           ) : null}
         </div>
 

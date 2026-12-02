@@ -49,6 +49,9 @@ const HOVER_TEXT = /hover:text-(?<role>fg-[a-z]+)/u;
 const SCRIPTED = /useState|useEffect|addEventListener/u;
 const MOTION_UTILITY =
   /(?<![\w-])(?:duration-\d+|ease-(?:in|out|in-out|linear)|transition-all)(?![\w-])/gu;
+const CSS_PADDING = /padding\s*:/u;
+const CSS_NEG_MARGIN = /margin\s*:\s*-/u;
+const CSS_ROW_GAP = /row-gap\s*:/u;
 
 /** Splits a stylesheet into style rules with their enclosing at-rules. */
 function rules(css: string): Rule[] {
@@ -176,6 +179,21 @@ describe("focus", () => {
       [...source.matchAll(FOCUS_UTILITY)].map((match) => `${name}: ${match[0]}`)
     );
     expect([...css, ...tsx]).toEqual([]);
+  });
+
+  it("leaves room inside .card-byline so overflow: clip never slices :focus-visible", () => {
+    const cards =
+      stylesheets.find(({ name }) => name === "cards.css")?.css ?? "";
+    const byline = rules(cards).find(
+      (rule) => rule.selector === ".card-byline"
+    );
+    expect(byline).toBeDefined();
+    // Either the clip box is padded out (with matching negative margin and
+    // row-gap so wrapped lines stay clipped) or byline links turn the ring
+    // inward via --ring-offset.
+    expect(byline?.body).toMatch(CSS_PADDING);
+    expect(byline?.body).toMatch(CSS_NEG_MARGIN);
+    expect(byline?.body).toMatch(CSS_ROW_GAP);
   });
 });
 

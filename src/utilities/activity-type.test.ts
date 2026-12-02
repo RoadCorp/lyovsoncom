@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { getActivityTypeLabel } from "./activity-type";
 
+const WHITESPACE = /\s/u;
+
 describe("getActivityTypeLabel", () => {
   it.each([
     ["play", "Playing"],
@@ -24,18 +26,23 @@ describe("getActivityTypeLabel", () => {
     ["play", "Played"],
     ["read", "Read"],
     ["watch", "Watched"],
-    ["listen", "Listened to"],
+    ["listen", "Heard"],
     ["visit", "Visited"],
     ["learn", "Learned"],
-  ])("uses past tense (%s -> %s) when finishedAt is set", (type, expected) => {
-    expect(
-      getActivityTypeLabel(type, { finishedAt: "2026-11-30T00:00:00.000Z" })
-    ).toBe(expected);
-  });
+  ])(
+    "uses one-word past tense (%s -> %s) when finishedAt is set",
+    (type, expected) => {
+      const label = getActivityTypeLabel(type, {
+        finishedAt: "2026-11-30T00:00:00.000Z",
+      });
+      expect(label).toBe(expected);
+      expect(label).not.toMatch(WHITESPACE);
+    }
+  );
 
   it("defaults to past tense when options are omitted", () => {
     expect(getActivityTypeLabel("play")).toBe("Played");
-    expect(getActivityTypeLabel("listen")).toBe("Listened to");
+    expect(getActivityTypeLabel("listen")).toBe("Heard");
   });
 
   it("falls back to the raw type for unknown values", () => {

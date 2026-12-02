@@ -370,11 +370,12 @@
   --shadow-media-mat:
     0 1px 2px rgb(0 0 0 / 0.3), 0 12px 28px -10px rgb(0 0 0 / 0.65);
 
-  /* By night the jewels are lit, as stones are against the dark. */
+  /* By night the jewels are lit, as stones are against the dark. Tool
+     marks are fine line work at label size, so they sit brighter still. */
   --jewel-lightness: 0.76;
   --jewel-chroma: 0.11;
-  --jewel-mark-lightness: 0.86;
-  --jewel-mark-chroma: 0.12;
+  --jewel-mark-lightness: 0.93;
+  --jewel-mark-chroma: 0.1;
 
   /* By night the marks are gilt on wine, and the crest ivory. */
   --ornament-ink: var(--gilt);

@@ -88,7 +88,7 @@ export const GridCardReferences = ({
               </div>
             )}
 
-            <div className="col-start-2 col-end-4 row-start-1 row-end-2 flex min-w-0 flex-col justify-center gap-1 pr-4">
+            <div className="col-start-2 col-end-4 row-start-1 row-end-2 flex min-w-0 flex-col justify-center gap-1 py-2 pr-4">
               <h2 className="ui-drawn-title tone-heading line-clamp-2 text-sm font-medium">
                 {reference.title}
               </h2>
@@ -96,7 +96,7 @@ export const GridCardReferences = ({
                 <p className="tone-muted line-clamp-1 text-xs">{byline}</p>
               ) : null}
               {summary ? (
-                <p className="reference-row-summary tone-muted line-clamp-2 text-xs">
+                <p className="reference-row-summary tone-muted line-clamp-1 text-xs">
                   {summary}
                 </p>
               ) : null}

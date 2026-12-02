@@ -1,13 +1,7 @@
 import { BookOpen, FileText, Rss } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-export function FeedLinksGrid({
-  className,
-  jsonLabel = "JSON Feed",
-}: {
-  className?: string;
-  jsonLabel?: string;
-}) {
+export function FeedLinksGrid({ className }: { className?: string }) {
   return (
     <div className={cn("grid grid-cols-2 gap-2", className)}>
       <a
@@ -29,7 +23,7 @@ export function FeedLinksGrid({
         href="/feed.json"
       >
         <FileText aria-hidden="true" className="h-3.5 w-3.5" />
-        <span>{jsonLabel}</span>
+        <span>JSON Feed</span>
       </a>
       <a
         className="surface-row ui-interactive type-eyebrow flex items-center gap-2 px-3 py-2"

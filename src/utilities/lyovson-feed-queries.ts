@@ -1,6 +1,6 @@
 import type { PaginatedDocs } from "payload";
 import type { Activity } from "@/payload-types";
-import { activitySummarySelect } from "@/utilities/activity-summary";
+import { findSortedActivitiesPage } from "@/utilities/activity-sort";
 import {
   lyovsonActivitiesWhere,
   lyovsonPostsWhere,
@@ -40,18 +40,11 @@ export async function findLyovsonActivities(
   page?: number
 ): Promise<PaginatedDocs<Activity>> {
   const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "activities",
-    select: activitySummarySelect,
-    depth: 2,
+  return findSortedActivitiesPage(payload, {
     limit,
-    page,
+    page: page ?? 1,
     where: lyovsonActivitiesWhere(lyovsonId),
-    sort: "-finishedAt",
-    overrideAccess: true,
   });
-
-  return { ...result, docs: result.docs as Activity[] };
 }
 
 export async function countLyovsonContent(lyovsonId: number) {

@@ -20,6 +20,8 @@ interface GridCardArchiveTitleProps {
   description?: ReactNode;
   /** The small caps over the title, e.g. "Archive". */
   eyebrow: string;
+  /** When set, the eyebrow links back (e.g. a bio plate's name to the profile). */
+  eyebrowHref?: string;
   /** A page's own placement (a document's title); else beside the nav. */
   slot?: GridSlot;
   /**
@@ -44,6 +46,7 @@ export function GridCardArchiveTitle({
   crest = false,
   description,
   eyebrow,
+  eyebrowHref,
   slot,
   status,
   title,
@@ -58,17 +61,29 @@ export function GridCardArchiveTitle({
     >
       <GridCardSection className="archive-head-stage surface-title-stage surface-plate">
         {back ? (
-          <AppLink
-            className="archive-head-back content-link type-eyebrow inline-flex items-center gap-1.5"
-            href={back.href}
-          >
-            <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
-            {back.label}
-          </AppLink>
+          <>
+            <AppLink
+              className="archive-head-back content-link type-eyebrow inline-flex items-center gap-1.5"
+              href={back.href}
+            >
+              <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+              {back.label}
+            </AppLink>
+            <Lozenge className="archive-head-sep ornament-gilt" size={6} />
+          </>
         ) : null}
         <EternityKnot className="archive-head-knot ornament-gilt" />
         <p className="archive-head-eyebrow card-eyebrow type-eyebrow">
-          {eyebrow}
+          {eyebrowHref ? (
+            <AppLink
+              className="archive-head-back content-link inline-flex items-center"
+              href={eyebrowHref}
+            >
+              {eyebrow}
+            </AppLink>
+          ) : (
+            eyebrow
+          )}
         </p>
         <h1 className="archive-head-title tone-heading type-display">
           {title}

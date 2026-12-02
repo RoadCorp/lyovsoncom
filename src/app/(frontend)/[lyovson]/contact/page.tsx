@@ -8,6 +8,7 @@ import {
 import { Lozenge } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
+import { lyovsonRoute } from "@/utilities/routes";
 import { getLyovsonContactEmail } from "@/utilities/site-config";
 import { SOCIAL_ICON_MAP } from "@/utilities/social-icons";
 import {
@@ -62,6 +63,7 @@ async function PageContent({ params }: PageProps) {
       <GridCardArchiveTitle
         description="By email, or on the public channels below."
         eyebrow={name}
+        eyebrowHref={lyovsonRoute(username)}
         slot="profilePlate"
         title={
           <>

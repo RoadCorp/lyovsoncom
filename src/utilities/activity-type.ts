@@ -16,7 +16,7 @@ export type ActivityFilterType = (typeof ACTIVITY_FILTER_TYPES)[number];
 const ACTIVITY_TYPE_LABELS: Record<Activity["activityType"], string> = {
   read: "Read",
   watch: "Watched",
-  listen: "Listened to",
+  listen: "Heard",
   play: "Played",
   visit: "Visited",
   learn: "Learned",

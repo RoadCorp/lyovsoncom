@@ -49,7 +49,7 @@ export const CompactBar = ({
         Lyóvson.com
       </span>
     </AppLink>
-    <ThemeSwitcher className="site-nav-bar-theme" variant="seal" />
+    <ThemeSwitcher className="site-nav-bar-theme" />
     <button
       aria-controls={NAV_PANEL_ID}
       aria-expanded={mode !== "hero"}

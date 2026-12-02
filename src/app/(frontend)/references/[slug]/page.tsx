@@ -59,7 +59,7 @@ export const prefetch = "partial";
 
 /** The "more of the same" card's legend, by what the Lyovsons did. */
 const ALSO_LABELS: Record<ActivityFilterType, string> = {
-  listen: "Also listened to",
+  listen: "Also heard",
   play: "Also played",
   read: "Also read",
   watch: "Also watched",
@@ -182,6 +182,7 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
           activity={activity}
           className={index === 0 ? GRID_SLOTS.referenceFirstEntry : undefined}
           key={activity.id}
+          referenceTitle={reference.title}
         />
       ))}
 
@@ -230,13 +231,19 @@ function RelatedReferences({
 function ActivityWithReviews({
   activity,
   className,
+  referenceTitle,
 }: {
   activity: ReferenceHub["activities"][number];
   className?: string;
+  referenceTitle: string;
 }) {
   return (
     <>
-      <GridCardActivityEntry activity={activity} className={className} />
+      <GridCardActivityEntry
+        activity={activity}
+        className={className}
+        referenceTitle={referenceTitle}
+      />
       {getShownReviews(activity).map((review) => {
         const reviewerId =
           typeof review.lyovson === "object"
