@@ -19,6 +19,10 @@ function scrollToHeading(id: string, instant = false) {
     behavior: reduced ? "instant" : "smooth",
     block: "start",
   });
+  if (!target.hasAttribute("tabindex")) {
+    target.setAttribute("tabindex", "-1");
+  }
+  target.focus({ preventScroll: true });
 }
 
 export function TableOfContentsList({

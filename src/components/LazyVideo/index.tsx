@@ -74,6 +74,13 @@ export const LazyVideo = ({
     };
   }, []);
 
+  useEffect(() => {
+    const video = videoRef.current;
+    if (reduceMotion && video && !video.paused) {
+      video.pause();
+    }
+  }, [reduceMotion]);
+
   const togglePlayback = () => {
     const video = videoRef.current;
     if (!video) {
@@ -132,7 +139,6 @@ export const LazyVideo = ({
       {reduceMotion || failed ? null : (
         <button
           aria-label={paused ? `Play ${alt}` : `Pause ${alt}`}
-          aria-pressed={paused}
           className="gif-pause-toggle surface-plate ui-interactive"
           onClick={togglePlayback}
           type="button"

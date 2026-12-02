@@ -4,9 +4,7 @@ import type { Route } from "next";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
-  addTransitionType,
   Suspense,
-  startTransition,
   useEffect,
   useRef,
   useState,
@@ -15,7 +13,10 @@ import {
 } from "react";
 import { GridCard } from "@/components/grid/card";
 import { cn } from "@/lib/utils";
-import { markPendingSearchFocus } from "@/search/archive-search-form";
+import {
+  focusArchiveSearchFromShortcut,
+  markPendingSearchFocus,
+} from "@/search/archive-search-form";
 import { areCharacterShortcutsDisabled } from "@/utilities/keyboard-shortcuts";
 import {
   homeRoute,
@@ -155,6 +156,27 @@ function dispatchGlobalNavShortcut(
     event.preventDefault();
     cycleThemeFromShortcut(state);
   }
+}
+
+function captureShortcutOrigin(returnMode: ManualMenuMode) {
+  const savedScrollY = window.scrollY;
+  const scrolledToNav = savedScrollY > 120;
+  const caller =
+    document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null;
+  if (caller && caller !== document.body) {
+    caller.blur();
+  }
+  if (scrolledToNav) {
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }
+  return {
+    caller,
+    returnMode,
+    savedScrollY,
+    scrolledToNav,
+  };
 }
 
 function resolveExternalCaller(
@@ -359,98 +381,57 @@ function Navigation({
 
   const changeMenuMode = (mode: ManualMenuMode) => {
     restoreMenuFocusRef.current = true;
-    startTransition(() => {
-      addTransitionType(transitionTypes.navMode);
-      setNavigationMode({ pathname, mode });
-    });
+    setNavigationMode({ pathname, mode });
   };
 
   // Closing the search via its Close button leaves the results where they
   // are; the masthead leads home.
   const closeSearch = () => {
     const saved = shortcutReturnRef.current;
+    const nextMode: ManualMenuMode = saved?.returnMode ?? "menu";
+    if (nextMode === "menu") {
+      shortcutReturnRef.current = saved
+        ? { ...saved, returnMode: "hero" }
+        : null;
+      restoreSearchFocusRef.current = true;
+      setNavigationMode({ pathname, mode: "menu" });
+      setQuery("");
+      return;
+    }
     shortcutReturnRef.current = null;
     restoreSearchFocusRef.current = !saved?.scrolledToNav;
-    const nextMode: ManualMenuMode = saved?.returnMode ?? "menu";
     if (saved?.scrolledToNav) {
       pendingScrollRestoreRef.current = {
         caller: saved.caller,
         y: saved.savedScrollY,
       };
     }
-    startTransition(() => {
-      addTransitionType(transitionTypes.navMode);
-      setNavigationMode({ pathname, mode: nextMode });
-      setQuery("");
-    });
+    setNavigationMode({ pathname, mode: nextMode });
+    setQuery("");
+  };
+
+  const tryFocusArchiveSearch = () => {
+    const saved = shortcutReturnRef.current;
+    if (
+      !(
+        isSearchRoute &&
+        focusArchiveSearchFromShortcut(saved?.caller, saved?.savedScrollY)
+      )
+    ) {
+      return false;
+    }
+    shortcutReturnRef.current = null;
+    restoreMenuFocusRef.current = false;
+    restoreSearchFocusRef.current = false;
+    if (renderMode !== "hero") {
+      setNavigationMode({ pathname, mode: "hero" });
+    }
+    return true;
   };
 
   const openSearch = () => {
-    if (isSearchRoute) {
-      const heroInput = document.querySelector<HTMLInputElement>(
-        "#archive-search-input"
-      );
-      if (heroInput) {
-        shortcutReturnRef.current = null;
-        restoreMenuFocusRef.current = false;
-        restoreSearchFocusRef.current = false;
-        startTransition(() => {
-          addTransitionType(transitionTypes.navMode);
-          setNavigationMode({ pathname, mode: "hero" });
-        });
-        requestAnimationFrame(() => {
-          heroInput.focus();
-          heroInput.select();
-          heroInput.scrollIntoView({ behavior: "instant", block: "center" });
-        });
-        return;
-      }
-    }
-    focusSearchInputRef.current = true;
-    startTransition(() => {
-      addTransitionType(transitionTypes.navMode);
-      if (!isSearchRoute) {
-        setQuery("");
-      }
-      setNavigationMode({ pathname, mode: "search" });
-    });
-  };
-
-  const openSearchFromShortcut = () => {
-    if (isSearchRoute) {
-      const heroInput = document.querySelector<HTMLInputElement>(
-        "#archive-search-input"
-      );
-      if (heroInput) {
-        shortcutReturnRef.current = null;
-        restoreMenuFocusRef.current = false;
-        restoreSearchFocusRef.current = false;
-        if (renderMode !== "hero") {
-          setNavigationMode({ pathname, mode: "hero" });
-        }
-        heroInput.focus();
-        heroInput.select();
-        heroInput.scrollIntoView({ behavior: "instant", block: "center" });
-        return;
-      }
-    }
-    const returnMode: ManualMenuMode = renderMode === "menu" ? "menu" : "hero";
-    const scrolledToNav = window.scrollY > 120;
-    const caller =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-    if (caller && caller !== document.body) {
-      caller.blur();
-    }
-    shortcutReturnRef.current = {
-      caller,
-      returnMode,
-      savedScrollY: window.scrollY,
-      scrolledToNav,
-    };
-    if (scrolledToNav) {
-      window.scrollTo({ top: 0, behavior: "instant" });
+    if (tryFocusArchiveSearch()) {
+      return;
     }
     focusSearchInputRef.current = true;
     if (!isSearchRoute) {
@@ -459,27 +440,65 @@ function Navigation({
     setNavigationMode({ pathname, mode: "search" });
   };
 
+  const openSearchFromShortcut = () => {
+    if (tryFocusArchiveSearch()) {
+      return;
+    }
+    const existing = shortcutReturnRef.current;
+    const returnMode: ManualMenuMode = renderMode === "menu" ? "menu" : "hero";
+    shortcutReturnRef.current =
+      existing && renderMode === "menu"
+        ? { ...existing, returnMode: "menu" }
+        : captureShortcutOrigin(returnMode);
+    focusSearchInputRef.current = true;
+    if (!isSearchRoute) {
+      setQuery("");
+    }
+    setNavigationMode({ pathname, mode: "search" });
+  };
+
+  const finishShortcutDismiss = (
+    nextMode: ManualMenuMode,
+    restoreCaller: HTMLElement | null,
+    restoreY: number | null
+  ) => {
+    restoreMenuFocusRef.current = false;
+    restoreSearchFocusRef.current = false;
+    pendingScrollRestoreRef.current = { caller: restoreCaller, y: restoreY };
+    if (document.activeElement instanceof HTMLElement) {
+      document.activeElement.blur();
+    }
+    setNavigationMode({ pathname, mode: nextMode });
+    if (renderMode === "search") {
+      setQuery("");
+    }
+  };
+
   const dismissFromShortcut = () => {
     const saved = shortcutReturnRef.current;
-    shortcutReturnRef.current = null;
     const nextMode: ManualMenuMode =
       renderMode === "search" ? (saved?.returnMode ?? "menu") : "hero";
-    const externalCaller = resolveExternalCaller(saved?.caller);
 
+    // Stepping back from nested Search -> Menu preserves the original return
+    // point so a second Escape restores the reader's caller and scrollY.
+    if (renderMode === "search" && nextMode === "menu") {
+      shortcutReturnRef.current = saved
+        ? { ...saved, returnMode: "hero" }
+        : null;
+      restoreSearchFocusRef.current = true;
+      setNavigationMode({ pathname, mode: "menu" });
+      setQuery("");
+      return;
+    }
+
+    shortcutReturnRef.current = null;
+    const externalCaller = resolveExternalCaller(saved?.caller);
     if (saved?.scrolledToNav || externalCaller) {
-      restoreMenuFocusRef.current = false;
-      restoreSearchFocusRef.current = false;
-      pendingScrollRestoreRef.current = {
-        caller: externalCaller ?? saved?.caller ?? null,
-        y: saved?.scrolledToNav ? saved.savedScrollY : null,
-      };
-      if (document.activeElement instanceof HTMLElement) {
-        document.activeElement.blur();
-      }
-      setNavigationMode({ pathname, mode: nextMode });
-      if (renderMode === "search") {
-        setQuery("");
-      }
+      finishShortcutDismiss(
+        nextMode,
+        externalCaller ?? saved?.caller ?? null,
+        saved?.scrolledToNav ? saved.savedScrollY : null
+      );
       return;
     }
 
@@ -499,23 +518,7 @@ function Navigation({
       dismissFromShortcut();
       return;
     }
-    const scrolledToNav = window.scrollY > 120;
-    const caller =
-      document.activeElement instanceof HTMLElement
-        ? document.activeElement
-        : null;
-    if (caller && caller !== document.body) {
-      caller.blur();
-    }
-    shortcutReturnRef.current = {
-      caller,
-      returnMode: "hero",
-      savedScrollY: window.scrollY,
-      scrolledToNav,
-    };
-    if (scrolledToNav) {
-      window.scrollTo({ top: 0, behavior: "instant" });
-    }
+    shortcutReturnRef.current = captureShortcutOrigin("hero");
     restoreMenuFocusRef.current = true;
     setNavigationMode({ pathname, mode: "menu" });
   };

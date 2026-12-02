@@ -1,3 +1,5 @@
+export const MAX_SEARCH_QUERY_LENGTH = 200;
+
 export function normalizeSearchQuery(
   value: string | string[] | undefined
 ): string {

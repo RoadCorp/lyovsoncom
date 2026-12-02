@@ -111,7 +111,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
             links={[
               {
                 href: lyovsonContactRoute(profile.username),
-                text: "Full contact page",
+                text: `${profile.name.split(" ")[0]}’s contact page`,
               },
             ]}
           />

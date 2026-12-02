@@ -7,21 +7,59 @@ import type { FormEvent, KeyboardEvent } from "react";
 import { useEffect, useState, useTransition } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { MAX_SEARCH_QUERY_LENGTH } from "@/search/query";
 import { searchHref, transitionTypes } from "@/utilities/routes";
 
 /** Tracks a submitted search query across the SearchResults remount so focus
- *  moves to the updated results heading instead of falling back to body. */
+ *  moves to the updated results heading (and scrolls it into view on mobile)
+ *  instead of falling back to body. */
 let pendingSubmittedQuery: string | null = null;
+
+/** Preserves caller & scroll position when `/` jumps to `#archive-search-input`
+ *  on `/search`, so pressing `Escape` restores the reader's prior location. */
+let shortcutReturn: { caller: HTMLElement | null; scrollY: number } | null =
+  null;
 
 export function markPendingSearchFocus(query: string) {
   pendingSubmittedQuery = query.trim();
 }
 
-function focusSearchHeading(fallbackElement?: HTMLElement | null) {
+export function focusArchiveSearchFromShortcut(
+  caller?: HTMLElement | null,
+  savedScrollY?: number
+): boolean {
+  const heroInput = document.querySelector<HTMLInputElement>(
+    "#archive-search-input"
+  );
+  if (!heroInput) {
+    return false;
+  }
+  const activeCaller =
+    caller ??
+    (document.activeElement instanceof HTMLElement
+      ? document.activeElement
+      : null);
+  shortcutReturn = {
+    caller: activeCaller === heroInput ? null : activeCaller,
+    scrollY: savedScrollY ?? window.scrollY,
+  };
+  heroInput.scrollIntoView({ behavior: "instant", block: "center" });
+  heroInput.focus({ preventScroll: true });
+  heroInput.select();
+  return true;
+}
+
+function focusSearchHeading(
+  fallbackElement?: HTMLElement | null,
+  reveal = false
+) {
   const heading = document.querySelector<HTMLElement>(
     "#archive-search-heading"
   );
   if (heading) {
+    if (reveal) {
+      heading.scrollIntoView({ behavior: "instant", block: "center" });
+    }
     heading.focus({ preventScroll: true });
     return;
   }
@@ -29,18 +67,16 @@ function focusSearchHeading(fallbackElement?: HTMLElement | null) {
 }
 
 interface ArchiveSearchFormProps {
-  compact?: boolean;
   initialQuery?: string;
   scopeLabel?: string;
   scopeUsername?: string | null;
 }
 
 /**
- * Persistent search form embedded directly in the `/search` hero/header plate
- * so visitors have one clear input across empty, results, and zero-result states.
+ * Persistent search form embedded directly in the `/search` title plate so
+ * visitors have one consistent input across empty, results, and zero-result states.
  */
 export function ArchiveSearchForm({
-  compact = false,
   initialQuery = "",
   scopeLabel,
   scopeUsername,
@@ -56,8 +92,9 @@ export function ArchiveSearchForm({
       pendingSubmittedQuery === initialQuery
     ) {
       pendingSubmittedQuery = null;
+      shortcutReturn = null;
       const frame = requestAnimationFrame(() => {
-        focusSearchHeading();
+        focusSearchHeading(null, true);
       });
       return () => cancelAnimationFrame(frame);
     }
@@ -69,6 +106,7 @@ export function ArchiveSearchForm({
     if (!trimmed) {
       return;
     }
+    shortcutReturn = null;
     pendingSubmittedQuery = trimmed;
     const href = searchHref(trimmed, { scopeUsername });
     startTransition(() => {
@@ -82,17 +120,22 @@ export function ArchiveSearchForm({
   const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Escape") {
       event.preventDefault();
-      focusSearchHeading(event.currentTarget);
+      const saved = shortcutReturn;
+      shortcutReturn = null;
+      if (saved) {
+        window.scrollTo({ top: saved.scrollY, behavior: "instant" });
+        if (saved.caller?.isConnected && saved.caller !== document.body) {
+          saved.caller.focus({ preventScroll: true });
+          return;
+        }
+      }
+      focusSearchHeading(event.currentTarget, false);
     }
   };
 
   return (
     <form
-      className={
-        compact
-          ? "archive-search-form archive-search-form--compact g3:max-w-xs g3:gap-1.5 flex w-full max-w-md items-center gap-2"
-          : "archive-search-form mt-2 flex w-full max-w-md items-center gap-2"
-      }
+      className="archive-search-form mt-2 flex w-full max-w-md items-center gap-2"
       onSubmit={handleSubmit}
     >
       <Label className="sr-only" htmlFor="archive-search-input">
@@ -101,13 +144,9 @@ export function ArchiveSearchForm({
       <Input
         aria-busy={isPending}
         autoComplete="off"
-        className={
-          compact
-            ? "nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted g3:h-8 g3:px-3 g3:text-sm h-11 flex-1 rounded-full px-4"
-            : "nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted h-11 flex-1 rounded-full px-4"
-        }
+        className="nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted h-11 flex-1 rounded-full px-4"
         id="archive-search-input"
-        maxLength={500}
+        maxLength={MAX_SEARCH_QUERY_LENGTH}
         name="q"
         onChange={(event) => setValue(event.target.value)}
         onKeyDown={handleInputKeyDown}
@@ -118,11 +157,7 @@ export function ArchiveSearchForm({
       <button
         aria-busy={isPending}
         aria-label="Submit archive search"
-        className={
-          compact
-            ? "nav-search-submit nav-search-submit--compact surface-plate ui-interactive"
-            : "nav-search-submit surface-plate ui-interactive"
-        }
+        className="nav-search-submit surface-plate ui-interactive"
         disabled={isPending || !value.trim()}
         title="Submit search"
         type="submit"

@@ -6,6 +6,7 @@ import { useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
+import { MAX_SEARCH_QUERY_LENGTH } from "@/search/query";
 import { GridCardNavItem } from "./grid-card-nav-item";
 
 export const SearchInput = ({
@@ -36,7 +37,7 @@ export const SearchInput = ({
           autoComplete="off"
           className="nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted h-10 rounded-full px-3.5"
           id="nav-search"
-          maxLength={500}
+          maxLength={MAX_SEARCH_QUERY_LENGTH}
           name="q"
           onChange={(event) => setValue(event.target.value)}
           placeholder="Search…"

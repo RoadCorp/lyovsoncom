@@ -576,18 +576,6 @@
       opacity var(--duration-settle) var(--ease-settle);
   }
 
-  .nav-search-submit--compact {
-    width: 2.5rem;
-    height: 2.5rem;
-  }
-
-  @media (min-width: 1260px) {
-    .nav-search-submit--compact {
-      width: 2rem;
-      height: 2rem;
-    }
-  }
-
   .nav-search-submit:disabled {
     cursor: not-allowed;
     opacity: 0.45;
@@ -1914,6 +1902,10 @@
     align-items: center;
   }
 
+  .site-footer .link-line {
+    row-gap: 0.125rem;
+  }
+
   @media (min-width: 840px) {
     .site-footer-stage {
       flex-direction: row;
@@ -1933,26 +1925,6 @@
   .dark .surface-plate .archive-search-form {
     --fg-heading: var(--foam);
     --fg-muted: color-mix(in oklab, var(--foam) 70%, var(--background));
-  }
-
-  @media (min-width: 1260px) {
-    .archive-head-stage:has(.archive-search-form--compact)
-      .archive-head-eyebrow {
-      flex-shrink: 0;
-      white-space: nowrap;
-    }
-
-    .archive-head-stage:has(.archive-search-form--compact) .archive-head-title {
-      flex: 0 1 auto;
-      min-width: 0;
-      max-width: 16ch;
-    }
-
-    .archive-head-stage .archive-search-form--compact {
-      flex: 0 0 13rem;
-      min-width: 11rem;
-      max-width: 15rem;
-    }
   }
 
   /* Comfortable 44px touch targets on coarse-pointer (phone/tablet) devices. */
