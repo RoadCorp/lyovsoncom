@@ -1140,6 +1140,7 @@
     .content-prose :is(h1, h2, h3, h4),
     .prose-heading,
     .content-prose > p:has(+ blockquote),
+    .content-prose > p:has(+ .content-block--text),
     .content-prose > p:has(> strong:only-child) {
       break-after: avoid;
     }
@@ -1303,5 +1304,13 @@
   .rubric-jewel[data-tinted],
   .rubric-jewel[data-tinted][data-mark] {
     color: black;
+  }
+
+  /* Outrank Tailwind rounded-lg utilities on QuoteBlock so the left print
+     rule stays dead-straight instead of curving into a C-bracket. */
+  .surface-quote,
+  .ornament-braid-rail,
+  .content-prose > blockquote {
+    border-radius: 0;
   }
 }
