@@ -64,6 +64,7 @@ export function CopyEmailButton({
   email: string;
 }) {
   const [status, setStatus] = useState<CopyStatus>("idle");
+  const buttonRef = useRef<HTMLButtonElement>(null);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -93,12 +94,9 @@ export function CopyEmailButton({
       // Fall back to execCommand when Clipboard API is unavailable or denied.
     }
 
-    if (copyWithTextareaFallback(email)) {
-      scheduleReset("copied");
-      return;
-    }
-
-    scheduleReset("failed");
+    const fallbackOk = copyWithTextareaFallback(email);
+    buttonRef.current?.focus({ preventScroll: true });
+    scheduleReset(fallbackOk ? "copied" : "failed");
   };
 
   return (
@@ -110,6 +108,7 @@ export function CopyEmailButton({
           className,
         })}
         onClick={handleCopy}
+        ref={buttonRef}
         type="button"
       >
         <CopyStatusIcon status={status} />

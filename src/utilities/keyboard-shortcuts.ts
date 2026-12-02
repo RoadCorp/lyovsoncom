@@ -1,3 +1,5 @@
+import { useSyncExternalStore } from "react";
+
 const SHORTCUTS_DISABLED_KEY = "lyovson:shortcuts-disabled";
 const SHORTCUTS_CHANGE_EVENT = "lyovson:shortcuts-change";
 
@@ -34,4 +36,12 @@ export function subscribeCharacterShortcuts(onChange: () => void): () => void {
     window.removeEventListener(SHORTCUTS_CHANGE_EVENT, onChange);
     window.removeEventListener("storage", handleStorage);
   };
+}
+
+export function useCharacterShortcutsDisabled(): boolean {
+  return useSyncExternalStore(
+    subscribeCharacterShortcuts,
+    areCharacterShortcutsDisabled,
+    () => false
+  );
 }
