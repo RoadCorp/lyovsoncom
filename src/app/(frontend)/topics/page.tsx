@@ -67,6 +67,7 @@ export default async function TopicsPage() {
       <GridCardArchiveTitle
         description="Every subject we write about, with the number of posts in each."
         eyebrow="Index"
+        slot="wideTop"
         status={`${topics.length} ${topics.length === 1 ? "topic" : "topics"}`}
         title="Topics"
       />

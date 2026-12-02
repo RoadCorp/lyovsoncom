@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, ExternalLink } from "lucide-react";
+import { ArrowLeft, BriefcaseBusiness, ExternalLink } from "lucide-react";
 import { ViewTransition } from "react";
 import { GridCard } from "@/components/grid/card";
 import {
@@ -29,7 +29,11 @@ import {
   formatProjectYears,
   getProjectHost,
 } from "@/utilities/project-display";
-import { projectRoute, transitionTypes } from "@/utilities/routes";
+import {
+  projectRoute,
+  projectsRoute,
+  transitionTypes,
+} from "@/utilities/routes";
 import {
   frontendViewTransitionClasses,
   getArchiveCardTransitionName,
@@ -338,16 +342,27 @@ export const GridCardProjectHero = ({
           <div className="flex h-full flex-col gap-4">
             {/* What it is and when, as a reference's type and year; the
                 role, often a long list, is the byline under the title. */}
-            <HeroEyebrow>
-              <span className="card-eyebrow" key="kind">
-                {project.kind === "series" ? "Series" : "Project"}
-              </span>
-              {years ? (
-                <span className="tone-muted" key="years">
-                  {years}
+            <div className="flex flex-col items-start gap-1.5">
+              <IntentLink
+                aria-label="Back to projects"
+                className="hero-back-link"
+                href={projectsRoute()}
+                transitionTypes={[transitionTypes.navBack]}
+              >
+                <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+                <span>Projects</span>
+              </IntentLink>
+              <HeroEyebrow>
+                <span className="card-eyebrow" key="kind">
+                  {project.kind === "series" ? "Series" : "Project"}
                 </span>
-              ) : null}
-            </HeroEyebrow>
+                {years ? (
+                  <span className="tone-muted" key="years">
+                    {years}
+                  </span>
+                ) : null}
+              </HeroEyebrow>
+            </div>
             <div className="flex flex-1 flex-col justify-center gap-3">
               <ViewTransition
                 name={getProjectTitleTransitionName(slug)}

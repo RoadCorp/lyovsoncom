@@ -3,6 +3,7 @@ import { Suspense } from "react";
 import { FirstLoadEntrance } from "@/components/first-load-entrance";
 import { HistoryFade } from "@/components/history-fade";
 import { MediaFailureWatch } from "@/components/Media/media-failure-watch";
+import { SiteFooter } from "./site-footer";
 
 /**
  * The page grid. The nav card is a grid item, so it can't be outside the grid
@@ -22,17 +23,20 @@ export const Grid = ({
       {/* The page plane and its paper grain */}
       <div className="site-backdrop pointer-events-none fixed inset-0 -z-10" />
 
-      <div className="site-grid">
-        {nav}
-        <main className="contents">
-          <Suspense fallback={null}>
-            <HistoryFade />
-          </Suspense>
-          <FirstLoadEntrance />
-          <MediaFailureWatch />
-          <span className="sr-only" id="main-content" tabIndex={-1} />
-          {children}
-        </main>
+      <div className="site-shell">
+        <div className="site-grid">
+          {nav}
+          <main className="contents">
+            <Suspense fallback={null}>
+              <HistoryFade />
+            </Suspense>
+            <FirstLoadEntrance />
+            <MediaFailureWatch />
+            <span className="sr-only" id="main-content" tabIndex={-1} />
+            {children}
+          </main>
+        </div>
+        <SiteFooter />
       </div>
     </>
   );

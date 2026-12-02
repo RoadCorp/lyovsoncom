@@ -100,4 +100,14 @@ describe("the fit rule", () => {
     expect(essay.base.fit).toBe("fill");
     expect(essay.base.shapedRatio).toBeCloseTo(728 / 943);
   });
+
+  it("keeps sub-360px catalog covers matted on phone heroes instead of stretching them", () => {
+    const bookCover = resolveMediaFit(
+      { height: 400, width: 261 },
+      MEDIA_FRAMES.hero,
+      "object"
+    );
+    expect(bookCover.base).toEqual({ fit: "mat", shapedRatio: null });
+    expect(bookCover.g2).toEqual({ fit: "mat", shapedRatio: null });
+  });
 });
