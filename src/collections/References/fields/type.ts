@@ -12,6 +12,7 @@ const options = [
   { label: "Organization", value: "organization" },
   { label: "Course", value: "course" },
   { label: "Software", value: "software" },
+  { label: "Match", value: "match" },
   { label: "Other", value: "other" },
 ] as const;
 
@@ -19,10 +20,10 @@ export const REFERENCE_TYPE_LABELS: Record<string, string> = Object.fromEntries(
   options.map(({ label, value }) => [value, label])
 );
 
-/** Companies and software carry logos, which must not be cropped and are
- * drawn for white. */
+/** Companies, software and sports match graphics carry logos or crests, which
+ * must not be cropped and sit on a neutral mat. */
 export const showsLogo = (type: string) =>
-  type === "organization" || type === "software";
+  type === "organization" || type === "software" || type === "match";
 
 /** People carry portraits (pictures); every other reference carries a
  * cover, poster, artwork or logo (an object, shown whole past 12% crop). */

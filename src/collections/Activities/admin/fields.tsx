@@ -28,6 +28,7 @@ const ACTIVITY_TYPE_BY_REFERENCE_TYPE: Partial<
   // Every book logged so far was an audiobook (11 of 11, Oct 2026).
   book: "listen",
   course: "learn",
+  match: "watch",
   movie: "watch",
   music: "listen",
   podcast: "listen",

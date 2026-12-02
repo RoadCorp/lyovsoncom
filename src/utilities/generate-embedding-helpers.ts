@@ -12,6 +12,7 @@ import {
   generateEmbedding,
 } from "@/utilities/generate-embedding";
 import { getSimilarPosts } from "@/utilities/get-similar-posts";
+import { formatMatchSummary } from "@/utilities/match";
 import { isPopulated } from "@/utilities/relations";
 
 const RECOMMENDATION_LIMIT = 3;
@@ -75,6 +76,7 @@ function buildActivityEmbeddingText(activity: Activity): string {
     referenceObj?.title ? `${activityLabel} ${referenceObj.title}` : "Activity",
     referenceType ? `Type: ${referenceType}` : null,
     referenceObj?.creator ? `By ${referenceObj.creator}` : null,
+    formatMatchSummary(referenceObj),
     referenceObj?.description ? referenceObj.description : null,
     notesText ? `Notes: ${notesText}` : null,
     ...reviewTexts,

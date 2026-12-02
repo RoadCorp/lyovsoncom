@@ -1,5 +1,8 @@
 import { ViewTransition } from "react";
-import { referenceMediaSubject } from "@/collections/References/fields/type";
+import {
+  referenceMediaSubject,
+  showsLogo,
+} from "@/collections/References/fields/type";
 import {
   CardByline,
   CardInitialPlate,
@@ -10,9 +13,10 @@ import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
-import type { Activity } from "@/payload-types";
+import type { Activity, Reference } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
+import { formatMatchSummary } from "@/utilities/match";
 import {
   activityRoute,
   lyovsonRoute,
@@ -85,11 +89,12 @@ export function getUniqueParticipants(
 
 /**
  * The card's one line under the title: what the first participant wrote
- * about it, else the work's maker and year ("Bill Bryson · 2003").
+ * about it, else match metadata (and final score), else the work's maker
+ * and year ("Bill Bryson · 2003").
  */
 function getActivityDek(
   activity: Pick<Activity, "participants" | "reviews">,
-  reference: { creator?: string | null; year?: number | null } | null
+  reference: Reference | null
 ): string | null {
   const [first] = getUniqueParticipants(activity);
   const note = first
@@ -105,6 +110,10 @@ function getActivityDek(
     : null;
   if (note) {
     return note;
+  }
+  const matchSummary = formatMatchSummary(reference);
+  if (matchSummary) {
+    return matchSummary;
   }
   const made = [reference?.creator?.trim(), reference?.year]
     .filter(Boolean)
@@ -175,6 +184,7 @@ export const GridCardActivityFull = ({
                 className="media-frame flex h-full items-center justify-center"
                 credit={true}
                 frame={MEDIA_FRAMES.caption}
+                logo={showsLogo(referenceObj?.type ?? "")}
                 resource={referenceImage}
                 size={CARD_FULL_IMAGE_SIZE}
                 subject={referenceMediaSubject(referenceObj?.type)}

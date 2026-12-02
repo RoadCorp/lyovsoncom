@@ -8,6 +8,7 @@ import {
   resolveFullDocForRevalidation,
   revalidatePublicDependencies,
 } from "@/utilities/revalidate-public-content";
+import { matchFields } from "./fields/match";
 import { relationFields } from "./fields/relations";
 import { referenceTypeField } from "./fields/type";
 
@@ -16,7 +17,7 @@ const WIKIDATA_ID = /^Q\d+$/u;
 const linksToOthers = (doc: Reference) =>
   [doc.credits, doc.partOf, doc.basedOn, doc.members].some(
     (links) => (links?.length ?? 0) > 0
-  );
+  ) || Boolean(doc.competition || doc.home || doc.away);
 
 /**
  * The works, people and organizations content points to. Most are filled
@@ -43,12 +44,22 @@ export const References: CollectionConfig = {
     year: true,
     url: true,
     wikidataId: true,
+    competition: true,
+    home: true,
+    away: true,
+    venue: true,
+    kickoff: true,
+    round: true,
+    scoreHome: true,
+    scoreAway: true,
+    status: true,
   },
   admin: {
     group: "Organization",
     useAsTitle: "title",
     defaultColumns: ["title", "type", "creator", "year", "updatedAt"],
-    description: "Books, films, music, games, people and organizations",
+    description:
+      "Books, films, music, games, matches, people and organizations",
   },
   fields: [
     referenceTypeField,
@@ -100,6 +111,7 @@ export const References: CollectionConfig = {
         description: "Where the reference links: its catalog or official page",
       },
     },
+    ...matchFields,
     ...relationFields,
     {
       name: "image",

@@ -24,6 +24,9 @@ export interface ReferenceHub {
 }
 
 const JOIN_RELATION_KEYS = [
+  "competitionMatches",
+  "homeMatches",
+  "awayMatches",
   "credited",
   "parts",
   "adaptations",
