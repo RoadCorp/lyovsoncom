@@ -13,6 +13,10 @@ import { searchHref, transitionTypes } from "@/utilities/routes";
  *  moves to the updated results heading instead of falling back to body. */
 let pendingSubmittedQuery: string | null = null;
 
+export function markPendingSearchFocus(query: string) {
+  pendingSubmittedQuery = query.trim();
+}
+
 function focusSearchHeading(fallbackElement?: HTMLElement | null) {
   const heading = document.querySelector<HTMLElement>(
     "#archive-search-heading"
@@ -86,7 +90,7 @@ export function ArchiveSearchForm({
     <form
       className={
         compact
-          ? "archive-search-form archive-search-form--compact flex w-full max-w-xs items-center gap-1.5"
+          ? "archive-search-form archive-search-form--compact g3:max-w-xs g3:gap-1.5 flex w-full max-w-md items-center gap-2"
           : "archive-search-form mt-2 flex w-full max-w-md items-center gap-2"
       }
       onSubmit={handleSubmit}
@@ -99,7 +103,7 @@ export function ArchiveSearchForm({
         autoComplete="off"
         className={
           compact
-            ? "nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted h-8 flex-1 rounded-full px-3 text-sm"
+            ? "nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted g3:h-8 g3:px-3 g3:text-sm h-11 flex-1 rounded-full px-4"
             : "nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted h-11 flex-1 rounded-full px-4"
         }
         id="archive-search-input"

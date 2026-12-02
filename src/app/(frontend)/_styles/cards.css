@@ -577,8 +577,15 @@
   }
 
   .nav-search-submit--compact {
-    width: 2rem;
-    height: 2rem;
+    width: 2.5rem;
+    height: 2.5rem;
+  }
+
+  @media (min-width: 1260px) {
+    .nav-search-submit--compact {
+      width: 2rem;
+      height: 2rem;
+    }
   }
 
   .nav-search-submit:disabled {
@@ -1929,8 +1936,21 @@
   }
 
   @media (min-width: 1260px) {
+    .archive-head-stage:has(.archive-search-form--compact)
+      .archive-head-eyebrow {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .archive-head-stage:has(.archive-search-form--compact) .archive-head-title {
+      flex: 0 1 auto;
+      min-width: 0;
+      max-width: 16ch;
+    }
+
     .archive-head-stage .archive-search-form--compact {
-      flex: 1 1 11rem;
+      flex: 0 0 13rem;
+      min-width: 11rem;
       max-width: 15rem;
     }
   }
@@ -1943,6 +1963,11 @@
     .site-footer .ui-meta-link,
     .rubric-tag-link {
       min-height: 2.75rem;
+    }
+
+    .gif-pause-toggle {
+      width: 2.75rem;
+      height: 2.75rem;
     }
   }
 }

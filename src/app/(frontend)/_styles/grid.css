@@ -647,14 +647,15 @@
       grid-column: 2 / 4;
     }
 
-    /* The spread beside the nav is a minimum, never a cut: a long title
-       or an archive head can make it taller than the nav's square, so the
-       nav holds the row's height rather than leaving a hole beneath it.
-       Every .site-grid:has(...) guard excludes routes kept hidden in the DOM
-       by React <Activity> (`style="display: none !important"`), so client
-       back/forward never leaks a previous route's layout into the active one. */
+    /* The lead spread or hero beside the nav is a minimum, never a cut: a long
+       title, standfirst, or archive head can make it taller than the nav's
+       400px square, so the nav stretches to hold the row's height and keeps
+       the standard 24px gap beneath it. Every .site-grid:has(...) guard
+       excludes routes kept hidden in the DOM by React <Activity>
+       (`style="display: none !important"`), so client back/forward never leaks
+       a previous route's layout into the active one. */
     .site-grid:has(
-        .grid-slot-lead:not(
+        :is(.grid-slot-lead, .grid-slot-hero):not(
             [style*="display: none"],
             [style*="display: none"] *
           )

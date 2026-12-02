@@ -2,7 +2,7 @@
 
 import { LoaderCircle, SearchIcon } from "lucide-react";
 import type { FormEvent } from "react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
@@ -21,16 +21,10 @@ export const SearchInput = ({
   setValue: (value: string) => void;
   value: string;
 }) => {
-  const [ready, setReady] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    setReady(true);
+    inputRef.current?.focus();
   }, []);
-  useEffect(() => {
-    if (ready) {
-      inputRef.current?.focus();
-    }
-  }, [ready]);
   return (
     <GridCardNavItem className={cn(className)} variant="static">
       <form className="flex w-full items-center gap-2" onSubmit={onSubmit}>
@@ -41,7 +35,6 @@ export const SearchInput = ({
           aria-busy={isPending}
           autoComplete="off"
           className="nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted h-10 rounded-full px-3.5"
-          disabled={!ready}
           id="nav-search"
           maxLength={500}
           name="q"

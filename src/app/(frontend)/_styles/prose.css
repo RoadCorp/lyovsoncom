@@ -1149,9 +1149,21 @@
     }
 
     .content-prose figure,
-    .content-prose blockquote,
     .knot-rule,
     .finis {
+      break-inside: avoid;
+    }
+
+    /* Allow long multi-paragraph dialogue quotes to flow cleanly across A4
+       sheets instead of leaving half-blank pages, while keeping individual
+       paragraphs intact. */
+    .surface-quote,
+    .content-prose blockquote {
+      break-inside: auto;
+    }
+
+    .surface-quote p,
+    .content-prose blockquote p {
       break-inside: avoid;
     }
 
@@ -1269,20 +1281,21 @@
   margin: 0 !important;
 }
 
-/* biome-ignore lint/suspicious/useBaseline: @page margins are standard CSS Paged Media for printed A4 sheets. */
+/* biome-ignore lint/suspicious/useBaseline: @page margins and white canvas are standard CSS Paged Media for printed A4 sheets. */
 @page {
   margin: 16mm 14mm;
+  background: white;
 }
 
 /* Unlayered print resets: force pure white page margins in dark mode when
-   background graphics are enabled, and outrank Tailwind @layer utilities on
-   SiteTitleSection without needing !important. */
+   background graphics are enabled (outranking next-themes inline color-scheme),
+   and outrank Tailwind @layer utilities on SiteTitleSection without !important. */
 @media print {
   html,
   html.dark,
   body {
     color: black;
-    color-scheme: light;
+    color-scheme: light !important;
     background: white;
     background-color: white;
   }
