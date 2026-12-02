@@ -7,7 +7,6 @@ import type { ReactNode } from "react";
 import {
   GridCardActivitiesPreview,
   GridCardArchiveTitle,
-  HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
@@ -189,11 +188,6 @@ export function createPaginatedArchivePage<TDoc, TIndex extends string>({
     const pagination =
       totalPages > 1 && page ? (
         <Pagination
-          className={
-            activities?.length
-              ? HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME
-              : undefined
-          }
           getPageHref={(pageNumberValue) => routes.page(pageNumberValue)}
           page={page}
           totalPages={totalPages}

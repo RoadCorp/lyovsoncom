@@ -20,12 +20,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html
-      className={fontVariables}
-      data-scroll-behavior="smooth"
-      lang="en"
-      suppressHydrationWarning
-    >
+    <html className={fontVariables} lang="en" suppressHydrationWarning>
       <head>
         {/* Icon and manifest links are now managed by the metadata object below */}
         <script

@@ -52,7 +52,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
 
   // The legend names the card's role; the heading names the person.
   return (
-    <GridCard frameLabel="Direct line">
+    <GridCard className="grid-card--phone-auto" frameLabel="Direct line">
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col gap-4">
         <div className="space-y-2 text-center">
           <IntentLink
@@ -197,7 +197,7 @@ async function ContactPageContent() {
       {jess ? <PersonContactCard profile={jess} /> : null}
 
       <GridCard
-        className="scroll-mt-(--grid-gap)"
+        className="grid-card--phone-auto scroll-mt-(--grid-gap)"
         frameLabel="Follow & Feeds"
         id={FOLLOW_AND_FEEDS_ID}
       >

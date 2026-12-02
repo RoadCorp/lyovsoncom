@@ -12,6 +12,7 @@ interface GridCardArchiveTitleProps {
   announce?: boolean;
   /** Where the archive sits, as a link back (a topic's to the index). */
   back?: { href: string; label: string };
+  children?: ReactNode;
   className?: string;
   /**
    * The crest's frame, when the plate is the page's main card (a document
@@ -45,6 +46,7 @@ interface GridCardArchiveTitleProps {
 export function GridCardArchiveTitle({
   announce = false,
   back,
+  children,
   className,
   crest = false,
   description,
@@ -102,6 +104,7 @@ export function GridCardArchiveTitle({
             {description}
           </p>
         ) : null}
+        {children}
         {status ? (
           <p
             className="archive-head-status type-eyebrow tone-muted"

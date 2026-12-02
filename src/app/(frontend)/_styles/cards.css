@@ -569,9 +569,18 @@
       opacity var(--duration-settle) var(--ease-settle);
   }
 
+  .nav-search-submit--compact {
+    width: 2rem;
+    height: 2rem;
+  }
+
   .nav-search-submit:disabled {
     cursor: not-allowed;
     opacity: 0.45;
+  }
+
+  .surface-plate .nav-search-submit:disabled {
+    opacity: 0.72;
   }
 
   @media (hover: hover) {
@@ -1910,6 +1919,13 @@
   .dark .surface-plate .archive-search-form {
     --fg-heading: var(--foam);
     --fg-muted: color-mix(in oklab, var(--foam) 70%, var(--background));
+  }
+
+  @media (min-width: 1260px) {
+    .archive-head-stage .archive-search-form--compact {
+      flex: 1 1 11rem;
+      max-width: 15rem;
+    }
   }
 
   /* Comfortable 44px touch targets on coarse-pointer (phone/tablet) devices. */

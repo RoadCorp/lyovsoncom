@@ -291,8 +291,13 @@ function renderHeadingNode(
 
   const id = slugger(headingText);
   return (
-    <Tag className="prose-heading group/heading scroll-mt-24" id={id} key={key}>
-      {serializedChildren}
+    <div
+      className={`prose-heading prose-heading--${node.tag} group/heading`}
+      key={key}
+    >
+      <Tag className="scroll-mt-24" id={id}>
+        {serializedChildren}
+      </Tag>
       <a
         aria-label={`Link to section: ${headingText}`}
         className="prose-heading-anchor"
@@ -300,7 +305,7 @@ function renderHeadingNode(
       >
         #
       </a>
-    </Tag>
+    </div>
   );
 }
 

@@ -83,14 +83,14 @@ export const GridCardUser = ({ user, className }: Props) => {
           )}
         >
           <div className="mx-auto w-full max-w-3xl space-y-3">
-            <h2
+            <p
               className={cn(
                 "tone-heading type-display text-center text-balance",
                 voice
               )}
             >
               {userName}
-            </h2>
+            </p>
             {userQuote ? (
               <>
                 <Lozenge className="ornament-gilt mx-auto block" size={6} />

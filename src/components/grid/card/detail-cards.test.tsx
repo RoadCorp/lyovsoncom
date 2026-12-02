@@ -124,6 +124,7 @@ describe("detail cards carry no icon-tile anatomy", () => {
       socialLinks: [],
     } as unknown as PublicProfile;
     const heroHtml = html(<GridCardUser user={profile} />);
+    expect(heroHtml).not.toContain("<h2");
     expect(heroHtml).toContain('href="/rafa/bio"');
     expect(heroHtml).toContain('href="/rafa/posts"');
     expect(heroHtml).toContain('href="/rafa/activities"');

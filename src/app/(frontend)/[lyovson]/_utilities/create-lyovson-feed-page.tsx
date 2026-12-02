@@ -2,7 +2,6 @@ import type { Route } from "next";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next/types";
 import {
-  ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   GridCardActivitiesPreview,
   GridCardEmptyState,
   LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
@@ -156,11 +155,6 @@ export function createLyovsonFeedPage<TIndex extends string>({
           className={LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME}
         />
         <Pagination
-          className={
-            activities.length > 0
-              ? ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME
-              : undefined
-          }
           getPageHref={getPageHref}
           page={sanitizedPageNumber}
           totalPages={totalPages}

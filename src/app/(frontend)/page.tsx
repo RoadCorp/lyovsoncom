@@ -2,7 +2,6 @@ import type { Metadata } from "next/types";
 import { CollectionArchive } from "@/components/CollectionArchive";
 import {
   GridCardActivitiesPreview,
-  HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
@@ -31,7 +30,6 @@ export default async function Page() {
     getLatestActivities(ACTIVITY_PREVIEW_LIMIT),
   ]);
   const { docs, totalDocs, totalPages } = postResponse;
-  const hasActivitiesPreview = activityResponse.docs.length > 0;
 
   const collectionPageSchema = generateCollectionPageSchema({
     name: HOME_TITLE,
@@ -55,11 +53,6 @@ export default async function Page() {
       />
       {totalPages > 1 ? (
         <Pagination
-          className={
-            hasActivitiesPreview
-              ? HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME
-              : undefined
-          }
           getPageHref={(pageNumber) => homepageRoute(pageNumber)}
           page={1}
           totalPages={totalPages}

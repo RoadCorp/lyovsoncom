@@ -21,6 +21,7 @@ import type { PublicProfile } from "@/utilities/get-lyovson-profile";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
 import { getPostCount } from "@/utilities/get-post";
 import { getProjects } from "@/utilities/get-projects";
+import { getLyovsonVoiceClass } from "@/utilities/lyovson-person";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import {
   aboutRoute,
@@ -52,9 +53,11 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
       ? (profile.avatar as Media)
       : null;
 
+  const voice = getLyovsonVoiceClass(profile.font);
+
   // The legend names the card's role; the heading names the person.
   return (
-    <GridCard frameLabel="Co-author">
+    <GridCard className="grid-card--phone-auto" frameLabel="Co-author">
       <GridCardSection className="surface-title-stage col-span-full row-span-full flex flex-col items-center justify-between gap-4 text-center">
         <div className="flex flex-1 flex-col items-center justify-center gap-3">
           {avatarMedia?.url ? (
@@ -78,7 +81,12 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
             {profile.name}
           </IntentLink>
           {profile.quote ? (
-            <p className="card-dek line-clamp-none max-w-[28ch] text-balance">
+            <p
+              className={cn(
+                "card-dek line-clamp-none max-w-[28ch] text-balance",
+                voice
+              )}
+            >
               {profile.quote}
             </p>
           ) : null}
@@ -188,7 +196,7 @@ async function AboutPageContent() {
       {rafa ? <PersonAboutCard profile={rafa} /> : null}
       {jess ? <PersonAboutCard profile={jess} /> : null}
 
-      <GridCard frameLabel="Archive">
+      <GridCard className="grid-card--phone-auto" frameLabel="Archive">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 text-center">
           <div className="flex flex-1 flex-col items-center justify-center gap-3">
             <Tally
@@ -220,7 +228,10 @@ async function AboutPageContent() {
         </GridCardSection>
       </GridCard>
 
-      <GridCard frameLabel="Syndication & Keys">
+      <GridCard
+        className="grid-card--phone-auto"
+        frameLabel="Syndication & Keys"
+      >
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Feeds &amp; Formats</h2>
@@ -259,7 +270,10 @@ async function AboutPageContent() {
         </GridCardSection>
       </GridCard>
 
-      <GridCard frameLabel="Typography & Craft">
+      <GridCard
+        className="grid-card--phone-auto"
+        frameLabel="Typography & Craft"
+      >
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-6">
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Type Specimen</h2>
@@ -287,7 +301,7 @@ async function AboutPageContent() {
         </GridCardSection>
       </GridCard>
 
-      <GridCard frameLabel="Credits">
+      <GridCard className="grid-card--phone-auto" frameLabel="Credits">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-6">
           {/* TMDB's terms require attribution with its notice and logo. */}
           <div className="space-y-3">
