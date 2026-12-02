@@ -1,7 +1,7 @@
 import { instant } from "@next/playwright";
 import { expect, test } from "@playwright/test";
 
-// The theme button announces its state, e.g. "Theme: Auto. Switch to Dark".
+// The theme button announces its state, e.g. "Theme: Light. Switch to Dark".
 const THEME_BUTTON_NAME = /^Theme: /u;
 // The current tile's mark-stroke frame, in a computed box-shadow.
 const MARK_STROKE_FRAME = / 0px 0px 0px 2px inset/u;

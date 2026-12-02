@@ -1,14 +1,31 @@
 import { connection } from "next/server";
 import { ViewTransition } from "react";
 import { ArchiveItems } from "@/components/archive-items";
-import { GridCardArchiveTitle, GridCardEmptyState } from "@/components/grid";
+import {
+  GridCard,
+  GridCardArchiveTitle,
+  GridCardEmptyState,
+  GridCardSection,
+} from "@/components/grid";
+import { LinkLine } from "@/components/link-line";
+import { EternityKnot, Lozenge } from "@/components/ornaments";
 import { normalizeSearchQuery } from "@/search/query";
 import {
   hydrateSearchResults,
+  partitionSearchResults,
   runHybridSearch,
   SearchInputError,
 } from "@/search/service";
 import { getPayloadClient } from "@/utilities/payload-client";
+import {
+  activitiesRoute,
+  lyovsonActivitiesRoute,
+  lyovsonPostsRoute,
+  postsRoute,
+  projectsRoute,
+  searchHref,
+  topicsRoute,
+} from "@/utilities/routes";
 
 const SEARCH_RESULTS_LIMIT = 12;
 const SEARCH_FAILURE_STATUS = 500;
@@ -21,24 +38,102 @@ interface SearchPageContentProps {
 
 interface SearchEmptyStateProps {
   description: string;
-  heading: string;
+  eyebrow: string;
+  query?: string;
+  scopeUsername?: string | null;
+  status?: string;
   title: string;
+}
+
+function getBrowseLinks(scopeUsername?: string | null, query?: string) {
+  if (scopeUsername) {
+    return [
+      ...(query
+        ? [{ href: searchHref(query), text: "Search all of Lyóvson.com" }]
+        : []),
+      { href: lyovsonPostsRoute(scopeUsername), text: "Posts" },
+      { href: lyovsonActivitiesRoute(scopeUsername), text: "Activities" },
+      { href: topicsRoute(), text: "Topics" },
+    ];
+  }
+
+  return [
+    { href: postsRoute(), text: "Posts" },
+    { href: activitiesRoute(), text: "Activities" },
+    { href: projectsRoute(), text: "Projects" },
+    { href: topicsRoute(), text: "Topics" },
+  ];
 }
 
 function SearchEmptyState({
   description,
-  heading,
+  eyebrow,
+  query,
+  scopeUsername,
+  status,
   title,
 }: SearchEmptyStateProps) {
+  const isGlobal = !scopeUsername;
+  const links = getBrowseLinks(scopeUsername, query);
+
   return (
-    <>
-      <h1 className="sr-only">{heading}</h1>
-      <p className="sr-only" role="status">
-        {title}. {description}
-      </p>
-      <GridCardEmptyState description={description} title={title} />
-    </>
+    <GridCardEmptyState
+      crest={isGlobal}
+      description={
+        <>
+          {status ? (
+            <p className="type-eyebrow" role="status">
+              {status}
+            </p>
+          ) : null}
+          <p>{description}</p>
+        </>
+      }
+      eyebrow={eyebrow}
+      slot={isGlobal ? "wideTop" : undefined}
+      title={title}
+      titleAs="h1"
+      variant="content"
+    >
+      <div className="hero-footer mt-2 w-full max-w-md pt-4">
+        <LinkLine label="Elsewhere in the archive" links={links} />
+      </div>
+    </GridCardEmptyState>
   );
+}
+
+function SearchRelatedHeading({ count }: { count: number }) {
+  return (
+    <GridCard interactive={false}>
+      <GridCardSection className="surface-title-stage surface-plate col-span-full row-span-full flex flex-col items-center justify-center gap-3 text-center">
+        <EternityKnot className="ornament-gilt" />
+        <p className="card-eyebrow type-eyebrow">By meaning</p>
+        <h2 className="tone-heading type-display">Related</h2>
+        <p className="tone-muted max-w-[26ch] text-sm">
+          Close in theme, without an exact word match.
+        </p>
+        <p className="type-eyebrow tone-muted flex items-center gap-2">
+          <Lozenge className="ornament-gilt" size={6} />
+          <span>{`${count} related`}</span>
+          <Lozenge className="ornament-gilt" size={6} />
+        </p>
+      </GridCardSection>
+    </GridCard>
+  );
+}
+
+function formatResultCount(count: number, noun: "result" | "related result") {
+  return `${count} ${count === 1 ? noun : `${noun}s`}`;
+}
+
+function formatSearchStatus(directCount: number, relatedCount: number) {
+  if (directCount > 0 && relatedCount > 0) {
+    return `${formatResultCount(directCount, "result")} · ${relatedCount} related`;
+  }
+  if (directCount > 0) {
+    return formatResultCount(directCount, "result");
+  }
+  return formatResultCount(relatedCount, "related result");
 }
 
 async function logSearchPageFailure(
@@ -79,20 +174,19 @@ async function SearchResults({
 }: SearchPageContentProps) {
   const normalizedQuery = normalizeSearchQuery(query);
   const scopeText = getScopeText(scopeLabel, scopeUsername);
-  const headingText = normalizedQuery
-    ? `Search Results for "${normalizedQuery}"`
-    : "Search";
+  const eyebrow = `Search · ${scopeText}`;
 
   if (!normalizedQuery) {
     return (
       <SearchEmptyState
         description={
           scopeUsername
-            ? `Use the search box to find posts and activities for ${scopeText}.`
-            : "Use the search box to find posts and activities across Lyóvson.com."
+            ? `Search posts, notes, and logged books, films, music, and games for ${scopeText}.`
+            : "Search essays, notes, reviews, and logged books, films, music, and games across the archive."
         }
-        heading={headingText}
-        title="Search the Site"
+        eyebrow={eyebrow}
+        scopeUsername={scopeUsername}
+        title="Search the Archive"
       />
     );
   }
@@ -114,17 +208,27 @@ async function SearchResults({
           description={
             scopeUsername
               ? `No posts or activities matched "${normalizedQuery}" for ${scopeText}.`
-              : `No posts or activities matched "${normalizedQuery}".`
+              : `No posts or activities matched "${normalizedQuery}". Try another term or browse the archive below.`
           }
-          heading={headingText}
-          title="No Results Found"
+          eyebrow={eyebrow}
+          query={normalizedQuery}
+          scopeUsername={scopeUsername}
+          status="0 results"
+          title="Nothing Found"
         />
       );
     }
 
-    const sortedItems = await hydrateSearchResults(searchResults.results);
+    const { direct } = partitionSearchResults(searchResults.results);
+    const directKeys = new Set(
+      direct.map(
+        (result) =>
+          `${result.collection === "activities" ? "activity" : "post"}-${result.id}`
+      )
+    );
+    const hydrated = await hydrateSearchResults(searchResults.results);
 
-    if (sortedItems.length === 0) {
+    if (hydrated.length === 0) {
       return (
         <SearchEmptyState
           description={
@@ -132,18 +236,36 @@ async function SearchResults({
               ? `No public results matched "${normalizedQuery}" for ${scopeText}.`
               : `No public results matched "${normalizedQuery}".`
           }
-          heading={headingText}
-          title="No Results Found"
+          eyebrow={eyebrow}
+          query={normalizedQuery}
+          scopeUsername={scopeUsername}
+          status="0 results"
+          title="Nothing Found"
         />
       );
     }
+
+    const directItems = hydrated.filter((item) =>
+      directKeys.has(`${item.type}-${item.data.id}`)
+    );
+    const relatedItems = hydrated.filter(
+      (item) => !directKeys.has(`${item.type}-${item.data.id}`)
+    );
+    const lead = !scopeUsername;
+    const primaryItems = directItems.length > 0 ? directItems : relatedItems;
+    const secondaryRelated = directItems.length > 0 ? relatedItems : [];
 
     return (
       <>
         <GridCardArchiveTitle
           announce={true}
-          eyebrow={`Search · ${scopeText}`}
-          status={`${sortedItems.length} ${sortedItems.length === 1 ? "result" : "results"}`}
+          description={
+            directItems.length === 0
+              ? "No exact word matches — showing related entries by meaning."
+              : undefined
+          }
+          eyebrow={eyebrow}
+          status={formatSearchStatus(directItems.length, relatedItems.length)}
           title={
             <>
               <span className="sr-only">Search results for </span>
@@ -151,7 +273,13 @@ async function SearchResults({
             </>
           }
         />
-        <ArchiveItems items={sortedItems} lead={!scopeUsername} />
+        <ArchiveItems items={primaryItems} lead={lead} />
+        {secondaryRelated.length > 0 ? (
+          <>
+            <SearchRelatedHeading count={secondaryRelated.length} />
+            <ArchiveItems items={secondaryRelated} lead={false} />
+          </>
+        ) : null}
       </>
     );
   } catch (error) {
@@ -166,8 +294,11 @@ async function SearchResults({
               ? `No posts or activities matched "${normalizedQuery}" for ${scopeText}.`
               : `No posts or activities matched "${normalizedQuery}".`
           }
-          heading={headingText}
-          title="No Results Found"
+          eyebrow={eyebrow}
+          query={normalizedQuery}
+          scopeUsername={scopeUsername}
+          status="0 results"
+          title="Nothing Found"
         />
       );
     }
@@ -177,7 +308,9 @@ async function SearchResults({
     return (
       <SearchEmptyState
         description="Search is temporarily unavailable. Please try again in a moment."
-        heading={headingText}
+        eyebrow={eyebrow}
+        scopeUsername={scopeUsername}
+        status="Search unavailable"
         title="Search Unavailable"
       />
     );

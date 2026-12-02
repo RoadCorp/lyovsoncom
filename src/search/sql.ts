@@ -2,6 +2,12 @@ import type { SQL } from "@payloadcms/db-vercel-postgres/drizzle";
 import { sql } from "@payloadcms/db-vercel-postgres/drizzle";
 
 const SEARCH_RRF_K = 60;
+/**
+ * Maximum pgvector cosine distance (`<=>`) for semantic-only matches with
+ * `text-embedding-3-small`. Rejects unrelated / gibberish queries while
+ * keeping genuine conceptual matches (cosine similarity >= 0.38).
+ */
+export const SEARCH_MAX_SEMANTIC_DISTANCE = 0.62;
 
 interface HybridSearchSqlParams {
   limit: number;
@@ -75,6 +81,7 @@ function postsRankingCtes(
           AND p._status = 'published'
           AND p.deleted_at IS NULL
           AND p.embedding_vector IS NOT NULL
+          AND (p.embedding_vector::vector(1536) <=> ${vectorString}::vector) <= ${SEARCH_MAX_SEMANTIC_DISTANCE}
           AND ${scope}
         ORDER BY p.embedding_vector::vector(1536) <=> ${vectorString}::vector
         LIMIT ${matchWindow}
@@ -131,6 +138,7 @@ function activitiesRankingCtes(
           AND a.deleted_at IS NULL
           AND a.visibility = 'public'
           AND a.embedding_vector IS NOT NULL
+          AND (a.embedding_vector::vector(1536) <=> ${vectorString}::vector) <= ${SEARCH_MAX_SEMANTIC_DISTANCE}
           AND ${scope}
         ORDER BY a.embedding_vector::vector(1536) <=> ${vectorString}::vector
         LIMIT ${matchWindow}
@@ -243,7 +251,9 @@ export function hybridSearchSql(params: ScopedSearchSqlParams): SQL {
     SELECT *
     FROM (${rankedResults(scopes)}
     ) ranked_results
-    ORDER BY ranked_results.combined_score DESC
+    ORDER BY
+      (ranked_results.fts_rank IS NOT NULL OR ranked_results.fuzzy_rank IS NOT NULL) DESC,
+      ranked_results.combined_score DESC
     LIMIT ${params.limit}
   `;
 }

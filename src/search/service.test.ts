@@ -7,10 +7,13 @@ import { generateEmbedding } from "@/utilities/generate-embedding";
 import { getPayloadClient } from "@/utilities/payload-client";
 import {
   hydrateSearchResults,
+  isDirectSearchMatch,
+  partitionSearchResults,
   runHybridSearch,
   SearchInputError,
   validateSearchInput,
 } from "./service";
+import { SEARCH_MAX_SEMANTIC_DISTANCE } from "./sql";
 
 vi.mock("@/utilities/payload-client", () => ({ getPayloadClient: vi.fn() }));
 vi.mock("@/utilities/api-telemetry", () => ({ logApiTelemetry: vi.fn() }));
@@ -137,6 +140,10 @@ describe("search execution", () => {
       expect(query.params.includes("rafa")).toBe(scope !== null);
       expect(query.sql).not.toContain("rafa");
       expect(query.sql).toContain("deleted_at IS NULL");
+      expect(query.params).toContain(SEARCH_MAX_SEMANTIC_DISTANCE);
+      expect(query.sql).toContain(
+        "ranked_results.fts_rank IS NOT NULL OR ranked_results.fuzzy_rank IS NOT NULL"
+      );
     }
   );
 
@@ -219,6 +226,7 @@ describe("search result hydration", () => {
       created_at: createdAt.toISOString(),
       updated_at: createdAt.toISOString(),
       semantic_rank: 1,
+      fuzzy_rank: 2,
       combined_score: 0.75,
     };
     const hydrated = await hydrateSearchResults([
@@ -258,5 +266,40 @@ describe("search result hydration", () => {
   it("does not initialize Payload for an empty search result", async () => {
     expect(await hydrateSearchResults([])).toEqual([]);
     expect(getPayloadClient).not.toHaveBeenCalled();
+  });
+});
+
+describe("search match partitioning", () => {
+  const base = {
+    collection: "posts",
+    id: 1,
+    title: "Post",
+    slug: "post",
+    description: null,
+    featured_image_id: null,
+    created_at: createdAt.toISOString(),
+    updated_at: createdAt.toISOString(),
+    semantic_rank: 1,
+    fts_rank: null,
+    fuzzy_rank: null,
+    combined_score: 0.4,
+  };
+
+  it("separates direct word/fuzzy matches from semantic-only related matches", () => {
+    const ftsMatch = { ...base, id: 1, fts_rank: 1 };
+    const fuzzyMatch = { ...base, id: 2, fuzzy_rank: 1 };
+    const semanticOnly = { ...base, id: 3, semantic_rank: 1 };
+
+    expect(isDirectSearchMatch(ftsMatch)).toBe(true);
+    expect(isDirectSearchMatch(fuzzyMatch)).toBe(true);
+    expect(isDirectSearchMatch(semanticOnly)).toBe(false);
+
+    const { direct, related } = partitionSearchResults([
+      ftsMatch,
+      semanticOnly,
+      fuzzyMatch,
+    ]);
+    expect(direct.map((item) => item.id)).toEqual([1, 2]);
+    expect(related.map((item) => item.id)).toEqual([3]);
   });
 });
