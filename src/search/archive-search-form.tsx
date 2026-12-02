@@ -3,11 +3,26 @@
 import { LoaderCircle, SearchIcon } from "lucide-react";
 import type { Route } from "next";
 import { useRouter } from "next/navigation";
-import type { FormEvent } from "react";
+import type { FormEvent, KeyboardEvent } from "react";
 import { useEffect, useState, useTransition } from "react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { searchHref, transitionTypes } from "@/utilities/routes";
+
+/** Tracks a submitted search query across the SearchResults remount so focus
+ *  moves to the updated results heading instead of falling back to body. */
+let pendingSubmittedQuery: string | null = null;
+
+function focusSearchHeading(fallbackElement?: HTMLElement | null) {
+  const heading = document.querySelector<HTMLElement>(
+    "#archive-search-heading"
+  );
+  if (heading) {
+    heading.focus({ preventScroll: true });
+    return;
+  }
+  fallbackElement?.blur();
+}
 
 interface ArchiveSearchFormProps {
   compact?: boolean;
@@ -32,6 +47,16 @@ export function ArchiveSearchForm({
 
   useEffect(() => {
     setValue(initialQuery);
+    if (
+      pendingSubmittedQuery !== null &&
+      pendingSubmittedQuery === initialQuery
+    ) {
+      pendingSubmittedQuery = null;
+      const frame = requestAnimationFrame(() => {
+        focusSearchHeading();
+      });
+      return () => cancelAnimationFrame(frame);
+    }
   }, [initialQuery]);
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
@@ -40,6 +65,7 @@ export function ArchiveSearchForm({
     if (!trimmed) {
       return;
     }
+    pendingSubmittedQuery = trimmed;
     const href = searchHref(trimmed, { scopeUsername });
     startTransition(() => {
       router.push(href as Route, {
@@ -47,6 +73,13 @@ export function ArchiveSearchForm({
         transitionTypes: [transitionTypes.searchSubmit],
       });
     });
+  };
+
+  const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
+    if (event.key === "Escape") {
+      event.preventDefault();
+      focusSearchHeading(event.currentTarget);
+    }
   };
 
   return (
@@ -73,6 +106,7 @@ export function ArchiveSearchForm({
         maxLength={500}
         name="q"
         onChange={(event) => setValue(event.target.value)}
+        onKeyDown={handleInputKeyDown}
         placeholder="Search…"
         type="search"
         value={value}

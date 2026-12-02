@@ -83,11 +83,6 @@ export const GridCardActivityLedger = ({
           >
             <IntentLink
               aria-current={isActive ? "page" : undefined}
-              aria-label={
-                isActive
-                  ? `Showing ${label} (${count}). Click to show all activities`
-                  : `Filter by ${label} (${count})`
-              }
               className="g2:p-3 flex h-full w-full items-center justify-center p-2"
               href={href}
               transitionTypes={[transitionTypes.section]}

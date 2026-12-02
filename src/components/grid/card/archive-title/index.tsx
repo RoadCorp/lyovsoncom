@@ -25,6 +25,8 @@ interface GridCardArchiveTitleProps {
   eyebrow: string;
   /** When set, the eyebrow links back (e.g. a bio plate's name to the profile). */
   eyebrowHref?: string;
+  /** Optional ID on the heading so interactive pages (e.g. search) can focus it. */
+  headingId?: string;
   /** A page's own placement (a document's title); else beside the nav. */
   slot?: GridSlot;
   /**
@@ -52,6 +54,7 @@ export function GridCardArchiveTitle({
   description,
   eyebrow,
   eyebrowHref,
+  headingId,
   slot,
   status,
   title,
@@ -91,7 +94,11 @@ export function GridCardArchiveTitle({
             eyebrow
           )}
         </p>
-        <h1 className="archive-head-title tone-heading type-display">
+        <h1
+          className="archive-head-title tone-heading type-display"
+          id={headingId}
+          tabIndex={headingId ? -1 : undefined}
+        >
           {title}
         </h1>
         {description ? (

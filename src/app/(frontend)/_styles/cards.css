@@ -187,6 +187,13 @@
     color: var(--fg-muted);
   }
 
+  /* Keep a person's mono voice intact when applied to their card dek (/about). */
+  .card-dek.voice-mono {
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    font-style: normal;
+  }
+
   /* A clamped title's or dek's words (ClampWords) are atomic, so the clamp
      ends on a whole word. A box doesn't take its parent's underline, so a
      drawn title's words draw their own. */
