@@ -41,12 +41,11 @@
     aspect-ratio: auto;
   }
 
-  /* An archive card (GridCardCaptioned): the picture across the top two
-     thirds and the caption beneath. The caption keeps its third while its
-     lines fit and takes what it needs on a narrow phone, so the card holds
-     its square and pictures line up along a row. */
+  /* An archive card (GridCardCaptioned): the picture across the top and the
+     caption beneath, sized so both one- and two-line titles sit with a
+     two-line dek inside the same track and titles share a line across a row. */
   .grid-card--captioned {
-    grid-template-rows: minmax(0, 2fr) minmax(min-content, 1fr);
+    grid-template-rows: minmax(0, 1.55fr) minmax(min-content, 1fr);
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -401,8 +400,18 @@
 
     .grid-slot-case-study-rail,
     .grid-slot-case-study-rail-no-gallery {
+      display: flex;
+      flex-direction: column;
       grid-row: 2 / 5;
       grid-column: 1 / 2;
+      gap: var(--grid-row-gap);
+      align-self: stretch;
+    }
+
+    .grid-slot-case-study-rail > :last-child,
+    .grid-slot-case-study-rail-no-gallery > :last-child {
+      position: sticky;
+      top: var(--grid-row-gap);
     }
 
     @supports (display: contents) {
@@ -423,6 +432,8 @@
     }
 
     .grid-slot-doc-rail {
+      position: sticky;
+      top: var(--grid-row-gap);
       grid-row: 2 / 3;
       grid-column: 1 / 2;
     }
@@ -545,6 +556,21 @@
       display: grid;
       grid-row: 2 / 5;
       grid-column: 1 / 2;
+    }
+
+    /* Without contents, stretch the rail to the essay's height and stick its
+       last non-empty card beside the reader as the essay scrolls. */
+    .grid-slot-post-rail:not(:has(> .post-rail-contents)) {
+      display: flex;
+      flex-direction: column;
+      gap: var(--grid-row-gap);
+      align-self: stretch;
+    }
+
+    .grid-slot-post-rail:not(:has(> .post-rail-contents)) > :last-child,
+    .grid-slot-post-rail:not(:has(> .post-rail-contents)) > :has(+ :empty) {
+      position: sticky;
+      top: var(--grid-row-gap);
     }
 
     /* With contents the rail parts (getPostRailItemClass): its cards are

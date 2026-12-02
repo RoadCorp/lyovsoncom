@@ -70,7 +70,7 @@ export function GridCardEmptyState({
         <Title
           className={cn(
             "tone-heading",
-            display ? "type-display" : "text-xl",
+            display ? "type-monument" : "text-xl",
             titleClassName
           )}
         >

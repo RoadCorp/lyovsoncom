@@ -1,13 +1,24 @@
 @layer components {
-  /* Display titles (short hero titles, the 404 numeral, a lone project
-     figure): fluid on the grid's width and cut at the top optical size,
-     where Newsreader's contrast is highest. */
+  /* Display titles (short hero titles, a lone project figure): fluid on
+     the grid's width and cut at the top optical size, where Newsreader's
+     contrast is highest. */
   .type-display {
     font-family: var(--font-display);
     font-size: var(--text-display);
     font-variation-settings: "opsz" 72;
     font-weight: 600;
     line-height: var(--text-display--line-height);
+  }
+
+  /* Ornamental display numerals (the 404 plate): Newsreader cut at its top
+     optical size with lining numerals from the monument type token. */
+  .type-monument {
+    font-family: var(--font-display);
+    font-size: var(--text-monument);
+    font-variation-settings: "opsz" 72;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: var(--text-monument--line-height);
   }
 
   /* Hero titles: display type, sized by their stage and their length. */
@@ -168,7 +179,7 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    -webkit-line-clamp: 1;
+    -webkit-line-clamp: 2;
     font-family: var(--font-display);
     font-size: var(--text-base);
     font-style: italic;

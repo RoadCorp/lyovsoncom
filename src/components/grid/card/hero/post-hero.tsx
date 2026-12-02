@@ -168,9 +168,9 @@ export const GridCardHero = ({
 
         <HeroStage>
           <div className="flex h-full flex-col gap-4">
-            <div className="flex items-center justify-between gap-3">
-              <HeroEyebrow>{postEyebrowItems(post)}</HeroEyebrow>
+            <div className="flex flex-col items-start gap-1.5">
               <HeroBackLink href={postsRoute()} label="Posts" />
+              <HeroEyebrow>{postEyebrowItems(post)}</HeroEyebrow>
             </div>
             <div className="flex flex-1 flex-col justify-center gap-3">
               <PostTransitionBoundary slug={post.slug} variant="title">

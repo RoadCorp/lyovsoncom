@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import { Grid, GridCardNav, GridCardNotFound } from "@/components/grid";
 import { Providers } from "@/providers";
 import { buildNotFoundMetadata } from "@/utilities/seo-metadata";
+import { getSocialTitle } from "@/utilities/site-config";
 import { fontVariables } from "./(frontend)/fonts";
 import "./(frontend)/globals.css";
 
+// Unmatched URLs render outside the frontend layout, so this applies the
+// site's title template directly.
 export const metadata: Metadata = {
   ...buildNotFoundMetadata({
-    title: "404: This page could not be found.",
+    title: getSocialTitle("Page Not Found (404)"),
     description: "The requested page could not be found.",
   }),
 };

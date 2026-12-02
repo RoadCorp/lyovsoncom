@@ -35,7 +35,7 @@ export const GridCardRelatedPosts = ({
   );
 
   return (
-    <GridCard className={cn(className)} frameLabel="Related">
+    <GridCard className={cn("print-hide", className)} frameLabel="Related">
       {uniquePosts.map((post, index) => {
         const rowClass = GRID_CARD_ROWS[index];
         return (

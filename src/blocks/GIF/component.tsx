@@ -5,7 +5,10 @@ import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { Media as MediaType } from "@/payload-types";
 import { normalizeAspectRatio } from "@/utilities/aspect-ratio";
-import { captionWithText } from "@/utilities/extract-lexical-text";
+import {
+  captionWithText,
+  extractLexicalText,
+} from "@/utilities/extract-lexical-text";
 import type { GIFBlock as GIFBlockType } from "./types";
 
 /**
@@ -43,6 +46,39 @@ function videoSources(props: GIFBlockType, media: MediaType | null) {
     : { mp4Src: media.url, webmSrc: null };
 }
 
+function GIFPrintFallback({
+  giphyUrl,
+  title,
+}: {
+  giphyUrl: string | null;
+  title: string;
+}) {
+  return (
+    <div className="embed-print">
+      <span className="embed-print-label">Animation</span>
+      <span className="embed-print-title">{title}</span>
+      {giphyUrl ? (
+        <a className="embed-print-url" href={giphyUrl}>
+          {giphyUrl}
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
+function getPrintTitle(
+  caption: GIFBlockType["caption"],
+  media: MediaType | null,
+  alt: string | null | undefined
+) {
+  return (
+    (caption ? extractLexicalText(caption).trim() : "") ||
+    media?.alt ||
+    alt ||
+    "Animated GIF"
+  );
+}
+
 export function GIFBlock(props: GIFBlockType) {
   const media = typeof props.media === "object" ? props.media : null;
   const poster = typeof props.poster === "object" ? props.poster : null;
@@ -52,16 +88,24 @@ export function GIFBlock(props: GIFBlockType) {
       : null;
   const caption = captionWithText(props.caption);
   const hasFooter = Boolean(caption || giphyUrl);
-  const isImage = media?.mimeType?.startsWith("image/");
+  const isImage = Boolean(media?.mimeType?.startsWith("image/"));
   const { mp4Src, webmSrc } = videoSources(props, media);
 
   if (!(isImage || mp4Src || webmSrc)) {
     return null;
   }
 
+  const screenOnlyClass = isImage ? undefined : "embed-screen";
+  const videoAlt = media?.alt || props.alt || "Animated GIF";
+  const videoPoster =
+    poster?.url || giphyMediaUrl(props.posterUrl) || undefined;
+  const videoAspect = props.aspectRatio
+    ? normalizeAspectRatio(props.aspectRatio)
+    : undefined;
+
   return (
     <figure className="surface-block content-block flex flex-col overflow-hidden has-[video[data-failed]]:hidden">
-      <div className={cn(hasFooter ? "p-3" : "p-0")}>
+      <div className={cn(screenOnlyClass, hasFooter ? "p-3" : "p-0")}>
         <div className="media-frame overflow-hidden rounded-lg">
           {isImage ? (
             <Media
@@ -72,16 +116,10 @@ export function GIFBlock(props: GIFBlockType) {
             />
           ) : (
             <LazyVideo
-              alt={media?.alt || props.alt || "Animated GIF"}
-              aspectRatio={
-                props.aspectRatio
-                  ? normalizeAspectRatio(props.aspectRatio)
-                  : undefined
-              }
+              alt={videoAlt}
+              aspectRatio={videoAspect}
               mp4Src={mp4Src || undefined}
-              poster={
-                poster?.url || giphyMediaUrl(props.posterUrl) || undefined
-              }
+              poster={videoPoster}
               webmSrc={webmSrc || undefined}
             />
           )}
@@ -90,7 +128,10 @@ export function GIFBlock(props: GIFBlockType) {
 
       {hasFooter && (
         <figcaption
-          className="surface-caption flex-col items-start gap-1 sm:px-5 sm:py-3"
+          className={cn(
+            screenOnlyClass,
+            "surface-caption flex-col items-start gap-1 sm:px-5 sm:py-3"
+          )}
           dir="auto"
         >
           {caption && (
@@ -112,6 +153,13 @@ export function GIFBlock(props: GIFBlockType) {
             </a>
           )}
         </figcaption>
+      )}
+
+      {isImage ? null : (
+        <GIFPrintFallback
+          giphyUrl={giphyUrl}
+          title={getPrintTitle(caption, media, props.alt)}
+        />
       )}
     </figure>
   );

@@ -6,7 +6,10 @@ import { fetchTweet } from "react-tweet/api";
 import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { XPostBlock as XPostBlockType } from "@/payload-types";
-import { captionWithText } from "@/utilities/extract-lexical-text";
+import {
+  captionWithText,
+  extractLexicalText,
+} from "@/utilities/extract-lexical-text";
 
 type TweetLike = Tweet | NonNullable<Tweet["quoted_tweet"]>;
 type TweetWithQuotedTweet = Tweet & {
@@ -76,9 +79,21 @@ async function XPostContent({ postId, ...block }: XPostBlockType) {
   const tweet = await getTweet(postId).catch(() => undefined);
   const normalizedTweet = tweet ? normalizeTweetForEmbed(tweet) : null;
 
+  const postUrl = `https://x.com/i/status/${postId}`;
+  const printTitle =
+    (caption ? extractLexicalText(caption).trim() : "") ||
+    (normalizedTweet?.user?.screen_name
+      ? `Post by @${normalizedTweet.user.screen_name}`
+      : "Post on X");
+
   return (
     <figure className="surface-block content-block flex flex-col overflow-hidden">
-      <div className={cn("flex justify-center", contentPaddingClassName)}>
+      <div
+        className={cn(
+          "embed-screen flex justify-center",
+          contentPaddingClassName
+        )}
+      >
         <div className="xpost-embed w-full max-w-lg">
           {normalizedTweet ? (
             <EmbeddedTweet tweet={normalizedTweet} />
@@ -89,7 +104,10 @@ async function XPostContent({ postId, ...block }: XPostBlockType) {
       </div>
 
       {caption && (
-        <figcaption className="surface-caption sm:px-5 sm:py-3" dir="auto">
+        <figcaption
+          className="embed-screen surface-caption sm:px-5 sm:py-3"
+          dir="auto"
+        >
           <RichText
             className="surface-caption-text"
             content={caption}
@@ -98,6 +116,14 @@ async function XPostContent({ postId, ...block }: XPostBlockType) {
           />
         </figcaption>
       )}
+
+      <div className="embed-print">
+        <span className="embed-print-label">Post on X</span>
+        <span className="embed-print-title">{printTitle}</span>
+        <a className="embed-print-url" href={postUrl}>
+          {postUrl}
+        </a>
+      </div>
     </figure>
   );
 }

@@ -528,6 +528,12 @@
 @media print {
   :root,
   .dark {
+    --paper: white;
+    --paper-warm: white;
+    --foam: white;
+    --ink: black;
+    --burgundy: black;
+    --gold: black;
     --background: white;
     --foreground: black;
     --fg-heading: black;
@@ -538,14 +544,19 @@
     --fg-link-visited: black;
     --accent-link: black;
     --gilt: black;
+    --gilt-on-ink: white;
+    --gilt-leaf: linear-gradient(black, black);
+    --woodcut-ink: black;
     --ornament-ink: black;
+    --ornament-gilt: black;
     --ornament-accent: black;
+    --ornament-line: color-mix(in oklab, black 28%, white);
     --crest-ink: black;
     --plate: white;
     --plate-ink: black;
     --plate-muted: black;
     --plate-gilt: black;
-    --plate-line: black;
+    --plate-line: color-mix(in oklab, black 28%, white);
     --surface-1: white;
     --card: white;
     --surface-2: white;
@@ -553,14 +564,23 @@
     --surface-well: white;
     --surface-code: white;
     --surface-emphasis: white;
-    --border: black;
+    --logo-mat: white;
+    --border: color-mix(in oklab, black 28%, white);
+    --line-1: color-mix(in oklab, black 28%, white);
+    --line-code: color-mix(in oklab, black 30%, white);
+    --rubric-line: color-mix(in oklab, black 40%, white);
+    --media-hairline: color-mix(in oklab, black 28%, white);
+    --grain-opacity: 0;
     --shadow-surface: 0 0 transparent;
     --shadow-surface-strong: 0 0 transparent;
     --shadow-emboss: 0 0 transparent;
     --shadow-card: 0 0 transparent;
+    --shadow-card-press: 0 0 transparent;
     --shadow-well: 0 0 transparent;
+    --shadow-well-hover: 0 0 transparent;
     --shadow-media-mat: none;
     --media-tone: none;
+    color-scheme: light;
   }
 }
 
@@ -600,6 +620,10 @@
   --text-2xl--line-height: 1.12;
   --text-display: clamp(1.625rem, 1rem + 2.5cqi, 2.25rem);
   --text-display--line-height: 1.04;
+  /* Monumental display numerals (the 404 plate): fluid Newsreader at 72pt
+     optical size, scaling from 56px on phones to 88px on a wide plate. */
+  --text-monument: clamp(3.5rem, 2.25rem + 5cqi, 5.5rem);
+  --text-monument--line-height: 0.94;
   /* Code set inside running text, relative to it: Plex Mono's taller
      x-height reads larger than Newsreader's at the same size. */
   --text-code: 0.84em;
