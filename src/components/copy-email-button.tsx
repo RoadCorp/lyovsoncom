@@ -1,10 +1,60 @@
 "use client";
 
-import { Check, Copy } from "lucide-react";
+import { AlertCircle, Check, Copy } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { buttonVariants } from "@/components/ui/button";
 
-const COPIED_RESET_MS = 2000;
+const STATUS_RESET_MS = 2500;
+
+type CopyStatus = "idle" | "copied" | "failed";
+
+function copyWithTextareaFallback(text: string): boolean {
+  try {
+    const textarea = document.createElement("textarea");
+    textarea.value = text;
+    textarea.setAttribute("readonly", "");
+    textarea.style.position = "fixed";
+    textarea.style.opacity = "0";
+    document.body.appendChild(textarea);
+    textarea.focus();
+    textarea.select();
+    const ok = document.execCommand("copy");
+    textarea.remove();
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
+function getCopyLabel(status: CopyStatus) {
+  if (status === "copied") {
+    return "Copied";
+  }
+  if (status === "failed") {
+    return "Copy unavailable";
+  }
+  return "Copy address";
+}
+
+function getCopyAnnouncement(status: CopyStatus, email: string) {
+  if (status === "copied") {
+    return `${email} copied to clipboard.`;
+  }
+  if (status === "failed") {
+    return `Unable to copy automatically. Select ${email} directly.`;
+  }
+  return "";
+}
+
+function CopyStatusIcon({ status }: { status: CopyStatus }) {
+  if (status === "copied") {
+    return <Check aria-hidden="true" className="h-4 w-4" />;
+  }
+  if (status === "failed") {
+    return <AlertCircle aria-hidden="true" className="h-4 w-4" />;
+  }
+  return <Copy aria-hidden="true" className="h-4 w-4" />;
+}
 
 export function CopyEmailButton({
   className,
@@ -13,7 +63,7 @@ export function CopyEmailButton({
   className?: string;
   email: string;
 }) {
-  const [copied, setCopied] = useState(false);
+  const [status, setStatus] = useState<CopyStatus>("idle");
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
@@ -24,19 +74,31 @@ export function CopyEmailButton({
     };
   }, []);
 
+  const scheduleReset = (nextStatus: Exclude<CopyStatus, "idle">) => {
+    setStatus(nextStatus);
+    if (timerRef.current) {
+      clearTimeout(timerRef.current);
+    }
+    timerRef.current = setTimeout(() => {
+      setStatus("idle");
+    }, STATUS_RESET_MS);
+  };
+
   const handleCopy = async () => {
     try {
       await navigator.clipboard.writeText(email);
-      setCopied(true);
-      if (timerRef.current) {
-        clearTimeout(timerRef.current);
-      }
-      timerRef.current = setTimeout(() => {
-        setCopied(false);
-      }, COPIED_RESET_MS);
+      scheduleReset("copied");
+      return;
     } catch {
-      // Clipboard API may be unavailable in restricted contexts.
+      // Fall back to execCommand when Clipboard API is unavailable or denied.
     }
+
+    if (copyWithTextareaFallback(email)) {
+      scheduleReset("copied");
+      return;
+    }
+
+    scheduleReset("failed");
   };
 
   return (
@@ -50,15 +112,11 @@ export function CopyEmailButton({
         onClick={handleCopy}
         type="button"
       >
-        {copied ? (
-          <Check aria-hidden="true" className="h-4 w-4" />
-        ) : (
-          <Copy aria-hidden="true" className="h-4 w-4" />
-        )}
-        <span>{copied ? "Copied" : "Copy address"}</span>
+        <CopyStatusIcon status={status} />
+        <span>{getCopyLabel(status)}</span>
       </button>
       <span aria-live="polite" className="sr-only">
-        {copied ? `${email} copied to clipboard.` : ""}
+        {getCopyAnnouncement(status, email)}
       </span>
     </>
   );

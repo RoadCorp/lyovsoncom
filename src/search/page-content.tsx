@@ -10,7 +10,7 @@ import {
 import { LinkLine } from "@/components/link-line";
 import { EternityKnot, Lozenge } from "@/components/ornaments";
 import { ArchiveSearchForm } from "@/search/archive-search-form";
-import { normalizeSearchQuery } from "@/search/query";
+import { MAX_SEARCH_QUERY_LENGTH, normalizeSearchQuery } from "@/search/query";
 import {
   hydrateSearchResults,
   partitionSearchResults,
@@ -243,8 +243,8 @@ async function SearchResults({
         <SearchEmptyState
           description={
             scopeUsername
-              ? `No public results matched "${normalizedQuery}" for ${scopeText}.`
-              : `No public results matched "${normalizedQuery}".`
+              ? `No public results matched “${normalizedQuery}” for ${scopeText}.`
+              : `No public results matched “${normalizedQuery}”.`
           }
           eyebrow={eyebrow}
           query={normalizedQuery}
@@ -282,7 +282,15 @@ async function SearchResults({
           title={
             <>
               <span className="sr-only">Search results for </span>
-              <q>{normalizedQuery}</q>
+              <q
+                className={
+                  normalizedQuery.length > 48
+                    ? "line-clamp-2 max-w-full text-xl break-words"
+                    : "line-clamp-2 max-w-full break-words"
+                }
+              >
+                {normalizedQuery}
+              </q>
             </>
           }
         >
@@ -310,7 +318,7 @@ async function SearchResults({
         <SearchEmptyState
           description={`${error.message}. Shorten your search terms and try again.`}
           eyebrow={eyebrow}
-          query={normalizedQuery.slice(0, 200)}
+          query={normalizedQuery.slice(0, MAX_SEARCH_QUERY_LENGTH)}
           scopeLabel={scopeText}
           scopeUsername={scopeUsername}
           status="Invalid query"

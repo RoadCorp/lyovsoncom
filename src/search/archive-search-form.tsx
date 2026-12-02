@@ -10,18 +10,33 @@ import { Label } from "@/components/ui/label";
 import { MAX_SEARCH_QUERY_LENGTH } from "@/search/query";
 import { searchHref, transitionTypes } from "@/utilities/routes";
 
-/** Tracks a submitted search query across the SearchResults remount so focus
- *  moves to the updated results heading (and scrolls it into view on mobile)
- *  instead of falling back to body. */
-let pendingSubmittedQuery: string | null = null;
+interface ArchiveSearchFocusState {
+  pendingSubmittedQuery: string | null;
+  shortcutReturn: { caller: HTMLElement | null; scrollY: number } | null;
+}
 
-/** Preserves caller & scroll position when `/` jumps to `#archive-search-input`
- *  on `/search`, so pressing `Escape` restores the reader's prior location. */
-let shortcutReturn: { caller: HTMLElement | null; scrollY: number } | null =
-  null;
+const ARCHIVE_SEARCH_STATE_KEY = "__lyovsonArchiveSearchFocusState";
+
+/**
+ * Single cross-chunk owner for search focus and Escape restoration state.
+ * Root navigation and `/search` can land in separate Next.js client chunks,
+ * so module-scoped `let` bindings would duplicate state in production.
+ */
+function getArchiveSearchFocusState(): ArchiveSearchFocusState {
+  const host = globalThis as typeof globalThis & {
+    [ARCHIVE_SEARCH_STATE_KEY]?: ArchiveSearchFocusState;
+  };
+  if (!host[ARCHIVE_SEARCH_STATE_KEY]) {
+    host[ARCHIVE_SEARCH_STATE_KEY] = {
+      pendingSubmittedQuery: null,
+      shortcutReturn: null,
+    };
+  }
+  return host[ARCHIVE_SEARCH_STATE_KEY];
+}
 
 export function markPendingSearchFocus(query: string) {
-  pendingSubmittedQuery = query.trim();
+  getArchiveSearchFocusState().pendingSubmittedQuery = query.trim();
 }
 
 export function focusArchiveSearchFromShortcut(
@@ -39,7 +54,7 @@ export function focusArchiveSearchFromShortcut(
     (document.activeElement instanceof HTMLElement
       ? document.activeElement
       : null);
-  shortcutReturn = {
+  getArchiveSearchFocusState().shortcutReturn = {
     caller: activeCaller === heroInput ? null : activeCaller,
     scrollY: savedScrollY ?? window.scrollY,
   };
@@ -87,12 +102,13 @@ export function ArchiveSearchForm({
 
   useEffect(() => {
     setValue(initialQuery);
+    const state = getArchiveSearchFocusState();
     if (
-      pendingSubmittedQuery !== null &&
-      pendingSubmittedQuery === initialQuery
+      state.pendingSubmittedQuery !== null &&
+      state.pendingSubmittedQuery === initialQuery
     ) {
-      pendingSubmittedQuery = null;
-      shortcutReturn = null;
+      state.pendingSubmittedQuery = null;
+      state.shortcutReturn = null;
       const frame = requestAnimationFrame(() => {
         focusSearchHeading(null, true);
       });
@@ -106,8 +122,9 @@ export function ArchiveSearchForm({
     if (!trimmed) {
       return;
     }
-    shortcutReturn = null;
-    pendingSubmittedQuery = trimmed;
+    const state = getArchiveSearchFocusState();
+    state.shortcutReturn = null;
+    state.pendingSubmittedQuery = trimmed;
     const href = searchHref(trimmed, { scopeUsername });
     startTransition(() => {
       router.push(href as Route, {
@@ -120,12 +137,17 @@ export function ArchiveSearchForm({
   const handleInputKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Escape") {
       event.preventDefault();
-      const saved = shortcutReturn;
-      shortcutReturn = null;
+      const state = getArchiveSearchFocusState();
+      const saved = state.shortcutReturn;
+      state.shortcutReturn = null;
       if (saved) {
         window.scrollTo({ top: saved.scrollY, behavior: "instant" });
         if (saved.caller?.isConnected && saved.caller !== document.body) {
           saved.caller.focus({ preventScroll: true });
+          return;
+        }
+        if (saved.scrollY > 120) {
+          event.currentTarget.blur();
           return;
         }
       }

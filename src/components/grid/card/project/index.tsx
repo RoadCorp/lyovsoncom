@@ -368,12 +368,12 @@ export const GridCardProjectHero = ({
                 name={getProjectTitleTransitionName(slug)}
                 {...frontendViewTransitionClasses.sharedTitle}
               >
-                <h2
+                <h1
                   className={`tone-heading text-balance ${heroTitleProps(name).className}`}
                   style={heroTitleProps(name).style}
                 >
                   {name}
-                </h2>
+                </h1>
               </ViewTransition>
               {project.role ? (
                 <p className="tone-muted text-sm text-pretty">{project.role}</p>

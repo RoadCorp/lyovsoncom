@@ -355,10 +355,10 @@
   --fg-link: var(--fg-heading);
   --fg-link-visited: color-mix(in oklab, var(--blush) 60%, var(--burgundy));
   --gilt: var(--gold);
-  /* By night a logo's white ground is a warm parchment grey, so after the
-     night tone (--media-tone) it sits below the text's lightness and
-     doesn't glare off the wine; dark brand ink still reads on it. */
-  --logo-mat: oklch(0.78 0.012 80);
+  /* By night a logo's white ground is a warm antique parchment (logos skip
+     --media-tone in cards.css), bright enough for dark monochrome brand marks
+     to read crisply without glaring off the wine. */
+  --logo-mat: oklch(0.89 0.012 84);
   /* By night pictures are toned down: white comes to sRGB 0.82, about the
      body text's lightness (--fg-body, oklch 0.84), so a white screenshot
      is no brighter than the words beside it; the slight contrast lift keeps

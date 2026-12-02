@@ -42,6 +42,7 @@ import {
   DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
   DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
 } from "@/utilities/seo-metadata";
+import { siteConfig } from "@/utilities/site-config";
 
 export const prefetch = "partial";
 
@@ -134,7 +135,6 @@ async function CaseStudyContent({
 
   return (
     <>
-      <h1 className="sr-only">{project.name}</h1>
       <JsonLd data={articleSchema} />
       <JsonLd data={breadcrumbSchema} />
       <GridCardProjectHero project={project} />
@@ -231,7 +231,6 @@ async function PageContent({ params: paramsPromise }: PageProps) {
 
   return (
     <>
-      <h1 className="sr-only">{project.name}</h1>
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
       <GridCardProjectHero project={project} />
@@ -270,7 +269,11 @@ export async function generateMetadata({
     (isCaseStudy
       ? `${project.name}: how it was designed and built`
       : `Posts and content from the ${project.name} project`);
-  const title = projectWithSeo.seo?.title || project.name;
+  const defaultTitle =
+    project.name === siteConfig.name
+      ? `${project.name} ${isCaseStudy ? "Case Study" : "Project"}`
+      : project.name;
+  const title = projectWithSeo.seo?.title || defaultTitle;
   const seoImage = getProjectSeoImage(projectWithSeo);
   const peopleNames = getCasePeople(project)
     .map((person) => person.name)

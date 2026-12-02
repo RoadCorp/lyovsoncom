@@ -1062,7 +1062,7 @@
     .grid-hero-media img {
       width: auto;
       max-width: 100%;
-      max-height: 14rem;
+      max-height: 12.5rem;
       margin-inline: auto;
       object-fit: contain;
     }
@@ -1193,8 +1193,8 @@
       display: inline-flex;
       max-width: none;
       padding: 0;
-      margin-top: 1.5rem;
-      margin-bottom: 0.5rem;
+      margin-top: 1rem;
+      margin-bottom: 0.375rem;
       background: transparent;
       border: 0;
       border-radius: 0;
@@ -1202,10 +1202,19 @@
       transform: none;
     }
 
+    .post-print-source {
+      margin-top: 0.75rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--fg-muted);
+      text-align: center;
+      overflow-wrap: anywhere;
+    }
+
     .grid-slot-post-rail,
     .grid-slot-case-study-rail,
     .grid-slot-case-study-rail-no-gallery {
-      margin-top: 1.5rem;
+      margin-top: 1rem;
       border-top: 1px solid var(--ornament-line);
       break-inside: auto;
     }
@@ -1216,7 +1225,7 @@
 
     .grid-slot-post-rail .surface-row {
       display: block !important;
-      padding-block: 0.625rem;
+      padding-block: 0.4rem;
       border-bottom: 1px solid var(--ornament-line);
       break-inside: avoid;
     }
@@ -1311,7 +1320,7 @@
   .content-prose figure img {
     width: auto;
     max-width: 100%;
-    max-height: 9.5cm;
+    max-height: 8.2cm;
     margin-inline: auto;
     object-fit: contain;
   }

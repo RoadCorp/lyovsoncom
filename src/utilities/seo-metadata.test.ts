@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getSocialImage } from "./seo-metadata";
+import { buildSeoMetadata, getSocialImage } from "./seo-metadata";
 
 const OPTIMIZED_BLOB_URL =
   /\/_next\/image\?url=https%3A%2F%2Fabc123\.public\.blob\.vercel-storage\.com%2FFinding%2520the%2520Truth%2520wide\.png&w=1200&q=75$/u;
@@ -20,5 +20,15 @@ describe("social preview images", () => {
     expect(
       getSocialImage({ url: "https://www.lyovson.com/og-default.png" })
     ).toMatchObject({ url: "https://www.lyovson.com/og-default.png" });
+  });
+});
+
+describe("buildSeoMetadata", () => {
+  it("uses an absolute title when the page title equals the site name", () => {
+    const meta = buildSeoMetadata({
+      title: "Lyóvson.com",
+      description: "Case study",
+    });
+    expect(meta.title).toEqual({ absolute: "Lyóvson.com" });
   });
 });

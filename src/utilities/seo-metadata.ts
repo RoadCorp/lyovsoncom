@@ -120,10 +120,12 @@ export function buildSeoMetadata({
 }: BuildSeoMetadataArgs): Metadata {
   const socialTitle = getSocialTitle(title);
   const normalizedImage = normalizeImage(image);
+  const metadataTitle: Metadata["title"] =
+    title.trim() === siteConfig.name ? { absolute: siteConfig.name } : title;
 
   return {
     metadataBase: new URL(getCanonicalSiteOrigin()),
-    title,
+    title: metadataTitle,
     description,
     keywords: normalizeKeywords(keywords),
     alternates: {

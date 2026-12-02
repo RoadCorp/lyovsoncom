@@ -44,7 +44,7 @@ export default async function Page() {
 
   return (
     <>
-      <h1 className="sr-only">Lyóvson.com - Latest Posts</h1>
+      <h1 className="sr-only">Lyóvson.com – Latest Posts</h1>
       <JsonLd data={collectionPageSchema} />
       <CollectionArchive lead={true} posts={docs} />
       <GridCardActivitiesPreview
