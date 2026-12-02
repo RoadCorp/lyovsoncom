@@ -114,5 +114,7 @@ describe("stored rich text", () => {
     expect(html).toContain('href="#notes"');
     expect(html).toContain('id="notes-2"');
     expect(html).toContain('href="#notes-2"');
+    expect(html).toContain('id="notes">Notes</h2><a');
+    expect(html).toContain('id="notes-2">Notes</h3><a');
   });
 });

@@ -5,6 +5,21 @@ import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
 
+const ACTIVE_HEADING_TOP_PX = 140;
+const BOTTOM_THRESHOLD_PX = 40;
+
+function scrollToHeading(id: string) {
+  const target = document.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
+  if (!target) {
+    return;
+  }
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  target.scrollIntoView({
+    behavior: reduced ? "instant" : "smooth",
+    block: "start",
+  });
+}
+
 export function TableOfContentsList({
   closeParentDisclosure = false,
   headings,
@@ -25,57 +40,48 @@ export function TableOfContentsList({
       return;
     }
 
-    const visibleIds = new Set<string>();
-    const headingOrder = new Map(
-      headings.map((heading, index) => [heading.id, index])
-    );
+    let rafId = 0;
 
     const pickActive = () => {
-      if (visibleIds.size > 0) {
-        const firstVisible = [...visibleIds].sort(
-          (a, b) => (headingOrder.get(a) ?? 0) - (headingOrder.get(b) ?? 0)
-        )[0];
-        if (firstVisible) {
-          setActiveId(firstVisible);
+      rafId = 0;
+      const atBottom =
+        window.innerHeight + window.scrollY >=
+        document.documentElement.scrollHeight - BOTTOM_THRESHOLD_PX;
+      if (atBottom) {
+        const last = elements.at(-1);
+        if (last) {
+          setActiveId(last.id);
         }
         return;
       }
 
-      // When scrolling between headings, highlight the last heading scrolled past.
-      let passedId = elements[0]?.id ?? "";
+      let current = elements[0]?.id ?? "";
       for (const element of elements) {
-        if (element.getBoundingClientRect().top <= 140) {
-          passedId = element.id;
+        if (element.getBoundingClientRect().top <= ACTIVE_HEADING_TOP_PX) {
+          current = element.id;
         }
       }
-      if (passedId) {
-        setActiveId(passedId);
+      if (current) {
+        setActiveId(current);
       }
     };
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            visibleIds.add(entry.target.id);
-          } else {
-            visibleIds.delete(entry.target.id);
-          }
-        }
-        pickActive();
-      },
-      {
-        rootMargin: "-12% 0px -70% 0px",
-        threshold: 0,
+    const schedulePick = () => {
+      if (rafId === 0) {
+        rafId = requestAnimationFrame(pickActive);
       }
-    );
+    };
 
-    for (const element of elements) {
-      observer.observe(element);
-    }
+    pickActive();
+    window.addEventListener("scroll", schedulePick, { passive: true });
+    window.addEventListener("resize", schedulePick, { passive: true });
 
     return () => {
-      observer.disconnect();
+      if (rafId !== 0) {
+        cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener("scroll", schedulePick);
+      window.removeEventListener("resize", schedulePick);
     };
   }, [headings]);
 
@@ -97,25 +103,20 @@ export function TableOfContentsList({
               )}
               href={`#${heading.id}`}
               onClick={(event) => {
+                event.preventDefault();
                 setActiveId(heading.id);
+                window.history.replaceState(null, "", `#${heading.id}`);
                 if (closeParentDisclosure) {
-                  event.preventDefault();
                   event.currentTarget
                     .closest("details")
                     ?.removeAttribute("open");
-                  window.history.replaceState(null, "", `#${heading.id}`);
-                  const target = document.querySelector<HTMLElement>(
-                    `#${CSS.escape(heading.id)}`
-                  );
-                  if (target) {
-                    const reduced = window.matchMedia(
-                      "(prefers-reduced-motion: reduce)"
-                    ).matches;
-                    target.scrollIntoView({
-                      behavior: reduced ? "instant" : "smooth",
-                      block: "start",
-                    });
-                  }
+                  // Wait one frame so the browser computes the target offset
+                  // after the mobile disclosure collapses above the essay.
+                  requestAnimationFrame(() => {
+                    scrollToHeading(heading.id);
+                  });
+                } else {
+                  scrollToHeading(heading.id);
                 }
               }}
             >

@@ -46,49 +46,69 @@
     line-height: var(--text-2xl--line-height);
   }
 
-  .content-prose h2 {
+  .content-prose h2,
+  .prose-heading--h2 {
     padding-bottom: 0.4rem;
     margin-top: 1.8em;
-    font-size: var(--text-xl);
-    line-height: var(--text-xl--line-height);
     border-bottom: 1px solid var(--ornament-line);
   }
 
-  .content-prose h3 {
+  .content-prose h2 {
+    font-size: var(--text-xl);
+    line-height: var(--text-xl--line-height);
+  }
+
+  .content-prose h3,
+  .prose-heading--h3 {
     margin-top: 1.4em;
+  }
+
+  .content-prose h3 {
     font-size: var(--text-lg);
     line-height: var(--text-lg--line-height);
   }
 
-  .content-prose h4 {
+  .content-prose h4,
+  .prose-heading--h4 {
     margin-top: 1.2em;
+  }
+
+  .content-prose h4 {
     font-size: var(--text-prose);
     line-height: var(--text-prose--line-height);
   }
 
   .prose-heading {
     position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem;
+    align-items: baseline;
+  }
+
+  .prose-heading > :is(h2, h3, h4) {
+    padding-bottom: 0;
+    margin-top: 0;
+    border-bottom: 0;
   }
 
   /* The section link: a 24px target (WCAG 2.2, 2.5.8) beside the
      heading. Pointers that hover reveal it on the heading's hover; touch
-     shows it faintly all the time; focus always shows it. */
+     shows it clearly at >= 4.5:1 contrast; focus always shows it. */
   .prose-heading-anchor {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-width: 1.5rem;
     min-height: 1.5rem;
-    margin-inline-start: 0.3rem;
     font-family: var(--font-mono);
     font-size: var(--text-sm);
     font-weight: 500;
     line-height: 1;
-    vertical-align: middle;
-    color: var(--ornament-accent);
+    color: var(--fg-label);
     text-decoration: none;
     border-radius: 0.25rem;
-    opacity: 0.55;
+    opacity: 0.85;
     transition:
       opacity var(--duration-settle) var(--ease-settle),
       color var(--duration-settle) var(--ease-settle);
@@ -147,6 +167,10 @@
 
   .toc-link--active {
     color: var(--accent-link);
+  }
+
+  .dark .toc-link--active {
+    color: var(--gilt);
   }
 
   .toc-link--active::before {
@@ -564,7 +588,17 @@
   /* A text block (a pulled quote) keeps the measure as the paragraphs
      around it do. */
   .content-measure
-    > :is(p, ul, ol, h2, h3, h4, blockquote, .content-block--text) {
+    > :is(
+      p,
+      ul,
+      ol,
+      h2,
+      h3,
+      h4,
+      blockquote,
+      .prose-heading,
+      .content-block--text
+    ) {
     max-width: var(--prose-measure);
     margin-inline: auto;
   }
@@ -628,6 +662,7 @@
   }
 
   .gif-block-frame {
+    position: relative;
     width: 100%;
     background: var(--surface-well);
   }
@@ -636,6 +671,38 @@
     max-height: 26rem;
     object-fit: contain;
     background: var(--surface-well);
+  }
+
+  /* Accessible Pause/Play control for looping media clips (WCAG 2.2.2). */
+  .gif-pause-toggle {
+    --ring-offset: 2px;
+    position: absolute;
+    top: 0.5rem;
+    right: 0.5rem;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    color: var(--plate-gilt);
+    cursor: pointer;
+    border: 1px solid var(--plate-line);
+    border-radius: 999px;
+    box-shadow:
+      inset 0 0 0 1.5px var(--plate),
+      inset 0 0 0 2.5px var(--plate-gilt),
+      var(--shadow-surface);
+    transition:
+      color var(--duration-settle) var(--ease-settle),
+      border-color var(--duration-settle) var(--ease-settle);
+  }
+
+  @media (hover: hover) {
+    .gif-pause-toggle:hover {
+      color: var(--plate-ink);
+      border-color: var(--plate-gilt);
+    }
   }
 
   .content-checklist-item {
@@ -800,6 +867,7 @@
     .skip-link,
     .reading-progress-track,
     .prose-heading-anchor,
+    .gif-pause-toggle,
     .hero-back-link,
     .nav-kbd,
     .nav-theme-seal,
@@ -1011,7 +1079,17 @@
     }
 
     .content-measure
-      > :is(p, ul, ol, h2, h3, h4, blockquote, .content-block--text) {
+      > :is(
+        p,
+        ul,
+        ol,
+        h2,
+        h3,
+        h4,
+        blockquote,
+        .prose-heading,
+        .content-block--text
+      ) {
       max-width: var(--prose-measure);
       margin-inline: 0;
     }
@@ -1020,6 +1098,11 @@
       padding: 0.5rem 0 0.5rem 1.25rem;
       border: 0;
       border-inline-start: 2px solid black;
+      border-radius: 0;
+    }
+
+    .surface-quote {
+      border-radius: 0;
     }
 
     .ornament-braid-rail {
@@ -1054,7 +1137,10 @@
       break-inside: avoid;
     }
 
-    .content-prose :is(h1, h2, h3, h4) {
+    .content-prose :is(h1, h2, h3, h4),
+    .prose-heading,
+    .content-prose > p:has(+ blockquote),
+    .content-prose > p:has(> strong:only-child) {
       break-after: avoid;
     }
 
@@ -1104,6 +1190,11 @@
     .grid-slot-case-study-rail-no-gallery {
       margin-top: 1.5rem;
       border-top: 1px solid var(--ornament-line);
+      break-inside: auto;
+    }
+
+    .grid-slot-post-rail > * {
+      break-inside: auto;
     }
 
     .grid-slot-post-rail .surface-row {
@@ -1206,5 +1297,11 @@
   .site-nav .surface-nav-stage .ui-crest-link span {
     font-size: var(--text-lg);
     line-height: var(--text-lg--line-height);
+  }
+
+  .rubric-jewel,
+  .rubric-jewel[data-tinted],
+  .rubric-jewel[data-tinted][data-mark] {
+    color: black;
   }
 }

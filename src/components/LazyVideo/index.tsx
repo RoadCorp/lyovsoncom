@@ -1,5 +1,6 @@
 "use client";
 
+import { Pause, Play } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { usePrefersReducedMotion } from "@/utilities/use-prefers-reduced-motion";
@@ -35,6 +36,7 @@ export const LazyVideo = ({
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isLoaded, setIsLoaded] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [paused, setPaused] = useState(false);
   const frame = poster ? "" : FIRST_FRAME;
   // GIFs are short loops; with reduced motion, show the poster and controls.
   const reduceMotion = usePrefersReducedMotion();
@@ -72,43 +74,76 @@ export const LazyVideo = ({
     };
   }, []);
 
+  const togglePlayback = () => {
+    const video = videoRef.current;
+    if (!video) {
+      return;
+    }
+    if (video.paused) {
+      video.play().catch(() => undefined);
+      setPaused(false);
+    } else {
+      video.pause();
+      setPaused(true);
+    }
+  };
+
   return (
-    <video
-      aria-label={alt}
-      autoPlay={!reduceMotion}
-      className={cn(
-        "media-frame h-auto w-full rounded-lg object-cover",
-        className
-      )}
-      controls={reduceMotion}
-      data-failed={failed || undefined}
-      loop
-      muted
-      playsInline
-      poster={poster}
-      // Without a poster, load the first frame once in view.
-      preload={poster ? "none" : "metadata"}
-      ref={videoRef}
-      style={{ aspectRatio }}
-    >
-      {isLoaded && (
-        <>
-          {webmSrc && (
-            <source
-              onError={mp4Src ? undefined : () => setFailed(true)}
-              src={`${webmSrc}${frame}`}
-              type="video/webm"
-            />
+    <div className="relative w-full">
+      <video
+        aria-label={alt}
+        autoPlay={!reduceMotion}
+        className={cn(
+          "media-frame h-auto w-full rounded-lg object-cover",
+          className
+        )}
+        controls={reduceMotion}
+        data-failed={failed || undefined}
+        loop
+        muted
+        onPause={() => setPaused(true)}
+        onPlay={() => setPaused(false)}
+        playsInline
+        poster={poster}
+        // Without a poster, load the first frame once in view.
+        preload={poster ? "none" : "metadata"}
+        ref={videoRef}
+        style={{ aspectRatio }}
+      >
+        {isLoaded && (
+          <>
+            {webmSrc && (
+              <source
+                onError={mp4Src ? undefined : () => setFailed(true)}
+                src={`${webmSrc}${frame}`}
+                type="video/webm"
+              />
+            )}
+            {mp4Src && (
+              <source
+                onError={() => setFailed(true)}
+                src={`${mp4Src}${frame}`}
+                type="video/mp4"
+              />
+            )}
+          </>
+        )}
+      </video>
+      {reduceMotion || failed ? null : (
+        <button
+          aria-label={paused ? `Play ${alt}` : `Pause ${alt}`}
+          aria-pressed={paused}
+          className="gif-pause-toggle surface-plate ui-interactive"
+          onClick={togglePlayback}
+          type="button"
+        >
+          {paused ? (
+            <Play aria-hidden="true" className="h-3.5 w-3.5" />
+          ) : (
+            <Pause aria-hidden="true" className="h-3.5 w-3.5" />
           )}
-          {mp4Src && (
-            <source
-              onError={() => setFailed(true)}
-              src={`${mp4Src}${frame}`}
-              type="video/mp4"
-            />
-          )}
-        </>
+        </button>
       )}
-    </video>
+    </div>
   );
 };

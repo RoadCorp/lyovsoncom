@@ -215,11 +215,12 @@ async function SearchResults({
         <SearchEmptyState
           description={
             scopeUsername
-              ? `No posts or activities matched "${normalizedQuery}" for ${scopeText}.`
-              : `No posts or activities matched "${normalizedQuery}". Try another term or browse the archive.`
+              ? `No posts or activities matched “${normalizedQuery}” for ${scopeText}.`
+              : `No posts or activities matched “${normalizedQuery}”. Try another term or browse the archive.`
           }
           eyebrow={eyebrow}
           query={normalizedQuery}
+          scopeLabel={scopeText}
           scopeUsername={scopeUsername}
           status="0 results"
           title="Nothing Found"
@@ -281,7 +282,14 @@ async function SearchResults({
               <q>{normalizedQuery}</q>
             </>
           }
-        />
+        >
+          <ArchiveSearchForm
+            compact={true}
+            initialQuery={normalizedQuery}
+            scopeLabel={scopeText}
+            scopeUsername={scopeUsername}
+          />
+        </GridCardArchiveTitle>
         <ArchiveItems items={primaryItems} lead={lead} />
         {secondaryRelated.length > 0 ? (
           <>

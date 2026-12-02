@@ -263,38 +263,62 @@ function Navigation({
   const [isSubmitting, startSearchTransition] = useTransition();
   const restoreSearchFocusRef = useRef(false);
   const restoreMenuFocusRef = useRef(false);
+  const focusSearchInputRef = useRef(false);
+  const pendingScrollRestoreRef = useRef<number | null>(null);
   const shortcutReturnRef = useRef<{
     returnMode: ManualMenuMode;
     savedScrollY: number;
     scrolledToNav: boolean;
   } | null>(null);
-  // On the results page the nav holds the search open until it is
-  // dismissed via Close, which keeps the query and its results.
-  const [dismissedQuery, setDismissedQuery] = useState<string | null>(null);
   const localMode =
     navigationMode.pathname === pathname ? navigationMode.mode : "hero";
-  const renderMode =
-    isSearchRoute && dismissedQuery !== queryKey ? "search" : localMode;
+  // On /search the page card owns the persistent search form, so keep the
+  // masthead in its normal hero mode instead of duplicating a second box.
+  const renderMode = localMode;
 
   useEffect(() => {
+    if (pendingScrollRestoreRef.current !== null && renderMode !== "menu") {
+      const targetY = pendingScrollRestoreRef.current;
+      pendingScrollRestoreRef.current = null;
+      const frame = requestAnimationFrame(() => {
+        window.scrollTo({ top: targetY, behavior: "instant" });
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
     if (renderMode === "search") {
+      if (focusSearchInputRef.current) {
+        focusSearchInputRef.current = false;
+        const frame = requestAnimationFrame(() => {
+          focusFirstVisible(["#nav-search"]);
+        });
+        return () => cancelAnimationFrame(frame);
+      }
       return;
     }
 
     if (restoreSearchFocusRef.current) {
       restoreSearchFocusRef.current = false;
-      focusFirstVisible([
-        "#nav-search-trigger",
-        "#nav-menu-trigger",
-        "#nav-compact-trigger",
-      ]);
-    } else if (restoreMenuFocusRef.current) {
+      const frame = requestAnimationFrame(() => {
+        focusFirstVisible([
+          "#nav-search-trigger",
+          "#nav-menu-trigger",
+          "#nav-compact-trigger",
+        ]);
+      });
+      return () => cancelAnimationFrame(frame);
+    }
+
+    if (restoreMenuFocusRef.current) {
       restoreMenuFocusRef.current = false;
-      focusFirstVisible(
+      const selectors =
         renderMode === "menu"
           ? ["#nav-compact-first-link", "#nav-first-link"]
-          : ["#nav-menu-trigger", "#nav-compact-trigger"]
-      );
+          : ["#nav-menu-trigger", "#nav-compact-trigger"];
+      const frame = requestAnimationFrame(() => {
+        focusFirstVisible(selectors);
+      });
+      return () => cancelAnimationFrame(frame);
     }
   }, [renderMode]);
 
@@ -312,36 +336,24 @@ function Navigation({
     const saved = shortcutReturnRef.current;
     shortcutReturnRef.current = null;
     restoreSearchFocusRef.current = !saved?.scrolledToNav;
-    if (isSearchRoute) {
-      startTransition(() => {
-        addTransitionType(transitionTypes.navMode);
-        setDismissedQuery(queryKey);
-        setNavigationMode({ pathname, mode: "hero" });
-        setQuery(activeQuery);
-      });
-      return;
-    }
     const nextMode: ManualMenuMode = saved?.returnMode ?? "menu";
+    if (saved?.scrolledToNav) {
+      pendingScrollRestoreRef.current = saved.savedScrollY;
+    }
     startTransition(() => {
       addTransitionType(transitionTypes.navMode);
       setNavigationMode({ pathname, mode: nextMode });
       setQuery("");
     });
-    if (saved?.scrolledToNav) {
-      const targetY = saved.savedScrollY;
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: targetY, behavior: "instant" });
-      });
-    }
   };
 
   const openSearch = () => {
+    focusSearchInputRef.current = true;
     startTransition(() => {
       addTransitionType(transitionTypes.navMode);
       if (!isSearchRoute) {
         setQuery("");
       }
-      setDismissedQuery(null);
       setNavigationMode({ pathname, mode: "search" });
     });
   };
@@ -351,8 +363,9 @@ function Navigation({
       const heroInput = document.querySelector<HTMLInputElement>(
         "#archive-search-input"
       );
-      if (heroInput?.checkVisibility?.()) {
+      if (heroInput) {
         heroInput.focus();
+        heroInput.select();
         heroInput.scrollIntoView({ behavior: "instant", block: "center" });
         return;
       }
@@ -371,14 +384,6 @@ function Navigation({
   };
 
   const dismissFromShortcut = () => {
-    // On /search keep the retry input visible; Escape simply blurs focus.
-    if (isSearchRoute && renderMode === "search") {
-      if (document.activeElement instanceof HTMLElement) {
-        document.activeElement.blur();
-      }
-      return;
-    }
-
     const saved = shortcutReturnRef.current;
     shortcutReturnRef.current = null;
     const nextMode: ManualMenuMode =
@@ -387,6 +392,7 @@ function Navigation({
     if (saved?.scrolledToNav) {
       restoreMenuFocusRef.current = false;
       restoreSearchFocusRef.current = false;
+      pendingScrollRestoreRef.current = saved.savedScrollY;
       if (document.activeElement instanceof HTMLElement) {
         document.activeElement.blur();
       }
@@ -396,10 +402,6 @@ function Navigation({
         if (renderMode === "search") {
           setQuery("");
         }
-      });
-      const targetY = saved.savedScrollY;
-      requestAnimationFrame(() => {
-        window.scrollTo({ top: targetY, behavior: "instant" });
       });
       return;
     }

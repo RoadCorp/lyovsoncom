@@ -30,10 +30,8 @@ export const GRID_SLOTS = {
   postRail: "grid-slot-post-rail",
   referenceFirstEntry: "grid-slot-reference-first",
   activitiesPreviewRail: "grid-slot-activities-rail",
-  activitiesPreviewPagination: "grid-slot-activities-pagination",
   lead: "grid-slot-lead",
   activitiesRailBelowLead: "grid-slot-activities-rail-below-lead",
-  activitiesPaginationBelowLead: "grid-slot-activities-pagination-below-lead",
   docTitle: "grid-slot-doc-title",
   docRail: "grid-slot-doc-rail",
   docBody: "grid-slot-doc-body",
@@ -127,10 +125,7 @@ export interface GridRect {
 export type CheckedBreakpoint = "g1" | "g2" | "g3" | "g4";
 
 export const GRID_SLOT_GEOMETRY: Record<
-  Exclude<
-    GridSlot,
-    "wideStack" | "activitiesPreviewRail" | "activitiesPreviewPagination"
-  >,
+  Exclude<GridSlot, "wideStack" | "activitiesPreviewRail">,
   Record<CheckedBreakpoint, GridRect>
 > = {
   nav: {
@@ -202,19 +197,12 @@ export const GRID_SLOT_GEOMETRY: Record<
     g3: { colStart: 2, colEnd: 4, rowStart: 1, rowEnd: 2 },
     g4: { colStart: 2, colEnd: 4, rowStart: 1, rowEnd: 2 },
   },
-  // Home's activities rail and its pagination, one row lower at g2 to clear
-  // the lead spread.
+  // Home's activities rail, one row lower at g2 to clear the lead spread.
   activitiesRailBelowLead: {
     g1: { colStart: 1, colEnd: 2, rowStart: 3, rowEnd: 4 },
     g2: { colStart: 1, colEnd: 2, rowStart: 3, rowEnd: 6 },
     g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
     g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
-  },
-  activitiesPaginationBelowLead: {
-    g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 5 },
-    g2: { colStart: 1, colEnd: 2, rowStart: 6, rowEnd: 7 },
-    g3: { colStart: 1, colEnd: 2, rowStart: 5, rowEnd: 6 },
-    g4: { colStart: 1, colEnd: 2, rowStart: 5, rowEnd: 6 },
   },
   // A document page (the privacy and crawler policies): its title plate
   // beside the nav, its contents under the nav, its text beside them.

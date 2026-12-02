@@ -344,10 +344,6 @@ describe("grid layout geometry", () => {
             name: "activitiesRailBelowLead",
             rect: GRID_SLOT_GEOMETRY.activitiesRailBelowLead[bp],
           },
-          {
-            name: "activitiesPaginationBelowLead",
-            rect: GRID_SLOT_GEOMETRY.activitiesPaginationBelowLead[bp],
-          },
         ],
         bp
       ),

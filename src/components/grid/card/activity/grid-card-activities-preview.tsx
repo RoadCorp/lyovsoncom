@@ -28,15 +28,12 @@ import {
   UNKNOWN_ACTIVITY_REFERENCE_TITLE,
 } from "./shared";
 
-// Home's rail and pagination sit beneath the posts' lead spread.
+// Home's activities rail sits beneath the posts' lead spread; pagination flows
+// naturally as the final card at the end of the feed across every breakpoint.
 export const HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME =
   GRID_SLOTS.activitiesRailBelowLead;
-export const HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME =
-  GRID_SLOTS.activitiesPaginationBelowLead;
 export const LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME =
   GRID_SLOTS.activitiesPreviewRail;
-export const ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME =
-  GRID_SLOTS.activitiesPreviewPagination;
 
 function getRenderableActivities(activities: Activity[]) {
   // Transition names must be unique on a page, so only a reference's first
@@ -162,8 +159,8 @@ export function GridCardActivitiesPreview({
                       {dateLabel ? (
                         <>
                           {/* The date keeps its line whole; in a narrow row it
-                              drops beneath the type, without the lozenge. */}
-                          <Lozenge className="@max-[13rem]:hidden" size={6} />
+                              drops beneath the type, without a stranded lozenge. */}
+                          <Lozenge className="@max-[14.5rem]:hidden" size={6} />
                           <time
                             className="type-eyebrow whitespace-nowrap"
                             dateTime={dateValue ?? undefined}

@@ -42,12 +42,10 @@ export const Grid = ({
 
 export { GridCard } from "./card";
 export {
-  ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   GridCardActivitiesPreview,
   GridCardActivityFull,
   GridCardActivityLedger,
   GridCardActivityReview,
-  HOME_ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
   LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "./card/activity";

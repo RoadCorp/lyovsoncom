@@ -760,15 +760,11 @@
   }
 
   /* The root paints the page colour; body stays transparent so the fixed
-     page plane (.site-backdrop, with its grain) shows behind content. */
+     page plane (.site-backdrop, with its grain) shows behind content.
+     Keep root scroll-behavior auto so browser Back restores instantly;
+     deliberate TOC jumps request smooth scroll explicitly. */
   html {
     background: var(--background);
-  }
-
-  @media (prefers-reduced-motion: no-preference) {
-    html {
-      scroll-behavior: smooth;
-    }
   }
 
   body {

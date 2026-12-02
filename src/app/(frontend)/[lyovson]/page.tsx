@@ -1,7 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
 import {
-  ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME,
   GridCardActivitiesPreview,
   GridCardEmptyState,
   LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
@@ -57,7 +56,6 @@ async function PageContent({ params }: PageProps) {
   }
 
   const { items, totalItems, totalPages, user } = response;
-  const hasActivitiesPreview = activities.length > 0;
   const displayName = getLyovsonDisplayName(user, username);
   const personInput = getLyovsonPersonInput(user);
   const personSchema = personInput ? generatePersonSchema(personInput) : null;
@@ -100,11 +98,6 @@ async function PageContent({ params }: PageProps) {
       />
       {totalPages > 1 ? (
         <Pagination
-          className={
-            hasActivitiesPreview
-              ? ACTIVITIES_PREVIEW_PAGINATION_CLASS_NAME
-              : undefined
-          }
           getPageHref={(pageNumber) => lyovsonPageRoute(username, pageNumber)}
           page={1}
           totalPages={totalPages}

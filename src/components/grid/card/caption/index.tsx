@@ -144,7 +144,11 @@ export function CardByline({
       ) : null}
       {items.map((item, index) => (
         <span className="card-byline-item" key={item.key}>
-          {index > 0 ? ", " : null}
+          {index > 0 ? (
+            <span aria-hidden="true" className="me-1">
+              ,
+            </span>
+          ) : null}
           {item.href ? (
             <AppLink
               className="card-byline-link"
