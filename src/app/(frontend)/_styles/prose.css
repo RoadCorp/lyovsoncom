@@ -711,14 +711,287 @@
     }
   }
 
-  /* On paper the nav is its masthead alone: the crest and the name, not
-     buttons nobody can press. */
+  .embed-print {
+    display: none;
+  }
+
+  /* On paper the page drops its card chrome and screen controls, sets text
+     at a full reading measure (68ch), keeps a compact masthead crest and
+     name at the top, replaces embeds with their title and URL, and forces
+     the drop cap and ornaments to crisp black ink regardless of theme. */
   @media print {
     .site-backdrop,
+    .skip-link,
+    .reading-progress-track,
     .prose-heading-anchor,
+    .hero-back-link,
     .nav-kbd,
     .nav-theme-seal,
-    .site-nav .surface-nav-tile {
+    .site-nav .surface-nav-tile,
+    .site-nav .site-nav-people,
+    .site-nav .nav-search-field,
+    .post-colophon-actions,
+    .toc-disclosure,
+    .post-rail-contents,
+    .grid-slot-doc-rail,
+    .crest-frame,
+    .activity-spine,
+    .print-hide,
+    .embed-screen {
+      display: none !important;
+    }
+
+    .embed-print {
+      display: block;
+      padding: 0.625rem 0.875rem;
+      border-inline-start: 2px solid var(--ornament-ink);
+      break-inside: avoid;
+    }
+
+    .embed-print-label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: var(--text-label);
+      color: var(--fg-label);
+      text-transform: uppercase;
+      letter-spacing: var(--tracking-label);
+    }
+
+    .embed-print-title {
+      display: block;
+      margin-top: 0.25rem;
+      font-family: var(--font-serif);
+      font-size: var(--text-base);
+      font-style: italic;
+      color: var(--fg-heading);
+    }
+
+    .embed-print-url {
+      display: block;
+      margin-top: 0.25rem;
+      font-family: var(--font-mono);
+      font-size: var(--text-xs);
+      color: var(--fg-muted);
+      overflow-wrap: anywhere;
+      text-decoration: none;
+    }
+
+    .site-grid {
+      display: block;
+      width: 100%;
+      max-width: 68ch;
+      min-height: auto;
+      padding: 0;
+      margin-inline: auto;
+      container-type: normal;
+    }
+
+    .surface-card,
+    .surface-block,
+    .surface-panel,
+    .surface-row,
+    .surface-chip,
+    .surface-emphasis,
+    .surface-alert,
+    .surface-title-stage,
+    .surface-plate {
+      padding: 0;
+      contain: none;
+      overflow: visible;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+    }
+
+    .grid-card,
+    .grid-slot-nav,
+    .grid-slot-hero,
+    .grid-slot-body-below-hero,
+    .grid-slot-card-below-hero,
+    .grid-slot-wide-top,
+    .grid-slot-wide-stack,
+    .grid-slot-case-study-body,
+    .grid-slot-case-study-gallery,
+    .grid-slot-case-study-rail,
+    .grid-slot-case-study-rail-no-gallery,
+    .grid-slot-post-rail,
+    .grid-slot-doc-title,
+    .grid-slot-doc-body,
+    .grid-slot-profile-plate,
+    .grid-slot-profile-body {
+      position: static;
+      display: block;
+      width: 100%;
+      min-height: 0;
+      aspect-ratio: auto;
+      padding: 0;
+      margin: 0;
+    }
+
+    .grid-slot-case-study-rail > *,
+    .grid-slot-case-study-rail-no-gallery > *,
+    .grid-slot-post-rail > * {
+      position: static;
+    }
+
+    /* Compact masthead: small crest and name on one rule across the top. */
+    .site-nav {
+      padding-bottom: 0.625rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--ornament-line);
+    }
+
+    .site-nav-bar,
+    .site-nav-panel {
+      display: block;
+      aspect-ratio: auto;
+    }
+
+    .site-nav .surface-nav-stage .ui-crest-link,
+    .site-nav-bar-home {
+      display: inline-flex;
+      flex-direction: row;
+      gap: 0.5rem;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0;
+      text-decoration: none;
+    }
+
+    .site-nav .nav-crest {
+      width: auto;
+      max-width: 1.75rem;
+      height: 1.75rem;
+      max-height: 1.75rem;
+    }
+
+    .site-nav .surface-nav-stage .ui-crest-link span,
+    .site-nav-bar-title {
+      font-size: var(--text-lg);
+      line-height: var(--text-lg--line-height);
+    }
+
+    /* Compact editorial hero so the essay opens on page 1. */
+    .grid-slot-hero {
+      display: grid;
+      grid-template-columns: 10rem minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+      padding-bottom: 1rem;
+      margin-bottom: 1.25rem;
+      border-bottom: 1px solid var(--ornament-line);
+      break-inside: avoid;
+    }
+
+    .grid-slot-hero:not(:has(> .grid-hero-media)) {
+      display: block;
+    }
+
+    .grid-hero-media {
+      grid-row: auto;
+      grid-column: auto;
+      max-height: 10rem;
+      aspect-ratio: 1 / 1;
+      contain: none;
+    }
+
+    .grid-hero-stage {
+      grid-row: auto;
+      grid-column: auto;
+      container-type: normal;
+    }
+
+    .grid-slot-hero .type-hero-title {
+      font-size: var(--text-2xl);
+      line-height: var(--text-2xl--line-height);
+    }
+
+    .content-prose {
+      font-size: var(--text-base);
+      line-height: var(--text-prose--line-height);
+    }
+
+    .content-measure {
+      --prose-measure: 68ch;
+    }
+
+    .content-measure
+      > :is(p, ul, ol, h2, h3, h4, blockquote, .content-block--text) {
+      max-width: var(--prose-measure);
+      margin-inline: 0;
+    }
+
+    .content-prose > blockquote {
+      padding: 0.5rem 0 0.5rem 1.5rem;
+      border: 0;
+    }
+
+    .content-prose > pre,
+    .content-code-shell {
+      overflow: visible;
+      white-space: pre-wrap;
+      border: 1px solid var(--line-code);
+      break-inside: avoid;
+    }
+
+    .content-prose :is(h1, h2, h3, h4) {
+      break-after: avoid;
+    }
+
+    .content-prose figure,
+    .content-prose blockquote,
+    .knot-rule,
+    .finis {
+      break-inside: avoid;
+    }
+
+    /* Reset dark theme's gold-leaf initial so both themes print the woodcut
+       block in crisp black ink with a white cut letter and inner rule. */
+    @supports (print-color-adjust: exact) {
+      .content-prose--article > p:first-of-type::first-letter,
+      .woodcut-initial {
+        print-color-adjust: exact;
+      }
+    }
+
+    .dark .content-prose--article > p:first-of-type,
+    .dark .woodcut-initial {
+      --initial-block: linear-gradient(var(--woodcut-ink), var(--woodcut-ink));
+      --initial-mark: var(--gilt-on-ink);
+    }
+
+    /* Any remaining labelled section (references, project colophon) sets its
+       legend as a plain small-caps heading without a floating pill border. */
+    .surface-card-legend {
+      position: static;
+      display: inline-flex;
+      max-width: none;
+      padding: 0;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      box-shadow: none;
+      transform: none;
+    }
+
+    .grid-slot-post-rail,
+    .grid-slot-case-study-rail,
+    .grid-slot-case-study-rail-no-gallery {
+      margin-top: 1.5rem;
+      border-top: 1px solid var(--ornament-line);
+    }
+
+    .grid-slot-post-rail .surface-row {
+      display: block !important;
+      padding-block: 0.625rem;
+      border-bottom: 1px solid var(--ornament-line);
+      break-inside: avoid;
+    }
+
+    .grid-slot-post-rail .surface-row .media-frame {
       display: none !important;
     }
   }

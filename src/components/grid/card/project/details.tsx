@@ -179,7 +179,7 @@ export function GridCardRelatedProjects({
   }
 
   return (
-    <GridCard frameLabel="Related">
+    <GridCard className="print-hide" frameLabel="Related">
       {linkable.map((project, index) => {
         const years = formatProjectYears(project);
         return (

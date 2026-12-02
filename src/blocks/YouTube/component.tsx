@@ -1,7 +1,10 @@
 import RichText from "@/components/RichText";
 import { cn } from "@/lib/utils";
 import type { YouTubeBlock as YouTubeBlockType } from "@/payload-types";
-import { captionWithText } from "@/utilities/extract-lexical-text";
+import {
+  captionWithText,
+  extractLexicalText,
+} from "@/utilities/extract-lexical-text";
 import { YouTubePlayer } from "./you-tube-player";
 
 /**
@@ -29,18 +32,24 @@ export function YouTubeBlock({
   }
 
   const caption = captionWithText(block.caption);
+  const title = caption ? extractLexicalText(caption).trim() : "";
+  const watchUrl = `https://www.youtube.com/watch?v=${videoId}`;
 
   return (
     <figure className="surface-block content-block flex flex-col overflow-hidden">
-      <div className={cn(caption ? "p-3" : "p-0")}>
+      <div className={cn("embed-screen", caption ? "p-3" : "p-0")}>
         <YouTubePlayer
           aspectRatio={aspectRatio || undefined}
+          title={title || undefined}
           videoId={videoId}
         />
       </div>
 
       {caption && (
-        <figcaption className="surface-caption sm:px-5 sm:py-3" dir="auto">
+        <figcaption
+          className="embed-screen surface-caption sm:px-5 sm:py-3"
+          dir="auto"
+        >
           <RichText
             className="surface-caption-text"
             content={caption}
@@ -49,6 +58,14 @@ export function YouTubeBlock({
           />
         </figcaption>
       )}
+
+      <div className="embed-print">
+        <span className="embed-print-label">Video</span>
+        <span className="embed-print-title">{title || "YouTube video"}</span>
+        <a className="embed-print-url" href={watchUrl}>
+          {watchUrl}
+        </a>
+      </div>
     </figure>
   );
 }

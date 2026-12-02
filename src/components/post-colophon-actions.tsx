@@ -121,7 +121,7 @@ export function PostColophonActions({
   return (
     <div
       className={cn(
-        "type-eyebrow mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 @max-2xl:gap-x-5 print:hidden",
+        "post-colophon-actions type-eyebrow mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 @max-2xl:gap-x-5 print:hidden",
         className
       )}
     >

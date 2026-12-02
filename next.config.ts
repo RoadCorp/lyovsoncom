@@ -46,6 +46,10 @@ const nextConfig: NextConfig = {
         hostname: "img.youtube.com",
         protocol: "https",
       },
+      {
+        hostname: "i.ytimg.com",
+        protocol: "https",
+      },
       ...(process.env.NODE_ENV === "production"
         ? []
         : [{ hostname: "localhost", protocol: "http" as const }]),
@@ -85,7 +89,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com data:",
       [
-        "img-src 'self' data: blob: *.vercel-insights.com pbs.twimg.com abs.twimg.com *.twimg.com *.giphy.com",
+        "img-src 'self' data: blob: *.vercel-insights.com pbs.twimg.com abs.twimg.com *.twimg.com *.giphy.com i.ytimg.com img.youtube.com",
         // Reference catalog thumbnails in the admin search; Open Library and
         // the Cover Art Archive redirect to archive.org.
         "covers.openlibrary.org coverartarchive.org archive.org *.archive.org image.tmdb.org images.igdb.com *.mzstatic.com",

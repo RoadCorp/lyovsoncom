@@ -56,11 +56,7 @@ export function GridCardCaptioned({
         </p>
         <div className="card-caption-body">
           {title}
-          {trimmedDek ? (
-            <p className="card-dek">
-              <ClampWords text={trimmedDek} />
-            </p>
-          ) : null}
+          {trimmedDek ? <p className="card-dek">{trimmedDek}</p> : null}
         </div>
         {byline}
       </div>
