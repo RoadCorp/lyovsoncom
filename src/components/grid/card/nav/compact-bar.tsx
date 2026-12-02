@@ -2,6 +2,7 @@ import { LucideMenu, X } from "lucide-react";
 import { AppLink } from "@/components/app-link";
 import { CrestMark } from "@/components/Logo/crest-mark";
 import { transitionTypes } from "@/utilities/routes";
+import { ThemeSwitcher } from "./theme-switcher";
 import type { MenuModeType } from "./types";
 import { NAV_PANEL_ID } from "./types";
 
@@ -17,9 +18,9 @@ const TOGGLE = {
 >;
 
 /**
- * The nav on an inner page below g2: the crest and title, and a toggle that
- * opens HeroMode's links and the full tile grid beneath, or closes the menu
- * or search it holds open. Hidden from g2 (grid.css).
+ * The nav on an inner page below g2: the crest and title, the theme seal,
+ * and a toggle that opens HeroMode's links and the full tile grid beneath,
+ * or closes the menu or search it holds open. Hidden from g2 (grid.css).
  */
 export const CompactBar = ({
   disabled,
@@ -44,10 +45,11 @@ export const CompactBar = ({
     >
       {/* The small-size cut: the full crest raster blurs at this size. */}
       <CrestMark className="nav-crest text-foreground h-11 w-auto" />
-      <span className="tone-heading font-serif text-lg font-semibold">
+      <span className="site-nav-bar-title tone-heading min-w-0 truncate font-serif font-semibold">
         Lyóvson.com
       </span>
     </AppLink>
+    <ThemeSwitcher className="site-nav-bar-theme" variant="seal" />
     <button
       aria-controls={NAV_PANEL_ID}
       aria-expanded={mode !== "hero"}

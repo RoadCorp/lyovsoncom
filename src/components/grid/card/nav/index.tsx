@@ -27,6 +27,7 @@ import { CompactBar } from "./compact-bar";
 import { CompactHeroLinks, HeroMode } from "./hero-mode";
 import { MenuMode } from "./menu-mode";
 import { SearchMode } from "./search-mode";
+import { ThemeSwitcher } from "./theme-switcher";
 import type { ResolvedTheme } from "./theme-utils";
 import { getNextTheme, toThemeChoice } from "./theme-utils";
 import type { ManualMenuMode, MenuModeType, NavRouteContext } from "./types";
@@ -88,7 +89,11 @@ function cycleThemeFromShortcut(state: ShortcutHandlers) {
   const resolvedSystem: ResolvedTheme =
     state.systemTheme === "dark" ? "dark" : "light";
   const next = getNextTheme(current, resolvedSystem);
+  const visibleSeal = [
+    ...document.querySelectorAll<HTMLElement>(".nav-theme-seal"),
+  ].find((element) => element.checkVisibility?.());
   const origin =
+    visibleSeal ??
     document.querySelector<HTMLElement>('nav[aria-label="Main navigation"]') ??
     document.documentElement;
   revealTheme({
@@ -459,6 +464,7 @@ function Navigation({
             }
           </div>
         </div>
+        <ThemeSwitcher variant="seal" />
       </GridCard>
     </ViewTransition>
   );

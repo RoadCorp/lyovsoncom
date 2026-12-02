@@ -12,8 +12,8 @@ import { getNextTheme, THEME_LABELS, toThemeChoice } from "./theme-utils";
 interface ThemeSwitcherProps {
   className?: string;
   /**
-   * A tile with its label (the compact phone menu), or the seal on the
-   * nav card's corner, icon-only with the same accessible name.
+   * A tile with its label (the compact phone menu), or the gilt seal on the
+   * masthead corner and compact bar, icon-only with the same accessible name.
    */
   variant?: "seal" | "tile";
 }
@@ -48,12 +48,12 @@ export const ThemeSwitcher = ({
       <button
         aria-keyshortcuts="T"
         aria-label={label}
-        className={cn("nav-theme-seal ui-interactive", className)}
+        className={cn("nav-theme-seal surface-plate ui-interactive", className)}
         onClick={(event) => switchTheme(event.currentTarget)}
         title={label}
         type="button"
       >
-        <SunMoon aria-hidden="true" className="h-4 w-4" />
+        <SunMoon aria-hidden="true" className="h-5 w-5" />
       </button>
     );
   }

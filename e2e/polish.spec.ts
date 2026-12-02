@@ -121,6 +121,7 @@ test("print keeps the masthead and drops the nav's buttons", async ({
   for (const tile of await page.locator(".site-nav .surface-nav-tile").all()) {
     await expect(tile).toBeHidden();
   }
+  await expect(page.locator(".site-nav .nav-theme-seal")).toBeHidden();
 });
 
 test("topic index cards share the topics evenly, at one pitch", async ({

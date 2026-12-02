@@ -91,8 +91,8 @@ function getMenuLinks(routeContext: NavRouteContext): MenuLink[] {
  * site's own, or the person's ornament where their contact sits above).
  * Close takes the bottom-centre tile, where Menu opened it, so a misclick is
  * undone where it was made; on the compact phone nav the bar's toggle
- * closes instead, and the tile holds the theme. Otherwise the theme is the
- * seal on the card's corner, a small utility with its `T` shortcut.
+ * closes instead, and the tile shows the labelled theme state alongside the
+ * bar's gilt seal. The corner seal itself lives on the nav card (index.tsx).
  */
 export const MenuMode = ({
   openSearch,
@@ -231,7 +231,6 @@ export const MenuMode = ({
           <EternityKnot className="ornament-gilt" />
         </GridCardSection>
       )}
-      <ThemeSwitcher variant="seal" />
     </>
   );
 };

@@ -1,0 +1,130 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { renderToStaticMarkup } from "react-dom/server";
+import { describe, expect, it, vi } from "vitest";
+import { readThemeTokens, resolveColour } from "@/utilities/css-tokens";
+import { contrastRatio } from "@/utilities/oklch";
+import { CompactBar } from "./compact-bar";
+import { GridCardNav } from "./index";
+import { MenuMode } from "./menu-mode";
+
+const state = vi.hoisted(() => ({ pathname: "/" }));
+
+vi.mock("next/navigation", () => ({
+  usePathname: () => state.pathname,
+  useRouter: () => ({ push: vi.fn() }),
+  useSearchParams: () => new URLSearchParams(),
+}));
+
+vi.mock("next-themes", () => ({
+  useTheme: () => ({
+    setTheme: vi.fn(),
+    systemTheme: "light",
+    theme: "system",
+  }),
+}));
+
+const CARDS_CSS = readFileSync(
+  path.resolve(
+    import.meta.dirname,
+    "../../../../app/(frontend)/_styles/cards.css"
+  ),
+  "utf8"
+);
+const GLOBALS_CSS = readFileSync(
+  path.resolve(import.meta.dirname, "../../../../app/(frontend)/globals.css"),
+  "utf8"
+);
+
+const BUTTON_TAG = /<button\b[^>]*>/gu;
+const ARIA_LABEL = /aria-label="(?<label>[^"]+)"/u;
+const ARIA_SHORTCUT = /aria-keyshortcuts="(?<keys>[^"]+)"/u;
+const SEAL_SIZE = /\.nav-theme-seal\s*\{[^}]*--seal-size:\s*(?<value>[^;]+);/su;
+const UNCLIPPED_NAV = /^\s*\.site-nav\s*\{[^}]*overflow:\s*visible;/msu;
+
+function themeButtons(html: string) {
+  return (html.match(BUTTON_TAG) ?? []).filter((tag) =>
+    (tag.match(ARIA_LABEL)?.groups?.label ?? "").startsWith("Theme")
+  );
+}
+
+describe("masthead theme seal", () => {
+  it("renders a visible theme seal button in hero mode", () => {
+    state.pathname = "/";
+    const html = renderToStaticMarkup(<GridCardNav />);
+    const buttons = themeButtons(html);
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toContain("nav-theme-seal");
+    expect(buttons[0]).toContain("surface-plate");
+    expect(buttons[0]?.match(ARIA_SHORTCUT)?.groups?.keys).toBe("T");
+  });
+
+  it("renders a theme seal button on the compact phone bar", () => {
+    const html = renderToStaticMarkup(
+      <CompactBar
+        disabled={false}
+        logoHref="/"
+        mode="hero"
+        onToggle={vi.fn()}
+      />
+    );
+    const buttons = themeButtons(html);
+    expect(buttons).toHaveLength(1);
+    expect(buttons[0]).toContain("nav-theme-seal");
+    expect(buttons[0]).toContain("surface-plate");
+    expect(buttons[0]?.match(ARIA_SHORTCUT)?.groups?.keys).toBe("T");
+    expect(html).toContain('id="nav-compact-trigger"');
+  });
+
+  it("does not duplicate the corner seal inside MenuMode", () => {
+    const html = renderToStaticMarkup(
+      <MenuMode
+        openSearch={vi.fn()}
+        pathname="/posts"
+        routeContext={{ mode: "global", username: null }}
+        setMenuMode={vi.fn()}
+      />
+    );
+    const sealButtons = themeButtons(html).filter((tag) =>
+      tag.includes("nav-theme-seal")
+    );
+    expect(sealButtons).toHaveLength(0);
+    expect(html).toContain('id="nav-menu-close"');
+  });
+
+  it("sizes the seal to a 44px target and leaves the nav card unclipped", () => {
+    const size = CARDS_CSS.match(SEAL_SIZE)?.groups?.value.trim();
+    expect(size).toBe("2.75rem");
+    expect(CARDS_CSS).toMatch(UNCLIPPED_NAV);
+  });
+
+  it("holds contrast for the seal icon, rim and focus ring in both themes", () => {
+    const themes = readThemeTokens(GLOBALS_CSS);
+    for (const [themeName, tokens] of Object.entries(themes)) {
+      const colour = (token: string): [number, number, number] => {
+        const [l, a, b] = resolveColour(`var(${token})`, tokens);
+        return [l, a, b];
+      };
+      expect(
+        contrastRatio(colour("--plate-gilt"), colour("--plate")),
+        `${themeName}: icon on plate`
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(colour("--plate-ink"), colour("--plate")),
+        `${themeName}: hover icon on plate`
+      ).toBeGreaterThanOrEqual(4.5);
+      expect(
+        contrastRatio(colour("--plate-line"), colour("--background")),
+        `${themeName}: rim on page`
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        contrastRatio(colour("--ring"), colour("--background")),
+        `${themeName}: focus ring on page cutout`
+      ).toBeGreaterThanOrEqual(3);
+      expect(
+        contrastRatio(colour("--ring"), colour("--surface-1")),
+        `${themeName}: focus ring on card`
+      ).toBeGreaterThanOrEqual(3);
+    }
+  });
+});
