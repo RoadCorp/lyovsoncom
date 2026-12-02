@@ -36,6 +36,7 @@ import {
   getShownReviews,
   hubHasOwnWords,
 } from "@/utilities/get-reference";
+import { formatMatchSummary } from "@/utilities/match";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import type { LinkedReference } from "@/utilities/reference-links";
 import { getRelatedLists, makerNames } from "@/utilities/reference-links";
@@ -112,6 +113,10 @@ interface Args {
 /** "Book by Jim Butcher, 2000." */
 function describeReference(reference: Reference) {
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
+  const matchSummary = formatMatchSummary(reference);
+  if (matchSummary) {
+    return `${typeLabel}: ${matchSummary}.`;
+  }
   const makers = makerNames(reference);
   const byline = makers ? ` by ${makers}` : "";
   const year = reference.year ? `, ${reference.year}` : "";
@@ -285,14 +290,17 @@ export async function generateMetadata({
       ? reference.image
       : null;
   const makers = makerNames(reference);
+  const matchSummary = formatMatchSummary(reference);
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
   const dynamicOgUrl = buildDynamicOgImageUrl({
     eyebrow: typeLabel,
     title: reference.title,
     meta:
+      matchSummary ||
       [makers, reference.year ? String(reference.year) : null]
         .filter(Boolean)
-        .join(" · ") || "Lyóvson Archive",
+        .join(" · ") ||
+      "Lyóvson Archive",
   });
 
   return buildSeoMetadata({

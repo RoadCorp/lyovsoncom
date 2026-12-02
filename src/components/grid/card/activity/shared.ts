@@ -10,6 +10,7 @@ import {
   MapPin,
   Mic,
   Music,
+  Trophy,
   User,
 } from "lucide-react";
 import type { Activity, Reference } from "@/payload-types";
@@ -31,6 +32,7 @@ const referenceTypeIcons: Partial<Record<Reference["type"], LucideIcon>> = {
   organization: Building2,
   course: GraduationCap,
   software: AppWindow,
+  match: Trophy,
 };
 
 const activityTypeIcons: Record<Activity["activityType"], LucideIcon> = {
@@ -57,8 +59,12 @@ export function getActivityReferenceIcon(type: Reference["type"]): LucideIcon {
 }
 
 export function getActivityTypeIcon(
-  activityType: Activity["activityType"]
+  activityType: Activity["activityType"],
+  referenceType?: Reference["type"]
 ): LucideIcon {
+  if (referenceType === "match") {
+    return Trophy;
+  }
   return activityTypeIcons[activityType] ?? LinkIcon;
 }
 
@@ -70,7 +76,10 @@ export function getActivityTypeLabel(
 }
 
 export function getActivityDateMeta(activity: Activity) {
-  const dateValue = getActivityDateValue(activity);
+  const reference = getActivityReference(activity);
+  const dateValue =
+    getActivityDateValue(activity) ??
+    (reference?.type === "match" ? (reference.kickoff ?? null) : null);
 
   return {
     dateLabel: formatShortDate(dateValue),

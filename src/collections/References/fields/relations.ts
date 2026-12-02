@@ -34,7 +34,7 @@ const MAX_NESTING = 10;
 const isAgent = (type: unknown) => AGENT_TYPES.includes(type as string);
 
 /** Other references only, optionally of some types. */
-function otherReferences(where?: Where): FilterOptions {
+export function otherReferences(where?: Where): FilterOptions {
   return ({ id }) => {
     const others: Where | undefined = id
       ? { id: { not_equals: id } }

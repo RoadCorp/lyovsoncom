@@ -265,4 +265,37 @@ describe("one fit rule for every picture", () => {
     expect(frames(html)[0]).toContain('data-ground="logo"');
     expect(html).not.toContain("media-mat");
   });
+
+  it("mounts match graphics on the logo mat across hero, activity cards, preview rail, and reference rows", () => {
+    const matchReference = {
+      id: 138,
+      slug: "newcastle-united-vs-manchester-united-2026-12-02",
+      title: "Newcastle United vs Manchester United",
+      type: "match",
+      image: WIDESCREEN,
+      kickoff: "2026-12-02T20:15:00.000Z",
+    } as unknown as Reference;
+    const matchActivity = {
+      ...activity,
+      id: 84,
+      reference: matchReference,
+    } as unknown as Activity;
+
+    for (const rendered of [
+      renderToStaticMarkup(
+        <GridCardHeroReference reference={matchReference} />
+      ),
+      renderToStaticMarkup(<GridCardActivityFull activity={matchActivity} />),
+      renderToStaticMarkup(<GridCardActivityLead activity={matchActivity} />),
+      renderToStaticMarkup(
+        <GridCardActivitiesPreview activities={[matchActivity]} />
+      ),
+      renderToStaticMarkup(
+        <GridCardReferences references={[matchReference]} />
+      ),
+    ]) {
+      expect(frames(rendered)[0]).toContain('data-ground="logo"');
+      expect(rendered).not.toContain("media-mat");
+    }
+  });
 });

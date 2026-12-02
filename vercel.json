@@ -1,6 +1,7 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "npx -y pnpm@10.30.0 install --frozen-lockfile",
+  "buildCommand": "pnpm payload migrate && pnpm run build",
   "crons": [
     {
       "path": "/api/embeddings/sync",

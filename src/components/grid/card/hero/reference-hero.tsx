@@ -1,4 +1,5 @@
 import { ArrowLeft, ExternalLink } from "lucide-react";
+import type { ReactNode } from "react";
 import { Fragment, ViewTransition } from "react";
 import {
   REFERENCE_TYPE_LABELS,
@@ -17,6 +18,8 @@ import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
+import { formatShortDate } from "@/utilities/date";
+import { formatMatchScore, getMatchParties } from "@/utilities/match";
 import { cleanReferenceDescription } from "@/utilities/reference-description";
 import { getWholes, groupCredits } from "@/utilities/reference-links";
 import {
@@ -109,6 +112,52 @@ function ReferenceWholes({ reference }: { reference: Reference }) {
   );
 }
 
+/** Match score (only when final) and competition · round · venue line. */
+function ReferenceMatchDetails({ reference }: { reference: Reference }) {
+  if (reference.type !== "match") {
+    return null;
+  }
+
+  const score = formatMatchScore(reference);
+  const { competition } = getMatchParties(reference);
+  const round = reference.round?.trim() || null;
+  const venue = reference.venue?.trim() || null;
+  const hasMeta = Boolean(competition || round || venue);
+
+  if (!(score || hasMeta)) {
+    return null;
+  }
+
+  let competitionNode: ReactNode = null;
+  if (competition) {
+    competitionNode = competition.slug ? (
+      <ReferenceLink reference={competition} />
+    ) : (
+      <span>{competition.title}</span>
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-2">
+      {score ? (
+        <p className="tone-heading flex items-baseline gap-2.5 font-mono text-2xl font-semibold tabular-nums">
+          <span>{score}</span>
+          <span className="card-eyebrow tone-muted font-sans">Final</span>
+        </p>
+      ) : null}
+      {hasMeta ? (
+        <p className="tone-muted line-clamp-2 text-sm">
+          {competitionNode}
+          {competition && round ? " · " : null}
+          {round}
+          {(competition || round) && venue ? " · " : null}
+          {venue}
+        </p>
+      ) : null}
+    </div>
+  );
+}
+
 export const GridCardHeroReference = ({
   className,
   reference,
@@ -130,6 +179,20 @@ export const GridCardHeroReference = ({
     creator: reference.creator,
     year: reference.year,
   });
+  let eyebrowDate: ReactNode = null;
+  if (reference.type === "match" && reference.kickoff) {
+    eyebrowDate = (
+      <time className="tone-muted" dateTime={reference.kickoff} key="kickoff">
+        {formatShortDate(reference.kickoff)}
+      </time>
+    );
+  } else if (reference.year) {
+    eyebrowDate = (
+      <span className="tone-muted" key="year">
+        {reference.year}
+      </span>
+    );
+  }
 
   return (
     <GridCard
@@ -178,11 +241,7 @@ export const GridCardHeroReference = ({
               <span className="card-eyebrow" key="type">
                 {typeLabel}
               </span>
-              {reference.year ? (
-                <span className="tone-muted" key="year">
-                  {reference.year}
-                </span>
-              ) : null}
+              {eyebrowDate}
             </HeroEyebrow>
           </div>
           <div className="flex flex-1 flex-col justify-center gap-3">
@@ -200,6 +259,7 @@ export const GridCardHeroReference = ({
                 {reference.title}
               </h1>
             </ViewTransition>
+            <ReferenceMatchDetails reference={reference} />
             <ReferenceByline reference={reference} />
             <ReferenceWholes reference={reference} />
             {cleanedDescription ? (

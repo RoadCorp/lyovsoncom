@@ -1,5 +1,8 @@
 import { ViewTransition } from "react";
-import { referenceMediaSubject } from "@/collections/References/fields/type";
+import {
+  referenceMediaSubject,
+  showsLogo,
+} from "@/collections/References/fields/type";
 import { GridCard } from "@/components/grid/card";
 import { ClampWords } from "@/components/grid/card/caption";
 import { GridCardSection } from "@/components/grid/card/section";
@@ -90,7 +93,10 @@ export function GridCardActivitiesPreview({
               activity.activityType,
               { finishedAt: activity.finishedAt }
             );
-            const ActivityIcon = getActivityTypeIcon(activity.activityType);
+            const ActivityIcon = getActivityTypeIcon(
+              activity.activityType,
+              referenceType
+            );
             const ReferenceIcon = getActivityReferenceIcon(referenceType);
 
             return (
@@ -116,6 +122,7 @@ export function GridCardActivitiesPreview({
                       <Media
                         className="media-frame flex h-full items-center justify-center"
                         frame={MEDIA_FRAMES.thumbnail}
+                        logo={showsLogo(referenceType)}
                         resource={referenceImage}
                         size={CARD_THUMBNAIL_IMAGE_SIZE}
                         subject={referenceMediaSubject(referenceType)}

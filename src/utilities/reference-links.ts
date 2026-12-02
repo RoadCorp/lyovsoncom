@@ -1,4 +1,5 @@
 import type { Reference } from "@/payload-types";
+import { formatShortDate } from "@/utilities/date";
 
 // How a hub reads a reference's links: the byline from its credits, its
 // place in a whole, and the lists of what links to it.
@@ -150,11 +151,84 @@ function getMembers(reference: Reference): LinkedReference[] {
   }));
 }
 
+const byMatchKickoffDesc = (a: Reference, b: Reference) => {
+  const aTime = a.kickoff ? Date.parse(a.kickoff) : Number.NaN;
+  const bTime = b.kickoff ? Date.parse(b.kickoff) : Number.NaN;
+  const aValid = Number.isFinite(aTime);
+  const bValid = Number.isFinite(bTime);
+  if (aValid && bValid && aTime !== bTime) {
+    return bTime - aTime;
+  }
+  if (aValid !== bValid) {
+    return aValid ? -1 : 1;
+  }
+  return (
+    (b.year ?? Number.NEGATIVE_INFINITY) - (a.year ?? Number.NEGATIVE_INFINITY)
+  );
+};
+
+function referenceId(value: number | Reference | null | undefined) {
+  return typeof value === "object" ? (value?.id ?? null) : (value ?? null);
+}
+
+/** A match's clubs, home first. */
+function getMatchTeams(reference: Reference): LinkedReference[] {
+  if (reference.type !== "match") {
+    return [];
+  }
+  const items: LinkedReference[] = [];
+  const seen = new Set<number>();
+  const home = populated(reference.home);
+  if (home) {
+    seen.add(home.id);
+    items.push({ note: "Home", reference: home });
+  }
+  const away = populated(reference.away);
+  if (away && !seen.has(away.id)) {
+    items.push({ note: "Away", reference: away });
+  }
+  return items;
+}
+
+/** Matches linked to a club or competition, newest kick-off first. */
+function getMatches(reference: Reference): LinkedReference[] {
+  const seen = new Set<number>();
+  const matches: Reference[] = [];
+  for (const list of [
+    joined(reference.competitionMatches),
+    joined(reference.homeMatches),
+    joined(reference.awayMatches),
+  ]) {
+    for (const match of list) {
+      if (!seen.has(match.id)) {
+        seen.add(match.id);
+        matches.push(match);
+      }
+    }
+  }
+
+  return matches.sort(byMatchKickoffDesc).map((match) => {
+    let side: string | null = null;
+    if (referenceId(match.home) === reference.id) {
+      side = "Home";
+    } else if (referenceId(match.away) === reference.id) {
+      side = "Away";
+    }
+    const kickoffLabel = match.kickoff ? formatShortDate(match.kickoff) : null;
+    const note = [side, kickoffLabel].filter(Boolean).join(" · ") || undefined;
+    return { note, reference: match };
+  });
+}
+
 /** The lists a hub shows below its activities, in reading order. */
-export function getRelatedLists(reference: Reference) {
-  const plain = (references: Reference[]) =>
+export function getRelatedLists(
+  reference: Reference
+): Array<{ items: LinkedReference[]; label: string }> {
+  const plain = (references: Reference[]): LinkedReference[] =>
     references.map((related) => ({ reference: related }));
   return [
+    { items: getMatchTeams(reference), label: "Teams" },
+    { items: getMatches(reference), label: "Matches" },
     {
       items: getParts(reference),
       label: reference.type === "series" ? "In this series" : "Includes",

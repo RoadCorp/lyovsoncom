@@ -1,5 +1,9 @@
+import type { ReactNode } from "react";
 import { ViewTransition } from "react";
-import { referenceMediaSubject } from "@/collections/References/fields/type";
+import {
+  referenceMediaSubject,
+  showsLogo,
+} from "@/collections/References/fields/type";
 import { CardByline } from "@/components/grid/card/caption";
 import { GridCardLead, leadTitleProps } from "@/components/grid/card/lead";
 import { IntentLink } from "@/components/intent-link";
@@ -8,6 +12,7 @@ import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import type { Activity } from "@/payload-types";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
+import { formatMatchMeta, formatMatchScore } from "@/utilities/match";
 import { cleanReferenceDescription } from "@/utilities/reference-description";
 import {
   activityRoute,
@@ -58,20 +63,40 @@ export function GridCardActivityLead({
     finishedAt: activity.finishedAt,
   });
   const titleProps = leadTitleProps(referenceTitle);
-  const TypeIcon = getActivityTypeIcon(activity.activityType);
+  const TypeIcon = getActivityTypeIcon(activity.activityType, reference?.type);
+  const matchScore = formatMatchScore(reference);
+  const matchMeta = formatMatchMeta(reference);
   const people = getUniqueParticipants(activity).map((participant) => ({
     firstName: getLyovsonFirstName(participant.name) || participant.username,
     href: lyovsonRoute(participant.username),
     id: participant.id,
     name: participant.name,
   }));
+  const cleanedDescription = cleanReferenceDescription(reference?.description, {
+    creator: reference?.creator,
+    year: reference?.year,
+  });
+  let eyebrowMiddle: ReactNode = null;
+  if (matchScore) {
+    eyebrowMiddle = (
+      <span
+        className="tone-heading font-mono font-semibold tabular-nums"
+        key="score"
+      >
+        {matchScore}
+      </span>
+    );
+  } else if (reference?.creator) {
+    eyebrowMiddle = (
+      <span className="tone-muted" key="creator">
+        {reference.creator}
+      </span>
+    );
+  }
 
   return (
     <GridCardLead
-      dek={cleanReferenceDescription(reference?.description, {
-        creator: reference?.creator,
-        year: reference?.year,
-      })}
+      dek={cleanedDescription ?? matchMeta}
       eyebrow={[
         <span
           className="card-eyebrow"
@@ -80,11 +105,7 @@ export function GridCardActivityLead({
         >
           {typeLabel}
         </span>,
-        reference?.creator ? (
-          <span className="tone-muted" key="creator">
-            {reference.creator}
-          </span>
-        ) : null,
+        eyebrowMiddle,
         dateValue ? (
           <time className="tone-muted" dateTime={dateValue} key="date">
             {dateLabel}
@@ -127,6 +148,7 @@ export function GridCardActivityLead({
                 className="media-frame flex h-full items-center justify-center"
                 credit={true}
                 frame={MEDIA_FRAMES.lead}
+                logo={showsLogo(reference?.type ?? "")}
                 resource={image}
                 size={CARD_FULL_IMAGE_SIZE}
                 subject={referenceMediaSubject(reference?.type)}

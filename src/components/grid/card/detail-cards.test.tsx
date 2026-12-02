@@ -4,9 +4,13 @@ import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { QuoteBlock } from "@/blocks/Quote/component";
+import { GridCardActivitiesPreview } from "@/components/grid/card/activity/grid-card-activities-preview";
 import { GridCardActivityEntry } from "@/components/grid/card/activity/grid-card-activity-entry";
+import { GridCardActivityFull } from "@/components/grid/card/activity/grid-card-activity-full";
+import { GridCardActivityLead } from "@/components/grid/card/activity/grid-card-activity-lead";
 import { GridCardActivityReview } from "@/components/grid/card/activity/grid-card-activity-review";
 import { GridCardArchiveTitle } from "@/components/grid/card/archive-title";
+import { GridCardHeroReference } from "@/components/grid/card/hero/reference-hero";
 import { GridCardProjectHero } from "@/components/grid/card/project";
 import {
   GridCardProjectFacts,
@@ -16,9 +20,10 @@ import {
 import { topicIndexCardCount } from "@/components/grid/card/topic-index";
 import { GridCardUser } from "@/components/grid/card/user";
 import { SiteFooter } from "@/components/grid/site-footer";
-import type { Activity, Project } from "@/payload-types";
+import type { Activity, Project, Reference } from "@/payload-types";
 import type { PublicProfile } from "@/utilities/get-lyovson-profile";
 import type { ProjectCardData } from "@/utilities/get-projects";
+import { getRelatedLists } from "@/utilities/reference-links";
 
 // Rich text pulls in embeds' stylesheets, which node can't load; these
 // cards' anatomy doesn't depend on it.
@@ -218,5 +223,118 @@ describe("detail cards carry no icon-tile anatomy", () => {
     expect(markup).toContain('href="/topics"');
     expect(markup).toContain('href="/feed.xml"');
     expect(markup).toContain('href="/privacy-policy"');
+  });
+
+  it("renders match references with Match eyebrow, Trophy icon, competition metadata, and gated final score", () => {
+    const premierLeague = {
+      id: 100,
+      slug: "premier-league",
+      title: "Premier League",
+      type: "organization",
+    } as unknown as Reference;
+    const newcastle = {
+      id: 101,
+      slug: "newcastle-united",
+      title: "Newcastle United",
+      type: "organization",
+    } as unknown as Reference;
+    const manUnited = {
+      id: 102,
+      slug: "manchester-united",
+      title: "Manchester United",
+      type: "organization",
+    } as unknown as Reference;
+    const liveMatch = {
+      id: 138,
+      slug: "newcastle-united-vs-manchester-united-2026-12-02",
+      title: "Newcastle United vs Manchester United",
+      type: "match",
+      competition: premierLeague,
+      home: newcastle,
+      away: manUnited,
+      round: "Matchday 13",
+      venue: "St. James' Park",
+      kickoff: "2026-12-02T20:15:00.000Z",
+      status: "live",
+      scoreHome: 2,
+      scoreAway: 1,
+      image: null,
+    } as unknown as Reference;
+    const finalMatch = { ...liveMatch, status: "final" } as Reference;
+
+    const liveHero = html(<GridCardHeroReference reference={liveMatch} />);
+    expect(liveHero).toContain(">Match<");
+    expect(liveHero).toContain("Newcastle United vs Manchester United");
+    expect(liveHero).toContain('href="/references/premier-league"');
+    expect(liveHero).toContain("Matchday 13");
+    expect(liveHero).toContain("St. James&#x27; Park");
+    expect(liveHero).toContain("lucide-trophy");
+    expect(liveHero).not.toContain("2–1");
+
+    const finalHero = html(<GridCardHeroReference reference={finalMatch} />);
+    expect(finalHero).toContain("2–1");
+    expect(finalHero).toContain(">Final<");
+
+    const liveActivity = {
+      id: 84,
+      slug: "newcastle-united-vs-manchester-united-2026-12-02",
+      activityType: "watch",
+      reference: liveMatch,
+      participants: [rafa, jess],
+      startedAt: "2026-12-02T20:15:00.000Z",
+      finishedAt: "2026-12-02T20:15:00.000Z",
+    } as unknown as Activity;
+    const finalActivity = {
+      ...liveActivity,
+      reference: finalMatch,
+    } as Activity;
+
+    const leadHtml = html(<GridCardActivityLead activity={liveActivity} />);
+    const leadText = leadHtml.replace(/<[^>]+>/gu, "");
+    expect(leadHtml).toContain("lucide-trophy");
+    expect(leadHtml).not.toContain("lucide-film");
+    expect(leadText).toContain(
+      "Premier League · Matchday 13 · St. James&#x27; Park"
+    );
+    expect(leadHtml).not.toContain("2–1");
+
+    const finalLeadHtml = html(
+      <GridCardActivityLead activity={finalActivity} />
+    );
+    expect(finalLeadHtml).toContain("2–1");
+
+    const fullHtml = html(<GridCardActivityFull activity={finalActivity} />);
+    const fullText = fullHtml.replace(/<[^>]+>/gu, "");
+    expect(fullText).toContain(
+      "2–1 · Premier League · Matchday 13 · St. James&#x27; Park"
+    );
+
+    const previewHtml = html(
+      <GridCardActivitiesPreview activities={[liveActivity]} />
+    );
+    expect(previewHtml).toContain("lucide-trophy");
+    expect(previewHtml).not.toContain("lucide-film");
+
+    const matchLists = getRelatedLists(liveMatch);
+    expect(matchLists).toEqual([
+      {
+        items: [
+          { note: "Home", reference: newcastle },
+          { note: "Away", reference: manUnited },
+        ],
+        label: "Teams",
+      },
+    ]);
+
+    const clubHub = {
+      ...newcastle,
+      homeMatches: { docs: [finalMatch] },
+      awayMatches: { docs: [finalMatch] },
+    } as unknown as Reference;
+    const clubLists = getRelatedLists(clubHub);
+    expect(clubLists).toHaveLength(1);
+    expect(clubLists[0]?.label).toBe("Matches");
+    expect(clubLists[0]?.items).toHaveLength(1);
+    expect(clubLists[0]?.items[0]?.note).toContain("Home");
   });
 });

@@ -214,6 +214,9 @@ export interface Config {
   };
   collectionsJoins: {
     references: {
+      competitionMatches: 'references';
+      homeMatches: 'references';
+      awayMatches: 'references';
       credited: 'references';
       parts: 'references';
       adaptations: 'references';
@@ -633,7 +636,7 @@ export interface Agent {
   collection: 'agents';
 }
 /**
- * Books, films, music, games, people and organizations
+ * Books, films, music, games, matches, people and organizations
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "references".
@@ -655,6 +658,7 @@ export interface Reference {
     | 'organization'
     | 'course'
     | 'software'
+    | 'match'
     | 'other';
   title: string;
   /**
@@ -670,6 +674,45 @@ export interface Reference {
    * Where the reference links: its catalog or official page
    */
   url?: string | null;
+  /**
+   * League, cup, or tournament reference
+   */
+  competition?: (number | null) | Reference;
+  round?: string | null;
+  venue?: string | null;
+  /**
+   * Home club or team (organization reference)
+   */
+  home?: (number | null) | Reference;
+  /**
+   * Away club or team (organization reference)
+   */
+  away?: (number | null) | Reference;
+  /**
+   * Scheduled kick-off time (UTC)
+   */
+  kickoff?: string | null;
+  /**
+   * Score shows publicly only when Final
+   */
+  status?: ('scheduled' | 'live' | 'final') | null;
+  scoreHome?: number | null;
+  scoreAway?: number | null;
+  competitionMatches?: {
+    docs?: (number | Reference)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  homeMatches?: {
+    docs?: (number | Reference)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
+  awayMatches?: {
+    docs?: (number | Reference)[];
+    hasNextPage?: boolean;
+    totalDocs?: number;
+  };
   /**
    * Who made it, each linked to their own reference
    */
@@ -1451,6 +1494,18 @@ export interface ReferencesSelect<T extends boolean = true> {
   year?: T;
   description?: T;
   url?: T;
+  competition?: T;
+  round?: T;
+  venue?: T;
+  home?: T;
+  away?: T;
+  kickoff?: T;
+  status?: T;
+  scoreHome?: T;
+  scoreAway?: T;
+  competitionMatches?: T;
+  homeMatches?: T;
+  awayMatches?: T;
   credits?:
     | T
     | {
