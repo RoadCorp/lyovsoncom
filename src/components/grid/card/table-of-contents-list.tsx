@@ -99,9 +99,23 @@ export function TableOfContentsList({
               onClick={(event) => {
                 setActiveId(heading.id);
                 if (closeParentDisclosure) {
+                  event.preventDefault();
                   event.currentTarget
                     .closest("details")
                     ?.removeAttribute("open");
+                  window.history.replaceState(null, "", `#${heading.id}`);
+                  const target = document.querySelector<HTMLElement>(
+                    `#${CSS.escape(heading.id)}`
+                  );
+                  if (target) {
+                    const reduced = window.matchMedia(
+                      "(prefers-reduced-motion: reduce)"
+                    ).matches;
+                    target.scrollIntoView({
+                      behavior: reduced ? "instant" : "smooth",
+                      block: "start",
+                    });
+                  }
                 }
               }}
             >

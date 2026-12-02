@@ -10,6 +10,7 @@ import {
   homeRoute,
   nowRoute,
   privacyPolicyRoute,
+  topicsRoute,
   transitionTypes,
 } from "@/utilities/routes";
 
@@ -17,6 +18,7 @@ const FOOTER_LINKS = [
   { href: aboutRoute(), text: "About" },
   { href: nowRoute(), text: "Now" },
   { href: contactRoute(), text: "Contact" },
+  { href: topicsRoute(), text: "Topics" },
   { href: "/feed.xml", text: "RSS" },
   { href: privacyPolicyRoute(), text: "Privacy" },
 ] as const;

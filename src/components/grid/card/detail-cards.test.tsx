@@ -212,6 +212,7 @@ describe("detail cards carry no icon-tile anatomy", () => {
     expect(markup).toContain('href="/about"');
     expect(markup).toContain('href="/now"');
     expect(markup).toContain('href="/contact"');
+    expect(markup).toContain('href="/topics"');
     expect(markup).toContain('href="/feed.xml"');
     expect(markup).toContain('href="/privacy-policy"');
   });

@@ -1017,8 +1017,33 @@
     }
 
     .content-prose > blockquote {
-      padding: 0.5rem 0 0.5rem 1.5rem;
+      padding: 0.5rem 0 0.5rem 1.25rem;
       border: 0;
+      border-inline-start: 2px solid black;
+    }
+
+    .ornament-braid-rail {
+      border-inline-start: 2px solid black;
+    }
+
+    .content-prose > blockquote::before,
+    .ornament-braid-rail::before {
+      display: none !important;
+    }
+
+    .knot-rule-line {
+      height: 0;
+      background: none;
+      border-top: 1px solid black;
+    }
+
+    .gif-block {
+      max-width: none;
+      margin-inline: 0;
+    }
+
+    .grid-hero-media:has(.media-fallback, .media-frame[data-failed]) {
+      display: none !important;
     }
 
     .content-prose > pre,
@@ -1149,10 +1174,19 @@
   margin: 0 !important;
 }
 
-/* Unlayered print masthead reset: outranks Tailwind @layer utilities
-   (flex-col, sm:max-h-[150px], text-xl sm:text-2xl) on SiteTitleSection
-   without needing !important. */
+/* Unlayered print resets: force pure white page margins in dark mode when
+   background graphics are enabled, and outrank Tailwind @layer utilities on
+   SiteTitleSection without needing !important. */
 @media print {
+  html,
+  html.dark,
+  body {
+    color: black;
+    color-scheme: light;
+    background: white;
+    background-color: white;
+  }
+
   .site-nav .surface-nav-stage .ui-crest-link {
     display: inline-flex;
     flex-direction: row;

@@ -9,6 +9,7 @@ import {
 } from "@/components/grid";
 import { LinkLine } from "@/components/link-line";
 import { EternityKnot, Lozenge } from "@/components/ornaments";
+import { ArchiveSearchForm } from "@/search/archive-search-form";
 import { normalizeSearchQuery } from "@/search/query";
 import {
   hydrateSearchResults,
@@ -40,6 +41,7 @@ interface SearchEmptyStateProps {
   description: string;
   eyebrow: string;
   query?: string;
+  scopeLabel?: string;
   scopeUsername?: string | null;
   status?: string;
   title: string;
@@ -69,6 +71,7 @@ function SearchEmptyState({
   description,
   eyebrow,
   query,
+  scopeLabel,
   scopeUsername,
   status,
   title,
@@ -95,6 +98,11 @@ function SearchEmptyState({
       titleAs="h1"
       variant="content"
     >
+      <ArchiveSearchForm
+        initialQuery={query}
+        scopeLabel={scopeLabel}
+        scopeUsername={scopeUsername}
+      />
       <div className="hero-footer mt-2 w-full max-w-md pt-4">
         <LinkLine label="Elsewhere in the archive" links={links} />
       </div>
