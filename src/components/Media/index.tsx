@@ -23,7 +23,11 @@ function shapeOf({ base, g2 }: ResolvedMediaFit) {
  * frame's own shape where it takes the picture's, and the picture's ratio
  * and focal point.
  */
-function frameAttributes(fit: ResolvedMediaFit, logo: boolean | undefined) {
+function frameAttributes(
+  fit: ResolvedMediaFit,
+  logo: boolean | undefined,
+  naturalWidth: number | null
+) {
   const style: Record<string, string> = {
     "--media-focus": fit.focus,
   };
@@ -32,6 +36,9 @@ function frameAttributes(fit: ResolvedMediaFit, logo: boolean | undefined) {
   }
   if (fit.base.shapedRatio !== null) {
     style["--media-frame-ratio"] = fit.base.shapedRatio.toFixed(RATIO_DIGITS);
+  }
+  if (!logo && naturalWidth && naturalWidth > 0) {
+    style["--media-natural-width"] = `${naturalWidth}px`;
   }
   return {
     "data-fit": logo ? "mat" : fit.base.fit,
@@ -59,6 +66,10 @@ export const Media: React.FC<Props> = (props) => {
   const Tag = htmlElement ?? Fragment;
   const creditText =
     credit && typeof resource === "object" ? resource?.credit : null;
+  const naturalWidth =
+    typeof resource === "object" && typeof resource?.width === "number"
+      ? resource.width
+      : null;
   const fit = isVideo
     ? null
     : resolveMediaFit(
@@ -75,7 +86,7 @@ export const Media: React.FC<Props> = (props) => {
         ? {}
         : {
             className: cn("contents", className),
-            ...(fit ? frameAttributes(fit, logo) : {}),
+            ...(fit ? frameAttributes(fit, logo, naturalWidth) : {}),
           })}
     >
       {isVideo ? (

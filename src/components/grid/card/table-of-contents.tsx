@@ -62,7 +62,7 @@ export const TableOfContentsDisclosure = ({
         />
       </summary>
       <nav aria-label="Table of contents" className="toc-disclosure-body">
-        <TableOfContentsList headings={headings} />
+        <TableOfContentsList closeParentDisclosure={true} headings={headings} />
       </nav>
     </details>
   );

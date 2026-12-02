@@ -1,16 +1,11 @@
 import type { Metadata } from "next";
+import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import {
   buildNotFoundMetadata,
   buildSeoMetadata,
+  DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
+  DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
 } from "@/utilities/seo-metadata";
-import { siteConfig } from "@/utilities/site-config";
-
-const DEFAULT_OG_IMAGE = {
-  url: "/og-image.png",
-  width: 1200,
-  height: 630,
-  alt: `${siteConfig.name} - Writing, Projects & Research`,
-} as const;
 
 interface LyovsonMetadataOptions {
   canonicalPath: string;
@@ -39,6 +34,11 @@ export function buildLyovsonMetadata({
   title,
   twitterCard = "summary_large_image",
 }: LyovsonMetadataOptions): Metadata {
+  const eyebrow = openGraphType === "profile" ? "Profile" : "Personal Archive";
+  const meta = profile?.username
+    ? `@${profile.username} · Lyóvson.com`
+    : "Rafa & Jess Lyóvson";
+
   return buildSeoMetadata({
     title,
     description,
@@ -49,7 +49,16 @@ export function buildLyovsonMetadata({
     profile,
     robots,
     twitterCard,
-    image: DEFAULT_OG_IMAGE,
+    image: {
+      url: buildDynamicOgImageUrl({
+        eyebrow,
+        title,
+        meta,
+      }),
+      width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
+      height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
+      alt: title,
+    },
   });
 }
 

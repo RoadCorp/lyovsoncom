@@ -52,6 +52,26 @@ export async function getActivityByDateAndSlug(
   return (matchingActivity as Activity) || null;
 }
 
+export async function getOngoingActivities(): Promise<Activity[]> {
+  "use cache";
+  cacheTag("activities");
+  cacheLife("activities");
+
+  const payload = await getPayloadClient();
+  const result = await findSortedActivitiesPage(payload, {
+    limit: 24,
+    page: 1,
+    where: {
+      ...publicActivitiesWhere(),
+      finishedAt: {
+        exists: false,
+      },
+    },
+  });
+
+  return result.docs;
+}
+
 export async function getLatestActivities(
   limit = 12
 ): Promise<PaginatedDocs<Activity>> {

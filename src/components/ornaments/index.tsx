@@ -141,11 +141,13 @@ export function MonogramPlate({ className }: MarkProps) {
  */
 export function ActivitySeal({
   activityType,
+  count,
   icon,
   label,
   sublabel,
 }: {
   activityType?: string | null;
+  count?: number;
   icon: ReactNode;
   label: string;
   sublabel?: string | null;
@@ -158,6 +160,11 @@ export function ActivitySeal({
       <span aria-hidden="true" className="activity-seal-ring">
         {icon}
       </span>
+      {count === undefined ? null : (
+        <span className="tone-heading g2:text-2xl font-serif text-lg leading-none font-semibold">
+          {count}
+        </span>
+      )}
       <span className="activity-seal-label type-eyebrow leading-none font-bold">
         {label}
       </span>

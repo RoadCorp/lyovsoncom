@@ -13,7 +13,7 @@ const DEFAULT_OG_IMAGE = {
   url: absoluteUrl(siteConfig.defaultOgImagePath),
   width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
   height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
-  alt: `${siteConfig.name} - Writing, Projects & Research`,
+  alt: `${siteConfig.name} - Writing, Projects & Archive`,
 } as const;
 
 export interface SeoImageInput {

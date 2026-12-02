@@ -113,17 +113,71 @@
     }
   }
 
+  .toc-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    padding-inline-start: 0.625rem;
+    border-inline-start: 1px solid
+      color-mix(in oklab, var(--ornament-line) 55%, transparent);
+  }
+
+  .toc-link {
+    position: relative;
+    padding-block: 0.3125rem;
+    transition:
+      color var(--duration-settle) var(--ease-settle),
+      opacity var(--duration-settle) var(--ease-settle);
+  }
+
+  .toc-link::before {
+    position: absolute;
+    inset-block: 0.35rem;
+    inset-inline-start: calc(-0.625rem - 1.5px);
+    width: 2px;
+    content: "";
+    background-color: var(--gilt);
+    border-radius: 999px;
+    opacity: 0;
+    transform: scaleY(0.35);
+    transition:
+      opacity var(--duration-settle) var(--ease-settle),
+      transform var(--duration-settle) var(--ease-settle);
+  }
+
   .toc-link--active {
-    font-weight: 600;
     color: var(--accent-link);
   }
 
+  .toc-link--active::before {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+
   /* Contents on a phone: a closed disclosure between hairlines at the head
-     of the essay; its chevron turns as it opens. */
+     of the essay; unfolds smoothly where supported and rotates its chevron. */
   .toc-disclosure {
     margin-bottom: 1.5rem;
     border-block: 1px solid
       color-mix(in oklab, var(--ornament-line) 76%, transparent);
+  }
+
+  @keyframes toc-unfold {
+    from {
+      opacity: 0;
+      translate: 0 -0.25rem;
+    }
+
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toc-disclosure[open] .toc-disclosure-body {
+      animation: toc-unfold var(--duration-settle) var(--ease-settle);
+    }
   }
 
   .toc-disclosure-summary {
@@ -728,6 +782,7 @@
     .nav-kbd,
     .nav-theme-seal,
     .site-nav .surface-nav-tile,
+    .site-nav .site-nav-bar,
     .site-nav .site-nav-people,
     .site-nav .nav-search-field,
     .post-colophon-actions,
@@ -842,7 +897,7 @@
       border-bottom: 1px solid var(--ornament-line);
     }
 
-    .site-nav-bar,
+    .site-nav-drawer,
     .site-nav-panel {
       display: block;
       aspect-ratio: auto;
@@ -872,34 +927,35 @@
       line-height: var(--text-lg--line-height);
     }
 
-    /* Compact editorial hero so the essay opens on page 1. */
+    /* Full-width editorial hero in print: title, standfirst and byline take
+       the whole 68ch reading measure, with artwork sized cleanly beneath. */
     .grid-slot-hero {
-      display: grid;
-      grid-template-columns: 10rem minmax(0, 1fr);
-      gap: 1.25rem;
-      align-items: start;
+      display: block;
+      grid-template-rows: none;
+      grid-template-columns: none;
       padding-bottom: 1rem;
       margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--ornament-line);
       break-inside: avoid;
     }
 
-    .grid-slot-hero:not(:has(> .grid-hero-media)) {
-      display: block;
-    }
-
-    .grid-hero-media {
+    .grid-hero-stage,
+    .grid-slot-hero > .grid-hero-stage {
       grid-row: auto;
       grid-column: auto;
-      max-height: 10rem;
-      aspect-ratio: 1 / 1;
-      contain: none;
-    }
-
-    .grid-hero-stage {
-      grid-row: auto;
-      grid-column: auto;
+      width: 100%;
       container-type: normal;
+    }
+
+    .grid-hero-media,
+    .grid-slot-hero > .grid-hero-media {
+      grid-row: auto;
+      grid-column: auto;
+      max-width: 18rem;
+      max-height: 12rem;
+      aspect-ratio: auto;
+      margin-top: 0.75rem;
+      contain: none;
     }
 
     .grid-slot-hero .type-hero-title {

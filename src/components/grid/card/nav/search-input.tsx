@@ -40,13 +40,13 @@ export const SearchInput = ({
         <Input
           aria-busy={isPending}
           autoComplete="off"
-          className="nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted h-10 rounded-full px-4"
+          className="nav-search-input border-border bg-background text-fg-heading placeholder:text-fg-muted h-10 rounded-full px-3.5"
           disabled={!ready}
           id="nav-search"
           maxLength={500}
           name="q"
           onChange={(event) => setValue(event.target.value)}
-          placeholder="Search the archive…"
+          placeholder="Search…"
           ref={inputRef}
           type="search"
           value={value}

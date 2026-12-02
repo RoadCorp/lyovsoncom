@@ -14,6 +14,7 @@ import {
 } from "@/utilities/generate-json-ld";
 import { getAllTopics, getTopic } from "@/utilities/get-topic";
 import { getTopicPosts } from "@/utilities/get-topic-posts";
+import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import {
   absoluteUrl,
   homeRoute,
@@ -25,6 +26,8 @@ import {
 import {
   buildNotFoundMetadata,
   buildSeoMetadata,
+  DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
+  DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
 } from "@/utilities/seo-metadata";
 
 export const prefetch = "partial";
@@ -151,9 +154,15 @@ export async function generateMetadata({
           alt: topicName,
         }
       : {
-          url: "/og-image.png",
-          width: 1200,
-          height: 630,
+          url: buildDynamicOgImageUrl({
+            eyebrow: "Topic",
+            title: topicName,
+            meta: posts?.totalDocs
+              ? `${posts.totalDocs} ${posts.totalDocs === 1 ? "post" : "posts"}`
+              : "Archive Topic",
+          }),
+          width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
+          height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
           alt: topicName,
         },
     // An empty topic is a page with a heading and nothing else.

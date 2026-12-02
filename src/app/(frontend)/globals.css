@@ -145,19 +145,21 @@
      take on the page (none by day). */
   --media-hairline: color-mix(in oklab, var(--ink) 55%, var(--line-1));
   --media-tone: none;
-  /* The mat behind an image shown whole (Media/fit.ts): by day, a faint
-     wash of the image's own colours over the ivory well, with a hairline
-     gilt keyline framing the image instead of a heavy drop shadow; by night
-     (.dark) it stays a dimmed glow on the wine. */
+  /* The mat behind an image shown whole (Media/fit.ts): by day, a crisp
+     ivory archival well with a hairline gilt keyline and soft book-jacket
+     shadow (no blurred colour fog); by night (.dark) it stays a dimmed
+     glow on the wine. */
   --media-mat-ground: var(--surface-well);
   --media-mat-filter: blur(32px) saturate(0.9);
-  --media-mat-opacity: 0.14;
+  --media-mat-opacity: 0;
   /* The inset scales with the frame (6% of its short side, cqmin) up to
      the grid's section gap, so a cover in a 120px row thumbnail keeps its
      size and one in a hero still has room for its keyline or shadow. */
   --media-mat-inset: min(var(--grid-section-gap), 6cqmin);
   --media-mat-keyline: color-mix(in oklab, var(--gold) 68%, var(--gilt));
-  --shadow-media-mat: 0 0 0 1px var(--media-mat-keyline);
+  --shadow-media-mat:
+    0 0 0 1px var(--media-mat-keyline),
+    0 8px 20px -12px color-mix(in oklab, var(--ink) 28%, transparent);
   /* Captions laid over photographs. */
   --scrim: color-mix(in oklab, oklch(0.18 0.042 14) 74%, transparent);
   --scrim-foreground: oklch(0.97 0.009 86);
@@ -761,6 +763,12 @@
      page plane (.site-backdrop, with its grain) shows behind content. */
   html {
     background: var(--background);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 
   body {

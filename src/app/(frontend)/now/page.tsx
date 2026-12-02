@@ -21,6 +21,7 @@ import {
   getActivityCount,
   getActivityTypeCounts,
   getLatestActivities,
+  getOngoingActivities,
 } from "@/utilities/get-activity";
 import { getLatestPosts, getPostCount } from "@/utilities/get-post";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
@@ -43,18 +44,47 @@ import {
 
 export const prefetch = "partial";
 
-const RECENT_ACTIVITY_COUNT = 6;
+// With Ledger + Recent Writing (2 utility cards), 7 activities make 9 cards
+// (3 full rows of 3 at g3, zero orphan). If more than 7 are in progress,
+// show all of them and top up to the next multiple of 3.
+const BASE_NOW_ACTIVITY_COUNT = 7;
 const RECENT_POST_COUNT = 3;
 
+function targetNowActivityCount(ongoingCount: number): number {
+  const minCount = Math.max(BASE_NOW_ACTIVITY_COUNT, ongoingCount);
+  const remainder = (2 + minCount) % 3;
+  return remainder === 0 ? minCount : minCount + (3 - remainder);
+}
+
 async function NowPageContent() {
-  const [latestActivities, activityCount, counts, latestPosts, postCount] =
-    await Promise.all([
-      getLatestActivities(RECENT_ACTIVITY_COUNT),
-      getActivityCount(),
-      getActivityTypeCounts(),
-      getLatestPosts(RECENT_POST_COUNT),
-      getPostCount(),
-    ]);
+  const [
+    ongoingActivities,
+    latestActivities,
+    activityCount,
+    counts,
+    latestPosts,
+    postCount,
+  ] = await Promise.all([
+    getOngoingActivities(),
+    getLatestActivities(BASE_NOW_ACTIVITY_COUNT + 6),
+    getActivityCount(),
+    getActivityTypeCounts(),
+    getLatestPosts(RECENT_POST_COUNT),
+    getPostCount(),
+  ]);
+
+  const ongoingIds = new Set(ongoingActivities.map((activity) => activity.id));
+  const targetCount = targetNowActivityCount(ongoingActivities.length);
+  const recentFinished = latestActivities.docs.filter(
+    (activity) => !ongoingIds.has(activity.id)
+  );
+  const displayedActivities = [
+    ...ongoingActivities,
+    ...recentFinished.slice(
+      0,
+      Math.max(0, targetCount - ongoingActivities.length)
+    ),
+  ];
 
   const totalActivities = activityCount.totalDocs;
 
@@ -62,7 +92,7 @@ async function NowPageContent() {
     ...latestPosts.docs
       .filter((post) => post.slug)
       .map((post) => ({ url: postUrl(post.slug as string) })),
-    ...latestActivities.docs
+    ...displayedActivities
       .map((activity) => {
         const url = activityUrl(activity);
         return url ? { url } : null;
@@ -89,7 +119,7 @@ async function NowPageContent() {
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <GridCard crest={true} slot="hero">
+      <GridCard className="grid-width-3" crest={true} slot="hero">
         <GridCardSection className="surface-title-stage g3:col-start-1 g3:col-end-5 g3:row-start-1 g3:row-end-4 col-start-1 col-end-4 row-start-1 row-end-5">
           <div className="flex h-full flex-col justify-between gap-4">
             <p className="type-eyebrow flex items-center gap-2">
@@ -124,6 +154,17 @@ async function NowPageContent() {
 
         <GridCardSection className="surface-rail-panel g3:col-start-5 g3:col-end-7 g3:row-start-1 g3:row-end-4 relative col-start-1 col-end-4 row-start-5 row-end-7 flex flex-col items-center justify-center gap-4 text-center">
           <div className="flex w-full flex-col items-center gap-3">
+            {ongoingActivities.length > 0 ? (
+              <>
+                <div className="space-y-1">
+                  <p className="tone-heading font-serif text-2xl leading-none font-semibold">
+                    {ongoingActivities.length}
+                  </p>
+                  <p className="type-eyebrow tone-muted">Under Way</p>
+                </div>
+                <Lozenge className="ornament-gilt mx-auto block" size={6} />
+              </>
+            ) : null}
             <div className="space-y-1">
               <p className="tone-heading font-serif text-2xl leading-none font-semibold">
                 {totalActivities}
@@ -203,7 +244,7 @@ async function NowPageContent() {
         </GridCard>
       ) : null}
 
-      <ActivitiesArchive activities={latestActivities.docs} />
+      <ActivitiesArchive activities={displayedActivities} />
     </>
   );
 }

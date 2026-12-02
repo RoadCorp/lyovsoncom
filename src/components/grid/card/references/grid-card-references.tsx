@@ -47,7 +47,10 @@ export const GridCardReferences = ({
   }
 
   return (
-    <GridCard className={cn(className)} frameLabel={label}>
+    <GridCard
+      className={cn("reference-rows-card", className)}
+      frameLabel={label}
+    >
       {visibleReferences.map((reference, index) => {
         const IconComponent = getActivityReferenceIcon(reference.type);
         const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";

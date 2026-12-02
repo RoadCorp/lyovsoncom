@@ -212,12 +212,12 @@ export const MenuMode = ({
           <span>Close</span>
         </GridCardNavItem>
       </ViewTransition>
-      <GridCardSection
+      <div
         aria-hidden="true"
-        className="surface-nav-tile max-g2:[.site-nav--compact_&]:flex relative col-start-2 col-end-3 row-start-3 row-end-4 hidden items-center justify-center"
+        className="max-g2:[.site-nav--compact_&]:flex col-start-2 col-end-3 row-start-3 row-end-4 hidden items-center justify-center"
       >
-        <EternityKnot className="ornament-gilt" />
-      </GridCardSection>
+        <EternityKnot className="ornament-gilt opacity-70" />
+      </div>
       {routeContext.mode === "global" ? (
         <GridCardNavItem
           className="surface-nav-tile col-start-3 col-end-4 row-start-3 row-end-4"
