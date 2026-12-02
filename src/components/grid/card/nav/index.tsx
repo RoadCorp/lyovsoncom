@@ -160,9 +160,30 @@ function focusFirstVisible(selectors: string[]) {
     const element = document.querySelector<HTMLElement>(selector);
     if (element?.checkVisibility()) {
       element.focus();
-      return;
+      return true;
     }
   }
+  return false;
+}
+
+/**
+ * Re-checks focus one frame after a mode swap so React <ViewTransition> or an
+ * unmounting trigger button cannot drop focus back onto document.body.
+ */
+function scheduleFocus(selectors: string[]) {
+  let inner = 0;
+  const outer = requestAnimationFrame(() => {
+    focusFirstVisible(selectors);
+    inner = requestAnimationFrame(() => {
+      if (!document.activeElement || document.activeElement === document.body) {
+        focusFirstVisible(selectors);
+      }
+    });
+  });
+  return () => {
+    cancelAnimationFrame(outer);
+    cancelAnimationFrame(inner);
+  };
 }
 
 /**
@@ -264,8 +285,12 @@ function Navigation({
   const restoreSearchFocusRef = useRef(false);
   const restoreMenuFocusRef = useRef(false);
   const focusSearchInputRef = useRef(false);
-  const pendingScrollRestoreRef = useRef<number | null>(null);
+  const pendingScrollRestoreRef = useRef<{
+    caller: HTMLElement | null;
+    y: number;
+  } | null>(null);
   const shortcutReturnRef = useRef<{
+    caller: HTMLElement | null;
     returnMode: ManualMenuMode;
     savedScrollY: number;
     scrolledToNav: boolean;
@@ -278,35 +303,34 @@ function Navigation({
 
   useEffect(() => {
     if (pendingScrollRestoreRef.current !== null && renderMode !== "menu") {
-      const targetY = pendingScrollRestoreRef.current;
+      const { caller, y } = pendingScrollRestoreRef.current;
       pendingScrollRestoreRef.current = null;
-      const frame = requestAnimationFrame(() => {
-        window.scrollTo({ top: targetY, behavior: "instant" });
-      });
+      const restore = () => {
+        window.scrollTo({ top: y, behavior: "instant" });
+        if (caller?.isConnected && caller !== document.body) {
+          caller.focus({ preventScroll: true });
+        }
+      };
+      restore();
+      const frame = requestAnimationFrame(restore);
       return () => cancelAnimationFrame(frame);
     }
 
     if (renderMode === "search") {
       if (focusSearchInputRef.current) {
         focusSearchInputRef.current = false;
-        const frame = requestAnimationFrame(() => {
-          focusFirstVisible(["#nav-search"]);
-        });
-        return () => cancelAnimationFrame(frame);
+        return scheduleFocus(["#nav-search"]);
       }
       return;
     }
 
     if (restoreSearchFocusRef.current) {
       restoreSearchFocusRef.current = false;
-      const frame = requestAnimationFrame(() => {
-        focusFirstVisible([
-          "#nav-search-trigger",
-          "#nav-menu-trigger",
-          "#nav-compact-trigger",
-        ]);
-      });
-      return () => cancelAnimationFrame(frame);
+      return scheduleFocus([
+        "#nav-search-trigger",
+        "#nav-menu-trigger",
+        "#nav-compact-trigger",
+      ]);
     }
 
     if (restoreMenuFocusRef.current) {
@@ -315,10 +339,7 @@ function Navigation({
         renderMode === "menu"
           ? ["#nav-compact-first-link", "#nav-first-link"]
           : ["#nav-menu-trigger", "#nav-compact-trigger"];
-      const frame = requestAnimationFrame(() => {
-        focusFirstVisible(selectors);
-      });
-      return () => cancelAnimationFrame(frame);
+      return scheduleFocus(selectors);
     }
   }, [renderMode]);
 
@@ -338,7 +359,10 @@ function Navigation({
     restoreSearchFocusRef.current = !saved?.scrolledToNav;
     const nextMode: ManualMenuMode = saved?.returnMode ?? "menu";
     if (saved?.scrolledToNav) {
-      pendingScrollRestoreRef.current = saved.savedScrollY;
+      pendingScrollRestoreRef.current = {
+        caller: saved.caller,
+        y: saved.savedScrollY,
+      };
     }
     startTransition(() => {
       addTransitionType(transitionTypes.navMode);
@@ -372,7 +396,12 @@ function Navigation({
     }
     const returnMode: ManualMenuMode = renderMode === "menu" ? "menu" : "hero";
     const scrolledToNav = window.scrollY > 120;
+    const caller =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     shortcutReturnRef.current = {
+      caller,
       returnMode,
       savedScrollY: window.scrollY,
       scrolledToNav,
@@ -392,7 +421,10 @@ function Navigation({
     if (saved?.scrolledToNav) {
       restoreMenuFocusRef.current = false;
       restoreSearchFocusRef.current = false;
-      pendingScrollRestoreRef.current = saved.savedScrollY;
+      pendingScrollRestoreRef.current = {
+        caller: saved.caller,
+        y: saved.savedScrollY,
+      };
       if (document.activeElement instanceof HTMLElement) {
         document.activeElement.blur();
       }
@@ -425,7 +457,12 @@ function Navigation({
       return;
     }
     const scrolledToNav = window.scrollY > 120;
+    const caller =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
     shortcutReturnRef.current = {
+      caller,
       returnMode: "hero",
       savedScrollY: window.scrollY,
       scrolledToNav,

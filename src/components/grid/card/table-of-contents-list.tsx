@@ -8,12 +8,13 @@ import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
 const ACTIVE_HEADING_TOP_PX = 140;
 const BOTTOM_THRESHOLD_PX = 40;
 
-function scrollToHeading(id: string) {
+function scrollToHeading(id: string, instant = false) {
   const target = document.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
   if (!target) {
     return;
   }
-  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced =
+    instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   target.scrollIntoView({
     behavior: reduced ? "instant" : "smooth",
     block: "start",
@@ -107,13 +108,12 @@ export function TableOfContentsList({
                 setActiveId(heading.id);
                 window.history.replaceState(null, "", `#${heading.id}`);
                 if (closeParentDisclosure) {
-                  event.currentTarget
-                    .closest("details")
-                    ?.removeAttribute("open");
-                  // Wait one frame so the browser computes the target offset
-                  // after the mobile disclosure collapses above the essay.
+                  const disclosure = event.currentTarget.closest("details");
+                  disclosure?.removeAttribute("open");
+                  // Force layout collapse and land cleanly on the heading in
+                  // one frame without multi-second smooth-scroll lag on mobile.
                   requestAnimationFrame(() => {
-                    scrollToHeading(heading.id);
+                    scrollToHeading(heading.id, true);
                   });
                 } else {
                   scrollToHeading(heading.id);
