@@ -201,9 +201,15 @@ test("the open menu marks the current page, reaches Contact and closes where it 
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto("/projects");
+  const nav = page.getByRole("navigation", { name: "Main navigation" });
+  // The theme is the 44px corner seal, visible in hero mode before opening Menu.
+  const heroTheme = nav.getByRole("button", { name: THEME_BUTTON_NAME });
+  await expect(heroTheme).toHaveCount(1);
+  const heroSeal = await heroTheme.boundingBox();
+  expect(heroSeal?.width ?? 0).toBeGreaterThanOrEqual(44);
+  expect(heroSeal?.height ?? 0).toBeGreaterThanOrEqual(44);
   const menu = page.getByRole("button", { name: "Menu", exact: true });
   await menu.click();
-  const nav = page.getByRole("navigation", { name: "Main navigation" });
   const projects = nav.getByRole("link", { name: "Projects", exact: true });
   await expect(projects).toHaveAttribute("aria-current", "page");
   await expect(nav.locator("[aria-current]")).toHaveCount(1);
@@ -215,13 +221,12 @@ test("the open menu marks the current page, reaches Contact and closes where it 
   await expect(
     nav.getByRole("link", { name: "Contact", exact: true })
   ).toHaveAttribute("href", "/contact");
-  // The theme is the corner seal: named, with a 24px target at least
-  // (WCAG 2.5.8).
+  // The theme stays the 44px corner seal in Menu too.
   const theme = nav.getByRole("button", { name: THEME_BUTTON_NAME });
   await expect(theme).toHaveCount(1);
   const seal = await theme.boundingBox();
-  expect(seal?.width ?? 0).toBeGreaterThanOrEqual(24);
-  expect(seal?.height ?? 0).toBeGreaterThanOrEqual(24);
+  expect(seal?.width ?? 0).toBeGreaterThanOrEqual(44);
+  expect(seal?.height ?? 0).toBeGreaterThanOrEqual(44);
   const close = nav.getByRole("button", { name: "Close menu", exact: true });
   await close.click();
   await expect(projects).toBeHidden();

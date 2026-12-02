@@ -450,23 +450,27 @@
     }
   }
 
-  /* The theme: a seal set on the nav card's top-right corner, centred on
-     its curve and cut from the frame by a page-coloured ring, as a frame
-     label sits on its top edge. Below g2 the compact nav's menu holds the
-     theme as a tile instead (menu-mode.tsx). */
-  .site-nav[data-open] {
+  /* The theme: a 44px struck burgundy-and-gilt seal set on the masthead
+     panel's top-right corner arc, cut from the card and plate by a
+     page-coloured ring so both its rim and its focus outline keep contrast
+     in every nav mode (hero, menu and search) while staying clear of the
+     neighbouring card and narrow viewports. Below g2 on an inner page the
+     compact bar carries the same seal as its own control (compact-bar.tsx). */
+  .site-nav {
     contain: layout style;
     overflow: visible;
   }
 
   .nav-theme-seal {
-    --seal-size: 1.75rem;
+    --seal-size: 2.75rem;
     --seal-offset: calc(
-      var(--radius-xl) *
+      var(--grid-frame-padding) +
+      (var(--radius) - 2px) *
       (1 - 1 / 1.4142) -
       var(--seal-size) /
       2
     );
+    --ring-offset: 1px;
     position: absolute;
     top: var(--seal-offset);
     right: var(--seal-offset);
@@ -478,10 +482,12 @@
     height: var(--seal-size);
     color: var(--fg-label);
     cursor: pointer;
-    background: var(--surface-1);
-    border: 1px solid var(--line-1);
+    border: 1px solid var(--plate-line);
     border-radius: 999px;
-    box-shadow: 0 0 0 0.22rem var(--background);
+    box-shadow:
+      inset 0 0 0 2px var(--plate),
+      inset 0 0 0 3.5px var(--plate-gilt),
+      0 0 0 0.25rem var(--background);
   }
 
   @media (hover: hover) {
@@ -491,8 +497,19 @@
     }
   }
 
+  .site-nav-bar-theme {
+    --ring-offset: 3px;
+    position: static;
+    flex-shrink: 0;
+    align-self: center;
+    box-shadow:
+      inset 0 0 0 2px var(--plate),
+      inset 0 0 0 3.5px var(--plate-gilt),
+      var(--shadow-surface);
+  }
+
   @media (width < 840px) {
-    .site-nav--compact .nav-theme-seal {
+    .site-nav--compact > .nav-theme-seal {
       display: none;
     }
   }
@@ -541,6 +558,27 @@
 
   .site-nav-bar-toggle .nav-tile-content {
     gap: 0.25rem;
+  }
+
+  .site-nav-bar-title {
+    font-size: var(--text-lg);
+    line-height: var(--text-lg--line-height);
+  }
+
+  @media (width < 380px) {
+    .site-nav-bar-home {
+      gap: 0.5rem;
+      padding-inline: 0.5rem;
+    }
+
+    .site-nav-bar-title {
+      font-size: var(--text-base);
+      line-height: var(--text-base--line-height);
+    }
+
+    .site-nav-bar > .site-nav-bar-toggle {
+      width: 3.75rem;
+    }
   }
 
   /* The compact nav's hero links: a row of tiles as tall as the bar, icon
