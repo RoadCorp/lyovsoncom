@@ -65,6 +65,7 @@ export default async function TopicsPage() {
       <JsonLd data={collectionPageSchema} />
       <JsonLd data={breadcrumbSchema} />
       <GridCardArchiveTitle
+        crest={true}
         description="Every subject we write about, with the number of posts in each."
         eyebrow="Index"
         slot="wideTop"

@@ -15,6 +15,8 @@ import {
 } from "react";
 import { GridCard } from "@/components/grid/card";
 import { cn } from "@/lib/utils";
+import { markPendingSearchFocus } from "@/search/archive-search-form";
+import { areCharacterShortcutsDisabled } from "@/utilities/keyboard-shortcuts";
 import {
   homeRoute,
   lyovsonRoute,
@@ -131,7 +133,8 @@ function dispatchGlobalNavShortcut(
     hasCommandModifier ||
     event.altKey ||
     event.shiftKey ||
-    isEditableElement(event.target)
+    isEditableElement(event.target) ||
+    areCharacterShortcutsDisabled()
   ) {
     return;
   }
@@ -148,10 +151,19 @@ function dispatchGlobalNavShortcut(
     return;
   }
 
-  if (key === "t") {
+  if (key === "t" && state.renderMode !== "search") {
     event.preventDefault();
     cycleThemeFromShortcut(state);
   }
+}
+
+function resolveExternalCaller(
+  caller: HTMLElement | null | undefined
+): HTMLElement | null {
+  if (!caller?.isConnected || caller === document.body) {
+    return null;
+  }
+  return caller.closest(".site-nav") ? null : caller;
 }
 
 /** Focuses the first of these that is rendered (the compact bar hides some). */
@@ -410,6 +422,12 @@ function Navigation({
         "#archive-search-input"
       );
       if (heroInput) {
+        shortcutReturnRef.current = null;
+        restoreMenuFocusRef.current = false;
+        restoreSearchFocusRef.current = false;
+        if (renderMode !== "hero") {
+          setNavigationMode({ pathname, mode: "hero" });
+        }
         heroInput.focus();
         heroInput.select();
         heroInput.scrollIntoView({ behavior: "instant", block: "center" });
@@ -422,6 +440,9 @@ function Navigation({
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
+    if (caller && caller !== document.body) {
+      caller.blur();
+    }
     shortcutReturnRef.current = {
       caller,
       returnMode,
@@ -431,7 +452,11 @@ function Navigation({
     if (scrolledToNav) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-    openSearch();
+    focusSearchInputRef.current = true;
+    if (!isSearchRoute) {
+      setQuery("");
+    }
+    setNavigationMode({ pathname, mode: "search" });
   };
 
   const dismissFromShortcut = () => {
@@ -439,12 +464,7 @@ function Navigation({
     shortcutReturnRef.current = null;
     const nextMode: ManualMenuMode =
       renderMode === "search" ? (saved?.returnMode ?? "menu") : "hero";
-    const externalCaller =
-      saved?.caller?.isConnected &&
-      saved.caller !== document.body &&
-      !saved.caller.closest(".site-nav")
-        ? saved.caller
-        : null;
+    const externalCaller = resolveExternalCaller(saved?.caller);
 
     if (saved?.scrolledToNav || externalCaller) {
       restoreMenuFocusRef.current = false;
@@ -456,27 +476,22 @@ function Navigation({
       if (document.activeElement instanceof HTMLElement) {
         document.activeElement.blur();
       }
-      startTransition(() => {
-        addTransitionType(transitionTypes.navMode);
-        setNavigationMode({ pathname, mode: nextMode });
-        if (renderMode === "search") {
-          setQuery("");
-        }
-      });
+      setNavigationMode({ pathname, mode: nextMode });
+      if (renderMode === "search") {
+        setQuery("");
+      }
       return;
     }
 
     if (renderMode === "search") {
       restoreSearchFocusRef.current = true;
-      startTransition(() => {
-        addTransitionType(transitionTypes.navMode);
-        setNavigationMode({ pathname, mode: nextMode });
-        setQuery("");
-      });
+      setNavigationMode({ pathname, mode: nextMode });
+      setQuery("");
       return;
     }
 
-    changeMenuMode("hero");
+    restoreMenuFocusRef.current = true;
+    setNavigationMode({ pathname, mode: "hero" });
   };
 
   const toggleMenuFromShortcut = () => {
@@ -489,6 +504,9 @@ function Navigation({
       document.activeElement instanceof HTMLElement
         ? document.activeElement
         : null;
+    if (caller && caller !== document.body) {
+      caller.blur();
+    }
     shortcutReturnRef.current = {
       caller,
       returnMode: "hero",
@@ -498,7 +516,8 @@ function Navigation({
     if (scrolledToNav) {
       window.scrollTo({ top: 0, behavior: "instant" });
     }
-    changeMenuMode("menu");
+    restoreMenuFocusRef.current = true;
+    setNavigationMode({ pathname, mode: "menu" });
   };
 
   const shortcutStateRef = useRef({
@@ -552,6 +571,7 @@ function Navigation({
       return;
     }
 
+    markPendingSearchFocus(trimmedQuery);
     const href = searchHref(trimmedQuery, {
       scopeUsername: routeContext.username,
     });

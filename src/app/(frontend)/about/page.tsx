@@ -13,6 +13,7 @@ import { JsonLd } from "@/components/json-ld";
 import { LinkLine } from "@/components/link-line";
 import { Lozenge, MonogramPlate } from "@/components/ornaments";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
+import { ShortcutsToggle } from "@/components/shortcuts-toggle";
 import { cn } from "@/lib/utils";
 import type { Media } from "@/payload-types";
 import { generateBreadcrumbSchema } from "@/utilities/generate-json-ld";
@@ -241,7 +242,10 @@ async function AboutPageContent() {
           <Lozenge className="ornament-gilt mx-auto block" size={6} />
 
           <div className="space-y-2">
-            <h2 className="type-eyebrow card-eyebrow">Keyboard Shortcuts</h2>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h2 className="type-eyebrow card-eyebrow">Keyboard Shortcuts</h2>
+              <ShortcutsToggle />
+            </div>
             <dl className="tally">
               {[
                 ["/", "Search"],
