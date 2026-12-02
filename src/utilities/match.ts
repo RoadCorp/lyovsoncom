@@ -7,6 +7,7 @@ type MatchReferenceLike = Partial<
     | "competition"
     | "home"
     | "kickoff"
+    | "location"
     | "round"
     | "scoreAway"
     | "scoreHome"
@@ -98,4 +99,23 @@ export function getMatchParties(reference: MatchReferenceLike | undefined): {
     competition: populatedReference(reference.competition),
     home: populatedReference(reference.home),
   };
+}
+
+/**
+ * Location/venue line for `place` ("Yerevan, Armenia") and `event`
+ * ("Royal Albert Hall · London, UK") references.
+ */
+export function formatPlaceOrEventMeta(
+  reference: MatchReferenceLike | undefined
+): string | null {
+  if (reference?.type === "place") {
+    return reference.location?.trim() || null;
+  }
+  if (reference?.type === "event") {
+    const parts = [reference.venue?.trim(), reference.location?.trim()].filter(
+      (part): part is string => Boolean(part)
+    );
+    return parts.length > 0 ? parts.join(" · ") : null;
+  }
+  return null;
 }

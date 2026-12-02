@@ -266,13 +266,15 @@ describe("one fit rule for every picture", () => {
     expect(html).not.toContain("media-mat");
   });
 
-  it("mounts match graphics on the logo mat across hero, activity cards, preview rail, and reference rows", () => {
+  it("mounts match graphics whole on the ambient blurred mat without overlaying credit text", () => {
+    const creditNote =
+      "Club crests and Premier League wordmark used for identification.";
     const matchReference = {
       id: 138,
       slug: "newcastle-united-vs-manchester-united-2026-12-02",
       title: "Newcastle United vs Manchester United",
       type: "match",
-      image: WIDESCREEN,
+      image: { ...COVER, credit: creditNote },
       kickoff: "2026-12-02T20:15:00.000Z",
     } as unknown as Reference;
     const matchActivity = {
@@ -294,8 +296,50 @@ describe("one fit rule for every picture", () => {
         <GridCardReferences references={[matchReference]} />
       ),
     ]) {
-      expect(frames(rendered)[0]).toContain('data-ground="logo"');
-      expect(rendered).not.toContain("media-mat");
+      expect(frames(rendered)[0]).not.toContain('data-ground="logo"');
+      expect(rendered).toContain("media-mat");
+      expect(rendered).not.toContain(creditNote);
     }
+  });
+
+  it("treats place and event references as editorial pictures while keeping organizations on the logo mat", () => {
+    const placeReference = {
+      id: 140,
+      slug: "cascade-yerevan",
+      title: "Cascade Complex",
+      type: "place",
+      image: WIDESCREEN,
+    } as unknown as Reference;
+    const eventReference = {
+      id: 62,
+      slug: "vardavar",
+      title: "Vardavar",
+      type: "event",
+      image: WIDESCREEN,
+    } as unknown as Reference;
+    const orgReference = {
+      id: 100,
+      slug: "premier-league",
+      title: "Premier League",
+      type: "organization",
+      image: SQUARE,
+    } as unknown as Reference;
+
+    const placeHero = renderToStaticMarkup(
+      <GridCardHeroReference reference={placeReference} />
+    );
+    expect(frames(placeHero)[0]).toContain('data-fit-g2="fill"');
+    expect(placeHero).not.toContain("media-mat");
+
+    const eventHero = renderToStaticMarkup(
+      <GridCardHeroReference reference={eventReference} />
+    );
+    expect(frames(eventHero)[0]).toContain('data-fit-g2="fill"');
+    expect(eventHero).not.toContain("media-mat");
+
+    const orgHero = renderToStaticMarkup(
+      <GridCardHeroReference reference={orgReference} />
+    );
+    expect(frames(orgHero)[0]).toContain('data-ground="logo"');
   });
 });

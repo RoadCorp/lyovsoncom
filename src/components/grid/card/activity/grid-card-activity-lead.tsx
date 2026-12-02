@@ -12,7 +12,11 @@ import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import type { Activity } from "@/payload-types";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
-import { formatMatchMeta, formatMatchScore } from "@/utilities/match";
+import {
+  formatMatchMeta,
+  formatMatchScore,
+  formatPlaceOrEventMeta,
+} from "@/utilities/match";
 import { cleanReferenceDescription } from "@/utilities/reference-description";
 import {
   activityRoute,
@@ -66,6 +70,8 @@ export function GridCardActivityLead({
   const TypeIcon = getActivityTypeIcon(activity.activityType, reference?.type);
   const matchScore = formatMatchScore(reference);
   const matchMeta = formatMatchMeta(reference);
+  const placeOrEventMeta = formatPlaceOrEventMeta(reference);
+  const activityContext = activity.context?.trim() || null;
   const people = getUniqueParticipants(activity).map((participant) => ({
     firstName: getLyovsonFirstName(participant.name) || participant.username,
     href: lyovsonRoute(participant.username),
@@ -86,6 +92,12 @@ export function GridCardActivityLead({
         {matchScore}
       </span>
     );
+  } else if (activityContext) {
+    eyebrowMiddle = (
+      <span className="tone-muted" key="context">
+        {activityContext}
+      </span>
+    );
   } else if (reference?.creator) {
     eyebrowMiddle = (
       <span className="tone-muted" key="creator">
@@ -96,7 +108,7 @@ export function GridCardActivityLead({
 
   return (
     <GridCardLead
-      dek={cleanedDescription ?? matchMeta}
+      dek={cleanedDescription ?? matchMeta ?? placeOrEventMeta}
       eyebrow={[
         <span
           className="card-eyebrow"
@@ -146,7 +158,6 @@ export function GridCardActivityLead({
             >
               <Media
                 className="media-frame flex h-full items-center justify-center"
-                credit={true}
                 frame={MEDIA_FRAMES.lead}
                 logo={showsLogo(reference?.type ?? "")}
                 resource={image}

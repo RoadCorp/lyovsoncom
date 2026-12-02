@@ -19,7 +19,11 @@ import { MediaFallback } from "@/components/Media/media-fallback";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
-import { formatMatchScore, getMatchParties } from "@/utilities/match";
+import {
+  formatMatchScore,
+  formatPlaceOrEventMeta,
+  getMatchParties,
+} from "@/utilities/match";
 import { cleanReferenceDescription } from "@/utilities/reference-description";
 import { getWholes, groupCredits } from "@/utilities/reference-links";
 import {
@@ -175,6 +179,7 @@ export const GridCardHeroReference = ({
       : null;
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
   const host = reference.url ? linkHost(reference.url) : null;
+  const placeOrEventMeta = formatPlaceOrEventMeta(reference);
   const cleanedDescription = cleanReferenceDescription(reference.description, {
     creator: reference.creator,
     year: reference.year,
@@ -208,7 +213,6 @@ export const GridCardHeroReference = ({
           {image ? (
             <Media
               className="media-frame flex h-full items-center justify-center"
-              credit={true}
               frame={MEDIA_FRAMES.hero}
               logo={showsLogo(reference.type)}
               priority={true}
@@ -260,6 +264,11 @@ export const GridCardHeroReference = ({
               </h1>
             </ViewTransition>
             <ReferenceMatchDetails reference={reference} />
+            {placeOrEventMeta ? (
+              <p className="tone-muted line-clamp-2 text-sm">
+                {placeOrEventMeta}
+              </p>
+            ) : null}
             <ReferenceByline reference={reference} />
             <ReferenceWholes reference={reference} />
             {cleanedDescription ? (

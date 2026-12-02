@@ -25,14 +25,18 @@ import { getRelationId } from "@/utilities/relations";
 const ACTIVITY_TYPE_BY_REFERENCE_TYPE: Partial<
   Record<Reference["type"], Activity["activityType"]>
 > = {
+  article: "read",
   // Every book logged so far was an audiobook (11 of 11, Oct 2026).
   book: "listen",
   course: "learn",
+  event: "visit",
   match: "watch",
   movie: "watch",
   music: "listen",
+  place: "visit",
   podcast: "listen",
   tvShow: "watch",
+  video: "watch",
   videoGame: "play",
 };
 

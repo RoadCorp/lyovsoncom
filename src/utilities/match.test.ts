@@ -4,6 +4,7 @@ import {
   formatMatchMeta,
   formatMatchScore,
   formatMatchSummary,
+  formatPlaceOrEventMeta,
   getMatchParties,
 } from "./match";
 
@@ -156,5 +157,36 @@ describe("match utilities", () => {
       competition: null,
       home: null,
     });
+  });
+
+  it("formats location and venue metadata for place and event references", () => {
+    expect(
+      formatPlaceOrEventMeta({
+        location: "Yerevan, Armenia",
+        type: "place",
+      })
+    ).toBe("Yerevan, Armenia");
+
+    expect(
+      formatPlaceOrEventMeta({
+        location: "London, UK",
+        type: "event",
+        venue: "Royal Albert Hall",
+      })
+    ).toBe("Royal Albert Hall · London, UK");
+
+    expect(
+      formatPlaceOrEventMeta({
+        location: "Yerevan, Armenia",
+        type: "event",
+      })
+    ).toBe("Yerevan, Armenia");
+
+    expect(
+      formatPlaceOrEventMeta({
+        location: "Yerevan, Armenia",
+        type: "book",
+      })
+    ).toBeNull();
   });
 });

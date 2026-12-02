@@ -48,6 +48,7 @@ export const References: CollectionConfig = {
     home: true,
     away: true,
     venue: true,
+    location: true,
     kickoff: true,
     round: true,
     scoreHome: true,
@@ -59,7 +60,7 @@ export const References: CollectionConfig = {
     useAsTitle: "title",
     defaultColumns: ["title", "type", "creator", "year", "updatedAt"],
     description:
-      "Books, films, music, games, matches, people and organizations",
+      "Books, films, music, games, matches, places, events, people and organizations",
   },
   fields: [
     referenceTypeField,

@@ -16,7 +16,7 @@ import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import type { Activity, Reference } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
-import { formatMatchSummary } from "@/utilities/match";
+import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
 import {
   activityRoute,
   lyovsonRoute,
@@ -89,11 +89,11 @@ export function getUniqueParticipants(
 
 /**
  * The card's one line under the title: what the first participant wrote
- * about it, else match metadata (and final score), else the work's maker
- * and year ("Bill Bryson · 2003").
+ * about it, else match/place/event metadata, else the activity context and
+ * work's maker and year ("Season 3 · 2026" or "Bill Bryson · 2003").
  */
 function getActivityDek(
-  activity: Pick<Activity, "participants" | "reviews">,
+  activity: Pick<Activity, "context" | "participants" | "reviews">,
   reference: Reference | null
 ): string | null {
   const [first] = getUniqueParticipants(activity);
@@ -115,7 +115,15 @@ function getActivityDek(
   if (matchSummary) {
     return matchSummary;
   }
-  const made = [reference?.creator?.trim(), reference?.year]
+  const placeOrEvent = formatPlaceOrEventMeta(reference);
+  if (placeOrEvent) {
+    return placeOrEvent;
+  }
+  const made = [
+    activity.context?.trim(),
+    reference?.creator?.trim(),
+    reference?.year,
+  ]
     .filter(Boolean)
     .join(" · ");
   return made || null;
@@ -182,7 +190,6 @@ export const GridCardActivityFull = ({
                   cover whole on its mat, as on the lead and the hero. */}
               <Media
                 className="media-frame flex h-full items-center justify-center"
-                credit={true}
                 frame={MEDIA_FRAMES.caption}
                 logo={showsLogo(referenceObj?.type ?? "")}
                 resource={referenceImage}

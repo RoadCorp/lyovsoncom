@@ -52,7 +52,6 @@ function frameAttributes(
 export const Media: React.FC<Props> = (props) => {
   const {
     className,
-    credit,
     fit: fitOverride,
     frame = "image",
     htmlElement = "div",
@@ -65,8 +64,6 @@ export const Media: React.FC<Props> = (props) => {
   const isVideo =
     typeof resource === "object" && resource?.mimeType?.includes("video");
   const Tag = htmlElement ?? Fragment;
-  const creditText =
-    credit && typeof resource === "object" ? resource?.credit : null;
   const naturalWidth =
     typeof resource === "object" && typeof resource?.width === "number"
       ? resource.width
@@ -105,11 +102,6 @@ export const Media: React.FC<Props> = (props) => {
       ) : (
         <ImageMedia {...props} mat={mat} />
       )}
-      {creditText ? (
-        <span className="text-label bg-scrim text-scrim-foreground pointer-events-none absolute inset-x-0 bottom-0 line-clamp-2 px-2 py-1 font-sans">
-          {creditText}
-        </span>
-      ) : null}
     </Tag>
   );
 };

@@ -327,10 +327,15 @@ async function AboutPageContent() {
           <Lozenge className="ornament-gilt mx-auto block" size={6} />
 
           <div className="space-y-1.5">
-            <h2 className="type-eyebrow card-eyebrow">Catalog Sources</h2>
+            <h2 className="type-eyebrow card-eyebrow">
+              Catalog Sources &amp; Marks
+            </h2>
             <p className="tone-muted text-xs leading-relaxed">
-              Books, albums, and games pull reference metadata from Open
-              Library, MusicBrainz, and IGDB when logged in the archive.
+              Books, albums, games, podcasts, and other entries pull metadata
+              and artwork from Open Library, MusicBrainz, IGDB, Apple Podcasts,
+              and Wikidata/Wikimedia Commons. Cover art, club crests, logos, and
+              wordmarks are used solely for editorial identification and belong
+              to their respective owners.
             </p>
           </div>
         </GridCardSection>

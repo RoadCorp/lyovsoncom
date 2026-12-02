@@ -7,8 +7,6 @@ import type { MediaFit, MediaFrame, MediaSubject } from "./fit";
 export interface Props {
   alt?: string;
   className?: string;
-  /** Overlay the resource's licence credit on the image. */
-  credit?: boolean;
   fill?: boolean; // for NextImage only
   /** Override the fit rule (e.g. `"fill"` for compact square rail thumbnails). */
   fit?: MediaFit;

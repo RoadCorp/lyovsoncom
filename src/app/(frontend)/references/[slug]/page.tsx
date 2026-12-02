@@ -36,7 +36,7 @@ import {
   getShownReviews,
   hubHasOwnWords,
 } from "@/utilities/get-reference";
-import { formatMatchSummary } from "@/utilities/match";
+import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import type { LinkedReference } from "@/utilities/reference-links";
 import { getRelatedLists, makerNames } from "@/utilities/reference-links";
@@ -113,9 +113,10 @@ interface Args {
 /** "Book by Jim Butcher, 2000." */
 function describeReference(reference: Reference) {
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
-  const matchSummary = formatMatchSummary(reference);
-  if (matchSummary) {
-    return `${typeLabel}: ${matchSummary}.`;
+  const richSummary =
+    formatMatchSummary(reference) ?? formatPlaceOrEventMeta(reference);
+  if (richSummary) {
+    return `${typeLabel}: ${richSummary}.`;
   }
   const makers = makerNames(reference);
   const byline = makers ? ` by ${makers}` : "";
@@ -290,13 +291,14 @@ export async function generateMetadata({
       ? reference.image
       : null;
   const makers = makerNames(reference);
-  const matchSummary = formatMatchSummary(reference);
+  const richSummary =
+    formatMatchSummary(reference) ?? formatPlaceOrEventMeta(reference);
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
   const dynamicOgUrl = buildDynamicOgImageUrl({
     eyebrow: typeLabel,
     title: reference.title,
     meta:
-      matchSummary ||
+      richSummary ||
       [makers, reference.year ? String(reference.year) : null]
         .filter(Boolean)
         .join(" · ") ||

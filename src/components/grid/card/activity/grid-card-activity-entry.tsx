@@ -130,6 +130,7 @@ export function GridCardActivityEntry({
     finishedAt: activity.finishedAt,
   });
   const format = activity.format ? FORMAT_LABELS[activity.format] : null;
+  const context = activity.context?.trim() || null;
   const finishDateParts = getFinishDateParts(activity);
   const { dateLabel, dateValue } = getActivityDateMeta(activity);
   const workTitle = referenceTitle ?? getActivityReference(activity)?.title;
@@ -160,6 +161,7 @@ export function GridCardActivityEntry({
               {activityLabel}
             </span>
             {format ? <span className="tone-muted"> · {format}</span> : null}
+            {context ? <span className="tone-muted"> · {context}</span> : null}
           </span>
           {datedInBody ? null : (
             <span className="tone-muted shrink-0">

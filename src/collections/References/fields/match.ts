@@ -8,15 +8,22 @@ const MATCH_STATUSES = [
 ] as const;
 
 const isMatch = (data?: { type?: unknown }) => data?.type === "match";
+const isPlace = (data?: { type?: unknown }) => data?.type === "place";
+const isEvent = (data?: { type?: unknown }) => data?.type === "event";
+const hasVenue = (data?: { type?: unknown }) => isMatch(data) || isEvent(data);
+const hasLocation = (data?: { type?: unknown }) =>
+  isPlace(data) || isEvent(data);
+const hasVenueOrLocation = (data?: { type?: unknown }) =>
+  hasVenue(data) || hasLocation(data);
 const isOrganization = (data?: { type?: unknown }) =>
   data?.type === "organization";
 const isCompetitionCandidate = (data?: { type?: unknown }) =>
   data?.type === "organization" || data?.type === "series";
 
 /**
- * Sports fixture fields on `type: "match"` references, plus read-only reverse
- * joins on the linked competition and clubs. Clubs and competitions stay
- * `organization` (or `series`) references rather than separate collections.
+ * Sports fixture fields on `type: "match"` references (plus shared venue /
+ * location fields for `place` and `event` references), and read-only reverse
+ * joins on the linked competition and clubs.
  */
 export const matchFields: Field[] = [
   {
@@ -31,7 +38,7 @@ export const matchFields: Field[] = [
           type: { in: ["organization", "series"] },
         }),
         admin: {
-          width: "50%",
+          width: "60%",
           description: "League, cup, or tournament reference",
         },
       },
@@ -39,16 +46,32 @@ export const matchFields: Field[] = [
         name: "round",
         type: "text",
         admin: {
-          width: "25%",
+          width: "40%",
           placeholder: "Matchday 13, Quarter-final",
         },
       },
+    ],
+  },
+  {
+    type: "row",
+    admin: { condition: hasVenueOrLocation },
+    fields: [
       {
         name: "venue",
         type: "text",
         admin: {
-          width: "25%",
-          placeholder: "St. James' Park",
+          condition: hasVenue,
+          width: "50%",
+          placeholder: "St. James' Park, Royal Albert Hall",
+        },
+      },
+      {
+        name: "location",
+        type: "text",
+        admin: {
+          condition: hasLocation,
+          width: "50%",
+          placeholder: "Yerevan, Armenia",
         },
       },
     ],
