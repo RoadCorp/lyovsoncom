@@ -5,15 +5,14 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { revealTheme } from "@/utilities/theme-reveal";
-import type { ResolvedTheme } from "./theme-utils";
-import { getNextTheme, THEME_LABELS, toThemeChoice } from "./theme-utils";
+import { getNextTheme, resolveCurrentTheme, THEME_LABELS } from "./theme-utils";
 
 interface ThemeSwitcherProps {
   className?: string;
 }
 
-// The gilt theme seal on the masthead corner and compact bar: says which mode
-// is active, and keeps "follow the device" one press away.
+// The gilt theme seal on the masthead corner and compact bar: follows the
+// device until pressed, then toggles directly between Light and Dark.
 export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
   const { theme, setTheme, systemTheme } = useTheme();
   // The stored choice is only known in the browser; render the neutral
@@ -21,10 +20,8 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
 
-  const current = toThemeChoice(theme);
-  const resolvedSystem: ResolvedTheme =
-    systemTheme === "dark" ? "dark" : "light";
-  const next = getNextTheme(current, resolvedSystem);
+  const current = resolveCurrentTheme(theme, systemTheme);
+  const next = getNextTheme(current);
   const label = mounted
     ? `Theme: ${THEME_LABELS[current]}. Switch to ${THEME_LABELS[next]}`
     : "Theme";
@@ -32,7 +29,7 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
     revealTheme({
       apply: () => setTheme(next),
       origin,
-      resolvedNext: next === "system" ? resolvedSystem : next,
+      resolvedNext: next,
     });
 
   return (

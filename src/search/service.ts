@@ -34,6 +34,33 @@ export type HydratedSearchItem =
   | { type: "activity"; data: Activity }
   | { type: "post"; data: PostSummary };
 
+/**
+ * True when a row matched by actual words or trigram similarity, rather than
+ * semantic vector proximity alone.
+ */
+export function isDirectSearchMatch(
+  result: Pick<SearchResult, "fts_rank" | "fuzzy_rank">
+): boolean {
+  return result.fts_rank !== null || result.fuzzy_rank !== null;
+}
+
+/** Splits ranked search rows into direct word/typo matches and semantic-only related matches. */
+export function partitionSearchResults(results: readonly SearchResult[]): {
+  direct: SearchResult[];
+  related: SearchResult[];
+} {
+  const direct: SearchResult[] = [];
+  const related: SearchResult[] = [];
+  for (const result of results) {
+    if (isDirectSearchMatch(result)) {
+      direct.push(result);
+    } else {
+      related.push(result);
+    }
+  }
+  return { direct, related };
+}
+
 export class SearchInputError extends Error {
   status: number;
 

@@ -7,6 +7,8 @@ import { contrastRatio } from "@/utilities/oklch";
 import { CompactBar } from "./compact-bar";
 import { GridCardNav } from "./index";
 import { MenuMode } from "./menu-mode";
+import { SearchInput } from "./search-input";
+import { getNextTheme, resolveCurrentTheme } from "./theme-utils";
 
 const state = vi.hoisted(() => ({ pathname: "/" }));
 
@@ -131,5 +133,25 @@ describe("masthead theme seal", () => {
         `${themeName}: focus ring on card`
       ).toBeGreaterThanOrEqual(3);
     }
+  });
+
+  it("follows system initially, then toggles strictly between light and dark", () => {
+    expect(resolveCurrentTheme("system", "light")).toBe("light");
+    expect(resolveCurrentTheme("system", "dark")).toBe("dark");
+    expect(resolveCurrentTheme("light", "dark")).toBe("light");
+    expect(resolveCurrentTheme("dark", "light")).toBe("dark");
+    expect(getNextTheme("light")).toBe("dark");
+    expect(getNextTheme("dark")).toBe("light");
+  });
+
+  it("styles the search submit control as a burgundy-and-gilt plate seal", () => {
+    const html = renderToStaticMarkup(
+      <SearchInput onSubmit={vi.fn()} setValue={vi.fn()} value="vercel" />
+    );
+    const submitButton = html.match(BUTTON_TAG)?.[0] ?? "";
+    expect(submitButton).toContain("nav-search-submit");
+    expect(submitButton).toContain("surface-plate");
+    expect(submitButton).toContain('aria-label="Submit search"');
+    expect(submitButton).not.toContain("bg-primary");
   });
 });

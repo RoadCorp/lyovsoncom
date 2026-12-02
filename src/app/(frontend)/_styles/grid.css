@@ -193,6 +193,19 @@
     container-type: inline-size;
   }
 
+  @media (width < 840px) {
+    /* On phones, detail and utility heroes open with their title, standfirst
+       and action before the picture; profile portraits (no .grid-hero-stage),
+       home leads and wider layouts stay picture-first. */
+    .grid-slot-hero:has(> .grid-hero-stage) > .grid-hero-stage {
+      grid-row: 1 / 4;
+    }
+
+    .grid-slot-hero:has(> .grid-hero-stage) > .grid-hero-media {
+      grid-row: 4 / 7;
+    }
+  }
+
   .grid-slot-body-below-hero {
     grid-row: 4 / 5;
     grid-column: 1 / 2;
@@ -310,7 +323,15 @@
   }
 
   @media (width < 840px) {
-    .site-grid:has(.grid-slot-profile-plate) .grid-slot-hero {
+    /* Ignore routes Next.js/React <Activity> keeps hidden in the DOM with
+       `display: none !important` for instant back/forward navigation. */
+    .site-grid:has(
+        .grid-slot-profile-plate:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      )
+      .grid-slot-hero {
       grid-row: 4 / 6;
     }
   }
@@ -584,8 +605,17 @@
 
     /* The spread beside the nav is a minimum, never a cut: a long title
        or an archive head can make it taller than the nav's square, so the
-       nav holds the row's height rather than leaving a hole beneath it. */
-    .site-grid:has(.grid-slot-lead) .grid-slot-nav {
+       nav holds the row's height rather than leaving a hole beneath it.
+       Every .site-grid:has(...) guard excludes routes kept hidden in the DOM
+       by React <Activity> (`style="display: none !important"`), so client
+       back/forward never leaks a previous route's layout into the active one. */
+    .site-grid:has(
+        .grid-slot-lead:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      )
+      .grid-slot-nav {
       align-self: stretch;
       aspect-ratio: auto;
     }
@@ -596,7 +626,13 @@
        beneath its corner blocks, where the lead makes room for it. The
        archive is named before its first entry, as on a phone (the plate
        above the lead) and at g2 (the plate beside the nav). */
-    .site-grid:has(.grid-slot-lead) .archive-head {
+    .site-grid:has(
+        .grid-slot-lead:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      )
+      .archive-head {
       z-index: 4;
       grid-row: 1 / 2;
       grid-column: 2 / 4;
@@ -613,7 +649,10 @@
       box-shadow: none;
     }
 
-    .site-grid:has(.archive-head) .grid-slot-lead {
+    .site-grid:has(
+        .archive-head:not([style*="display: none"], [style*="display: none"] *)
+      )
+      .grid-slot-lead {
       padding-top: calc(
         var(--crest-corner) +
         var(--mark-stroke) -
@@ -623,7 +662,13 @@
       );
     }
 
-    .site-grid:has(.grid-slot-lead) .archive-head-stage {
+    .site-grid:has(
+        .grid-slot-lead:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      )
+      .archive-head-stage {
       flex-direction: row;
       justify-content: flex-start;
       height: 100%;
@@ -631,16 +676,33 @@
       text-align: start;
     }
 
-    .site-grid:has(.grid-slot-lead) .archive-head-sep {
+    .site-grid:has(
+        .grid-slot-lead:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      )
+      .archive-head-sep {
       display: inline-block;
     }
 
-    .site-grid:has(.grid-slot-lead)
+    .site-grid:has(
+        .grid-slot-lead:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      )
       :is(.archive-head-knot, .archive-head-description) {
       display: none;
     }
 
-    .site-grid:has(.grid-slot-lead) .archive-head-title {
+    .site-grid:has(
+        .grid-slot-lead:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      )
+      .archive-head-title {
       min-width: 0;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -649,7 +711,13 @@
       text-wrap: nowrap;
     }
 
-    .site-grid:has(.grid-slot-lead) .archive-head-status {
+    .site-grid:has(
+        .grid-slot-lead:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      )
+      .archive-head-status {
       flex-shrink: 0;
       margin-inline-start: auto;
     }
@@ -675,12 +743,14 @@
        centred, its rows whole, rather than beside an empty fourth column
        or over a last row of one (the grid's tracks are centred). */
     .site-grid:has(
-        .grid-slot-body-below-hero,
-        .grid-slot-case-study-body,
-        .grid-slot-doc-body,
-        .grid-slot-profile-body,
-        .grid-slot-wide-top,
-        .grid-width-3
+        :is(
+            .grid-slot-body-below-hero,
+            .grid-slot-case-study-body,
+            .grid-slot-doc-body,
+            .grid-slot-profile-body,
+            .grid-slot-wide-top,
+            .grid-width-3
+          ):not([style*="display: none"], [style*="display: none"] *)
       ) {
       --grid-cols: 3;
     }

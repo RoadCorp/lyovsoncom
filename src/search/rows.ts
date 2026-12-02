@@ -22,10 +22,7 @@ function toRank(value: unknown): number | null {
   return value ? Number(value) : null;
 }
 
-/** API responses also report the trigram rank alongside the public fields. */
-type ParsedSearchResult = SearchResult & { fuzzy_rank: number | null };
-
-function parseHybridSearchRow(row: HybridSearchRow): ParsedSearchResult {
+function parseHybridSearchRow(row: HybridSearchRow): SearchResult {
   return {
     collection: toText(row.collection) || "posts",
     id: Number(row.id),
@@ -44,6 +41,6 @@ function parseHybridSearchRow(row: HybridSearchRow): ParsedSearchResult {
 
 export function parseHybridSearchRows(
   rows: readonly HybridSearchRow[]
-): ParsedSearchResult[] {
+): SearchResult[] {
   return rows.map(parseHybridSearchRow);
 }

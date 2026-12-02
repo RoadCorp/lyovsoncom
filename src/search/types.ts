@@ -5,6 +5,7 @@ export interface SearchResult {
   description: string | null;
   featured_image_id: number | null;
   fts_rank: number | null;
+  fuzzy_rank: number | null;
   id: number;
   semantic_rank: number | null;
   slug: string;

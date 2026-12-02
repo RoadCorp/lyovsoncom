@@ -28,8 +28,7 @@ import { CompactHeroLinks, HeroMode } from "./hero-mode";
 import { MenuMode } from "./menu-mode";
 import { SearchMode } from "./search-mode";
 import { ThemeSwitcher } from "./theme-switcher";
-import type { ResolvedTheme } from "./theme-utils";
-import { getNextTheme, toThemeChoice } from "./theme-utils";
+import { getNextTheme, resolveCurrentTheme } from "./theme-utils";
 import type { ManualMenuMode, MenuModeType, NavRouteContext } from "./types";
 import { NAV_PANEL_ID } from "./types";
 
@@ -85,10 +84,8 @@ interface ShortcutHandlers {
 }
 
 function cycleThemeFromShortcut(state: ShortcutHandlers) {
-  const current = toThemeChoice(state.theme);
-  const resolvedSystem: ResolvedTheme =
-    state.systemTheme === "dark" ? "dark" : "light";
-  const next = getNextTheme(current, resolvedSystem);
+  const current = resolveCurrentTheme(state.theme, state.systemTheme);
+  const next = getNextTheme(current);
   const visibleSeal = [
     ...document.querySelectorAll<HTMLElement>(".nav-theme-seal"),
   ].find((element) => element.checkVisibility?.());
@@ -99,7 +96,7 @@ function cycleThemeFromShortcut(state: ShortcutHandlers) {
   revealTheme({
     apply: () => state.setTheme(next),
     origin,
-    resolvedNext: next === "system" ? resolvedSystem : next,
+    resolvedNext: next,
   });
 }
 
