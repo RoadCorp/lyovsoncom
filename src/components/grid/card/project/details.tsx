@@ -203,6 +203,7 @@ export function GridCardRelatedProjects({
                   frame={MEDIA_FRAMES.thumbnail}
                   resource={project.image}
                   size={CARD_THUMBNAIL_IMAGE_SIZE}
+                  subject="object"
                 />
               ) : (
                 <div className="col-start-1 col-end-2 row-start-1 row-end-2 h-full">
@@ -298,6 +299,7 @@ export function ProjectGallery({
               frame={MEDIA_FRAMES.image}
               resource={item.image}
               size={portrait ? CARD_FULL_IMAGE_SIZE : CARD_WIDE_IMAGE_SIZE}
+              subject="object"
             />
             {item.caption || captured ? (
               <figcaption className="surface-caption m-0">

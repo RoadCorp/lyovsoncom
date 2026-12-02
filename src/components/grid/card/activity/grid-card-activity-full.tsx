@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { referenceMediaSubject } from "@/collections/References/fields/type";
 import {
   CardByline,
   CardInitialPlate,
@@ -176,6 +177,7 @@ export const GridCardActivityFull = ({
                 frame={MEDIA_FRAMES.caption}
                 resource={referenceImage}
                 size={CARD_FULL_IMAGE_SIZE}
+                subject={referenceMediaSubject(referenceObj?.type)}
                 {...(loading ? { loading } : {})}
                 {...(priority ? { priority } : {})}
               />

@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { referenceMediaSubject } from "@/collections/References/fields/type";
 import { GridCard } from "@/components/grid/card";
 import { ClampWords } from "@/components/grid/card/caption";
 import { GridCardSection } from "@/components/grid/card/section";
@@ -121,6 +122,7 @@ export function GridCardActivitiesPreview({
                         frame={MEDIA_FRAMES.thumbnail}
                         resource={referenceImage}
                         size={CARD_THUMBNAIL_IMAGE_SIZE}
+                        subject={referenceMediaSubject(referenceType)}
                       />
                     </ViewTransition>
                   ) : (

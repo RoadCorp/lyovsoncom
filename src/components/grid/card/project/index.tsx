@@ -70,6 +70,7 @@ function ProjectPicture({
         frame={frame}
         resource={image}
         size={size}
+        subject="object"
         {...(loading ? { loading } : {})}
         {...(priority ? { priority } : {})}
       />
@@ -300,6 +301,7 @@ function ProjectHeroMedia({
           priority={true}
           resource={image}
           size={CARD_FULL_IMAGE_SIZE}
+          subject="object"
         />
       </ViewTransition>
     </GridCardSection>

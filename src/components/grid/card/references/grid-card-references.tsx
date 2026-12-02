@@ -1,5 +1,6 @@
 import {
   REFERENCE_TYPE_LABELS,
+  referenceMediaSubject,
   showsLogo,
 } from "@/collections/References/fields/type";
 import { GridCard } from "@/components/grid/card";
@@ -76,6 +77,7 @@ export const GridCardReferences = ({
                 logo={showsLogo(reference.type)}
                 resource={imageObj}
                 size={CARD_THUMBNAIL_IMAGE_SIZE}
+                subject={referenceMediaSubject(reference.type)}
               />
             ) : (
               <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">
