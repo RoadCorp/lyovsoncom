@@ -337,4 +337,71 @@ describe("detail cards carry no icon-tile anatomy", () => {
     expect(clubLists[0]?.items).toHaveLength(1);
     expect(clubLists[0]?.items[0]?.note).toContain("Home");
   });
+
+  it("picks context-aware activity icons and surfaces place/event metadata and activity context", () => {
+    const audiobookActivity = {
+      ...activity,
+      id: 90,
+      activityType: "listen",
+      context: "Unabridged",
+      reference: {
+        id: 50,
+        slug: "cibola-burn",
+        title: "Cibola Burn",
+        type: "book",
+      },
+    } as unknown as Activity;
+    const tvActivity = {
+      ...activity,
+      id: 91,
+      activityType: "watch",
+      context: "Season 3",
+      reference: {
+        id: 51,
+        slug: "ted-lasso",
+        title: "Ted Lasso",
+        type: "tvShow",
+      },
+    } as unknown as Activity;
+    const eventRef = {
+      id: 62,
+      slug: "vardavar",
+      title: "Vardavar",
+      type: "event",
+      venue: "Republic Square",
+      location: "Yerevan, Armenia",
+    } as unknown as Reference;
+    const eventActivity = {
+      ...activity,
+      id: 92,
+      activityType: "visit",
+      reference: eventRef,
+    } as unknown as Activity;
+
+    const audioPreview = html(
+      <GridCardActivitiesPreview activities={[audiobookActivity]} />
+    );
+    expect(audioPreview).toContain("lucide-headphones");
+    expect(audioPreview).not.toContain("lucide-music");
+
+    const tvLead = html(<GridCardActivityLead activity={tvActivity} />);
+    expect(tvLead).toContain("lucide-tv");
+    expect(tvLead).toContain("Season 3");
+
+    const tvEntry = html(<GridCardActivityEntry activity={tvActivity} />);
+    expect(tvEntry).toContain("Season 3");
+
+    const tvFull = html(<GridCardActivityFull activity={tvActivity} />);
+    expect(tvFull.replace(/<[^>]+>/gu, "")).toContain("Season 3");
+
+    const eventHero = html(<GridCardHeroReference reference={eventRef} />);
+    expect(eventHero).toContain(">Event<");
+    expect(eventHero).toContain("Republic Square · Yerevan, Armenia");
+    expect(eventHero).toContain("lucide-ticket");
+
+    const eventPreview = html(
+      <GridCardActivitiesPreview activities={[eventActivity]} />
+    );
+    expect(eventPreview).toContain("lucide-ticket");
+  });
 });

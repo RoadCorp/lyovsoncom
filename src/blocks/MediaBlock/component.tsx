@@ -41,7 +41,6 @@ export function MediaBlock(props: Props) {
       <div className={cn(hasCaption ? "p-3" : "p-0")}>
         <Media
           className="media-frame flex h-full items-center justify-center"
-          credit={true}
           frame={MEDIA_FRAMES.image}
           imgClassName={cn(hasCaption && "rounded-lg", imgClassName)}
           pictureClassName="mt-0 mb-0"

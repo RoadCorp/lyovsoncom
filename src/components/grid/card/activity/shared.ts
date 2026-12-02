@@ -3,15 +3,21 @@ import {
   AppWindow,
   Book,
   Building2,
+  FileText,
   Film,
   Gamepad2,
   GraduationCap,
+  Headphones,
+  Library,
   Link as LinkIcon,
   MapPin,
   Mic,
   Music,
+  Ticket,
   Trophy,
+  Tv,
   User,
+  Video,
 } from "lucide-react";
 import type { Activity, Reference } from "@/payload-types";
 import { getActivityTypeLabel as getSharedActivityTypeLabel } from "@/utilities/activity-type";
@@ -23,16 +29,20 @@ export const UNKNOWN_ACTIVITY_REFERENCE_TITLE = "Unknown";
 const referenceTypeIcons: Partial<Record<Reference["type"], LucideIcon>> = {
   book: Book,
   movie: Film,
-  tvShow: Film,
+  tvShow: Tv,
   videoGame: Gamepad2,
   music: Music,
   podcast: Mic,
-  series: Book,
+  series: Library,
   person: User,
   organization: Building2,
   course: GraduationCap,
   software: AppWindow,
   match: Trophy,
+  place: MapPin,
+  event: Ticket,
+  article: FileText,
+  video: Video,
 };
 
 const activityTypeIcons: Record<Activity["activityType"], LucideIcon> = {
@@ -42,6 +52,29 @@ const activityTypeIcons: Record<Activity["activityType"], LucideIcon> = {
   play: Gamepad2,
   visit: MapPin,
   learn: GraduationCap,
+};
+
+const ACTIVITY_REFERENCE_ICON_OVERRIDES: Partial<
+  Record<
+    Activity["activityType"],
+    Partial<Record<Reference["type"], LucideIcon>>
+  >
+> = {
+  listen: {
+    book: Headphones,
+    podcast: Mic,
+  },
+  read: {
+    article: FileText,
+  },
+  visit: {
+    event: Ticket,
+  },
+  watch: {
+    match: Trophy,
+    tvShow: Tv,
+    video: Video,
+  },
 };
 
 export function getActivityReference(activity: Activity): Reference | null {
@@ -64,6 +97,13 @@ export function getActivityTypeIcon(
 ): LucideIcon {
   if (referenceType === "match") {
     return Trophy;
+  }
+  if (referenceType) {
+    const override =
+      ACTIVITY_REFERENCE_ICON_OVERRIDES[activityType]?.[referenceType];
+    if (override) {
+      return override;
+    }
   }
   return activityTypeIcons[activityType] ?? LinkIcon;
 }

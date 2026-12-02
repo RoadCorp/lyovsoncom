@@ -13,7 +13,7 @@ import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_THUMBNAIL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
-import { formatMatchSummary } from "@/utilities/match";
+import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
 import { referenceRoute, transitionTypes } from "@/utilities/routes";
 
 export interface GridCardReferencesProps {
@@ -57,6 +57,7 @@ export const GridCardReferences = ({
         const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
         const byline =
           formatMatchSummary(reference) ??
+          formatPlaceOrEventMeta(reference) ??
           [reference.creator, reference.year].filter(Boolean).join(", ");
         const rowClass = GRID_CARD_ROWS[index];
 

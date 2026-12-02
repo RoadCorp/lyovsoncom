@@ -636,7 +636,7 @@ export interface Agent {
   collection: 'agents';
 }
 /**
- * Books, films, music, games, matches, people and organizations
+ * Books, films, music, games, matches, places, events, people and organizations
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "references".
@@ -659,6 +659,10 @@ export interface Reference {
     | 'course'
     | 'software'
     | 'match'
+    | 'place'
+    | 'event'
+    | 'article'
+    | 'video'
     | 'other';
   title: string;
   /**
@@ -680,6 +684,7 @@ export interface Reference {
   competition?: (number | null) | Reference;
   round?: string | null;
   venue?: string | null;
+  location?: string | null;
   /**
    * Home club or team (organization reference)
    */
@@ -1002,6 +1007,10 @@ export interface Activity {
    */
   activityType: 'read' | 'watch' | 'listen' | 'play' | 'visit' | 'learn';
   format?: ('print' | 'ebook' | 'audiobook' | 'fullCast') | null;
+  /**
+   * Optional edition, season, platform, theater, or attendance detail
+   */
+  context?: string | null;
   /**
    * Who participated in this activity?
    */
@@ -1497,6 +1506,7 @@ export interface ReferencesSelect<T extends boolean = true> {
   competition?: T;
   round?: T;
   venue?: T;
+  location?: T;
   home?: T;
   away?: T;
   kickoff?: T;
@@ -1553,6 +1563,7 @@ export interface ActivitiesSelect<T extends boolean = true> {
   reference?: T;
   activityType?: T;
   format?: T;
+  context?: T;
   participants?: T;
   startedAt?: T;
   finishedAt?: T;

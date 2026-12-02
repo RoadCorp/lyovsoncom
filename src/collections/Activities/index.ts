@@ -28,6 +28,7 @@ export const Activities: CollectionConfig = {
     slug: true,
     reference: true,
     activityType: true,
+    context: true,
     startedAt: true,
     finishedAt: true,
   },
@@ -83,6 +84,16 @@ export const Activities: CollectionConfig = {
         position: "sidebar",
         condition: (data) =>
           data?.activityType === "read" || data?.activityType === "listen",
+      },
+    },
+    {
+      name: "context",
+      type: "text",
+      admin: {
+        position: "sidebar",
+        placeholder: "Season 3, IMAX, PS5, In person",
+        description:
+          "Optional edition, season, platform, theater, or attendance detail",
       },
     },
     {
