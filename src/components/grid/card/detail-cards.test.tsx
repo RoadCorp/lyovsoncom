@@ -3,15 +3,19 @@ import path from "node:path";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
+import { QuoteBlock } from "@/blocks/Quote/component";
 import { GridCardActivityEntry } from "@/components/grid/card/activity/grid-card-activity-entry";
 import { GridCardActivityReview } from "@/components/grid/card/activity/grid-card-activity-review";
 import { GridCardArchiveTitle } from "@/components/grid/card/archive-title";
+import { GridCardProjectHero } from "@/components/grid/card/project";
 import {
   GridCardProjectFacts,
   GridCardRelatedProjects,
   ProjectCaseStudy,
 } from "@/components/grid/card/project/details";
+import { topicIndexCardCount } from "@/components/grid/card/topic-index";
 import { GridCardUser } from "@/components/grid/card/user";
+import { SiteFooter } from "@/components/grid/site-footer";
 import type { Activity, Project } from "@/payload-types";
 import type { PublicProfile } from "@/utilities/get-lyovson-profile";
 import type { ProjectCardData } from "@/utilities/get-projects";
@@ -165,5 +169,45 @@ describe("detail cards carry no icon-tile anatomy", () => {
     );
     expect(markup).not.toContain("gap-10");
     expect(markup).toContain("gap-(--grid-section-gap)");
+  });
+
+  it("includes a Projects back link on GridCardProjectHero", () => {
+    const markup = html(
+      <GridCardProjectHero
+        project={{ ...related, description: "Desc", url: null }}
+      />
+    );
+    expect(markup).toContain("hero-back-link");
+    expect(markup).toContain('href="/projects"');
+  });
+
+  it("packs 10 topics into 3 full-row index cards without sparse voids", () => {
+    expect(topicIndexCardCount(10)).toBe(3);
+    expect(topicIndexCardCount(4)).toBe(1);
+    expect(topicIndexCardCount(12)).toBe(3);
+    expect(topicIndexCardCount(13)).toBe(6);
+  });
+
+  it("sets QuoteBlock in a 2-column grid instead of a float so multi-line quotes never snap left", () => {
+    const markup = html(
+      <QuoteBlock
+        attribution="Test"
+        blockType="quote"
+        id="quote-1"
+        quote={{ root: { children: [] } } as never}
+      />
+    );
+    expect(markup).not.toContain("float-start");
+    expect(markup).toContain("grid-cols-[auto_minmax(0,1fr)]");
+  });
+
+  it("renders the closing colophon SiteFooter with imprint and site links", () => {
+    const markup = html(<SiteFooter />);
+    expect(markup).toContain("site-footer");
+    expect(markup).toContain('href="/about"');
+    expect(markup).toContain('href="/now"');
+    expect(markup).toContain('href="/contact"');
+    expect(markup).toContain('href="/feed.xml"');
+    expect(markup).toContain('href="/privacy-policy"');
   });
 });

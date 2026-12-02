@@ -2,10 +2,17 @@
   /* ── Archival Card Grid System ────────────────────────────────────────────
      Single source of truth for page columns, card shells, and responsive slots.
      Matches @theme breakpoints: g2=840px, g3=1260px, g4=1680px, g5=2100px, g6=2520px. */
+  .site-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100svh;
+  }
+
   .site-grid {
     --grid-cols: 1;
     position: relative;
     display: grid;
+    flex: 1 0 auto;
     grid-template-columns: minmax(0, min(100%, var(--grid-card-1x1)));
     grid-auto-rows: max-content;
     gap: var(--grid-row-gap) var(--grid-gap);
@@ -13,7 +20,8 @@
     align-items: start;
     justify-content: center;
     justify-items: center;
-    min-height: 100vh;
+    width: 100%;
+    min-height: 0;
     padding: var(--grid-row-gap) var(--grid-gap) var(--grid-gap);
     margin-inline: auto;
     container-type: inline-size;
@@ -209,6 +217,12 @@
        instead of reserving a 358px square on phones. */
     .grid-hero-media:not(:has(> .media-frame)) {
       aspect-ratio: auto;
+    }
+
+    /* Matted covers on phone heroes hold a poised height instead of
+       stretching past half the screen. */
+    .grid-hero-media:has(> .media-frame[data-fit="mat"]) {
+      max-height: 22rem;
     }
   }
 

@@ -53,6 +53,7 @@ export const Media: React.FC<Props> = (props) => {
   const {
     className,
     credit,
+    fit: fitOverride,
     frame = "image",
     htmlElement = "div",
     logo,
@@ -70,13 +71,23 @@ export const Media: React.FC<Props> = (props) => {
     typeof resource === "object" && typeof resource?.width === "number"
       ? resource.width
       : null;
-  const fit = isVideo
+  const resolvedFit = isVideo
     ? null
     : resolveMediaFit(
         typeof resource === "object" ? resource : src,
         frame,
         subject
       );
+  const fit =
+    resolvedFit && fitOverride
+      ? {
+          ...resolvedFit,
+          base: { ...resolvedFit.base, fit: fitOverride },
+          g2: resolvedFit.g2
+            ? { ...resolvedFit.g2, fit: fitOverride }
+            : resolvedFit.g2,
+        }
+      : resolvedFit;
   const mat =
     !logo && (fit?.base.fit === "mat" || fit?.g2?.fit === "mat") === true;
 

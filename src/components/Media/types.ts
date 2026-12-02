@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import type { ElementType, Ref } from "react";
 
 import type { Media as MediaType } from "@/payload-types";
-import type { MediaFrame, MediaSubject } from "./fit";
+import type { MediaFit, MediaFrame, MediaSubject } from "./fit";
 
 export interface Props {
   alt?: string;
@@ -10,6 +10,8 @@ export interface Props {
   /** Overlay the resource's licence credit on the image. */
   credit?: boolean;
   fill?: boolean; // for NextImage only
+  /** Override the fit rule (e.g. `"fill"` for compact square rail thumbnails). */
+  fit?: MediaFit;
   /**
    * The frame's shape (`MEDIA_FRAMES`), from which the fit rule decides
    * whether the picture fills it or sits whole on its own mat. The

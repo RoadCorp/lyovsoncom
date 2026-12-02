@@ -271,7 +271,7 @@ async function AboutPageContent() {
               interface
             </p>
             <p className="type-eyebrow tone-muted">
-              IBM Plex Mono · Labels &amp; Code
+              IBM Plex Mono · Eyebrows &amp; Code
             </p>
           </div>
 

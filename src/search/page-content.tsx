@@ -208,7 +208,7 @@ async function SearchResults({
           description={
             scopeUsername
               ? `No posts or activities matched "${normalizedQuery}" for ${scopeText}.`
-              : `No posts or activities matched "${normalizedQuery}". Try another term or browse the archive below.`
+              : `No posts or activities matched "${normalizedQuery}". Try another term or browse the archive.`
           }
           eyebrow={eyebrow}
           query={normalizedQuery}
@@ -259,6 +259,7 @@ async function SearchResults({
       <>
         <GridCardArchiveTitle
           announce={true}
+          className="grid-width-3"
           description={
             directItems.length === 0
               ? "No exact word matches — showing related entries by meaning."

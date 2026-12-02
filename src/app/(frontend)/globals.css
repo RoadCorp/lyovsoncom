@@ -604,7 +604,7 @@
    17 to 19px (the body card's). */
 @theme {
   --text-*: initial;
-  --text-label: 0.6875rem;
+  --text-label: 0.75rem;
   --text-label--line-height: 1.3;
   --text-xs: 0.75rem;
   --text-xs--line-height: 1.4;
@@ -633,7 +633,7 @@
   /* Uppercase labels are tracked out; a monospace display line (a
      person's mono voice) is drawn in a little; everything else is solid. */
   --tracking-*: initial;
-  --tracking-label: 0.16em;
+  --tracking-label: 0.14em;
   --tracking-tight: -0.03em;
 }
 
@@ -748,7 +748,7 @@
     outline-offset: var(--ring-offset, 3px);
   }
 
-  a:focus-visible {
+  a:not(.fill-link, .surface-nav-tile):focus-visible {
     border-radius: calc(var(--radius) - 6px);
   }
 

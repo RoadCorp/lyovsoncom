@@ -109,8 +109,8 @@ function percent(value: number | null | undefined) {
     : FOCUS_DEFAULT;
 }
 
-/** Catalog covers smaller than this stay matted so they never stretch across a 358px frame. */
-const MIN_OBJECT_FILL_WIDTH = 220;
+/** Catalog covers smaller than a mobile card stay matted so they never upscale blurry. */
+const MIN_OBJECT_FILL_WIDTH = 360;
 
 export function resolveMediaFit(
   media: MediaDimensions | null | undefined,

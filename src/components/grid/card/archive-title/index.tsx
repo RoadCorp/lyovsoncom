@@ -12,6 +12,7 @@ interface GridCardArchiveTitleProps {
   announce?: boolean;
   /** Where the archive sits, as a link back (a topic's to the index). */
   back?: { href: string; label: string };
+  className?: string;
   /**
    * The crest's frame, when the plate is the page's main card (a document
    * page's title), not a listing's, whose lead wears it.
@@ -44,6 +45,7 @@ interface GridCardArchiveTitleProps {
 export function GridCardArchiveTitle({
   announce = false,
   back,
+  className,
   crest = false,
   description,
   eyebrow,
@@ -54,7 +56,7 @@ export function GridCardArchiveTitle({
 }: GridCardArchiveTitleProps) {
   return (
     <GridCard
-      className={slot ? undefined : "archive-head"}
+      className={cn(slot ? undefined : "archive-head", className)}
       crest={crest}
       interactive={false}
       slot={slot}

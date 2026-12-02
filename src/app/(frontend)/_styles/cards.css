@@ -381,6 +381,10 @@
      way, so one focus ring reads alike across the nav; the compact
      masthead, a plate, keeps its ring outside (above), and the search
      field's own controls keep the base offset. */
+  .fill-link {
+    border-radius: inherit;
+  }
+
   .fill-link,
   .site-nav :is(.surface-nav-tile, .surface-nav-stage):not(.surface-plate) {
     --ring-offset: calc(-2px - 3px);
@@ -487,7 +491,7 @@
 
   .nav-theme-seal {
     --seal-size: 2.75rem;
-    --seal-offset: calc(0.3125rem - var(--grid-gap));
+    --seal-offset: -0.375rem;
     --ring-offset: 1px;
     position: absolute;
     top: var(--seal-offset);
@@ -505,10 +509,16 @@
     box-shadow:
       inset 0 0 0 2px var(--plate),
       inset 0 0 0 3.5px var(--plate-gilt),
-      0 0 0 0.25rem var(--background);
+      0 0 0 0.1875rem var(--background);
     transition:
       color var(--duration-settle) var(--ease-settle),
       border-color var(--duration-settle) var(--ease-settle);
+  }
+
+  /* In menu mode the 3×3 tile grid occupies the top-right corner (`Now`), so
+     the floating corner seal steps aside and stays available via `T` or hero mode. */
+  .site-nav[data-mode="menu"] > .nav-theme-seal {
+    display: none;
   }
 
   @media (hover: hover) {
@@ -995,12 +1005,13 @@
   @media (min-width: 840px) {
     .topic-index-card {
       grid-template-rows: minmax(0, 1fr);
-      min-height: var(--grid-card-1x1);
-      aspect-ratio: 1 / 1;
+      align-self: stretch;
+      min-height: 0;
+      aspect-ratio: auto;
     }
 
     .topic-index {
-      grid-auto-rows: calc(100% / 4);
+      grid-auto-rows: 5rem;
       gap: 0;
     }
   }
@@ -1595,8 +1606,8 @@
   }
 
   /* A logo made for a white ground sits whole on the logo mat, unblurred:
-     the mat is the picture's own ground, so the night tone (and the hover
-     that lifts it) takes the white with the logo, as on any picture. */
+     --logo-mat already holds the warm night parchment tone, so skip the
+     additional --media-tone filter that would double-dim it into muddy grey. */
   .media-frame[data-ground="logo"] .media-image {
     --media-mat-inset: clamp(0.75rem, 10cqmin, 2rem);
     width: 100%;
@@ -1607,6 +1618,7 @@
     background: var(--logo-mat);
     border-radius: inherit;
     box-shadow: none;
+    filter: none;
   }
 
   @media (min-width: 840px) {
@@ -1815,5 +1827,47 @@
     .group:hover .media-play-button {
       scale: 1.04;
     }
+  }
+
+  /* ── Editorial closing colophon footer ───────────────────────────── */
+  .site-footer {
+    width: 100%;
+    max-width: calc(75rem + var(--grid-gap) * 4);
+    padding: 1.5rem var(--grid-gap) 2.5rem;
+    margin-inline: auto;
+  }
+
+  .site-footer-rule {
+    display: flex;
+    gap: 0.75rem;
+    align-items: center;
+    margin-bottom: 1.5rem;
+  }
+
+  .site-footer-rule-line {
+    flex: 1;
+    height: 1px;
+    background: color-mix(in oklab, var(--ornament-line) 76%, transparent);
+  }
+
+  .site-footer-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 0.875rem;
+    align-items: center;
+    text-align: center;
+  }
+
+  .site-footer-brand {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+    border-radius: calc(var(--radius) - 6px);
+  }
+
+  .site-footer-crest {
+    flex-shrink: 0;
+    width: 1.5rem;
+    height: 1.75rem;
   }
 }

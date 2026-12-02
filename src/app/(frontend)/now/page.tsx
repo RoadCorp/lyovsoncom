@@ -75,16 +75,10 @@ async function NowPageContent() {
 
   const ongoingIds = new Set(ongoingActivities.map((activity) => activity.id));
   const targetCount = targetNowActivityCount(ongoingActivities.length);
-  const recentFinished = latestActivities.docs.filter(
-    (activity) => !ongoingIds.has(activity.id)
-  );
-  const displayedActivities = [
-    ...ongoingActivities,
-    ...recentFinished.slice(
-      0,
-      Math.max(0, targetCount - ongoingActivities.length)
-    ),
-  ];
+  const recentFinished = latestActivities.docs
+    .filter((activity) => !ongoingIds.has(activity.id))
+    .slice(0, Math.max(0, targetCount - ongoingActivities.length));
+  const displayedActivities = [...ongoingActivities, ...recentFinished];
 
   const totalActivities = activityCount.totalDocs;
 
@@ -152,37 +146,29 @@ async function NowPageContent() {
           </div>
         </GridCardSection>
 
-        <GridCardSection className="surface-rail-panel g3:col-start-5 g3:col-end-7 g3:row-start-1 g3:row-end-4 relative col-start-1 col-end-4 row-start-5 row-end-7 flex flex-col items-center justify-center gap-4 text-center">
-          <div className="flex w-full flex-col items-center gap-3">
+        <GridCardSection className="surface-rail-panel g3:col-start-5 g3:col-end-7 g3:row-start-1 g3:row-end-4 relative col-start-1 col-end-4 row-start-5 row-end-7 flex flex-col items-center justify-center gap-3 text-center">
+          <dl className="tally tally--counts g3:flex g3:flex-col g3:gap-3">
             {ongoingActivities.length > 0 ? (
-              <>
-                <div className="space-y-1">
-                  <p className="tone-heading font-serif text-2xl leading-none font-semibold">
-                    {ongoingActivities.length}
-                  </p>
-                  <p className="type-eyebrow tone-muted">Under Way</p>
-                </div>
-                <Lozenge className="ornament-gilt mx-auto block" size={6} />
-              </>
+              <div className="tally-item g3:border-s-0">
+                <dt className="type-eyebrow tone-muted">Under Way</dt>
+                <dd className="tally-value">{ongoingActivities.length}</dd>
+              </div>
             ) : null}
-            <div className="space-y-1">
-              <p className="tone-heading font-serif text-2xl leading-none font-semibold">
-                {totalActivities}
-              </p>
-              <p className="type-eyebrow tone-muted">Logged Entries</p>
+            <div className="tally-item g3:border-s-0">
+              <dt className="type-eyebrow tone-muted">Logged</dt>
+              <dd className="tally-value">{totalActivities}</dd>
             </div>
-            <Lozenge className="ornament-gilt mx-auto block" size={6} />
-            <div className="space-y-1">
-              <p className="tone-heading font-serif text-2xl leading-none font-semibold">
-                {postCount.totalDocs}
-              </p>
-              <p className="type-eyebrow tone-muted">Published Posts</p>
+            <div className="tally-item g3:border-s-0">
+              <dt className="type-eyebrow tone-muted">Posts</dt>
+              <dd className="tally-value">{postCount.totalDocs}</dd>
             </div>
-          </div>
+          </dl>
         </GridCardSection>
       </GridCard>
 
-      <GridCardActivityLedger counts={counts} />
+      {ongoingActivities.length > 0 ? (
+        <ActivitiesArchive activities={ongoingActivities} />
+      ) : null}
 
       {latestPosts.docs.length > 0 ? (
         <GridCard frameLabel="Recent Writing">
@@ -244,7 +230,11 @@ async function NowPageContent() {
         </GridCard>
       ) : null}
 
-      <ActivitiesArchive activities={displayedActivities} />
+      <GridCardActivityLedger counts={counts} />
+
+      {recentFinished.length > 0 ? (
+        <ActivitiesArchive activities={recentFinished} />
+      ) : null}
     </>
   );
 }

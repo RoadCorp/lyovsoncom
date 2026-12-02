@@ -104,9 +104,15 @@ export function GIFBlock(props: GIFBlockType) {
     : undefined;
 
   return (
-    <figure className="surface-block content-block flex flex-col overflow-hidden has-[video[data-failed]]:hidden">
-      <div className={cn(screenOnlyClass, hasFooter ? "p-3" : "p-0")}>
-        <div className="media-frame overflow-hidden rounded-lg">
+    <figure className="surface-block content-block gif-block mx-auto flex flex-col overflow-hidden has-[video[data-failed]]:hidden">
+      <div
+        className={cn(
+          screenOnlyClass,
+          "gif-block-stage flex justify-center",
+          hasFooter ? "p-3" : "p-2"
+        )}
+      >
+        <div className="media-frame gif-block-frame overflow-hidden rounded-lg">
           {isImage ? (
             <Media
               className="block"
