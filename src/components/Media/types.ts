@@ -2,7 +2,7 @@ import type { StaticImageData } from "next/image";
 import type { ElementType, Ref } from "react";
 
 import type { Media as MediaType } from "@/payload-types";
-import type { MediaFrame } from "./fit";
+import type { MediaFrame, MediaSubject } from "./fit";
 
 export interface Props {
   alt?: string;
@@ -29,5 +29,12 @@ export interface Props {
   resource?: MediaType | string | number; // for Payload media
   size?: string; // for NextImage only
   src?: StaticImageData; // for static media
+  /**
+   * What the image depicts (`FILL_CROP_LIMITS`): a `"picture"` (default:
+   * photo, illustration, portrait) takes an editorial crop at the focal
+   * point up to 45%; an `"object"` (cover, poster, screenshot) stays whole
+   * past 12%.
+   */
+  subject?: MediaSubject;
   videoClassName?: string;
 }

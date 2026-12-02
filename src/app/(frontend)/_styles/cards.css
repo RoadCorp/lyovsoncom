@@ -1389,10 +1389,12 @@
       filter var(--duration-settle) var(--ease-settle);
   }
 
-  /* One fit rule for every picture (Media/fit.ts): a picture that crops by
-     less than 12% fills its frame at its focal point; any other sits whole
-     on a mat of its own colours, a blurred, dimmed copy of itself. A frame
-     that can flex takes the picture's own shape (data-shape). */
+  /* One fit rule for every image (Media/fit.ts): pictures fill at their focal
+     point when the crop stays under 45% and objects (covers, posters,
+     screenshots) when it stays under 12%; anything past its limit sits whole
+     on a mat of its own colours (a faint wash over ivory with a gilt keyline
+     by day, a dimmed glow by night). A frame that can flex takes the image's
+     own shape (data-shape). */
   .media-picture {
     display: grid;
     grid-template: minmax(0, 1fr) / minmax(0, 1fr);
@@ -1419,6 +1421,7 @@
 
   .media-frame[data-fit="mat"] {
     container-type: size;
+    background: var(--media-mat-ground);
   }
 
   .media-frame[data-fit="mat"] .media-mat {
@@ -1471,8 +1474,13 @@
       aspect-ratio: auto;
     }
 
+    .media-frame[data-fit-g2="fill"] {
+      background: var(--surface-3);
+    }
+
     .media-frame[data-fit-g2="mat"] {
       container-type: size;
+      background: var(--media-mat-ground);
     }
 
     .media-frame[data-fit-g2="fill"] .media-mat {

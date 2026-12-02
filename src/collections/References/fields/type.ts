@@ -24,6 +24,11 @@ export const REFERENCE_TYPE_LABELS: Record<string, string> = Object.fromEntries(
 export const showsLogo = (type: string) =>
   type === "organization" || type === "software";
 
+/** People carry portraits (pictures); every other reference carries a
+ * cover, poster, artwork or logo (an object, shown whole past 12% crop). */
+export const referenceMediaSubject = (type?: string): "picture" | "object" =>
+  type === "person" ? "picture" : "object";
+
 /** The type picks the catalog the reference is searched in. */
 export const referenceTypeField: Field = {
   name: "type",

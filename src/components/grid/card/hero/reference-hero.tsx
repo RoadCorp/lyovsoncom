@@ -2,6 +2,7 @@ import { ExternalLink } from "lucide-react";
 import { Fragment, ViewTransition } from "react";
 import {
   REFERENCE_TYPE_LABELS,
+  referenceMediaSubject,
   showsLogo,
 } from "@/collections/References/fields/type";
 import { AppLink } from "@/components/app-link";
@@ -136,6 +137,7 @@ export const GridCardHeroReference = ({
               priority={true}
               resource={image}
               size={CARD_FULL_IMAGE_SIZE}
+              subject={referenceMediaSubject(reference.type)}
             />
           ) : (
             <MediaFallback

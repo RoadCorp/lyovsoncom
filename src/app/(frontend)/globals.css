@@ -145,19 +145,19 @@
      take on the page (none by day). */
   --media-hairline: color-mix(in oklab, var(--ink) 55%, var(--line-1));
   --media-tone: none;
-  /* The mat behind a picture shown whole (Media/fit.ts): its own colours,
-     blurred past recognition and laid thin over the frame's paper, so it
-     reads as a tint of the picture, never a second picture; the picture
-     itself sits an inset in, lifted by a soft ink shadow. */
-  --media-mat-filter: blur(24px) saturate(1.15);
-  --media-mat-opacity: 0.55;
+  /* The mat behind an image shown whole (Media/fit.ts): by day, a faint
+     wash of the image's own colours over the ivory well, with a hairline
+     gilt keyline framing the image instead of a heavy drop shadow; by night
+     (.dark) it stays a dimmed glow on the wine. */
+  --media-mat-ground: var(--surface-well);
+  --media-mat-filter: blur(32px) saturate(0.9);
+  --media-mat-opacity: 0.14;
   /* The inset scales with the frame (6% of its short side, cqmin) up to
      the grid's section gap, so a cover in a 120px row thumbnail keeps its
-     size and one in a hero still has room for its shadow. */
+     size and one in a hero still has room for its keyline or shadow. */
   --media-mat-inset: min(var(--grid-section-gap), 6cqmin);
-  --shadow-media-mat:
-    0 1px 2px color-mix(in oklab, var(--ink) 14%, transparent),
-    0 10px 24px -10px color-mix(in oklab, var(--ink) 38%, transparent);
+  --media-mat-keyline: color-mix(in oklab, var(--gold) 68%, var(--gilt));
+  --shadow-media-mat: 0 0 0 1px var(--media-mat-keyline);
   /* Captions laid over photographs. */
   --scrim: color-mix(in oklab, oklch(0.18 0.042 14) 74%, transparent);
   --scrim-foreground: oklch(0.97 0.009 86);
@@ -364,6 +364,7 @@
   --media-tone: brightness(0.8) contrast(1.08);
   /* By night the mat is dimmed further, under the toned picture, so it
      stays a glow on the wine and never lifts above the text beside it. */
+  --media-mat-ground: var(--surface-3);
   --media-mat-filter: blur(24px) saturate(1.1) brightness(0.55);
   --media-mat-opacity: 0.6;
   --shadow-media-mat:

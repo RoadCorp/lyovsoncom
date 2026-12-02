@@ -51,6 +51,7 @@ export const Media: React.FC<Props> = (props) => {
     logo,
     resource,
     src,
+    subject = "picture",
   } = props;
 
   const isVideo =
@@ -60,7 +61,11 @@ export const Media: React.FC<Props> = (props) => {
     credit && typeof resource === "object" ? resource?.credit : null;
   const fit = isVideo
     ? null
-    : resolveMediaFit(typeof resource === "object" ? resource : src, frame);
+    : resolveMediaFit(
+        typeof resource === "object" ? resource : src,
+        frame,
+        subject
+      );
   const mat =
     !logo && (fit?.base.fit === "mat" || fit?.g2?.fit === "mat") === true;
 
