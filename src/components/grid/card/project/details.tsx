@@ -184,7 +184,6 @@ export function GridCardRelatedProjects({
         const years = formatProjectYears(project);
         return (
           <IntentLink
-            aria-label={`View ${project.name} project`}
             className={cn(
               "group ui-interactive col-start-1 col-end-4",
               GRID_CARD_ROWS[index]

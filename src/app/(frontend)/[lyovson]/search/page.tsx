@@ -4,7 +4,7 @@ import { Suspense } from "react";
 import { SkeletonCard } from "@/components/grid";
 import { LoadingTransition } from "@/components/loading-transition";
 import { SearchPageContent } from "@/search/page-content";
-import { normalizeSearchQuery } from "@/search/query";
+import { MAX_SEARCH_QUERY_LENGTH, normalizeSearchQuery } from "@/search/query";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
 import {
   buildLyovsonMetadata,
@@ -76,14 +76,29 @@ export async function generateMetadata({
 
   const normalizedQuery = normalizeSearchQuery(query);
   const scopeLabel = profile.name || username;
+  const isOverlong = normalizedQuery.length > MAX_SEARCH_QUERY_LENGTH;
+  const displayQuery =
+    normalizedQuery.length > 80
+      ? `${normalizedQuery.slice(0, 78).trimEnd()}…`
+      : normalizedQuery;
+
+  let title = `${scopeLabel} Search`;
+  if (isOverlong) {
+    title = `${scopeLabel} Search: Query Too Long`;
+  } else if (displayQuery) {
+    title = `${scopeLabel} Search: “${displayQuery}”`;
+  }
+
+  let description = `Search posts and activities for ${scopeLabel}.`;
+  if (isOverlong) {
+    description = `Search queries must be ${MAX_SEARCH_QUERY_LENGTH} characters or fewer.`;
+  } else if (displayQuery) {
+    description = `Find posts and activities related to “${displayQuery}” for ${scopeLabel}.`;
+  }
 
   return buildLyovsonMetadata({
-    title: normalizedQuery
-      ? `${scopeLabel} Search: "${normalizedQuery}"`
-      : `${scopeLabel} Search`,
-    description: normalizedQuery
-      ? `Find posts and activities related to "${normalizedQuery}" for ${scopeLabel}.`
-      : `Search posts and activities for ${scopeLabel}.`,
+    title,
+    description,
     canonicalPath: `/${username}/search`,
     robots: {
       index: !normalizedQuery,

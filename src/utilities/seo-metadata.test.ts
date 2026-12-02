@@ -31,4 +31,15 @@ describe("buildSeoMetadata", () => {
     });
     expect(meta.title).toEqual({ absolute: "Lyóvson.com" });
   });
+
+  it("collapses raw line breaks and extra spaces in meta descriptions", () => {
+    const meta = buildSeoMetadata({
+      title: "Essay",
+      description: "Line one.\n“Line two.”\n\n  Line three.",
+    });
+    expect(meta.description).toBe("Line one. “Line two.” Line three.");
+    expect(meta.openGraph?.description).toBe(
+      "Line one. “Line two.” Line three."
+    );
+  });
 });

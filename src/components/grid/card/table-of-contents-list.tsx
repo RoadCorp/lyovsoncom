@@ -5,18 +5,28 @@ import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
 
-const ACTIVE_HEADING_TOP_PX = 140;
+const MIN_ACTIVE_HEADING_TOP_PX = 140;
+const MAX_ACTIVE_HEADING_TOP_PX = 320;
+const ACTIVE_HEADING_VIEWPORT_RATIO = 0.35;
 const BOTTOM_THRESHOLD_PX = 40;
 
-function scrollToHeading(id: string, instant = false) {
+function getActiveHeadingThreshold(): number {
+  return Math.max(
+    MIN_ACTIVE_HEADING_TOP_PX,
+    Math.min(
+      Math.round(window.innerHeight * ACTIVE_HEADING_VIEWPORT_RATIO),
+      MAX_ACTIVE_HEADING_TOP_PX
+    )
+  );
+}
+
+function scrollToHeading(id: string) {
   const target = document.querySelector<HTMLElement>(`#${CSS.escape(id)}`);
   if (!target) {
     return;
   }
-  const reduced =
-    instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   target.scrollIntoView({
-    behavior: reduced ? "instant" : "smooth",
+    behavior: "instant",
     block: "start",
   });
   if (!target.hasAttribute("tabindex")) {
@@ -60,9 +70,10 @@ export function TableOfContentsList({
         return;
       }
 
+      const threshold = getActiveHeadingThreshold();
       let current = elements[0]?.id ?? "";
       for (const element of elements) {
-        if (element.getBoundingClientRect().top <= ACTIVE_HEADING_TOP_PX) {
+        if (element.getBoundingClientRect().top <= threshold) {
           current = element.id;
         }
       }
@@ -117,7 +128,7 @@ export function TableOfContentsList({
                   // Force layout collapse and land cleanly on the heading in
                   // one frame without multi-second smooth-scroll lag on mobile.
                   requestAnimationFrame(() => {
-                    scrollToHeading(heading.id, true);
+                    scrollToHeading(heading.id);
                   });
                 } else {
                   scrollToHeading(heading.id);

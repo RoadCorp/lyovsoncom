@@ -189,7 +189,6 @@ export const GridCardActivityFull = ({
       }
       title={
         <IntentLink
-          aria-label={`${activityTypeLabel} ${referenceTitle}`}
           className="card-caption-title group"
           href={activityHref}
           transitionTypes={[transitionTypes.drillIn]}

@@ -95,7 +95,6 @@ export function GridCardActivitiesPreview({
 
             return (
               <IntentLink
-                aria-label={`View activity: ${referenceTitle}`}
                 className="group ui-interactive col-start-1 col-end-4"
                 href={href}
                 key={activity.id}

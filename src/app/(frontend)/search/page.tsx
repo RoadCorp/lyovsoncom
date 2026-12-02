@@ -3,7 +3,7 @@ import { Suspense } from "react";
 import { SkeletonGrid } from "@/components/grid";
 import { LoadingTransition } from "@/components/loading-transition";
 import { SearchPageContent } from "@/search/page-content";
-import { normalizeSearchQuery } from "@/search/query";
+import { MAX_SEARCH_QUERY_LENGTH, normalizeSearchQuery } from "@/search/query";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import {
   buildSeoMetadata,
@@ -46,14 +46,32 @@ export async function generateMetadata({
 }: Args): Promise<Metadata> {
   const { q: query } = await searchParamsPromise;
   const normalizedQuery = normalizeSearchQuery(query);
+  const isOverlong = normalizedQuery.length > MAX_SEARCH_QUERY_LENGTH;
+  const displayQuery =
+    normalizedQuery.length > 80
+      ? `${normalizedQuery.slice(0, 78).trimEnd()}…`
+      : normalizedQuery;
 
-  const title = normalizedQuery
-    ? `Search results for "${normalizedQuery}"`
-    : "Search";
+  let title = "Search";
+  if (isOverlong) {
+    title = "Query Too Long";
+  } else if (displayQuery) {
+    title = `Search results for “${displayQuery}”`;
+  }
 
-  const description = normalizedQuery
-    ? `Find posts, articles, and content related to "${normalizedQuery}" on Lyóvson.com`
-    : "Search for posts, articles, and content on Lyóvson.com";
+  let description = "Search for posts, articles, and content on Lyóvson.com";
+  if (isOverlong) {
+    description = `Search queries on Lyóvson.com must be ${MAX_SEARCH_QUERY_LENGTH} characters or fewer.`;
+  } else if (displayQuery) {
+    description = `Find posts, articles, and content related to “${displayQuery}” on Lyóvson.com`;
+  }
+
+  let ogTitle = "Search the Archive";
+  if (isOverlong) {
+    ogTitle = "Query Too Long";
+  } else if (displayQuery) {
+    ogTitle = `“${displayQuery}”`;
+  }
 
   return buildSeoMetadata({
     title,
@@ -62,7 +80,7 @@ export async function generateMetadata({
     image: {
       url: buildDynamicOgImageUrl({
         eyebrow: "Search",
-        title: normalizedQuery ? `"${normalizedQuery}"` : "Search the Archive",
+        title: ogTitle,
         meta: "Essays, notes, reviews & activities",
       }),
       width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,

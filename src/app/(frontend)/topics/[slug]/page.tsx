@@ -133,10 +133,17 @@ export async function generateMetadata({
   const topicWithSeo = topic as TopicWithSeo;
 
   const topicName = topicWithSeo.seo?.title || topic.name || slug;
-  const description =
-    topicWithSeo.seo?.description ||
-    topic.description ||
-    `Posts about ${topicName}`;
+  const rawDescription =
+    topicWithSeo.seo?.description?.trim() || topic.description?.trim() || "";
+  const isTrivialDescription =
+    !rawDescription ||
+    rawDescription.toLowerCase() === topicName.trim().toLowerCase();
+  const countSuffix = posts?.totalDocs
+    ? ` (${posts.totalDocs} ${posts.totalDocs === 1 ? "post" : "posts"})`
+    : "";
+  const description = isTrivialDescription
+    ? `Posts about ${topicName} by Rafa and Jess Lyóvson${countSuffix}.`
+    : rawDescription;
   const seoImage =
     topicWithSeo.seo?.image && typeof topicWithSeo.seo.image === "object"
       ? (topicWithSeo.seo.image as Media)

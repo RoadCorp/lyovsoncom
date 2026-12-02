@@ -118,6 +118,7 @@ export function buildSeoMetadata({
   title,
   twitterCard = "summary_large_image",
 }: BuildSeoMetadataArgs): Metadata {
+  const normalizedDescription = description.replace(/\s+/gu, " ").trim();
   const socialTitle = getSocialTitle(title);
   const normalizedImage = normalizeImage(image);
   const metadataTitle: Metadata["title"] =
@@ -126,7 +127,7 @@ export function buildSeoMetadata({
   return {
     metadataBase: new URL(getCanonicalSiteOrigin()),
     title: metadataTitle,
-    description,
+    description: normalizedDescription,
     keywords: normalizeKeywords(keywords),
     alternates: {
       ...(canonicalPath ? { canonical: canonicalPath } : {}),
@@ -136,7 +137,7 @@ export function buildSeoMetadata({
     openGraph: {
       siteName: siteConfig.name,
       title: socialTitle,
-      description,
+      description: normalizedDescription,
       type: openGraphType,
       ...(canonicalPath ? { url: canonicalPath } : {}),
       images: [normalizedImage],
@@ -156,7 +157,7 @@ export function buildSeoMetadata({
       creator,
       site: siteConfig.socialHandle,
       title: socialTitle,
-      description,
+      description: normalizedDescription,
       images: [normalizedImage],
     },
     ...(robots ? { robots } : {}),
