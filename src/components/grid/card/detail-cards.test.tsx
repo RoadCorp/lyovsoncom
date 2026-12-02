@@ -172,7 +172,7 @@ describe("detail cards carry no icon-tile anatomy", () => {
     expect(markup).toContain("gap-(--grid-section-gap)");
   });
 
-  it("includes a Projects back link on GridCardProjectHero", () => {
+  it("includes a Projects back link and visible h1 on GridCardProjectHero", () => {
     const markup = html(
       <GridCardProjectHero
         project={{ ...related, description: "Desc", url: null }}
@@ -180,6 +180,8 @@ describe("detail cards carry no icon-tile anatomy", () => {
     );
     expect(markup).toContain("hero-back-link");
     expect(markup).toContain('href="/projects"');
+    expect(markup).toContain("<h1 ");
+    expect(markup).not.toContain("<h2 ");
   });
 
   it("packs 10 topics into 3 full-row index cards without sparse voids", () => {

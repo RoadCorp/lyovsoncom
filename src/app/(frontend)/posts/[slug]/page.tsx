@@ -200,6 +200,17 @@ async function PostPageContent({ params: paramsPromise }: Args) {
       <ReadingProgress />
 
       <GridCardHero post={post} />
+
+      {/* Desktop Contents sits in the left rail from g2+, so placing it before
+          the body aligns Tab order with visual order on the first screen. */}
+      {hasContents ? (
+        <PostTransitionBoundary variant="rail">
+          <div className={getPostRailItemClass("contents", railFlags)}>
+            <GridCardTableOfContents headings={headings} />
+          </div>
+        </PostTransitionBoundary>
+      ) : null}
+
       <PostTransitionBoundary variant="body">
         <GridCard
           id="post-article-body"
@@ -218,6 +229,9 @@ async function PostPageContent({ params: paramsPromise }: Args) {
               enableProse={true}
             />
             <Finis />
+            <p className="post-print-source hidden print:block">
+              Source: {canonicalUrl}
+            </p>
             <PostColophonActions title={post.title} url={canonicalUrl} />
           </GridCardSection>
         </GridCard>
@@ -225,15 +239,10 @@ async function PostPageContent({ params: paramsPromise }: Args) {
 
       {/* With two columns the body spans both, so the rail splits: the first
           rail card fills the slot under the menu and the rest follow the body. */}
-      <aside className={GRID_SLOTS.postRail}>
-        {hasContents ? (
-          <PostTransitionBoundary variant="rail">
-            <div className={getPostRailItemClass("contents", railFlags)}>
-              <GridCardTableOfContents headings={headings} />
-            </div>
-          </PostTransitionBoundary>
-        ) : null}
-
+      <aside
+        className={GRID_SLOTS.postRail}
+        data-has-contents={hasContents ? "" : undefined}
+      >
         {hasReferences ? (
           <PostTransitionBoundary variant="rail">
             <div className={getPostRailItemClass("references", railFlags)}>

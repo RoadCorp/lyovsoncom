@@ -23,10 +23,9 @@ const archive = createEntityArchivePage({
   getPage: getPaginatedProjectPosts,
   param: "project",
   perPage: PROJECT_POSTS_PER_PAGE,
-  renderPage: ({ entity, jsonLd, name, pagination, posts }) => (
+  renderPage: ({ entity, jsonLd, pagination, posts }) => (
     <>
       {jsonLd}
-      <h1 className="sr-only">{name}</h1>
       <GridCardProjectHero project={entity} />
       {posts}
       {pagination}

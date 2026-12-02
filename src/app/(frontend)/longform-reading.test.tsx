@@ -29,7 +29,7 @@ const nextConfig = read(path.join(ROOT, "next.config.ts"));
 const CASE_STUDY_STICKY_RE =
   /\.grid-slot-case-study-rail[\s\S]*?position:\s*sticky;/u;
 const POST_RAIL_STICKY_RE =
-  /\.grid-slot-post-rail:not\(:has\(> \.post-rail-contents\)\)[\s\S]*?position:\s*sticky;/u;
+  /\.grid-slot-post-rail:not\(\[data-has-contents\],\s*:has\(> \.post-rail-contents\)\)[\s\S]*?position:\s*sticky;/u;
 const DOC_RAIL_STICKY_RE = /\.grid-slot-doc-rail[\s\S]*?position:\s*sticky;/u;
 const HERO_ROW_BETWEEN_RE =
   /justify-between[^>]*>[\s\S]*?eyebrow-list[\s\S]*?hero-back-link/u;
@@ -149,6 +149,12 @@ describe("long-form reading and print contracts", () => {
       expect(gridCss).toMatch(DOC_RAIL_STICKY_RE);
       const prosePrint = extractAtRule(proseCss, "@media print");
       expect(prosePrint).toContain("position: static");
+
+      const postPage = read(path.join(FRONTEND, "posts/[slug]/page.tsx"));
+      expect(postPage.indexOf("<GridCardTableOfContents")).toBeLessThan(
+        postPage.indexOf('id="post-article-body"')
+      );
+      expect(postPage).toContain("data-has-contents=");
     });
   });
 

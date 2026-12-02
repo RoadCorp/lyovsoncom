@@ -599,15 +599,17 @@
 
     /* Without contents, stretch the rail to the essay's height and stick its
        last non-empty card beside the reader as the essay scrolls. */
-    .grid-slot-post-rail:not(:has(> .post-rail-contents)) {
+    .grid-slot-post-rail:not([data-has-contents], :has(> .post-rail-contents)) {
       display: flex;
       flex-direction: column;
       gap: var(--grid-row-gap);
       align-self: stretch;
     }
 
-    .grid-slot-post-rail:not(:has(> .post-rail-contents)) > :last-child,
-    .grid-slot-post-rail:not(:has(> .post-rail-contents)) > :has(+ :empty) {
+    .grid-slot-post-rail:not([data-has-contents], :has(> .post-rail-contents))
+      > :last-child,
+    .grid-slot-post-rail:not([data-has-contents], :has(> .post-rail-contents))
+      > :has(+ :empty) {
       position: sticky;
       top: var(--grid-row-gap);
     }
@@ -616,7 +618,10 @@
        placed in the page grid, the contents sticking beside the essay and
        the rest set beneath it as end matter. */
     @supports (display: contents) {
-      .grid-slot-post-rail:has(> .post-rail-contents) {
+      .grid-slot-post-rail:is(
+          [data-has-contents],
+          :has(> .post-rail-contents)
+        ) {
         display: contents;
       }
     }
