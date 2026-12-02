@@ -1,10 +1,25 @@
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
+import { GridCardActivitiesPreview } from "@/components/grid/card/activity/grid-card-activities-preview";
 import { GridCardActivityFull } from "@/components/grid/card/activity/grid-card-activity-full";
+import { GridCardActivityLead } from "@/components/grid/card/activity/grid-card-activity-lead";
 import { GridCardHeroReference } from "@/components/grid/card/hero/reference-hero";
+import { GridCardPostFull } from "@/components/grid/card/post/grid-card-post-full";
+import {
+  GridCardProject,
+  GridCardProjectHero,
+} from "@/components/grid/card/project";
+import { GridCardRelatedProjects } from "@/components/grid/card/project/details";
+import { GridCardReferences } from "@/components/grid/card/references/grid-card-references";
 import { Media } from "@/components/Media";
 import type { Activity, Media as MediaDoc, Reference } from "@/payload-types";
+import type { ProjectCardData } from "@/utilities/get-projects";
+import type { PostSummary } from "@/utilities/post-summary";
 import { MEDIA_FRAMES } from "./fit";
+
+// Rich text pulls in embeds' stylesheets, which node can't load; these
+// cards' media fit doesn't depend on it.
+vi.mock("@/components/RichText", () => ({ default: () => null }));
 
 const COVER = {
   id: 1,
@@ -16,12 +31,58 @@ const COVER = {
   height: 750,
 } as unknown as MediaDoc;
 
+const SQUARE = {
+  id: 2,
+  alt: "Square illustration",
+  url: "/media/square.jpg",
+  filename: "square.jpg",
+  mimeType: "image/jpeg",
+  width: 1024,
+  height: 1024,
+} as unknown as MediaDoc;
+
+const WIDESCREEN = {
+  id: 3,
+  alt: "Widescreen photo",
+  url: "/media/wide.jpg",
+  filename: "wide.jpg",
+  mimeType: "image/jpeg",
+  width: 1600,
+  height: 900,
+} as unknown as MediaDoc;
+
+const SCREENSHOT = {
+  id: 4,
+  alt: "Homepage screenshot",
+  url: "/media/shot.jpg",
+  filename: "shot.jpg",
+  mimeType: "image/jpeg",
+  width: 2880,
+  height: 1800,
+} as unknown as MediaDoc;
+
 const reference = {
   id: 5,
   slug: "ted-lasso",
   title: "Ted Lasso",
   type: "tvShow",
   image: COVER,
+} as unknown as Reference;
+
+const albumReference = {
+  id: 6,
+  slug: "in-rainbows",
+  title: "In Rainbows",
+  type: "music",
+  image: SQUARE,
+} as unknown as Reference;
+
+const personReference = {
+  id: 7,
+  slug: "ada",
+  title: "Ada Lovelace",
+  type: "person",
+  image: WIDESCREEN,
 } as unknown as Reference;
 
 const activity = {
@@ -32,6 +93,33 @@ const activity = {
   participants: [{ id: 1, name: "Rafa Lyóvson", username: "rafa" }],
   finishedAt: "2026-11-02T00:00:00.000Z",
 } as unknown as Activity;
+
+const post = {
+  id: 10,
+  slug: "the-vercel-stack",
+  title: "The Vercel Stack",
+  description: "Building with Next.js and Vercel.",
+  type: "article",
+  publishedAt: "2026-11-01T00:00:00.000Z",
+  featuredImage: SQUARE,
+  populatedAuthors: [{ id: 1, name: "Rafa Lyóvson", username: "rafa" }],
+  topics: [],
+  project: null,
+} as unknown as PostSummary;
+
+const project = {
+  id: 30,
+  slug: "avenews",
+  name: "Avenews",
+  kind: "portfolio",
+  description: "A daily Armenian news digest.",
+  client: "Avenews",
+  stack: ["Next.js"],
+  url: "https://www.avenews.am",
+  image: SCREENSHOT,
+  startedAt: "2025-01-15T00:00:00.000Z",
+  endedAt: null,
+} as unknown as ProjectCardData & { url: string };
 
 const FRAME = /<div class="[^"]*media-frame[^"]*"[^>]*>/gu;
 const MAT = /<img[^>]*class="media-mat"[^>]*>/gu;
@@ -63,6 +151,76 @@ describe("one fit rule for every picture", () => {
     expect(hero.match(MAT)).toHaveLength(1);
   });
 
+  it("fills a captioned post card with a 1:1 picture, while matting a 1:1 album cover", () => {
+    const postHtml = renderToStaticMarkup(<GridCardPostFull post={post} />);
+    expect(frames(postHtml)[0]).toContain('data-fit="fill"');
+    expect(postHtml).not.toContain("media-mat");
+
+    const albumCardHtml = renderToStaticMarkup(
+      <GridCardActivityFull
+        activity={{ ...activity, reference: albumReference }}
+      />
+    );
+    expect(frames(albumCardHtml)[0]).toContain('data-fit="mat"');
+    expect(albumCardHtml.match(MAT)).toHaveLength(1);
+  });
+
+  it("treats person references as pictures and other references as objects", () => {
+    const rowsHtml = renderToStaticMarkup(
+      <GridCardReferences references={[reference, personReference]} />
+    );
+    const [coverRow, personRow] = frames(rowsHtml);
+    expect(coverRow).toContain('data-fit="mat"');
+    expect(personRow).toContain('data-fit="fill"');
+
+    const personHeroHtml = renderToStaticMarkup(
+      <GridCardHeroReference reference={personReference} />
+    );
+    expect(frames(personHeroHtml)[0]).toContain('data-fit-g2="fill"');
+    expect(personHeroHtml).not.toContain("media-mat");
+
+    const previewHtml = renderToStaticMarkup(
+      <GridCardActivitiesPreview
+        activities={[
+          activity,
+          { ...activity, id: 21, reference: personReference },
+        ]}
+      />
+    );
+    const [coverThumb, personThumb] = frames(previewHtml);
+    expect(coverThumb).toContain('data-fit="mat"');
+    expect(personThumb).toContain('data-fit="fill"');
+
+    const leadHtml = renderToStaticMarkup(
+      <GridCardActivityLead
+        activity={{ ...activity, reference: albumReference }}
+      />
+    );
+    // 1:1 object in 16:9 phone lead loses 44% -> matted; in 1.1 g2 -> fills.
+    expect(frames(leadHtml)[0]).toContain('data-fit="mat"');
+    expect(frames(leadHtml)[0]).toContain('data-fit-g2="fill"');
+  });
+
+  it("keeps project screenshots whole as objects across hero, lead and related thumbnails", () => {
+    const heroHtml = renderToStaticMarkup(
+      <GridCardProjectHero project={project} />
+    );
+    expect(frames(heroHtml)[0]).toContain('data-fit="fill"');
+    expect(frames(heroHtml)[0]).toContain('data-fit-g2="mat"');
+    expect(heroHtml.match(MAT)).toHaveLength(1);
+
+    const leadHtml = renderToStaticMarkup(
+      <GridCardProject lead={true} project={project} />
+    );
+    expect(frames(leadHtml)[0]).toContain('data-fit="fill"');
+    expect(frames(leadHtml)[0]).toContain('data-fit-g2="mat"');
+
+    const relatedHtml = renderToStaticMarkup(
+      <GridCardRelatedProjects projects={[project]} />
+    );
+    expect(frames(relatedHtml)[0]).toContain('data-fit="mat"');
+  });
+
   it("builds the mat from the picture's own src and srcset, decoratively", () => {
     const html = renderToStaticMarkup(
       <Media
@@ -70,6 +228,7 @@ describe("one fit rule for every picture", () => {
         frame={MEDIA_FRAMES.caption}
         priority={true}
         resource={COVER}
+        subject="object"
       />
     );
     const [mat] = html.match(MAT) ?? [];

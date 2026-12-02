@@ -1,4 +1,5 @@
 import { ViewTransition } from "react";
+import { referenceMediaSubject } from "@/collections/References/fields/type";
 import { CardByline } from "@/components/grid/card/caption";
 import { GridCardLead, leadTitleProps } from "@/components/grid/card/lead";
 import { IntentLink } from "@/components/intent-link";
@@ -124,6 +125,7 @@ export function GridCardActivityLead({
                 frame={MEDIA_FRAMES.lead}
                 resource={image}
                 size={CARD_FULL_IMAGE_SIZE}
+                subject={referenceMediaSubject(reference?.type)}
                 {...(priority ? { priority } : {})}
               />
             </ViewTransition>
