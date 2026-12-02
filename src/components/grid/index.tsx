@@ -23,19 +23,17 @@ export const Grid = ({
       {/* The page plane and its paper grain */}
       <div className="site-backdrop pointer-events-none fixed inset-0 -z-10" />
 
-      <div className="site-shell">
-        <div className="site-grid">
-          {nav}
-          <main className="contents">
-            <Suspense fallback={null}>
-              <HistoryFade />
-            </Suspense>
-            <FirstLoadEntrance />
-            <MediaFailureWatch />
-            <span className="sr-only" id="main-content" tabIndex={-1} />
-            {children}
-          </main>
-        </div>
+      <div className="site-grid">
+        {nav}
+        <main className="contents">
+          <Suspense fallback={null}>
+            <HistoryFade />
+          </Suspense>
+          <FirstLoadEntrance />
+          <MediaFailureWatch />
+          <span className="sr-only" id="main-content" tabIndex={-1} />
+          {children}
+        </main>
         <SiteFooter />
       </div>
     </>

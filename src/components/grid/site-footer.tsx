@@ -1,4 +1,6 @@
 import { AppLink } from "@/components/app-link";
+import { GridCard } from "@/components/grid/card";
+import { GridCardSection } from "@/components/grid/card/section";
 import { Logo } from "@/components/Logo/logo";
 import { LinkLine } from "@/components/link-line";
 import { EternityKnot } from "@/components/ornaments";
@@ -21,20 +23,19 @@ const FOOTER_LINKS = [
 
 export function SiteFooter() {
   return (
-    <footer className="site-footer print-hide">
-      <div aria-hidden="true" className="site-footer-rule">
-        <span className="site-footer-rule-line" />
-        <EternityKnot className="ornament-gilt" />
-        <span className="site-footer-rule-line" />
-      </div>
-
-      <div className="site-footer-inner">
+    <GridCard
+      as="footer"
+      className="site-footer print-hide"
+      interactive={false}
+      variant="content"
+    >
+      <GridCardSection className="surface-plate site-footer-stage">
         <AppLink
           className="site-footer-brand ui-crest-link"
           href={homeRoute()}
           transitionTypes={[transitionTypes.section]}
         >
-          <Logo className="site-footer-crest nav-crest" />
+          <Logo className="nav-crest h-8 w-7 shrink-0" />
           <span className="tone-heading font-serif text-lg font-semibold">
             Lyóvson.com
           </span>
@@ -42,8 +43,11 @@ export function SiteFooter() {
 
         <LinkLine label="Footer navigation" links={[...FOOTER_LINKS]} />
 
-        <p className="type-eyebrow tone-muted">Rafa &amp; Jess Lyóvson</p>
-      </div>
-    </footer>
+        <p className="site-footer-imprint type-eyebrow tone-muted">
+          <EternityKnot className="ornament-gilt" />
+          <span>Rafa &amp; Jess Lyóvson</span>
+        </p>
+      </GridCardSection>
+    </GridCard>
   );
 }

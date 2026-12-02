@@ -201,9 +201,14 @@ describe("detail cards carry no icon-tile anatomy", () => {
     expect(markup).toContain("grid-cols-[auto_minmax(0,1fr)]");
   });
 
-  it("renders the closing colophon SiteFooter with imprint and site links", () => {
+  it("renders the closing colophon SiteFooter as a grid card with compact crest and site links", () => {
     const markup = html(<SiteFooter />);
+    expect(markup).toContain("grid-card");
+    expect(markup).toContain("surface-card");
+    expect(markup).toContain("surface-plate");
     expect(markup).toContain("site-footer");
+    expect(markup).toContain("h-8 w-7");
+    expect(markup).not.toContain("h-[150px]");
     expect(markup).toContain('href="/about"');
     expect(markup).toContain('href="/now"');
     expect(markup).toContain('href="/contact"');

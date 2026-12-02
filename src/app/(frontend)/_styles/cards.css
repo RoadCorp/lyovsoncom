@@ -1829,32 +1829,13 @@
     }
   }
 
-  /* ── Editorial closing colophon footer ───────────────────────────── */
-  .site-footer {
-    width: 100%;
-    max-width: calc(75rem + var(--grid-gap) * 4);
-    padding: 1.5rem var(--grid-gap) 2.5rem;
-    margin-inline: auto;
-  }
-
-  .site-footer-rule {
-    display: flex;
-    gap: 0.75rem;
-    align-items: center;
-    margin-bottom: 1.5rem;
-  }
-
-  .site-footer-rule-line {
-    flex: 1;
-    height: 1px;
-    background: color-mix(in oklab, var(--ornament-line) 76%, transparent);
-  }
-
-  .site-footer-inner {
+  /* ── Closing colophon footer card ────────────────────────────────── */
+  .site-footer-stage {
     display: flex;
     flex-direction: column;
     gap: 0.875rem;
     align-items: center;
+    justify-content: center;
     text-align: center;
   }
 
@@ -1865,9 +1846,17 @@
     border-radius: calc(var(--radius) - 6px);
   }
 
-  .site-footer-crest {
-    flex-shrink: 0;
-    width: 1.5rem;
-    height: 1.75rem;
+  .site-footer-imprint {
+    display: inline-flex;
+    gap: 0.5rem;
+    align-items: center;
+  }
+
+  @media (min-width: 840px) {
+    .site-footer-stage {
+      flex-direction: row;
+      justify-content: space-between;
+      text-align: start;
+    }
   }
 }
