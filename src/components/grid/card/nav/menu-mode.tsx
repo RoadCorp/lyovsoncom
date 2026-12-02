@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { ViewTransition } from "react";
 import { EternityKnot } from "@/components/ornaments";
+import { useCharacterShortcutsDisabled } from "@/utilities/keyboard-shortcuts";
 import {
   aboutRoute,
   activitiesRoute,
@@ -106,6 +107,7 @@ export const MenuMode = ({
   setMenuMode: (menuMode: ManualMenuMode) => void;
 }) => {
   const username = routeContext.username;
+  const shortcutsDisabled = useCharacterShortcutsDisabled();
   const archiveLinks: MenuLink[] = [
     {
       href: username ? lyovsonPostsRoute(username) : postsRoute(),
@@ -178,7 +180,7 @@ export const MenuMode = ({
         className="surface-nav-tile col-start-1 col-end-2 row-start-3 row-end-4"
         id="nav-search-trigger"
         onClick={openSearch}
-        shortcut="/"
+        shortcut={shortcutsDisabled ? undefined : "/"}
         variant="button"
       >
         <ViewTransition
@@ -200,12 +202,12 @@ export const MenuMode = ({
         share="vt-control"
       >
         <GridCardNavItem
-          aria-keyshortcuts="M Escape"
+          aria-keyshortcuts={shortcutsDisabled ? "Escape" : "M Escape"}
           aria-label="Close menu"
           className="surface-nav-tile max-g2:[.site-nav--compact_&]:hidden col-start-2 col-end-3 row-start-3 row-end-4"
           id="nav-menu-close"
           onClick={() => setMenuMode("hero")}
-          shortcut="M"
+          shortcut={shortcutsDisabled ? undefined : "M"}
           variant="button"
         >
           <X aria-hidden="true" className="h-7 w-7" />
