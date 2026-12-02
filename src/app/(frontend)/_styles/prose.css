@@ -653,20 +653,13 @@
     margin: 1.5rem 0;
   }
 
-  /* Cap tall portrait editorial photos to 72vh on desktop so they stay
-     comfortable within one reading viewport instead of exceeding 100vh. */
+  /* Cap tall portrait editorial photos to 72vh on desktop using the frame's
+     intrinsic --media-ratio so lazy images reserve exact space (0 CLS) before
+     loading while staying comfortably inside one reading viewport. */
   @media screen and (min-width: 840px) {
     .content-prose figure:not(.gif-block) .media-frame {
-      width: fit-content;
-      max-width: 100%;
+      max-width: min(100%, calc(72vh * var(--media-ratio, 2)));
       margin-inline: auto;
-    }
-
-    .content-prose figure:not(.gif-block) .media-frame img {
-      width: auto;
-      max-width: 100%;
-      max-height: 72vh;
-      object-fit: contain;
     }
   }
 
