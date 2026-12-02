@@ -76,6 +76,7 @@ function isEditableElement(target: EventTarget | null): boolean {
 
 interface ShortcutHandlers {
   changeMenuMode: (mode: ManualMenuMode) => void;
+  closeSearch: () => void;
   openSearch: () => void;
   renderMode: MenuModeType;
   setTheme: (theme: string) => void;
@@ -106,6 +107,19 @@ function dispatchGlobalNavShortcut(
 ) {
   if (event.defaultPrevented || event.isComposing) {
     return;
+  }
+
+  if (event.key === "Escape") {
+    if (state.renderMode === "search") {
+      event.preventDefault();
+      state.closeSearch();
+      return;
+    }
+    if (state.renderMode === "menu") {
+      event.preventDefault();
+      state.changeMenuMode("hero");
+      return;
+    }
   }
 
   const key = event.key.toLowerCase();
@@ -324,6 +338,7 @@ function Navigation({
 
   const shortcutStateRef = useRef({
     changeMenuMode,
+    closeSearch,
     openSearch,
     renderMode,
     setTheme,
@@ -332,6 +347,7 @@ function Navigation({
   });
   shortcutStateRef.current = {
     changeMenuMode,
+    closeSearch,
     openSearch,
     renderMode,
     setTheme,

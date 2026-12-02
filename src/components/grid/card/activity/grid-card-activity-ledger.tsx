@@ -94,9 +94,10 @@ export const GridCardActivityLedger = ({
             >
               <ActivitySeal
                 activityType={type}
+                count={count}
                 icon={<Icon aria-hidden="true" className="h-5 w-5" />}
                 label={label}
-                sublabel={isActive ? `${count} · All` : String(count)}
+                sublabel={isActive ? "Show all" : undefined}
               />
             </IntentLink>
           </GridCardSection>

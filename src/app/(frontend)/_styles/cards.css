@@ -506,6 +506,9 @@
       inset 0 0 0 2px var(--plate),
       inset 0 0 0 3.5px var(--plate-gilt),
       0 0 0 0.25rem var(--background);
+    transition:
+      color var(--duration-settle) var(--ease-settle),
+      border-color var(--duration-settle) var(--ease-settle);
   }
 
   @media (hover: hover) {
@@ -550,6 +553,10 @@
       inset 0 0 0 2px var(--plate),
       inset 0 0 0 3px var(--plate-gilt),
       var(--shadow-surface);
+    transition:
+      color var(--duration-settle) var(--ease-settle),
+      border-color var(--duration-settle) var(--ease-settle),
+      opacity var(--duration-settle) var(--ease-settle);
   }
 
   .nav-search-submit:disabled {
@@ -1567,8 +1574,9 @@
     scale: 1.15;
   }
 
-  /* Whole, at the largest size the frame's inset allows, with a soft
-     shadow lifting it off the mat. */
+  /* Whole, at the largest size the frame's inset allows (capped at 1.6×
+     natural width so tiny catalog covers stay crisp on their mat rather
+     than upscaling into blur), with a soft shadow lifting it off the mat. */
   .media-frame[data-fit="mat"] .media-image {
     position: relative;
     width: min(
@@ -1576,7 +1584,8 @@
       2 *
       var(--media-mat-inset),
       (100cqh - 2 * var(--media-mat-inset)) *
-      var(--media-ratio, 1)
+      var(--media-ratio, 1),
+      calc(var(--media-natural-width, 9999px) * 1.6)
     );
     height: auto;
     aspect-ratio: var(--media-ratio, auto);
@@ -1647,13 +1656,28 @@
         2 *
         var(--media-mat-inset),
         (100cqh - 2 * var(--media-mat-inset)) *
-        var(--media-ratio, 1)
+        var(--media-ratio, 1),
+        calc(var(--media-natural-width, 9999px) * 1.6)
       );
       height: auto;
       aspect-ratio: var(--media-ratio, auto);
       object-fit: contain;
       border-radius: calc(var(--radius) - 8px);
       box-shadow: var(--shadow-media-mat);
+    }
+  }
+
+  /* Below g2, reference row cards size to their content so 2-line titles
+     and creator lines never slice vertically inside a 108px square row. */
+  @media (width < 840px) {
+    .reference-rows-card {
+      grid-template-rows: auto;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+
+    .reference-rows-card > a {
+      grid-row: auto;
     }
   }
 

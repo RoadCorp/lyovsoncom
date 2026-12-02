@@ -4,7 +4,12 @@ import { SkeletonGrid } from "@/components/grid";
 import { LoadingTransition } from "@/components/loading-transition";
 import { SearchPageContent } from "@/search/page-content";
 import { normalizeSearchQuery } from "@/search/query";
-import { buildSeoMetadata } from "@/utilities/seo-metadata";
+import { buildDynamicOgImageUrl } from "@/utilities/og-image";
+import {
+  buildSeoMetadata,
+  DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
+  DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
+} from "@/utilities/seo-metadata";
 
 export const prefetch = "partial";
 
@@ -55,9 +60,13 @@ export async function generateMetadata({
     description,
     canonicalPath: "/search",
     image: {
-      url: "/og-image.png",
-      width: 1200,
-      height: 630,
+      url: buildDynamicOgImageUrl({
+        eyebrow: "Search",
+        title: normalizedQuery ? `"${normalizedQuery}"` : "Search the Archive",
+        meta: "Essays, notes, reviews & activities",
+      }),
+      width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
+      height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
       alt: title,
     },
     robots: {

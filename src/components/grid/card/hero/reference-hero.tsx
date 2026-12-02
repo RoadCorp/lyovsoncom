@@ -1,4 +1,4 @@
-import { ExternalLink } from "lucide-react";
+import { ArrowLeft, ExternalLink } from "lucide-react";
 import { Fragment, ViewTransition } from "react";
 import {
   REFERENCE_TYPE_LABELS,
@@ -10,6 +10,7 @@ import { GridCard } from "@/components/grid/card";
 import { getActivityReferenceIcon } from "@/components/grid/card/activity/shared";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
+import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
@@ -17,7 +18,11 @@ import { MediaFallback } from "@/components/Media/media-fallback";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
 import { getWholes, groupCredits } from "@/utilities/reference-links";
-import { referenceRoute } from "@/utilities/routes";
+import {
+  activitiesRoute,
+  referenceRoute,
+  transitionTypes,
+} from "@/utilities/routes";
 import {
   frontendViewTransitionClasses,
   getReferenceMediaTransitionName,
@@ -154,16 +159,27 @@ export const GridCardHeroReference = ({
 
       <HeroStage>
         <div className="flex h-full flex-col gap-4">
-          <HeroEyebrow>
-            <span className="card-eyebrow" key="type">
-              {typeLabel}
-            </span>
-            {reference.year ? (
-              <span className="tone-muted" key="year">
-                {reference.year}
+          <div className="flex flex-col items-start gap-1.5">
+            <IntentLink
+              aria-label="Back to activities"
+              className="hero-back-link"
+              href={activitiesRoute()}
+              transitionTypes={[transitionTypes.navBack]}
+            >
+              <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
+              <span>Activities</span>
+            </IntentLink>
+            <HeroEyebrow>
+              <span className="card-eyebrow" key="type">
+                {typeLabel}
               </span>
-            ) : null}
-          </HeroEyebrow>
+              {reference.year ? (
+                <span className="tone-muted" key="year">
+                  {reference.year}
+                </span>
+              ) : null}
+            </HeroEyebrow>
+          </div>
           <div className="flex flex-1 flex-col justify-center gap-3">
             <ViewTransition
               name={getReferenceTitleTransitionName(reference.slug)}

@@ -6,6 +6,7 @@ import { GridCardSection } from "@/components/grid/card/section";
 import type { GridSlot } from "@/components/grid/layout";
 import { EternityKnot, Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
+import { transitionTypes } from "@/utilities/routes";
 
 interface GridCardArchiveTitleProps {
   announce?: boolean;
@@ -65,6 +66,7 @@ export function GridCardArchiveTitle({
             <AppLink
               className="archive-head-back content-link type-eyebrow inline-flex items-center gap-1.5"
               href={back.href}
+              transitionTypes={[transitionTypes.navBack]}
             >
               <ArrowLeft aria-hidden="true" className="h-3.5 w-3.5" />
               {back.label}

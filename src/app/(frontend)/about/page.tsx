@@ -59,13 +59,15 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
         <div className="flex flex-1 flex-col items-center justify-center gap-3">
           {avatarMedia?.url ? (
             <div className="media-frame h-20 w-20 overflow-hidden rounded-full">
-              <Image
-                alt=""
-                className="h-full w-full object-cover"
-                height={80}
-                src={avatarMedia.url}
-                width={80}
-              />
+              <span className="media-picture">
+                <Image
+                  alt=""
+                  className="media-image h-full w-full object-cover"
+                  height={80}
+                  src={avatarMedia.url}
+                  width={80}
+                />
+              </span>
             </div>
           ) : null}
           <IntentLink

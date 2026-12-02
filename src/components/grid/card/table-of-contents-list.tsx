@@ -6,8 +6,10 @@ import { cn } from "@/lib/utils";
 import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
 
 export function TableOfContentsList({
+  closeParentDisclosure = false,
   headings,
 }: {
+  closeParentDisclosure?: boolean;
   headings: LexicalHeading[];
 }) {
   const [activeId, setActiveId] = useState<string>(headings[0]?.id ?? "");
@@ -78,7 +80,7 @@ export function TableOfContentsList({
   }, [headings]);
 
   return (
-    <ol className="flex flex-col gap-2">
+    <ol className="toc-list">
       {headings.map((heading) => {
         const isActive = activeId === heading.id;
 
@@ -87,13 +89,21 @@ export function TableOfContentsList({
             <a
               aria-current={isActive ? "location" : undefined}
               className={cn(
-                "ui-meta-link items-start gap-2.5 leading-snug",
+                "toc-link ui-meta-link items-start gap-2.5 leading-snug",
                 heading.level === 2
                   ? "tone-heading text-sm font-medium"
                   : "tone-muted text-xs",
                 isActive && "toc-link--active"
               )}
               href={`#${heading.id}`}
+              onClick={(event) => {
+                setActiveId(heading.id);
+                if (closeParentDisclosure) {
+                  event.currentTarget
+                    .closest("details")
+                    ?.removeAttribute("open");
+                }
+              }}
             >
               {heading.level === 2 ? (
                 <Lozenge

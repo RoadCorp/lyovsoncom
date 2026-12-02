@@ -11,7 +11,12 @@ import {
 import { Finis } from "@/components/ornaments";
 import { formatShortDate } from "@/utilities/date";
 import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
-import { buildSeoMetadata } from "@/utilities/seo-metadata";
+import { buildDynamicOgImageUrl } from "@/utilities/og-image";
+import {
+  buildSeoMetadata,
+  DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
+  DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
+} from "@/utilities/seo-metadata";
 import {
   getCanonicalSiteOrigin,
   PUBLIC_CONTACT_EMAIL,
@@ -37,9 +42,13 @@ export const metadata: Metadata = {
     canonicalPath: "/ai-docs",
     keywords: ["crawler policy", "feeds", "sitemap", "robots.txt"],
     image: {
-      url: "/og-image.png",
-      width: 1200,
-      height: 630,
+      url: buildDynamicOgImageUrl({
+        eyebrow: "Documentation",
+        title: "Crawler Access Policy",
+        meta: "Feeds, sitemap & robots policy",
+      }),
+      width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
+      height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
       alt: "Crawler Access Policy",
     },
     robots: {

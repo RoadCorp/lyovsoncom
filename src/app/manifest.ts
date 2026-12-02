@@ -6,10 +6,10 @@ export default function manifest(): MetadataRoute.Manifest {
   const siteUrl = getCanonicalSiteOrigin();
 
   return {
-    name: "Lyóvson.com - Writing, Projects & Research",
+    name: "Lyóvson.com - Writing, Projects & Archive",
     short_name: "Lyóvson",
     description:
-      "Official website of Rafa and Jess Lyóvson featuring writing, projects, and research on programming, design, philosophy, and technology.",
+      "Personal publication and archive of Rafa and Jess Lyóvson: essays, notes, projects, and logged books, films, music, and games.",
     start_url: "/",
     display: "standalone",
     background_color: browserTheme.manifest,
@@ -78,14 +78,7 @@ export default function manifest(): MetadataRoute.Manifest {
         sizes: "1200x630",
         type: "image/png",
         form_factor: "wide",
-        label: "Homepage of Lyóvson.com",
-      },
-      {
-        src: `${siteUrl}/og-image.png`,
-        sizes: "1200x630",
-        type: "image/png",
-        form_factor: "narrow",
-        label: "Lyóvson.com mobile view",
+        label: "Lyóvson.com crest and wordmark",
       },
     ],
     shortcuts: [
