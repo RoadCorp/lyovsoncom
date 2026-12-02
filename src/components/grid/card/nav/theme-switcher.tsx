@@ -1,6 +1,6 @@
 "use client";
 
-import { SunMoon } from "lucide-react";
+import { Moon, Sun, SunMoon } from "lucide-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
@@ -32,6 +32,11 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
       resolvedNext: next,
     });
 
+  let Icon = SunMoon;
+  if (mounted) {
+    Icon = current === "dark" ? Sun : Moon;
+  }
+
   return (
     <button
       aria-keyshortcuts="T"
@@ -41,7 +46,7 @@ export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
       title={label}
       type="button"
     >
-      <SunMoon aria-hidden="true" className="h-5 w-5" />
+      <Icon aria-hidden="true" className="h-5 w-5" />
     </button>
   );
 };

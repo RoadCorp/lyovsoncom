@@ -1,6 +1,7 @@
 const DEFAULT_ARCHIVE_PAGE_SIZE = 25;
-
-export const POSTS_PER_PAGE = DEFAULT_ARCHIVE_PAGE_SIZE;
+// Twelve posts per page (1 lead + 11 cards + 1 pagination card) fills complete
+// rows of three on desktop (`g3`) with zero trailing gaps and fewer image loads.
+export const POSTS_PER_PAGE = 12;
 export const ACTIVITIES_PER_PAGE = DEFAULT_ARCHIVE_PAGE_SIZE;
 export const PROJECT_POSTS_PER_PAGE = DEFAULT_ARCHIVE_PAGE_SIZE;
 export const TOPIC_POSTS_PER_PAGE = DEFAULT_ARCHIVE_PAGE_SIZE;

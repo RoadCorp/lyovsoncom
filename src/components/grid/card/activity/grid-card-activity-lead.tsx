@@ -8,6 +8,7 @@ import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import type { Activity } from "@/payload-types";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
+import { cleanReferenceDescription } from "@/utilities/reference-description";
 import {
   activityRoute,
   lyovsonRoute,
@@ -67,7 +68,10 @@ export function GridCardActivityLead({
 
   return (
     <GridCardLead
-      dek={reference?.description}
+      dek={cleanReferenceDescription(reference?.description, {
+        creator: reference?.creator,
+        year: reference?.year,
+      })}
       eyebrow={[
         <span
           className="card-eyebrow"

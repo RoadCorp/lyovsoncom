@@ -1,10 +1,10 @@
 import { Mail, UserRound } from "lucide-react";
 import { ViewTransition } from "react";
+import { ActiveLinkLine } from "@/components/active-link-line";
 import { GridCard } from "@/components/grid/card";
 import { GridCardNavItem } from "@/components/grid/card/nav/grid-card-nav-item";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
-import { LinkLine } from "@/components/link-line";
 import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
@@ -118,7 +118,7 @@ export const GridCardUser = ({ user, className }: Props) => {
             ) : null}
             {user?.username ? (
               <div className="hero-footer w-full pt-3">
-                <LinkLine
+                <ActiveLinkLine
                   label={`${userName}'s pages`}
                   links={[
                     { href: lyovsonBioRoute(user.username), text: "Bio" },

@@ -28,6 +28,7 @@ import { publishedPostsWhere } from "@/utilities/content-queries";
 import { formatShortDate } from "@/utilities/date";
 import { ensureStaticParams } from "@/utilities/ensure-static-params";
 import { extractLexicalHeadings } from "@/utilities/extract-lexical-headings";
+import { getFirstParagraphLength } from "@/utilities/extract-lexical-text";
 import {
   generateArticleSchema,
   generateBreadcrumbSchema,
@@ -161,6 +162,8 @@ async function PostPageContent({ params: paramsPromise }: Args) {
   const headings = extractLexicalHeadings(post.content);
   const hasContents = headings.length >= 3;
   const isArticle = (post.type || "article") === "article";
+  const useWoodcutInitial =
+    isArticle && getFirstParagraphLength(post.content) >= 120;
   const canonicalUrl = absoluteUrl(postRoute(slug));
   const railFlags = { hasContents, hasReferences };
 
@@ -209,7 +212,7 @@ async function PostPageContent({ params: paramsPromise }: Args) {
               <TableOfContentsDisclosure headings={headings} />
             ) : null}
             <RichText
-              className={cn(isArticle && "content-prose--article")}
+              className={cn(useWoodcutInitial && "content-prose--article")}
               content={post.content}
               enableGutter={false}
               enableProse={true}

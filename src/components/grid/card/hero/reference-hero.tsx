@@ -17,6 +17,7 @@ import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
+import { cleanReferenceDescription } from "@/utilities/reference-description";
 import { getWholes, groupCredits } from "@/utilities/reference-links";
 import {
   activitiesRoute,
@@ -125,6 +126,10 @@ export const GridCardHeroReference = ({
       : null;
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
   const host = reference.url ? linkHost(reference.url) : null;
+  const cleanedDescription = cleanReferenceDescription(reference.description, {
+    creator: reference.creator,
+    year: reference.year,
+  });
 
   return (
     <GridCard
@@ -197,9 +202,9 @@ export const GridCardHeroReference = ({
             </ViewTransition>
             <ReferenceByline reference={reference} />
             <ReferenceWholes reference={reference} />
-            {reference.description ? (
+            {cleanedDescription ? (
               <p className="tone-muted line-clamp-3 text-sm">
-                {reference.description}
+                {cleanedDescription}
               </p>
             ) : null}
           </div>

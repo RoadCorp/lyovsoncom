@@ -147,18 +147,18 @@ async function NowPageContent() {
         </GridCardSection>
 
         <GridCardSection className="surface-rail-panel g3:col-start-5 g3:col-end-7 g3:row-start-1 g3:row-end-4 relative col-start-1 col-end-4 row-start-5 row-end-7 flex flex-col items-center justify-center gap-3 text-center">
-          <dl className="tally tally--counts g3:flex g3:flex-col g3:gap-3">
+          <dl className="tally tally--counts now-tally">
             {ongoingActivities.length > 0 ? (
-              <div className="tally-item g3:border-s-0">
+              <div className="tally-item">
                 <dt className="type-eyebrow tone-muted">Under Way</dt>
                 <dd className="tally-value">{ongoingActivities.length}</dd>
               </div>
             ) : null}
-            <div className="tally-item g3:border-s-0">
+            <div className="tally-item">
               <dt className="type-eyebrow tone-muted">Logged</dt>
               <dd className="tally-value">{totalActivities}</dd>
             </div>
-            <div className="tally-item g3:border-s-0">
+            <div className="tally-item">
               <dt className="type-eyebrow tone-muted">Posts</dt>
               <dd className="tally-value">{postCount.totalDocs}</dd>
             </div>

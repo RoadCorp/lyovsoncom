@@ -1,7 +1,9 @@
 import { AppLink } from "@/components/app-link";
 import { Lozenge } from "@/components/ornaments";
+import { cn } from "@/lib/utils";
 
 export interface LinkLineItem {
+  current?: boolean;
   href: string;
   text: string;
 }
@@ -24,7 +26,11 @@ export function LinkLine({
               <Lozenge className="link-line-sep ornament-gilt" size={6} />
             ) : null}
             <AppLink
-              className="ui-meta-link type-eyebrow"
+              aria-current={link.current ? "page" : undefined}
+              className={cn(
+                "ui-meta-link type-eyebrow",
+                link.current && "link-line-current"
+              )}
               href={link.href}
               prefetch={false}
             >

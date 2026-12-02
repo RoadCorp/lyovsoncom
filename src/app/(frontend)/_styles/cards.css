@@ -1110,6 +1110,23 @@
     .link-line:has(> li:nth-child(4)) > li:nth-child(odd) .link-line-sep {
       display: none;
     }
+
+    /* When an odd link count (e.g. 5 on 404) leaves a trailing item alone on
+       the final row, centre it across both columns instead of stranding left. */
+    .link-line:has(> li:nth-child(4)) > li:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+      justify-self: center;
+    }
+  }
+
+  /* Active section link inside LinkLine (e.g. Bio on /rafa/bio). */
+  .link-line-current {
+    color: var(--fg-heading);
+  }
+
+  .link-line-current > span {
+    text-decoration-thickness: 2px;
+    text-decoration-color: var(--gilt);
   }
 
   /* Pagination as a framed ledger: rubric at top, page buttons centred with
@@ -1182,6 +1199,28 @@
   .tally-item + .tally-item {
     border-inline-start: 1px solid
       color-mix(in oklab, var(--ornament-line) 76%, transparent);
+  }
+
+  /* On /now at g3+ the 3 stats stack vertically with crisp horizontal rules
+     and tight number-to-label pairing so each group reads distinctly. */
+  @media (min-width: 1260px) {
+    .now-tally {
+      display: flex;
+      flex-direction: column;
+      gap: 0.875rem;
+    }
+
+    .now-tally .tally-item {
+      gap: 0.25rem;
+      padding-inline: 0;
+    }
+
+    .now-tally .tally-item + .tally-item {
+      padding-top: 0.875rem;
+      border-inline-start: 0;
+      border-top: 1px solid
+        color-mix(in oklab, var(--ornament-line) 76%, transparent);
+    }
   }
 
   .tally-value {
@@ -1857,6 +1896,30 @@
       flex-direction: row;
       justify-content: space-between;
       text-align: start;
+    }
+  }
+
+  /* Generous search form inside burgundy /search plates: restore readable
+     input tokens on the plate ground while keeping the submit seal burgundy. */
+  .surface-plate .archive-search-form {
+    --fg-heading: var(--ink);
+    --fg-muted: color-mix(in oklab, var(--ink) 68%, var(--paper));
+    --border: var(--plate-line);
+  }
+
+  .dark .surface-plate .archive-search-form {
+    --fg-heading: var(--foam);
+    --fg-muted: color-mix(in oklab, var(--foam) 70%, var(--background));
+  }
+
+  /* Comfortable 44px touch targets on coarse-pointer (phone/tablet) devices. */
+  @media (pointer: coarse) {
+    .hero-back-link,
+    .toc-link,
+    .post-colophon-actions :is(a, button),
+    .site-footer .ui-meta-link,
+    .rubric-tag-link {
+      min-height: 2.75rem;
     }
   }
 }
