@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { PaginatedDocs } from "payload";
 import type { Activity } from "@/payload-types";
 import { ACTIVITY_PREVIEW_LIMIT } from "@/utilities/activity-preview";
+import { findSortedActivitiesPage } from "@/utilities/activity-sort";
 import { activitySummarySelect } from "@/utilities/activity-summary";
 import type { ActivityFilterType } from "@/utilities/activity-type";
 import { ACTIVITY_FILTER_TYPES } from "@/utilities/activity-type";
@@ -60,22 +61,11 @@ export async function getLatestActivities(
   cacheLife("activities");
 
   const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "activities",
-    select: activitySummarySelect,
-    depth: 2,
+  return findSortedActivitiesPage(payload, {
     limit,
-    // Keep participant relation data available for public activity cards.
-    // Lyovson read access is private, so relation population needs overrideAccess.
-    overrideAccess: true,
-    sort: "-finishedAt",
+    page: 1,
     where: publicActivitiesWhere(),
   });
-
-  return {
-    ...result,
-    docs: result.docs as Activity[],
-  };
 }
 
 export async function getLatestLyovsonActivities(
@@ -95,17 +85,13 @@ export async function getLatestLyovsonActivities(
   }
 
   const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "activities",
-    select: activitySummarySelect,
-    depth: 2,
+  const result = await findSortedActivitiesPage(payload, {
     limit,
-    overrideAccess: true,
-    sort: "-finishedAt",
+    page: 1,
     where: lyovsonActivitiesWhere(user.id),
   });
 
-  return result.docs as Activity[];
+  return result.docs;
 }
 
 export async function getPaginatedActivities(
@@ -118,23 +104,11 @@ export async function getPaginatedActivities(
   cacheLife("activities");
 
   const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "activities",
-    select: activitySummarySelect,
-    depth: 2,
+  return findSortedActivitiesPage(payload, {
     limit,
     page: pageNumber,
-    // Keep participant relation data available for public activity cards.
-    // Lyovson read access is private, so relation population needs overrideAccess.
-    overrideAccess: true,
-    sort: "-finishedAt",
     where: publicActivitiesWhere(),
   });
-
-  return {
-    ...result,
-    docs: result.docs as Activity[],
-  };
 }
 
 export async function getActivityCount() {
@@ -191,14 +165,9 @@ export async function getActivitiesByType(
   cacheLife("activities");
 
   const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "activities",
-    select: activitySummarySelect,
-    depth: 2,
+  return findSortedActivitiesPage(payload, {
     limit,
     page: pageNumber,
-    overrideAccess: true,
-    sort: "-finishedAt",
     where: {
       ...publicActivitiesWhere(),
       activityType: {
@@ -206,11 +175,6 @@ export async function getActivitiesByType(
       },
     },
   });
-
-  return {
-    ...result,
-    docs: result.docs as Activity[],
-  };
 }
 
 export async function getLyovsonActivityTypeCounts(
@@ -268,14 +232,9 @@ export async function getLyovsonActivitiesByType(
   }
 
   const payload = await getPayloadClient();
-  const result = await payload.find({
-    collection: "activities",
-    select: activitySummarySelect,
-    depth: 2,
+  return findSortedActivitiesPage(payload, {
     limit,
     page: pageNumber,
-    overrideAccess: true,
-    sort: "-finishedAt",
     where: {
       ...lyovsonActivitiesWhere(user.id),
       activityType: {
@@ -283,9 +242,4 @@ export async function getLyovsonActivitiesByType(
       },
     },
   });
-
-  return {
-    ...result,
-    docs: result.docs as Activity[],
-  };
 }

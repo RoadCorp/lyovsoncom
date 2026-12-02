@@ -22,7 +22,7 @@ import {
   getLyovsonPersonInput,
   getLyovsonVoiceClass,
 } from "@/utilities/lyovson-person";
-import { absoluteUrl } from "@/utilities/routes";
+import { absoluteUrl, lyovsonRoute } from "@/utilities/routes";
 import {
   buildLyovsonMetadata,
   buildLyovsonNotFoundMetadata,
@@ -64,6 +64,7 @@ async function PageContent({ params }: PageProps) {
 
       <GridCardArchiveTitle
         eyebrow={displayName}
+        eyebrowHref={lyovsonRoute(username)}
         slot="profilePlate"
         title={
           <>

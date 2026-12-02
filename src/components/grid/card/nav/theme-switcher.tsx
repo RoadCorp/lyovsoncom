@@ -5,24 +5,16 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 import { revealTheme } from "@/utilities/theme-reveal";
-import { GridCardNavItem } from "./grid-card-nav-item";
 import type { ResolvedTheme } from "./theme-utils";
 import { getNextTheme, THEME_LABELS, toThemeChoice } from "./theme-utils";
 
 interface ThemeSwitcherProps {
   className?: string;
-  /**
-   * A tile with its label (the compact phone menu), or the gilt seal on the
-   * masthead corner and compact bar, icon-only with the same accessible name.
-   */
-  variant?: "seal" | "tile";
 }
 
-// Says which mode is active, and keeps "follow the device" one press away.
-export const ThemeSwitcher = ({
-  className,
-  variant = "tile",
-}: ThemeSwitcherProps) => {
+// The gilt theme seal on the masthead corner and compact bar: says which mode
+// is active, and keeps "follow the device" one press away.
+export const ThemeSwitcher = ({ className }: ThemeSwitcherProps) => {
   const { theme, setTheme, systemTheme } = useTheme();
   // The stored choice is only known in the browser; render the neutral
   // label on the server and first client render to avoid a mismatch.
@@ -43,32 +35,16 @@ export const ThemeSwitcher = ({
       resolvedNext: next === "system" ? resolvedSystem : next,
     });
 
-  if (variant === "seal") {
-    return (
-      <button
-        aria-keyshortcuts="T"
-        aria-label={label}
-        className={cn("nav-theme-seal surface-plate ui-interactive", className)}
-        onClick={(event) => switchTheme(event.currentTarget)}
-        title={label}
-        type="button"
-      >
-        <SunMoon aria-hidden="true" className="h-5 w-5" />
-      </button>
-    );
-  }
-
   return (
-    <GridCardNavItem
+    <button
       aria-keyshortcuts="T"
       aria-label={label}
-      className={className}
+      className={cn("nav-theme-seal surface-plate ui-interactive", className)}
       onClick={(event) => switchTheme(event.currentTarget)}
-      shortcut="T"
-      variant="button"
+      title={label}
+      type="button"
     >
-      <SunMoon aria-hidden="true" className="h-7 w-7" />
-      <span>{mounted ? THEME_LABELS[current] : "Theme"}</span>
-    </GridCardNavItem>
+      <SunMoon aria-hidden="true" className="h-5 w-5" />
+    </button>
   );
 };

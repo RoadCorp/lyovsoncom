@@ -68,7 +68,9 @@ export default async function Page() {
       {totalPages > 1 && page ? (
         <Pagination
           getPageHref={(pageNumber) => activitiesPageRoute(pageNumber)}
+          itemLabel={totalDocs === 1 ? "entry" : "entries"}
           page={page}
+          totalItems={totalDocs}
           totalPages={totalPages}
         />
       ) : null}

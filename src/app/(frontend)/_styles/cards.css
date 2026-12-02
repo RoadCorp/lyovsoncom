@@ -103,6 +103,13 @@
     min-height: 1.5rem;
   }
 
+  /* In the vertical plate the knot separates the back link from the
+     eyebrow; from g3 (grid.css), where the head flattens into a rubric
+     band and hides the knot, this lozenge separates them. */
+  .archive-head-sep {
+    display: none;
+  }
+
   /* The title stage leaves room for two lines under the eyebrow; let the
      clamp (not the flex parent) truncate, so long titles end in an ellipsis. */
   .surface-title-stage .card-title {
@@ -181,12 +188,18 @@
   }
 
   /* One line: an item that doesn't fit wraps onto a second line, which is
-     clipped, so a byline loses whole topics, never half a word. */
+     clipped, so a byline loses whole topics, never half a word. The padding
+     and matching negative margin leave room for the base-layer 2px gilt
+     focus outline at its 3px offset, while row-gap keeps wrapped lines past
+     the clip edge. */
   .card-byline {
     display: flex;
     flex-wrap: wrap;
+    row-gap: 0.5rem;
     align-items: center;
-    max-height: 1lh;
+    max-height: calc(1lh + 0.75rem);
+    padding: 0.375rem;
+    margin: -0.375rem;
     overflow: clip;
   }
 
@@ -450,12 +463,12 @@
     }
   }
 
-  /* The theme: a 44px struck burgundy-and-gilt seal set on the masthead
-     panel's top-right corner arc, cut from the card and plate by a
-     page-coloured ring so both its rim and its focus outline keep contrast
-     in every nav mode (hero, menu and search) while staying clear of the
-     neighbouring card and narrow viewports. Below g2 on an inner page the
-     compact bar carries the same seal as its own control (compact-bar.tsx). */
+  /* The theme: a 44px struck burgundy-and-gilt seal set on the nav card's
+     top-right corner arc, cut from the card and plate by a page-coloured
+     ring so both its rim and its focus outline keep contrast in every nav
+     mode (hero, menu and search) while staying clear of the neighbouring
+     card and narrow viewports. Below g2 on an inner page the compact bar
+     carries the same seal as its own control (compact-bar.tsx). */
   .site-nav {
     contain: layout style;
     overflow: visible;
@@ -463,13 +476,7 @@
 
   .nav-theme-seal {
     --seal-size: 2.75rem;
-    --seal-offset: calc(
-      var(--grid-frame-padding) +
-      (var(--radius) - 2px) *
-      (1 - 1 / 1.4142) -
-      var(--seal-size) /
-      2
-    );
+    --seal-offset: calc(0.3125rem - var(--grid-gap));
     --ring-offset: 1px;
     position: absolute;
     top: var(--seal-offset);
@@ -689,6 +696,13 @@
     }
   }
 
+  /* Hairline brand marks (such as Postgres's elephant) anti-alias dim at
+     label size; a subtle stroke in currentColor holds their line weight. */
+  .rubric-jewel:where([data-mark]) svg {
+    stroke: currentColor;
+    stroke-width: 0.45;
+  }
+
   [data-activity-type="read"] {
     --activity-tint: var(--activity-read);
     color: var(--activity-read);
@@ -864,6 +878,15 @@
     align-items: center;
   }
 
+  .register-entry-title {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    line-height: var(--text-lg--line-height);
+    color: var(--fg-heading);
+    text-wrap: balance;
+  }
+
   .register-entry-pending {
     font-family: var(--font-display);
     font-size: var(--text-lg);
@@ -907,16 +930,29 @@
 
   /* The topics as a book's index (GridCardTopicIndex): the name in the
      display face, a dotted leader to the count, the newest post beneath in
-     italic; the entries share the card's height evenly. */
-  /* Each entry keeps a quarter of the card, a full card's pitch, and a
-     card of fewer entries sets them as a centred group at that pitch
-     rather than spreading them apart. */
+     italic. On phones the card sizes to its entries; from g2 each entry
+     keeps a quarter of the card from the top so shorter cards align with
+     their neighbours at one pitch. */
   .topic-index {
     display: grid;
     flex: 1;
-    grid-auto-rows: calc(100% / 4);
-    align-content: center;
+    grid-auto-rows: auto;
+    gap: 0.875rem;
+    align-content: start;
     min-width: 0;
+  }
+
+  @media (min-width: 840px) {
+    .topic-index-card {
+      grid-template-rows: minmax(0, 1fr);
+      min-height: var(--grid-card-1x1);
+      aspect-ratio: 1 / 1;
+    }
+
+    .topic-index {
+      grid-auto-rows: calc(100% / 4);
+      gap: 0;
+    }
   }
 
   .topic-index-entry {
@@ -992,20 +1028,72 @@
     justify-content: center;
   }
 
-  /* Four links or more don't hold one line on a phone, and a wrapped line
-     would start on a lone lozenge: there they are set two by two, parted
-     by the grid's gap, not by lozenges. */
+  /* Four links or more don't hold one line on a phone: set two by two,
+     paired inward around a single vertical axis of gilt lozenges so short
+     labels on one row never drift apart above wider labels on the next. */
   @media (width < 840px) {
     .link-line:has(> li:nth-child(4)) {
       display: grid;
       grid-template-columns: repeat(2, auto);
       justify-content: center;
-      justify-items: center;
     }
 
-    .link-line:has(> li:nth-child(4)) .link-line-sep {
+    .link-line:has(> li:nth-child(4)) > li:nth-child(odd) {
+      justify-self: end;
+    }
+
+    .link-line:has(> li:nth-child(4)) > li:nth-child(even) {
+      justify-self: start;
+    }
+
+    .link-line:has(> li:nth-child(4)) > li:nth-child(odd) .link-line-sep {
       display: none;
     }
+  }
+
+  /* Pagination as a framed ledger: rubric at top, page buttons centred with
+     no empty wells, and first/last navigation under a hairline. */
+  .pagination-ledger {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    justify-content: space-between;
+    text-align: center;
+  }
+
+  .pagination-pages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .pagination-page {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 3rem;
+    min-height: 3rem;
+    padding-inline: 0.625rem;
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--fg-heading);
+    border-radius: calc(var(--radius) - 2px);
+  }
+
+  .pagination-page.pagination-current {
+    padding-bottom: 0.375rem;
+  }
+
+  .pagination-current-mark {
+    position: absolute;
+    bottom: 0.3125rem;
+    left: 50%;
+    translate: -50% 0;
   }
 
   /* A tally: counts or keys over their labels in equal columns, parted by

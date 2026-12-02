@@ -53,7 +53,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
   // The legend names the card's role; the heading names the person.
   return (
     <GridCard frameLabel="Direct line">
-      <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
+      <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col gap-4">
         <div className="space-y-2 text-center">
           <IntentLink
             className="card-title ui-drawn-title tone-heading text-lg"
@@ -105,7 +105,7 @@ function PersonContactCard({ profile }: { profile: PublicProfile }) {
           })}
         </ul>
 
-        <div className="hero-footer pt-3">
+        <div className="hero-footer mt-auto pt-3">
           <LinkLine
             label={`${profile.name}'s contact page`}
             links={[
@@ -136,7 +136,8 @@ async function ContactPageContent() {
     <>
       <JsonLd data={breadcrumbSchema} />
 
-      <GridCard crest={true} slot="hero">
+      {/* Six units: two full rows of three, so wider grids keep three columns. */}
+      <GridCard className="grid-width-3" crest={true} slot="hero">
         <GridCardSection
           className={cn(
             "surface-nav-stage relative flex flex-col items-center justify-center gap-3 text-center",
@@ -200,7 +201,7 @@ async function ContactPageContent() {
         frameLabel="Follow & Feeds"
         id={FOLLOW_AND_FEEDS_ID}
       >
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col gap-4">
           <div className="space-y-2 text-center">
             <h2 className="tone-heading card-title text-lg">
               Stay in the Loop
@@ -212,9 +213,9 @@ async function ContactPageContent() {
             </p>
           </div>
 
-          <FeedLinksGrid jsonLabel="JSON" />
+          <FeedLinksGrid />
 
-          <div className="hero-footer pt-3">
+          <div className="hero-footer mt-auto pt-3">
             <LinkLine
               label="Policy"
               links={[{ href: privacyPolicyRoute(), text: "Privacy Policy" }]}

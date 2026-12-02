@@ -4,6 +4,7 @@ import { GridCard } from "@/components/grid/card";
 import { GridCardNavItem } from "@/components/grid/card/nav/grid-card-nav-item";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
+import { LinkLine } from "@/components/link-line";
 import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
@@ -13,6 +14,12 @@ import { cn } from "@/lib/utils";
 import type { Media as MediaDoc } from "@/payload-types";
 import type { PublicProfile } from "@/utilities/get-lyovson-profile";
 import { getLyovsonVoiceClass } from "@/utilities/lyovson-person";
+import {
+  lyovsonActivitiesRoute,
+  lyovsonBioRoute,
+  lyovsonContactRoute,
+  lyovsonPostsRoute,
+} from "@/utilities/routes";
 import { getKnownLyovsonContactEmail } from "@/utilities/site-config";
 import { SOCIAL_ICON_MAP } from "@/utilities/social-icons";
 
@@ -107,6 +114,25 @@ export const GridCardUser = ({ user, className }: Props) => {
                   <Mail aria-hidden="true" className="h-3.5 w-3.5" />
                   <span>{contactEmail}</span>
                 </a>
+              </div>
+            ) : null}
+            {user?.username ? (
+              <div className="hero-footer w-full pt-3">
+                <LinkLine
+                  label={`${userName}'s pages`}
+                  links={[
+                    { href: lyovsonBioRoute(user.username), text: "Bio" },
+                    { href: lyovsonPostsRoute(user.username), text: "Posts" },
+                    {
+                      href: lyovsonActivitiesRoute(user.username),
+                      text: "Activities",
+                    },
+                    {
+                      href: lyovsonContactRoute(user.username),
+                      text: "Contact",
+                    },
+                  ]}
+                />
               </div>
             ) : null}
           </div>

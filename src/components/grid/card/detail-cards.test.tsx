@@ -1,13 +1,19 @@
+import { readFileSync } from "node:fs";
+import path from "node:path";
 import type { ReactElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { GridCardActivityEntry } from "@/components/grid/card/activity/grid-card-activity-entry";
 import { GridCardActivityReview } from "@/components/grid/card/activity/grid-card-activity-review";
+import { GridCardArchiveTitle } from "@/components/grid/card/archive-title";
 import {
   GridCardProjectFacts,
   GridCardRelatedProjects,
+  ProjectCaseStudy,
 } from "@/components/grid/card/project/details";
+import { GridCardUser } from "@/components/grid/card/user";
 import type { Activity, Project } from "@/payload-types";
+import type { PublicProfile } from "@/utilities/get-lyovson-profile";
 import type { ProjectCardData } from "@/utilities/get-projects";
 
 // Rich text pulls in embeds' stylesheets, which node can't load; these
@@ -94,5 +100,70 @@ describe("detail cards carry no icon-tile anatomy", () => {
     const markup = html(<GridCardRelatedProjects projects={[related]} />);
     expect(markup).not.toMatch(LUCIDE_ICON);
     expect(markup).toContain("woodcut-initial");
+  });
+
+  it("illuminates a targeted activity entry with the gilt ring token and carries the work's title", () => {
+    const markup = html(<GridCardActivityEntry activity={activity} />);
+    expect(markup).toContain("target:ring-ring");
+    expect(markup).not.toContain("target:ring-current");
+    expect(markup).toContain("Ted Lasso");
+  });
+
+  it("exposes profile wayfinding links on GridCardUser and links the bio plate back to the profile", () => {
+    const profile = {
+      id: 1,
+      name: "Rafa Lyóvson",
+      username: "rafa",
+      quote: "Monitoring the situation since 1991",
+      font: "mono",
+      avatar: null,
+      socialLinks: [],
+    } as unknown as PublicProfile;
+    const heroHtml = html(<GridCardUser user={profile} />);
+    expect(heroHtml).toContain('href="/rafa/bio"');
+    expect(heroHtml).toContain('href="/rafa/posts"');
+    expect(heroHtml).toContain('href="/rafa/activities"');
+    expect(heroHtml).toContain('href="/rafa/contact"');
+
+    const plateHtml = html(
+      <GridCardArchiveTitle
+        eyebrow="Rafa Lyóvson"
+        eyebrowHref="/rafa"
+        slot="profilePlate"
+        title="Bio"
+      />
+    );
+    expect(plateHtml).toContain('href="/rafa"');
+
+    const bioPageSource = readFileSync(
+      path.resolve(process.cwd(), "src/app/(frontend)/[lyovson]/bio/page.tsx"),
+      "utf8"
+    );
+    expect(bioPageSource).toContain("eyebrowHref={lyovsonRoute(username)}");
+  });
+
+  it("separates a topic band's back link and eyebrow with a gilt lozenge", () => {
+    const markup = html(
+      <GridCardArchiveTitle
+        back={{ href: "/topics", label: "All topics" }}
+        eyebrow="Topic"
+        status="6 posts"
+        title="Tech"
+      />
+    );
+    expect(markup).toContain("archive-head-sep");
+  });
+
+  it("spaces case-study sections with the grid spacing token rather than stacked gap-10 and margins", () => {
+    const markup = html(
+      <ProjectCaseStudy
+        sections={[
+          { id: "1", heading: "Problem", content: {} as never },
+          { id: "2", heading: "Design", content: {} as never },
+        ]}
+      />
+    );
+    expect(markup).not.toContain("gap-10");
+    expect(markup).toContain("gap-(--grid-section-gap)");
   });
 });

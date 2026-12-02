@@ -1,6 +1,7 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { References } from "@/collections/References";
 import type { Activity, Reference } from "@/payload-types";
+import { sortActivitiesByDisplayDate } from "@/utilities/activity-sort";
 import {
   publicActivitiesWhere,
   publishedPostsWhere,
@@ -78,7 +79,7 @@ export async function getReferenceHub(
   ]);
 
   return {
-    activities: activities.docs as Activity[],
+    activities: sortActivitiesByDisplayDate(activities.docs as Activity[]),
     posts: posts.docs,
     reference,
   };

@@ -4,6 +4,8 @@ import type { Reference } from "@/payload-types";
 import { GridCardReferences } from "./grid-card-references";
 
 const CREDIT = "Public domain · Vercel, via Wikimedia Commons";
+const SUMMARY_ONE_LINE =
+  /class="[^"]*\breference-row-summary\b[^"]*\bline-clamp-1\b[^"]*"/u;
 
 const vercel = {
   id: 7,
@@ -37,5 +39,12 @@ describe("a post's reference rows", () => {
     );
     expect(html).toContain("Host");
     expect(html).not.toContain("The cloud platform behind Next.js.");
+  });
+
+  it("clamps reference row summaries to one line so the type rubric pill stays clear of the bottom border", () => {
+    const html = renderToStaticMarkup(
+      <GridCardReferences references={[vercel]} />
+    );
+    expect(html).toMatch(SUMMARY_ONE_LINE);
   });
 });

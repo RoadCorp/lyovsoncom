@@ -174,6 +174,21 @@ describe("woodcut initial, light theme", () => {
   });
 });
 
+const MARK_STROKE_RULE =
+  /\.rubric-jewel:where\(\[data-mark\]\)\s+svg\s*\{[^}]*stroke:\s*currentColor/su;
+
+describe("dark hairline tool marks", () => {
+  it("lifts dark tool mark lightness and reinforces hairline SVGs so thin icons stay clear on the merlot well", () => {
+    const lightness = Number(themes.dark.get("--jewel-mark-lightness"));
+    expect(lightness).toBeGreaterThanOrEqual(0.9);
+    const cardsCss = readFileSync(
+      path.resolve(import.meta.dirname, "../app/(frontend)/_styles/cards.css"),
+      "utf8"
+    );
+    expect(cardsCss).toMatch(MARK_STROKE_RULE);
+  });
+});
+
 /** Lightness, chroma and hue (0-360) of an Oklab colour. */
 function lch(colour: Colour): [number, number, number] {
   const hue = (Math.atan2(colour[2], colour[1]) * 180) / Math.PI;

@@ -631,6 +631,10 @@
       text-align: start;
     }
 
+    .site-grid:has(.grid-slot-lead) .archive-head-sep {
+      display: inline-block;
+    }
+
     .site-grid:has(.grid-slot-lead)
       :is(.archive-head-knot, .archive-head-description) {
       display: none;
@@ -679,11 +683,6 @@
         .grid-width-3
       ) {
       --grid-cols: 3;
-    }
-
-    .grid-slot-reference-first {
-      grid-row: 1 / 2;
-      grid-column: 4 / 5;
     }
   }
 

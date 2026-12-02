@@ -1,9 +1,8 @@
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
-import type { ReactNode } from "react";
 import { ViewTransition } from "react";
 import { AppLink } from "@/components/app-link";
 import { GridCard, GridCardSection } from "@/components/grid";
-import { Lozenge } from "@/components/ornaments";
+import { EternityKnot, Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import { transitionTypes } from "@/utilities/routes";
 import { getArchiveCardTransitionName } from "@/utilities/view-transitions";
@@ -11,42 +10,24 @@ import { getArchiveCardTransitionName } from "@/utilities/view-transitions";
 interface PaginationProps {
   className?: string;
   getPageHref: (pageNumber: number) => string;
+  /** Optional unit label paired with `totalItems`, e.g. "entries". */
+  itemLabel?: string;
   page: number;
+  /** Optional total item count shown in the rubric ("Page 1 of 4 · 78 entries"). */
+  totalItems?: number;
   totalPages: number;
-}
-
-interface GridCell {
-  ariaLabel?: string;
-  disabled: boolean;
-  isCurrent: boolean;
-  key: string;
-  label: number | null | ReactNode;
-  target: number;
 }
 
 const MAX_WINDOW_SIZE = 7;
 const WINDOW_RADIUS = Math.floor(MAX_WINDOW_SIZE / 2);
 
-const cellPositions = [
-  "col-start-1 col-end-2 row-start-1 row-end-2",
-  "col-start-2 col-end-3 row-start-1 row-end-2",
-  "col-start-3 col-end-4 row-start-1 row-end-2",
-  "col-start-1 col-end-2 row-start-2 row-end-3",
-  "col-start-2 col-end-3 row-start-2 row-end-3",
-  "col-start-3 col-end-4 row-start-2 row-end-3",
-  "col-start-1 col-end-2 row-start-3 row-end-4",
-  "col-start-2 col-end-3 row-start-3 row-end-4",
-  "col-start-3 col-end-4 row-start-3 row-end-4",
-];
-
-function buildWindow(page: number, totalPages: number): Array<number | null> {
+function buildPageWindow(page: number, totalPages: number): number[] {
   if (totalPages <= 0) {
-    return new Array(MAX_WINDOW_SIZE).fill(null);
+    return [];
   }
 
   if (totalPages <= MAX_WINDOW_SIZE) {
-    const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
-    return [...pages, ...new Array(MAX_WINDOW_SIZE - pages.length).fill(null)];
+    return Array.from({ length: totalPages }, (_, index) => index + 1);
   }
 
   let start = Math.max(1, page - WINDOW_RADIUS);
@@ -65,74 +46,26 @@ function buildWindow(page: number, totalPages: number): Array<number | null> {
   return pages;
 }
 
-function renderDisabledCell(cell: GridCell) {
-  if (typeof cell.label === "number") {
-    return (
-      <span
-        aria-current={cell.isCurrent ? "page" : undefined}
-        className="relative"
-      >
-        {cell.label}
-      </span>
-    );
-  }
-
-  return cell.label;
-}
-
+/**
+ * Framed pagination ledger: the page rubric at top, centred buttons for only
+ * the pages that exist (no empty wells), and first/last controls beneath a
+ * hairline. Content-sized on phones and a full square from g2.
+ */
 export function Pagination({
   className,
   getPageHref,
+  itemLabel,
   page,
+  totalItems,
   totalPages,
 }: PaginationProps) {
-  const windowCells = [...buildWindow(page, totalPages)];
-
-  while (windowCells.length < MAX_WINDOW_SIZE) {
-    windowCells.push(null);
-  }
-
+  const pages = buildPageWindow(page, totalPages);
   const hasPrev = page > 1;
   const hasNext = page < totalPages;
-
-  const gridCells: GridCell[] = [
-    {
-      key: "first",
-      label: <ChevronsLeft aria-hidden="true" className="h-5 w-5" />,
-      ariaLabel: "Go to first page",
-      disabled: !hasPrev,
-      isCurrent: false,
-      target: 1,
-    },
-    ...windowCells.map((value, index) => {
-      if (value == null) {
-        return {
-          key: `empty-${index}`,
-          label: null,
-          disabled: true,
-          isCurrent: false,
-          target: page,
-        };
-      }
-
-      return {
-        key: `page-${value}`,
-        label: value,
-        ariaLabel: `Go to page ${value}`,
-        disabled: value === page,
-        isCurrent: value === page,
-        target: value,
-      };
-    }),
-    {
-      key: "last",
-      label: <ChevronsRight aria-hidden="true" className="h-5 w-5" />,
-      ariaLabel: "Go to last page",
-      disabled: !hasNext,
-      isCurrent: false,
-      target: totalPages,
-    },
-  ];
+  const countText =
+    typeof totalItems === "number" && itemLabel
+      ? `${totalItems} ${itemLabel}`
+      : null;
 
   return (
     <ViewTransition
@@ -144,81 +77,127 @@ export function Pagination({
       <GridCard
         aria-label="Pagination"
         as="nav"
-        className={cn("w-(--grid-card-1x1)", className)}
+        className={cn(
+          "g2:min-h-(--grid-card-1x1) w-(--grid-card-1x1)",
+          className
+        )}
+        frameLabel="Pages"
         interactive={false}
+        variant="content"
       >
-        {gridCells.map((cell, index) => {
-          const isNumeric = typeof cell.label === "number";
-          const positionClass = cellPositions[index];
+        <GridCardSection className="surface-rail-panel pagination-ledger h-full">
+          <p className="type-eyebrow flex flex-wrap items-center justify-center gap-2">
+            <span className="card-eyebrow">
+              Page {page} of {totalPages}
+            </span>
+            {countText ? (
+              <>
+                <Lozenge className="ornament-gilt" size={6} />
+                <span className="tone-muted">{countText}</span>
+              </>
+            ) : null}
+          </p>
 
-          if (!cell.label) {
-            return (
-              <GridCardSection
-                aria-hidden="true"
-                className={positionClass}
-                key={cell.key}
-              >
-                {null}
-              </GridCardSection>
-            );
-          }
+          <div className="flex flex-1 flex-col items-center justify-center gap-4 py-2">
+            <EternityKnot className="ornament-gilt" />
+            <div className="pagination-pages">
+              {pages.map((pageNumber) => {
+                const isCurrent = pageNumber === page;
 
-          return (
-            <GridCardSection
-              className={cn(
-                positionClass,
-                "group relative flex h-full w-full items-center justify-center text-lg",
-                isNumeric && "font-semibold",
-                cell.disabled && !cell.isCurrent && "opacity-45",
-                !(cell.disabled || cell.isCurrent) && "ui-interactive"
-              )}
-              key={cell.key}
-            >
-              {cell.isCurrent ? (
-                <ViewTransition
-                  default="none"
-                  name={getArchiveCardTransitionName(
-                    "pagination-active",
-                    getPageHref(1)
-                  )}
-                  share="vt-control"
-                  update="vt-control"
-                >
-                  <span
-                    aria-current="page"
-                    className="pagination-current surface-emphasis pointer-events-none absolute inset-0 isolate flex items-center justify-center rounded-[inherit]"
-                  >
-                    {cell.label}
-                    <Lozenge
-                      className="ornament-gilt absolute bottom-3 left-1/2 -translate-x-1/2"
-                      size={7}
-                    />
-                  </span>
-                </ViewTransition>
-              ) : null}
-              {!cell.isCurrent &&
-                (cell.disabled ? (
-                  renderDisabledCell(cell)
-                ) : (
+                if (isCurrent) {
+                  return (
+                    <ViewTransition
+                      default="none"
+                      key={`page-${pageNumber}`}
+                      name={getArchiveCardTransitionName(
+                        "pagination-active",
+                        getPageHref(1)
+                      )}
+                      share="vt-control"
+                      update="vt-control"
+                    >
+                      <span
+                        aria-current="page"
+                        className="pagination-page pagination-current surface-emphasis"
+                      >
+                        {pageNumber}
+                        <Lozenge
+                          className="pagination-current-mark ornament-gilt"
+                          size={5}
+                        />
+                      </span>
+                    </ViewTransition>
+                  );
+                }
+
+                return (
                   <AppLink
-                    aria-label={cell.ariaLabel}
-                    className="relative flex h-full w-full items-center justify-center"
-                    href={getPageHref(cell.target)}
-                    pendingHintClassName="absolute top-2 left-1/2 -translate-x-1/2"
+                    aria-label={`Go to page ${pageNumber}`}
+                    className="pagination-page surface-row ui-interactive"
+                    href={getPageHref(pageNumber)}
+                    key={`page-${pageNumber}`}
+                    pendingHintClassName="absolute top-1 left-1/2 -translate-x-1/2"
                     prefetch={null}
                     showPendingHint
                     transitionTypes={[
-                      cell.target < page
+                      pageNumber < page
                         ? transitionTypes.paginationPrev
                         : transitionTypes.paginationNext,
                     ]}
                   >
-                    {cell.label}
+                    {pageNumber}
                   </AppLink>
-                ))}
-            </GridCardSection>
-          );
-        })}
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="hero-footer flex items-center justify-between gap-3 pt-3">
+            {hasPrev ? (
+              <AppLink
+                aria-label="Go to first page"
+                className="ui-meta-link type-eyebrow"
+                href={getPageHref(1)}
+                prefetch={null}
+                transitionTypes={[transitionTypes.paginationPrev]}
+              >
+                <ChevronsLeft aria-hidden="true" className="h-4 w-4" />
+                <span>First</span>
+              </AppLink>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="tone-muted type-eyebrow inline-flex min-h-6 items-center gap-1.5 opacity-45"
+              >
+                <ChevronsLeft aria-hidden="true" className="h-4 w-4" />
+                <span>First</span>
+              </span>
+            )}
+
+            <Lozenge className="ornament-gilt shrink-0" size={6} />
+
+            {hasNext ? (
+              <AppLink
+                aria-label="Go to last page"
+                className="ui-meta-link type-eyebrow"
+                href={getPageHref(totalPages)}
+                prefetch={null}
+                transitionTypes={[transitionTypes.paginationNext]}
+              >
+                <span>Last</span>
+                <ChevronsRight aria-hidden="true" className="h-4 w-4" />
+              </AppLink>
+            ) : (
+              <span
+                aria-disabled="true"
+                className="tone-muted type-eyebrow inline-flex min-h-6 items-center gap-1.5 opacity-45"
+              >
+                <span>Last</span>
+                <ChevronsRight aria-hidden="true" className="h-4 w-4" />
+              </span>
+            )}
+          </div>
+        </GridCardSection>
       </GridCard>
     </ViewTransition>
   );

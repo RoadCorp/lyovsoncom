@@ -29,7 +29,6 @@ import {
 } from "@/utilities/routes";
 import { GridCardSection } from "../section";
 import { GridCardNavItem } from "./grid-card-nav-item";
-import { ThemeSwitcher } from "./theme-switcher";
 import type { ManualMenuMode, NavRouteContext } from "./types";
 
 interface MenuLink {
@@ -91,8 +90,9 @@ function getMenuLinks(routeContext: NavRouteContext): MenuLink[] {
  * site's own, or the person's ornament where their contact sits above).
  * Close takes the bottom-centre tile, where Menu opened it, so a misclick is
  * undone where it was made; on the compact phone nav the bar's toggle
- * closes instead, and the tile shows the labelled theme state alongside the
- * bar's gilt seal. The corner seal itself lives on the nav card (index.tsx).
+ * closes instead, and that slot holds the eternity knot ornament while the
+ * bar's gilt seal owns the theme switch. The corner seal lives on the nav
+ * card (index.tsx).
  */
 export const MenuMode = ({
   openSearch,
@@ -212,7 +212,12 @@ export const MenuMode = ({
           <span>Close</span>
         </GridCardNavItem>
       </ViewTransition>
-      <ThemeSwitcher className="surface-nav-tile max-g2:[.site-nav--compact_&]:flex col-start-2 col-end-3 row-start-3 row-end-4 hidden" />
+      <GridCardSection
+        aria-hidden="true"
+        className="surface-nav-tile max-g2:[.site-nav--compact_&]:flex relative col-start-2 col-end-3 row-start-3 row-end-4 hidden items-center justify-center"
+      >
+        <EternityKnot className="ornament-gilt" />
+      </GridCardSection>
       {routeContext.mode === "global" ? (
         <GridCardNavItem
           className="surface-nav-tile col-start-3 col-end-4 row-start-3 row-end-4"

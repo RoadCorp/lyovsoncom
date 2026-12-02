@@ -1,6 +1,8 @@
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { formatMonthYear, formatShortDate } from "./date";
 
+const THREE_LETTER_DATE = /^\d{2} [A-Z][a-z]{2} \d{4}$/u;
+
 // Run as a server east of UTC would, where local midnight comes before UTC's.
 const originalTimeZone = process.env.TZ;
 beforeAll(() => {
@@ -26,10 +28,23 @@ describe("formatShortDate", () => {
     expect(formatShortDate(null)).toBeNull();
     expect(formatShortDate("not a date")).toBeNull();
   });
+
+  it("uses fixed three-letter month abbreviations for all twelve months", () => {
+    expect(formatShortDate("2025-09-14T12:00:00.000Z")).toBe("14 Sep 2025");
+    for (let month = 1; month <= 12; month += 1) {
+      const mm = String(month).padStart(2, "0");
+      const formatted = formatShortDate(`2025-${mm}-15T12:00:00.000Z`);
+      expect(formatted).toMatch(THREE_LETTER_DATE);
+    }
+  });
 });
 
 describe("formatMonthYear", () => {
   it("uses the UTC month at a month boundary", () => {
     expect(formatMonthYear("2026-11-30T23:30:00.000Z")).toBe("Nov 2026");
+  });
+
+  it("uses fixed three-letter months including Sep", () => {
+    expect(formatMonthYear("2025-09-14T12:00:00.000Z")).toBe("Sep 2025");
   });
 });

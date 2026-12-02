@@ -21,6 +21,8 @@ const BREAKPOINTS: CheckedBreakpoint[] = ["g1", "g2", "g3", "g4"];
 const G2_COL_START_RE = /g2:col-start-(?<colStart>\d+)/u;
 const G2_COL_END_RE = /g2:col-end-(?<colEnd>\d+)/u;
 const G2_ROW_START_RE = /g2:row-start-(?<rowStart>\d+)/u;
+const COL_FOUR_RE = /grid-column:\s*4\s*\/\s*5/u;
+const TOPIC_INDEX_RULE_RE = /\.topic-index\s*\{[^}]*\}/su;
 
 function rectFromPostRailClass(className: string): GridRect {
   const colStart = Number(className.match(G2_COL_START_RE)?.groups?.colStart);
@@ -418,5 +420,63 @@ describe("GridCard rendering optimization", () => {
     expect(html).toContain(GRID_HERO_PANELS.media);
     expect(html).toContain(GRID_HERO_PANELS.stage);
     expect(html).not.toContain("style=");
+  });
+
+  it("caps /contact and /references/<slug> to three columns at g4 and keeps referenceFirstEntry in col 1", () => {
+    const gridCss = readFileSync(
+      resolve(process.cwd(), "src/app/(frontend)/_styles/grid.css"),
+      "utf8"
+    );
+    const contactPage = readFileSync(
+      resolve(process.cwd(), "src/app/(frontend)/contact/page.tsx"),
+      "utf8"
+    );
+    const referenceHero = readFileSync(
+      resolve(
+        process.cwd(),
+        "src/components/grid/card/hero/reference-hero.tsx"
+      ),
+      "utf8"
+    );
+    expect(contactPage).toContain("grid-width-3");
+    expect(referenceHero).toContain("grid-width-3");
+    expect(GRID_SLOT_GEOMETRY.referenceFirstEntry.g4).toEqual({
+      colStart: 1,
+      colEnd: 2,
+      rowStart: 2,
+      rowEnd: 3,
+    });
+    expect(gridCss).not.toMatch(COL_FOUR_RE);
+  });
+
+  it("top-aligns card bodies on /contact and /topics, sizes topic index cards to content on phones, and keeps phone 2x2 link-lines tight", () => {
+    const cardsCss = readFileSync(
+      resolve(process.cwd(), "src/app/(frontend)/_styles/cards.css"),
+      "utf8"
+    );
+    const contactPage = readFileSync(
+      resolve(process.cwd(), "src/app/(frontend)/contact/page.tsx"),
+      "utf8"
+    );
+    const aboutPage = readFileSync(
+      resolve(process.cwd(), "src/app/(frontend)/about/page.tsx"),
+      "utf8"
+    );
+    const topicIndex = readFileSync(
+      resolve(process.cwd(), "src/components/grid/card/topic-index/index.tsx"),
+      "utf8"
+    );
+    // /contact: top-aligned link list (mt-auto footer, no justify-between centering) and consistent JSON Feed label.
+    expect(contactPage).not.toContain('jsonLabel="JSON"');
+    expect(contactPage).toContain("hero-footer mt-auto");
+    // /topics: top-aligned entries and content-sized below g2.
+    const topicRule = cardsCss.match(TOPIC_INDEX_RULE_RE)?.[0] ?? "";
+    expect(topicRule).toContain("align-content: start;");
+    expect(topicIndex).toContain('variant="content"');
+    // Phone 2x2 link-line pairs odd/even columns inward around the lozenge axis.
+    expect(cardsCss).toContain("li:nth-child(odd)");
+    expect(cardsCss).toContain("li:nth-child(even)");
+    // /about: Jess's tagline is not truncated to one line.
+    expect(aboutPage).toContain("line-clamp-none");
   });
 });

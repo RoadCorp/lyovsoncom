@@ -39,4 +39,19 @@ describe("Pagination controls", () => {
       linkLabelled(renderLinks(20, 20), "Go to last page")
     ).toBeUndefined();
   });
+
+  it("leaves no empty bordered wells when totalPages is small and shows a Page X of Y rubric", () => {
+    const html = renderToStaticMarkup(
+      <Pagination
+        getPageHref={(pageNumber) => `/activities/page/${pageNumber}`}
+        page={1}
+        totalPages={4}
+      />
+    );
+    const emptySections = html.match(/<section\b[^>]*>\s*<\/section>/gu) ?? [];
+    expect(emptySections).toHaveLength(0);
+    expect(html).toContain("Page 1 of 4");
+    expect(html).toContain('aria-current="page"');
+    expect(html).toContain('href="/activities/page/4"');
+  });
 });
