@@ -1,5 +1,5 @@
-import clsx from "clsx";
 import type { CSSProperties } from "react";
+import { cn } from "@/lib/utils";
 
 interface Props {
   className?: string;
@@ -19,7 +19,7 @@ const CREST_MASK_SRC = "/crest-mask.webp";
 export const Logo = ({ className }: Props) => (
   <span
     aria-label="Lyóvson.com crest"
-    className={clsx("crest-mark relative block h-[150px] w-[150px]", className)}
+    className={cn("crest-mark relative block h-[150px] w-[150px]", className)}
     role="img"
     style={{ "--crest-mask": `url("${CREST_MASK_SRC}")` } as CSSProperties}
   />
