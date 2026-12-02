@@ -107,7 +107,7 @@
     align-self: stretch;
   }
 
-  @media (width < 840px) {
+  @media screen and (width < 840px) {
     .site-nav--compact {
       grid-template-rows: auto;
       grid-template-columns: minmax(0, 1fr);

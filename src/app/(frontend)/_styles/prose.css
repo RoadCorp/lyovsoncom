@@ -900,8 +900,12 @@
     .site-nav-drawer,
     .site-nav .site-nav-drawer,
     .site-nav--compact .site-nav-drawer,
-    .site-nav-panel {
+    .site-nav-panel,
+    .site-nav--compact .site-nav-panel,
+    .site-nav .surface-nav-stage {
       display: block;
+      height: auto;
+      min-height: 0;
       aspect-ratio: auto;
     }
 
@@ -913,11 +917,12 @@
       align-items: center;
       justify-content: flex-start;
       padding: 0;
+      color: var(--fg-heading);
       text-decoration: none;
     }
 
     .site-nav .nav-crest {
-      width: auto;
+      width: 1.5rem;
       max-width: 1.75rem;
       height: 1.75rem;
       max-height: 1.75rem;
