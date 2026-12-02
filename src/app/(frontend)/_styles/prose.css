@@ -898,6 +898,8 @@
     }
 
     .site-nav-drawer,
+    .site-nav .site-nav-drawer,
+    .site-nav--compact .site-nav-drawer,
     .site-nav-panel {
       display: block;
       aspect-ratio: auto;
@@ -927,12 +929,12 @@
       line-height: var(--text-lg--line-height);
     }
 
-    /* Full-width editorial hero in print: title, standfirst and byline take
-       the whole 68ch reading measure, with artwork sized cleanly beneath. */
+    /* Full-width editorial hero in print: title, standfirst and byline lead
+       across the whole 68ch reading measure, with clipped artwork beneath. */
     .grid-slot-hero {
-      display: block;
-      grid-template-rows: none;
-      grid-template-columns: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
       padding-bottom: 1rem;
       margin-bottom: 1.25rem;
       border-bottom: 1px solid var(--ornament-line);
@@ -941,21 +943,25 @@
 
     .grid-hero-stage,
     .grid-slot-hero > .grid-hero-stage {
-      grid-row: auto;
-      grid-column: auto;
+      order: 1;
       width: 100%;
       container-type: normal;
     }
 
     .grid-hero-media,
     .grid-slot-hero > .grid-hero-media {
-      grid-row: auto;
-      grid-column: auto;
-      max-width: 18rem;
-      max-height: 12rem;
+      order: 2;
+      max-width: 16rem;
       aspect-ratio: auto;
-      margin-top: 0.75rem;
       contain: none;
+      overflow: hidden;
+    }
+
+    .grid-hero-media img {
+      width: auto;
+      max-width: 100%;
+      max-height: 10rem;
+      object-fit: contain;
     }
 
     .grid-slot-hero .type-hero-title {

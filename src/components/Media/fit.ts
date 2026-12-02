@@ -109,6 +109,9 @@ function percent(value: number | null | undefined) {
     : FOCUS_DEFAULT;
 }
 
+/** Catalog covers smaller than this stay matted so they never stretch across a 358px frame. */
+const MIN_OBJECT_FILL_WIDTH = 220;
+
 export function resolveMediaFit(
   media: MediaDimensions | null | undefined,
   frame: MediaFrame,
@@ -120,15 +123,30 @@ export function resolveMediaFit(
       : null;
   const responsive =
     typeof frame === "object" && "base" in frame ? frame : null;
+  const smallObject =
+    subject === "object" &&
+    typeof media?.width === "number" &&
+    media.width > 0 &&
+    media.width < MIN_OBJECT_FILL_WIDTH;
+
+  const base = smallObject
+    ? { fit: "mat" as const, shapedRatio: null }
+    : fitAt(
+        responsive ? responsive.base : (frame as FrameShape),
+        ratio,
+        subject
+      );
+  let g2: FitAtBreakpoint | null = null;
+  if (responsive) {
+    g2 = smallObject
+      ? { fit: "mat" as const, shapedRatio: null }
+      : fitAt(responsive.g2, ratio, subject);
+  }
 
   return {
-    base: fitAt(
-      responsive ? responsive.base : (frame as FrameShape),
-      ratio,
-      subject
-    ),
+    base,
     focus: `${percent(media?.focalX)}% ${percent(media?.focalY)}%`,
-    g2: responsive ? fitAt(responsive.g2, ratio, subject) : null,
+    g2,
     ratio,
   };
 }
