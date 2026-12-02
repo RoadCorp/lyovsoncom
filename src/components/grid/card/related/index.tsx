@@ -43,7 +43,6 @@ export const GridCardRelatedPosts = ({
         const dateLabel = formatShortDate(post.publishedAt);
         return (
           <PostDrillInLink
-            aria-label={`Read related post: ${post.title}`}
             className={cn(
               "group ui-interactive col-start-1 col-end-4",
               rowClass

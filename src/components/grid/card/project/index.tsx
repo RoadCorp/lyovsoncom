@@ -156,7 +156,6 @@ function GridCardProjectLead({
       }
       title={
         <IntentLink
-          aria-label={`View ${name} project`}
           className="group block"
           href={href}
           transitionTypes={[transitionTypes.drillIn]}
@@ -258,7 +257,6 @@ export const GridCardProject = ({
         }
         title={
           <IntentLink
-            aria-label={`View ${name} project`}
             className="card-caption-title group"
             href={projectHref}
             transitionTypes={[transitionTypes.drillIn]}

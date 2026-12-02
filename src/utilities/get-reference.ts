@@ -1,6 +1,6 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { References } from "@/collections/References";
-import type { Activity, Reference } from "@/payload-types";
+import type { Activity, Media, Reference } from "@/payload-types";
 import { sortActivitiesByDisplayDate } from "@/utilities/activity-sort";
 import {
   publicActivitiesWhere,
@@ -21,6 +21,74 @@ export interface ReferenceHub {
   activities: Activity[];
   posts: PostSummary[];
   reference: Reference;
+}
+
+const JOIN_RELATION_KEYS = [
+  "credited",
+  "parts",
+  "adaptations",
+  "memberOf",
+] as const;
+
+function getJoinedReferenceDocs(reference: Reference): Reference[] {
+  const joined: Reference[] = [];
+  for (const key of JOIN_RELATION_KEYS) {
+    const docs = reference[key]?.docs;
+    if (!Array.isArray(docs)) {
+      continue;
+    }
+    for (const item of docs) {
+      if (typeof item === "object" && item !== null) {
+        joined.push(item);
+      }
+    }
+  }
+  return joined;
+}
+
+/**
+ * Payload join fields stop before populating nested `image` uploads on joined
+ * references, leaving numeric media IDs that fall back to generic icons.
+ * Batch-hydrate any numeric image IDs across join docs in one read.
+ */
+async function hydrateJoinedReferenceImages(
+  payload: Awaited<ReturnType<typeof getPayloadClient>>,
+  reference: Reference
+): Promise<Reference> {
+  const joinedDocs = getJoinedReferenceDocs(reference);
+  const ids = [
+    ...new Set(
+      joinedDocs
+        .map((item) => item.image)
+        .filter((image): image is number => typeof image === "number")
+    ),
+  ];
+
+  if (ids.length === 0) {
+    return reference;
+  }
+
+  const { docs: mediaDocs } = await payload.find({
+    collection: "media",
+    depth: 0,
+    limit: ids.length,
+    pagination: false,
+    where: { id: { in: ids } },
+  });
+  const mediaById = new Map<number, Media>(
+    mediaDocs.map((media) => [media.id, media])
+  );
+
+  for (const item of joinedDocs) {
+    if (typeof item.image === "number") {
+      const hydrated = mediaById.get(item.image);
+      if (hydrated) {
+        item.image = hydrated;
+      }
+    }
+  }
+
+  return reference;
 }
 
 export async function getReferenceHub(
@@ -50,7 +118,8 @@ export async function getReferenceHub(
     return null;
   }
 
-  const [activities, posts] = await Promise.all([
+  const [hydratedReference, activities, posts] = await Promise.all([
+    hydrateJoinedReferenceImages(payload, reference),
     payload.find({
       collection: "activities",
       depth: 1,
@@ -81,7 +150,7 @@ export async function getReferenceHub(
   return {
     activities: sortActivitiesByDisplayDate(activities.docs as Activity[]),
     posts: posts.docs,
-    reference,
+    reference: hydratedReference,
   };
 }
 

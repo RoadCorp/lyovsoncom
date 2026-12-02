@@ -264,6 +264,11 @@ async function SearchResults({
     const primaryItems = directItems.length > 0 ? directItems : relatedItems;
     const secondaryRelated = directItems.length > 0 ? relatedItems : [];
 
+    const headingQuery =
+      normalizedQuery.length > 88
+        ? `${normalizedQuery.slice(0, 86).trimEnd()}…`
+        : normalizedQuery;
+
     return (
       <>
         <GridCardArchiveTitle
@@ -285,11 +290,11 @@ async function SearchResults({
               <q
                 className={
                   normalizedQuery.length > 48
-                    ? "line-clamp-2 max-w-full text-xl break-words"
-                    : "line-clamp-2 max-w-full break-words"
+                    ? "max-w-full text-xl break-words"
+                    : "max-w-full break-words"
                 }
               >
-                {normalizedQuery}
+                {headingQuery}
               </q>
             </>
           }

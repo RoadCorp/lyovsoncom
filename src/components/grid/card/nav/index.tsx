@@ -160,7 +160,7 @@ function dispatchGlobalNavShortcut(
 
 function captureShortcutOrigin(returnMode: ManualMenuMode) {
   const savedScrollY = window.scrollY;
-  const scrolledToNav = savedScrollY > 120;
+  const scrolledToNav = savedScrollY > 40;
   const caller =
     document.activeElement instanceof HTMLElement
       ? document.activeElement

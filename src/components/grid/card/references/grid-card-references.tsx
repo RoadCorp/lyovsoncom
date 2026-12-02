@@ -114,7 +114,6 @@ export const GridCardReferences = ({
         // Each reference has a hub page; its external link lives there.
         return (
           <IntentLink
-            aria-label={`View reference: ${reference.title}`}
             className={cn(
               "group ui-interactive col-start-1 col-end-4",
               rowClass

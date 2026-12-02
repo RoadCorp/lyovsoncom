@@ -112,8 +112,9 @@ export const LazyVideo = ({
         onPlay={() => setPaused(false)}
         playsInline
         poster={poster}
-        // Without a poster, load the first frame once in view.
-        preload={poster ? "none" : "metadata"}
+        // Load metadata when reduced motion is active or no poster exists so
+        // Chromium renders a crisp paused frame without a buffering spinner.
+        preload={reduceMotion || !poster ? "metadata" : "none"}
         ref={videoRef}
         style={{ aspectRatio }}
       >

@@ -138,7 +138,6 @@ export function GridCardActivityLead({
       }
       title={
         <IntentLink
-          aria-label={`${typeLabel} ${referenceTitle}`}
           className="group block"
           href={activityHref}
           transitionTypes={[transitionTypes.drillIn]}

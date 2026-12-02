@@ -93,8 +93,9 @@ export default function PrivacyPolicy() {
 
                 <h3>1.4 Your Device</h3>
                 <p>
-                  Your light or dark theme choice is saved in your
-                  browser&rsquo;s local storage. It never leaves your device.
+                  Your light or dark theme and keyboard-shortcut preferences are
+                  saved in your browser&rsquo;s local storage. They never leave
+                  your device.
                 </p>
 
                 <h3>1.5 Emails You Send Us</h3>
