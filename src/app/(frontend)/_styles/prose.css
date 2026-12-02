@@ -81,12 +81,14 @@
   .prose-heading {
     position: relative;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.25rem;
+    flex-wrap: nowrap;
+    gap: 0.35rem;
     align-items: baseline;
   }
 
   .prose-heading > :is(h2, h3, h4) {
+    flex: 0 1 auto;
+    min-width: 0;
     padding-bottom: 0;
     margin-top: 0;
     border-bottom: 0;
@@ -97,6 +99,7 @@
      shows it clearly at >= 4.5:1 contrast; focus always shows it. */
   .prose-heading-anchor {
     display: inline-flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: center;
     min-width: 1.5rem;
@@ -1266,6 +1269,11 @@
   margin: 0 !important;
 }
 
+/* biome-ignore lint/suspicious/useBaseline: @page margins are standard CSS Paged Media for printed A4 sheets. */
+@page {
+  margin: 16mm 14mm;
+}
+
 /* Unlayered print resets: force pure white page margins in dark mode when
    background graphics are enabled, and outrank Tailwind @layer utilities on
    SiteTitleSection without needing !important. */
@@ -1277,6 +1285,20 @@
     color-scheme: light;
     background: white;
     background-color: white;
+  }
+
+  .content-prose figure .media-frame {
+    width: auto;
+    max-width: 100%;
+    aspect-ratio: auto;
+  }
+
+  .content-prose figure img {
+    width: auto;
+    max-width: 100%;
+    max-height: 9.5cm;
+    margin-inline: auto;
+    object-fit: contain;
   }
 
   .site-nav .surface-nav-stage .ui-crest-link {

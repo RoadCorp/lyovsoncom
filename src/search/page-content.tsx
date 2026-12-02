@@ -93,6 +93,7 @@ function SearchEmptyState({
         </>
       }
       eyebrow={eyebrow}
+      headingId="archive-search-heading"
       slot={isGlobal ? "wideTop" : undefined}
       title={title}
       titleAs="h1"
@@ -275,6 +276,7 @@ async function SearchResults({
               : undefined
           }
           eyebrow={eyebrow}
+          headingId="archive-search-heading"
           status={formatSearchStatus(directItems.length, relatedItems.length)}
           title={
             <>

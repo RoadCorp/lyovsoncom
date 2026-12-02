@@ -287,7 +287,7 @@ function Navigation({
   const focusSearchInputRef = useRef(false);
   const pendingScrollRestoreRef = useRef<{
     caller: HTMLElement | null;
-    y: number;
+    y: number | null;
   } | null>(null);
   const shortcutReturnRef = useRef<{
     caller: HTMLElement | null;
@@ -306,7 +306,9 @@ function Navigation({
       const { caller, y } = pendingScrollRestoreRef.current;
       pendingScrollRestoreRef.current = null;
       const restore = () => {
-        window.scrollTo({ top: y, behavior: "instant" });
+        if (y !== null) {
+          window.scrollTo({ top: y, behavior: "instant" });
+        }
         if (caller?.isConnected && caller !== document.body) {
           caller.focus({ preventScroll: true });
         }
@@ -372,6 +374,26 @@ function Navigation({
   };
 
   const openSearch = () => {
+    if (isSearchRoute) {
+      const heroInput = document.querySelector<HTMLInputElement>(
+        "#archive-search-input"
+      );
+      if (heroInput) {
+        shortcutReturnRef.current = null;
+        restoreMenuFocusRef.current = false;
+        restoreSearchFocusRef.current = false;
+        startTransition(() => {
+          addTransitionType(transitionTypes.navMode);
+          setNavigationMode({ pathname, mode: "hero" });
+        });
+        requestAnimationFrame(() => {
+          heroInput.focus();
+          heroInput.select();
+          heroInput.scrollIntoView({ behavior: "instant", block: "center" });
+        });
+        return;
+      }
+    }
     focusSearchInputRef.current = true;
     startTransition(() => {
       addTransitionType(transitionTypes.navMode);
@@ -417,13 +439,19 @@ function Navigation({
     shortcutReturnRef.current = null;
     const nextMode: ManualMenuMode =
       renderMode === "search" ? (saved?.returnMode ?? "menu") : "hero";
+    const externalCaller =
+      saved?.caller?.isConnected &&
+      saved.caller !== document.body &&
+      !saved.caller.closest(".site-nav")
+        ? saved.caller
+        : null;
 
-    if (saved?.scrolledToNav) {
+    if (saved?.scrolledToNav || externalCaller) {
       restoreMenuFocusRef.current = false;
       restoreSearchFocusRef.current = false;
       pendingScrollRestoreRef.current = {
-        caller: saved.caller,
-        y: saved.savedScrollY,
+        caller: externalCaller ?? saved?.caller ?? null,
+        y: saved?.scrolledToNav ? saved.savedScrollY : null,
       };
       if (document.activeElement instanceof HTMLElement) {
         document.activeElement.blur();

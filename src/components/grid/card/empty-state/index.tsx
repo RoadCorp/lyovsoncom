@@ -26,6 +26,7 @@ interface GridCardEmptyStateProps {
   /** Set the title at display size (the 404 numeral). */
   display?: boolean;
   eyebrow?: string;
+  headingId?: string;
   slot?: GridSlot;
   title: string;
   titleAs?: "h1" | "h2";
@@ -43,6 +44,7 @@ export function GridCardEmptyState({
   description,
   display = false,
   eyebrow,
+  headingId,
   slot,
   title,
   titleAs: Title = "h2",
@@ -73,6 +75,8 @@ export function GridCardEmptyState({
             display ? "type-monument" : "text-xl",
             titleClassName
           )}
+          id={headingId}
+          tabIndex={headingId ? -1 : undefined}
         >
           {title}
         </Title>
