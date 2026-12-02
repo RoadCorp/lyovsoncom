@@ -717,6 +717,7 @@
     .site-backdrop,
     .prose-heading-anchor,
     .nav-kbd,
+    .nav-theme-seal,
     .site-nav .surface-nav-tile {
       display: none !important;
     }
