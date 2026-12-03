@@ -15,6 +15,7 @@ import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Activity } from "@/payload-types";
 import { ACTIVITY_PREVIEW_LIMIT } from "@/utilities/activity-preview";
+import { getReferenceTone } from "@/utilities/reference-taxonomy";
 import { activityRoute, transitionTypes } from "@/utilities/routes";
 import {
   frontendViewTransitionClasses,
@@ -88,10 +89,11 @@ export function GridCardActivitiesPreview({
             const referenceTitle =
               reference?.title ?? UNKNOWN_ACTIVITY_REFERENCE_TITLE;
             const referenceType = reference?.type ?? "other";
+            const referenceTone = getReferenceTone(referenceType);
             const { dateLabel, dateValue } = getActivityDateMeta(activity);
             const activityTypeLabel = getActivityTypeLabel(
               activity.activityType,
-              { finishedAt: activity.finishedAt }
+              { abandoned: activity.abandoned, finishedAt: activity.finishedAt }
             );
             const ActivityIcon = getActivityTypeIcon(
               activity.activityType,
@@ -155,10 +157,12 @@ export function GridCardActivitiesPreview({
                         aria-hidden="true"
                         className="h-3.5 w-3.5 shrink-0"
                         data-activity-type={activity.activityType}
+                        data-reference-tone={referenceTone}
                       />
                       <span
                         className="type-eyebrow shrink-0 font-bold"
                         data-activity-type={activity.activityType}
+                        data-reference-tone={referenceTone}
                       >
                         {activityTypeLabel}
                       </span>
@@ -181,6 +185,7 @@ export function GridCardActivitiesPreview({
                     aria-hidden="true"
                     className="activity-spine"
                     data-activity-type={activity.activityType}
+                    data-reference-tone={referenceTone}
                   />
                 </GridCardSection>
               </IntentLink>

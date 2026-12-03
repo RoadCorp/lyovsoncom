@@ -19,6 +19,8 @@ const MAX_HUB_POSTS = 50;
 
 export interface ReferenceHub {
   activities: Activity[];
+  /** For `series` hubs: part reference IDs that have at least one public activity. */
+  loggedPartIds: number[];
   posts: PostSummary[];
   reference: Reference;
 }
@@ -121,37 +123,73 @@ export async function getReferenceHub(
     return null;
   }
 
-  const [hydratedReference, activities, posts] = await Promise.all([
-    hydrateJoinedReferenceImages(payload, reference),
-    payload.find({
-      collection: "activities",
-      depth: 1,
-      limit: MAX_HUB_ACTIVITIES,
-      // Participants and reviewers are Lyovsons, which anonymous reads
-      // can't populate; publicActivitiesWhere keeps private rows out.
-      overrideAccess: true,
-      pagination: false,
-      select: publicContentSelect,
-      sort: "-finishedAt",
-      where: {
-        ...publicActivitiesWhere(),
-        reference: { equals: reference.id },
-      },
-    }),
-    findPostSummaries(
-      {
-        ...publishedPostsWhere(),
-        or: [
-          { reference: { contains: reference.id } },
-          { references: { contains: reference.id } },
-        ],
-      },
-      { limit: MAX_HUB_POSTS }
+  const partIds =
+    reference.type === "series"
+      ? (reference.parts?.docs ?? [])
+          .map((doc) => (typeof doc === "object" ? doc?.id : doc))
+          .filter((id): id is number => typeof id === "number")
+      : [];
+
+  const [hydratedReference, activities, posts, partActivities] =
+    await Promise.all([
+      hydrateJoinedReferenceImages(payload, reference),
+      payload.find({
+        collection: "activities",
+        depth: 1,
+        limit: MAX_HUB_ACTIVITIES,
+        // Participants and reviewers are Lyovsons, which anonymous reads
+        // can't populate; publicActivitiesWhere keeps private rows out.
+        overrideAccess: true,
+        pagination: false,
+        select: publicContentSelect,
+        sort: "-finishedAt",
+        where: {
+          ...publicActivitiesWhere(),
+          reference: { equals: reference.id },
+        },
+      }),
+      findPostSummaries(
+        {
+          ...publishedPostsWhere(),
+          or: [
+            { reference: { contains: reference.id } },
+            { references: { contains: reference.id } },
+          ],
+        },
+        { limit: MAX_HUB_POSTS }
+      ),
+      partIds.length > 0
+        ? payload.find({
+            collection: "activities",
+            depth: 0,
+            limit: partIds.length * 4,
+            overrideAccess: false,
+            pagination: false,
+            select: { reference: true },
+            where: {
+              ...publicActivitiesWhere(),
+              abandoned: { not_equals: true },
+              reference: { in: partIds },
+            },
+          })
+        : Promise.resolve({ docs: [] }),
+    ]);
+
+  const loggedPartIds = [
+    ...new Set(
+      partActivities.docs
+        .map((activity) =>
+          typeof activity.reference === "object"
+            ? activity.reference?.id
+            : activity.reference
+        )
+        .filter((id): id is number => typeof id === "number")
     ),
-  ]);
+  ];
 
   return {
     activities: sortActivitiesByDisplayDate(activities.docs as Activity[]),
+    loggedPartIds,
     posts: posts.docs,
     reference: hydratedReference,
   };
@@ -200,4 +238,21 @@ export async function getReferenceSlugs() {
   return docs.filter(
     (doc): doc is typeof doc & { slug: string } => typeof doc.slug === "string"
   );
+}
+
+/** Every reference in the archive, populated with covers and match parties, for `/references`. */
+export async function getReferencesDirectory(): Promise<Reference[]> {
+  "use cache";
+  cacheTag("references");
+  cacheLife("activities");
+
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "references",
+    depth: 1,
+    limit: 1000,
+    pagination: false,
+    sort: "title",
+  });
+  return docs.filter((doc): doc is Reference => Boolean(doc.slug));
 }

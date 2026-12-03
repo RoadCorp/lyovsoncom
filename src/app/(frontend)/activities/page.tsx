@@ -10,7 +10,8 @@ import { Pagination } from "@/components/Pagination";
 import { ACTIVITIES_PER_PAGE } from "@/utilities/archive";
 import { generateCollectionPageSchema } from "@/utilities/generate-json-ld";
 import {
-  getActivityTypeCounts,
+  getActivityKindCounts,
+  getActivityYearCounts,
   getLatestActivities,
 } from "@/utilities/get-activity";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
@@ -29,9 +30,10 @@ import {
 export const prefetch = "partial";
 
 export default async function Page() {
-  const [response, counts] = await Promise.all([
+  const [response, kindCounts, years] = await Promise.all([
     getLatestActivities(ACTIVITIES_PER_PAGE),
-    getActivityTypeCounts(),
+    getActivityKindCounts(),
+    getActivityYearCounts(),
   ]);
 
   if (!response) {
@@ -63,7 +65,7 @@ export default async function Page() {
         status={`${totalDocs} ${totalDocs === 1 ? "entry" : "entries"}`}
         title="Activities & Consumption"
       />
-      <GridCardActivityLedger counts={counts} />
+      <GridCardActivityLedger kindCounts={kindCounts} years={years} />
       <ActivitiesArchive activities={docs} lead={true} />
       {totalPages > 1 && page ? (
         <Pagination

@@ -47,7 +47,9 @@
      deep enough on ivory that icons stay visible. */
   --activity-read: var(--gilt);
   --activity-watch: var(--burgundy);
+  --activity-series: oklch(0.45 0.095 36);
   --activity-listen: var(--lichen-green);
+  --activity-sport: oklch(0.43 0.075 182);
   --activity-play: oklch(0.45 0.065 245);
   --activity-visit: oklch(0.47 0.05 60);
   --activity-learn: oklch(0.45 0.08 305);
@@ -304,6 +306,8 @@
   --lichen-green: oklch(0.76 0.07 152);
   --activity-read: var(--gilt);
   --activity-watch: var(--blush);
+  --activity-series: oklch(0.79 0.075 36);
+  --activity-sport: oklch(0.78 0.065 182);
   --activity-play: oklch(0.78 0.05 240);
   --activity-visit: oklch(0.8 0.04 60);
   --activity-learn: oklch(0.79 0.06 305);

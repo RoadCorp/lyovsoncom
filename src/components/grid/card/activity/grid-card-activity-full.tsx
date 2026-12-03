@@ -18,6 +18,10 @@ import { formatShortDate } from "@/utilities/date";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
 import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
 import {
+  formatActivityRating,
+  getReferenceMeta,
+} from "@/utilities/reference-taxonomy";
+import {
   activityRoute,
   lyovsonRoute,
   transitionTypes,
@@ -129,6 +133,63 @@ function getActivityDek(
   return made || null;
 }
 
+function ActivityWhenMeta({
+  dateValue,
+  rating,
+}: {
+  dateValue: string | null;
+  rating: string | null;
+}) {
+  if (!(rating || dateValue)) {
+    return null;
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      {rating ? (
+        <span className="ornament-gilt font-mono font-semibold tabular-nums">
+          {rating}
+        </span>
+      ) : null}
+      {rating && dateValue ? <span aria-hidden="true">·</span> : null}
+      {dateValue ? (
+        <time dateTime={dateValue}>{formatShortDate(dateValue)}</time>
+      ) : null}
+    </span>
+  );
+}
+
+function ActivityEyebrow({
+  activityType,
+  activityTypeLabel,
+  referenceType,
+}: {
+  activityType: Activity["activityType"];
+  activityTypeLabel: string;
+  referenceType?: Reference["type"];
+}) {
+  const referenceMeta = referenceType ? getReferenceMeta(referenceType) : null;
+  const showKind = Boolean(referenceType && referenceType !== "other");
+  return (
+    <span className="inline-flex items-center gap-1.5">
+      <span
+        className="card-eyebrow"
+        data-activity-type={activityType}
+        data-reference-tone={referenceMeta?.tone}
+      >
+        {activityTypeLabel}
+      </span>
+      {showKind && referenceMeta ? (
+        <>
+          <span aria-hidden="true" className="tone-muted">
+            ·
+          </span>
+          <span className="tone-muted">{referenceMeta.label}</span>
+        </>
+      ) : null}
+    </span>
+  );
+}
+
 export const GridCardActivityFull = ({
   activity,
   className,
@@ -149,8 +210,10 @@ export const GridCardActivityFull = ({
   const referenceImage = getActivityReferenceImage(referenceObj);
   const { dateValue } = getActivityDateMeta(activity);
   const activityTypeLabel = getActivityTypeLabel(activityType, {
+    abandoned: activity.abandoned,
     finishedAt: activity.finishedAt,
   });
+  const rating = formatActivityRating(activity);
   const people = getUniqueParticipants(activity).map((participant) => ({
     firstName: getLyovsonFirstName(participant.name) || participant.username,
     href: lyovsonRoute(participant.username),
@@ -164,9 +227,11 @@ export const GridCardActivityFull = ({
       className={className}
       dek={getActivityDek(activity, referenceObj)}
       eyebrow={
-        <span className="card-eyebrow" data-activity-type={activityType}>
-          {activityTypeLabel}
-        </span>
+        <ActivityEyebrow
+          activityType={activityType}
+          activityTypeLabel={activityTypeLabel}
+          referenceType={referenceObj?.type}
+        />
       }
       media={
         referenceImage ? (
@@ -222,11 +287,7 @@ export const GridCardActivityFull = ({
           </ViewTransition>
         </IntentLink>
       }
-      when={
-        dateValue ? (
-          <time dateTime={dateValue}>{formatShortDate(dateValue)}</time>
-        ) : null
-      }
+      when={<ActivityWhenMeta dateValue={dateValue} rating={rating} />}
     />
   );
 };

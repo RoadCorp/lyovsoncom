@@ -5,14 +5,14 @@ import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { generateCollectionPageSchema } from "@/utilities/generate-json-ld";
-import { getLyovsonActivityTypeCounts } from "@/utilities/get-activity";
+import { getLyovsonActivityKindCounts } from "@/utilities/get-activity";
 import { getLyovsonFeed } from "@/utilities/get-lyovson-feed";
 import {
   absoluteUrl,
   activityUrl,
+  lyovsonActivitiesKindRoute,
   lyovsonActivitiesPageRoute,
   lyovsonActivitiesRoute,
-  lyovsonActivitiesTypeRoute,
 } from "@/utilities/routes";
 import { LyovsonFeedItems } from "../_components/lyovson-feed-items";
 import { LYOVSON_ITEMS_PER_PAGE } from "../_utilities/constants";
@@ -30,14 +30,14 @@ interface PageProps {
 async function PageContent({ params }: PageProps) {
   const { lyovson: username } = await params;
 
-  const [response, counts] = await Promise.all([
+  const [response, kindCounts] = await Promise.all([
     getLyovsonFeed({
       username,
       filter: "activities",
       page: 1,
       limit: LYOVSON_ITEMS_PER_PAGE,
     }),
-    getLyovsonActivityTypeCounts(username),
+    getLyovsonActivityKindCounts(username),
   ]);
 
   if (!response) {
@@ -67,11 +67,14 @@ async function PageContent({ params }: PageProps) {
     <>
       <h1 className="sr-only">{user.name} activities</h1>
       <JsonLd data={collectionPageSchema} />
-      {counts ? (
+      {kindCounts ? (
         <GridCardActivityLedger
           baseHref={lyovsonActivitiesRoute(username)}
-          counts={counts}
-          getTypeHref={(type) => lyovsonActivitiesTypeRoute(username, type)}
+          getKindHref={(kindSlug) =>
+            lyovsonActivitiesKindRoute(username, kindSlug)
+          }
+          kindCounts={kindCounts}
+          showDirectoryLink={false}
         />
       ) : null}
       {items.length > 0 ? (

@@ -34,6 +34,15 @@ const ACTIVITY_TYPE_IN_PROGRESS_LABELS: Record<
   learn: "Learning",
 };
 
+const ACTIVITY_TYPE_REVISIT_LABELS: Record<Activity["activityType"], string> = {
+  read: "Reread",
+  watch: "Rewatched",
+  listen: "Reheard",
+  play: "Replayed",
+  visit: "Revisited",
+  learn: "Reviewed",
+};
+
 export const ACTIVITY_FILTER_SHORT_LABELS: Record<ActivityFilterType, string> =
   {
     read: "Read",
@@ -66,11 +75,21 @@ export function isActivityFilterType(
 
 export function getActivityTypeLabel(
   activityType: string,
-  options?: { finishedAt?: string | null }
+  options?: {
+    abandoned?: boolean | null;
+    finishedAt?: string | null;
+    revisit?: boolean;
+  }
 ) {
-  const labels =
-    options !== undefined && !options.finishedAt
-      ? ACTIVITY_TYPE_IN_PROGRESS_LABELS
-      : ACTIVITY_TYPE_LABELS;
-  return labels[activityType as Activity["activityType"]] ?? activityType;
+  if (options?.abandoned) {
+    return "Set aside";
+  }
+  const key = activityType as Activity["activityType"];
+  if (options !== undefined && "finishedAt" in options && !options.finishedAt) {
+    return ACTIVITY_TYPE_IN_PROGRESS_LABELS[key] ?? activityType;
+  }
+  if (options?.revisit) {
+    return ACTIVITY_TYPE_REVISIT_LABELS[key] ?? activityType;
+  }
+  return ACTIVITY_TYPE_LABELS[key] ?? activityType;
 }

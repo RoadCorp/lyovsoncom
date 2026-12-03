@@ -11,6 +11,7 @@ type MatchReferenceLike = Partial<
     | "round"
     | "scoreAway"
     | "scoreHome"
+    | "scoreNote"
     | "status"
     | "type"
     | "venue"
@@ -44,7 +45,9 @@ export function formatMatchScore(
     return null;
   }
 
-  return `${reference.scoreHome}–${reference.scoreAway}`;
+  const baseScore = `${reference.scoreHome}–${reference.scoreAway}`;
+  const note = reference.scoreNote?.trim();
+  return note ? `${baseScore} (${note})` : baseScore;
 }
 
 /**

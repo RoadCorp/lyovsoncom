@@ -86,6 +86,10 @@ import {
   down as migration_20261202_224032_reference_activity_polish_down,
   up as migration_20261202_224032_reference_activity_polish_up,
 } from "./20261202_224032_reference_activity_polish";
+import {
+  down as migration_20261203_081339_activity_abandoned_score_note_down,
+  up as migration_20261203_081339_activity_abandoned_score_note_up,
+} from "./20261203_081339_activity_abandoned_score_note";
 
 export const migrations = [
   {
@@ -197,5 +201,10 @@ export const migrations = [
     up: migration_20261202_224032_reference_activity_polish_up,
     down: migration_20261202_224032_reference_activity_polish_down,
     name: "20261202_224032_reference_activity_polish",
+  },
+  {
+    up: migration_20261203_081339_activity_abandoned_score_note_up,
+    down: migration_20261203_081339_activity_abandoned_score_note_down,
+    name: "20261203_081339_activity_abandoned_score_note",
   },
 ];

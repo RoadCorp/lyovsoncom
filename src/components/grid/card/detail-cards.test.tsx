@@ -8,6 +8,7 @@ import { GridCardActivitiesPreview } from "@/components/grid/card/activity/grid-
 import { GridCardActivityEntry } from "@/components/grid/card/activity/grid-card-activity-entry";
 import { GridCardActivityFull } from "@/components/grid/card/activity/grid-card-activity-full";
 import { GridCardActivityLead } from "@/components/grid/card/activity/grid-card-activity-lead";
+import { GridCardActivityLedger } from "@/components/grid/card/activity/grid-card-activity-ledger";
 import { GridCardActivityReview } from "@/components/grid/card/activity/grid-card-activity-review";
 import { GridCardArchiveTitle } from "@/components/grid/card/archive-title";
 import { GridCardHeroReference } from "@/components/grid/card/hero/reference-hero";
@@ -403,5 +404,64 @@ describe("detail cards carry no icon-tile anatomy", () => {
       <GridCardActivitiesPreview activities={[eventActivity]} />
     );
     expect(eventPreview).toContain("lucide-ticket");
+  });
+
+  it("renders kind-based ledger, paired verb/kind eyebrows, ratings, revisits, abandoned status, and series progress", () => {
+    const ledgerHtml = html(
+      <GridCardActivityLedger
+        activeKind="match"
+        kindCounts={{ book: 45, match: 1, movie: 16, tvShow: 10, videoGame: 4 }}
+        years={[
+          { count: 60, year: 2026 },
+          { count: 20, year: 2025 },
+        ]}
+      />
+    );
+    expect(ledgerHtml).toContain("Ledger · Filtered");
+    expect(ledgerHtml).toContain('href="/activities/kind/books"');
+    expect(ledgerHtml).toContain('href="/activities/year/2026"');
+    expect(ledgerHtml).toContain('href="/references"');
+    expect(ledgerHtml).toContain('data-reference-tone="match"');
+
+    const ratedActivity = {
+      ...activity,
+      id: 95,
+      reviews: [{ lyovson: rafa, note: "Brilliant", rating: 9 }],
+    } as unknown as Activity;
+    const fullHtml = html(<GridCardActivityFull activity={ratedActivity} />);
+    expect(fullHtml).toContain("TV Show");
+    expect(fullHtml).toContain("9/10");
+
+    const rewatchEntry = html(
+      <GridCardActivityEntry activity={activity} revisit={true} />
+    );
+    expect(rewatchEntry).toContain("Rewatched");
+
+    const abandonedEntry = html(
+      <GridCardActivityEntry
+        activity={{
+          ...activity,
+          abandoned: true,
+          finishedAt: null,
+        }}
+      />
+    );
+    expect(abandonedEntry).toContain("Set aside");
+    expect(abandonedEntry).not.toContain("Still under way");
+
+    const seriesHero = html(
+      <GridCardHeroReference
+        reference={
+          {
+            id: 40,
+            slug: "the-expanse",
+            title: "The Expanse",
+            type: "series",
+          } as unknown as Reference
+        }
+        seriesProgress={{ logged: 5, total: 9 }}
+      />
+    );
+    expect(seriesHero).toContain("5 of 9 logged");
   });
 });

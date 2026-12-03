@@ -11,9 +11,11 @@ import {
   EMBEDDING_VECTOR_DIMENSIONS,
   generateEmbedding,
 } from "@/utilities/generate-embedding";
+import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
 import { getPayloadClient } from "@/utilities/payload-client";
 import type { PostSummary } from "@/utilities/post-summary";
 import { postSummarySelect } from "@/utilities/post-summary";
+import { getReferenceMeta } from "@/utilities/reference-taxonomy";
 import { activitiesRoute, activityRoute, postRoute } from "@/utilities/routes";
 import { MAX_SEARCH_QUERY_LENGTH } from "./query";
 import { parseHybridSearchRows } from "./rows";
@@ -283,19 +285,31 @@ function getSearchPreviewItem(
 
   const activityHref = activityRoute(item.data) || activitiesRoute();
   const activityTypeLabel = getActivityTypeLabel(item.data.activityType, {
+    abandoned: item.data.abandoned,
     finishedAt: item.data.finishedAt,
   });
-  const referenceTitle =
-    typeof item.data.reference === "object" && item.data.reference?.title
-      ? item.data.reference.title
-      : "Activity";
+  const reference =
+    typeof item.data.reference === "object" ? item.data.reference : null;
+  const referenceTitle = reference?.title || "Activity";
+  const kindLabel =
+    reference?.type && reference.type !== "other"
+      ? getReferenceMeta(reference.type).label
+      : null;
+  const subtitle = kindLabel
+    ? `${activityTypeLabel} · ${kindLabel}`
+    : `${activityTypeLabel} activity`;
+  const description =
+    formatMatchSummary(reference) ??
+    formatPlaceOrEventMeta(reference) ??
+    item.data.context?.trim() ??
+    null;
 
   return {
     type: "activity",
     href: activityHref,
     title: referenceTitle,
-    subtitle: `${activityTypeLabel} activity`,
-    description: null,
+    subtitle,
+    description,
   };
 }
 

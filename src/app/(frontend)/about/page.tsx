@@ -38,6 +38,7 @@ import {
   postsRoute,
   privacyPolicyRoute,
   projectsRoute,
+  referencesRoute,
   transitionTypes,
 } from "@/utilities/routes";
 import {
@@ -185,6 +186,7 @@ async function AboutPageContent() {
                 links={[
                   { href: postsRoute(), text: "Posts" },
                   { href: activitiesRoute(), text: "Activities" },
+                  { href: referencesRoute(), text: "References" },
                   { href: projectsRoute(), text: "Projects" },
                   { href: nowRoute(), text: "Now" },
                 ]}

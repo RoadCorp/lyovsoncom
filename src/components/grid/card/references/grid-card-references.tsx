@@ -14,6 +14,7 @@ import { CARD_THUMBNAIL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
 import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
+import { getReferenceTone } from "@/utilities/reference-taxonomy";
 import { referenceRoute, transitionTypes } from "@/utilities/routes";
 
 export interface GridCardReferencesProps {
@@ -55,6 +56,7 @@ export const GridCardReferences = ({
       {visibleReferences.map((reference, index) => {
         const IconComponent = getActivityReferenceIcon(reference.type);
         const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
+        const referenceTone = getReferenceTone(reference.type);
         const byline =
           formatMatchSummary(reference) ??
           formatPlaceOrEventMeta(reference) ??
@@ -106,10 +108,21 @@ export const GridCardReferences = ({
                 </p>
               ) : null}
               <div className="flex items-center gap-2">
-                <span className="rubric-tag">{typeLabel}</span>
+                <span className="rubric-tag inline-flex items-center gap-1">
+                  <IconComponent
+                    aria-hidden="true"
+                    className="h-3 w-3 shrink-0"
+                    data-reference-tone={referenceTone}
+                  />
+                  <span>{typeLabel}</span>
+                </span>
               </div>
             </div>
-            <span aria-hidden="true" className="activity-spine" />
+            <span
+              aria-hidden="true"
+              className="activity-spine"
+              data-reference-tone={referenceTone}
+            />
           </GridCardSection>
         );
 

@@ -19,6 +19,10 @@ import {
 } from "@/utilities/match";
 import { cleanReferenceDescription } from "@/utilities/reference-description";
 import {
+  formatActivityRating,
+  getReferenceMeta,
+} from "@/utilities/reference-taxonomy";
+import {
   activityRoute,
   lyovsonRoute,
   transitionTypes,
@@ -37,6 +41,42 @@ import {
   getActivityTypeLabel,
   UNKNOWN_ACTIVITY_REFERENCE_TITLE,
 } from "./shared";
+
+function getLeadEyebrowMiddle({
+  activityContext,
+  creator,
+  matchScore,
+}: {
+  activityContext: string | null;
+  creator?: string | null;
+  matchScore: string | null;
+}): ReactNode {
+  if (matchScore) {
+    return (
+      <span
+        className="tone-heading font-mono font-semibold tabular-nums"
+        key="score"
+      >
+        {matchScore}
+      </span>
+    );
+  }
+  if (activityContext) {
+    return (
+      <span className="tone-muted" key="context">
+        {activityContext}
+      </span>
+    );
+  }
+  if (creator) {
+    return (
+      <span className="tone-muted" key="creator">
+        {creator}
+      </span>
+    );
+  }
+  return null;
+}
 
 /**
  * A listing's newest activity as its lead spread. The cover is mounted
@@ -64,14 +104,20 @@ export function GridCardActivityLead({
   const image = getActivityReferenceImage(reference);
   const { dateLabel, dateValue } = getActivityDateMeta(activity);
   const typeLabel = getActivityTypeLabel(activity.activityType, {
+    abandoned: activity.abandoned,
     finishedAt: activity.finishedAt,
   });
+  const referenceMeta = reference?.type
+    ? getReferenceMeta(reference.type)
+    : null;
+  const showKind = Boolean(reference?.type && reference.type !== "other");
   const titleProps = leadTitleProps(referenceTitle);
   const TypeIcon = getActivityTypeIcon(activity.activityType, reference?.type);
   const matchScore = formatMatchScore(reference);
   const matchMeta = formatMatchMeta(reference);
   const placeOrEventMeta = formatPlaceOrEventMeta(reference);
   const activityContext = activity.context?.trim() || null;
+  const rating = formatActivityRating(activity);
   const people = getUniqueParticipants(activity).map((participant) => ({
     firstName: getLyovsonFirstName(participant.name) || participant.username,
     href: lyovsonRoute(participant.username),
@@ -82,29 +128,11 @@ export function GridCardActivityLead({
     creator: reference?.creator,
     year: reference?.year,
   });
-  let eyebrowMiddle: ReactNode = null;
-  if (matchScore) {
-    eyebrowMiddle = (
-      <span
-        className="tone-heading font-mono font-semibold tabular-nums"
-        key="score"
-      >
-        {matchScore}
-      </span>
-    );
-  } else if (activityContext) {
-    eyebrowMiddle = (
-      <span className="tone-muted" key="context">
-        {activityContext}
-      </span>
-    );
-  } else if (reference?.creator) {
-    eyebrowMiddle = (
-      <span className="tone-muted" key="creator">
-        {reference.creator}
-      </span>
-    );
-  }
+  const eyebrowMiddle = getLeadEyebrowMiddle({
+    activityContext,
+    creator: reference?.creator,
+    matchScore,
+  });
 
   return (
     <GridCardLead
@@ -113,11 +141,25 @@ export function GridCardActivityLead({
         <span
           className="card-eyebrow"
           data-activity-type={activity.activityType}
+          data-reference-tone={referenceMeta?.tone}
           key="type"
         >
           {typeLabel}
         </span>,
+        showKind && referenceMeta ? (
+          <span className="tone-muted" key="kind">
+            {referenceMeta.label}
+          </span>
+        ) : null,
         eyebrowMiddle,
+        rating ? (
+          <span
+            className="ornament-gilt font-mono font-semibold tabular-nums"
+            key="rating"
+          >
+            {rating}
+          </span>
+        ) : null,
         dateValue ? (
           <time className="tone-muted" dateTime={dateValue} key="date">
             {dateLabel}
@@ -133,6 +175,7 @@ export function GridCardActivityLead({
             aria-hidden="true"
             className="activity-seal-ring shrink-0"
             data-activity-type={activity.activityType}
+            data-reference-tone={referenceMeta?.tone}
           >
             <TypeIcon className="tone-heading h-5 w-5" />
           </span>
