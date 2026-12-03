@@ -34,8 +34,11 @@ import {
 } from "@/utilities/generate-json-ld";
 import {
   getActivitiesByType,
+  getActivityKindCounts,
   getActivityTypeCounts,
+  getActivityYearCounts,
   getLyovsonActivitiesByType,
+  getLyovsonActivityKindCounts,
   getLyovsonActivityTypeCounts,
 } from "@/utilities/get-activity";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
@@ -54,6 +57,7 @@ import {
   activitiesTypeRoute,
   activityUrl,
   homeRoute,
+  lyovsonActivitiesKindRoute,
   lyovsonActivitiesRoute,
   lyovsonActivitiesTypePageRoute,
   lyovsonActivitiesTypeRoute,
@@ -224,9 +228,10 @@ export async function renderActivityTypeArchive({
     rawPageNumber,
     activitiesTypeRoute(type)
   );
-  const [response, counts] = await Promise.all([
+  const [response, kindCounts, years] = await Promise.all([
     getActivitiesByType(type, pageNumber, ACTIVITIES_PER_PAGE),
-    getActivityTypeCounts(),
+    getActivityKindCounts(),
+    getActivityYearCounts(),
   ]);
 
   const { docs, page, totalDocs, totalPages } = response;
@@ -277,7 +282,13 @@ export async function renderActivityTypeArchive({
       heading={heading}
       itemCount={totalDocs}
       items={toActivitySchemaItems(docs)}
-      ledger={<GridCardActivityLedger activeType={type} counts={counts} />}
+      ledger={
+        <GridCardActivityLedger
+          activeType={type}
+          kindCounts={kindCounts}
+          years={years}
+        />
+      }
       page={page}
       plate={{
         eyebrow: "Activities",
@@ -548,7 +559,7 @@ export async function renderLyovsonActivityTypeArchive({
     rawPageNumber,
     lyovsonActivitiesTypeRoute(username, type)
   );
-  const [user, response, counts] = await Promise.all([
+  const [user, response, kindCounts] = await Promise.all([
     getLyovsonProfile(username),
     getLyovsonActivitiesByType(
       username,
@@ -556,10 +567,10 @@ export async function renderLyovsonActivityTypeArchive({
       pageNumber,
       LYOVSON_ITEMS_PER_PAGE
     ),
-    getLyovsonActivityTypeCounts(username),
+    getLyovsonActivityKindCounts(username),
   ]);
 
-  if (!(user && response && counts)) {
+  if (!(user && response && kindCounts)) {
     return notFound();
   }
 
@@ -628,10 +639,11 @@ export async function renderLyovsonActivityTypeArchive({
         <GridCardActivityLedger
           activeType={type}
           baseHref={lyovsonActivitiesRoute(username)}
-          counts={counts}
-          getTypeHref={(nextType) =>
-            lyovsonActivitiesTypeRoute(username, nextType)
+          getKindHref={(kindSlug) =>
+            lyovsonActivitiesKindRoute(username, kindSlug)
           }
+          kindCounts={kindCounts}
+          showDirectoryLink={false}
         />
       }
       page={page}

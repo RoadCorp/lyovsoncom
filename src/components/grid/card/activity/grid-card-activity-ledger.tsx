@@ -61,6 +61,7 @@ const LEDGER_LAYOUTS: Record<number, string> = {
 
 function renderKindLedger({
   activeKind = null,
+  activeType = null,
   activeYear = null,
   baseHref = activitiesRoute(),
   className,
@@ -82,7 +83,7 @@ function renderKindLedger({
     return null;
   }
 
-  const isFiltered = Boolean(activeKind || activeYear);
+  const isFiltered = Boolean(activeKind || activeType || activeYear);
   const useTwoColumns = visibleKinds.length >= 5;
   const visibleYears = years.slice(0, 4);
 
@@ -118,14 +119,15 @@ function renderKindLedger({
                     : `Filter activities by ${meta.pluralLabel} (${count})`
                 }
                 className={cn(
-                  "surface-row ui-interactive group relative flex items-center justify-between gap-2 px-3 py-2",
+                  "surface-row ui-interactive group relative flex items-center justify-between gap-1.5 px-2.5 py-2",
                   isActive && "activity-seal-panel--active"
                 )}
+                data-reference-tone={meta.tone}
                 href={href}
                 key={type}
                 transitionTypes={[transitionTypes.section]}
               >
-                <span className="flex min-w-0 items-center gap-2">
+                <span className="flex min-w-0 items-center gap-1.5">
                   <Icon
                     aria-hidden="true"
                     className="h-3.5 w-3.5 shrink-0"
