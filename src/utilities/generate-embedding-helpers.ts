@@ -1,4 +1,4 @@
-import { and, eq } from "@payloadcms/db-vercel-postgres/drizzle";
+import { and, eq } from "@payloadcms/db-postgres/drizzle";
 import { revalidateTag } from "next/cache";
 import type { Payload, Where } from "payload";
 import { REFERENCE_TYPE_LABELS } from "@/collections/References/fields/type";

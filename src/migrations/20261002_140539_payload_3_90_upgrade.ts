@@ -1,8 +1,5 @@
-import type {
-  MigrateDownArgs,
-  MigrateUpArgs,
-} from "@payloadcms/db-vercel-postgres";
-import { sql } from "@payloadcms/db-vercel-postgres";
+import type { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { sql } from "@payloadcms/db-postgres";
 
 // Payload 3.90 adds the storage object key on uploads and the reset-password
 // request timestamp on auth collections.

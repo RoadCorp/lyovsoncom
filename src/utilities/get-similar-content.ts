@@ -6,7 +6,7 @@ import {
   isNull,
   ne,
   sql,
-} from "@payloadcms/db-vercel-postgres/drizzle";
+} from "@payloadcms/db-postgres/drizzle";
 import { TRUSTED_EMBEDDING_READ } from "@/access/private-field-read";
 import type { Post } from "@/payload-types";
 import { EMBEDDING_VECTOR_DIMENSIONS } from "@/utilities/generate-embedding";

@@ -23,17 +23,18 @@
     "preview:experience": "node scripts/public-experience-preview.mjs start"
   },
   "dependencies": {
-    "@ai-sdk/openai": "^4.0.121",
-    "@payloadcms/db-vercel-postgres": "4.0.0-beta.10",
-    "@payloadcms/email-resend": "4.0.0-beta.10",
-    "@payloadcms/next": "4.0.0-beta.10",
-    "@payloadcms/plugin-mcp": "4.0.0-beta.10",
-    "@payloadcms/richtext-lexical": "4.0.0-beta.10",
-    "@payloadcms/storage-vercel-blob": "4.0.0-beta.10",
-    "@payloadcms/transformer-sharp": "4.0.0-beta.10",
-    "@payloadcms/ui": "4.0.0-beta.10",
+    "@ai-sdk/openai": "^4.0.127",
+    "@base-ui/react": "^1.9.0",
+    "@payloadcms/db-postgres": "4.0.0-beta.12",
+    "@payloadcms/email-resend": "4.0.0-beta.12",
+    "@payloadcms/next": "4.0.0-beta.12",
+    "@payloadcms/plugin-mcp": "4.0.0-beta.12",
+    "@payloadcms/richtext-lexical": "4.0.0-beta.12",
+    "@payloadcms/storage-vercel-blob": "4.0.0-beta.12",
+    "@payloadcms/transformer-sharp": "4.0.0-beta.12",
+    "@payloadcms/ui": "4.0.0-beta.12",
     "@vercel/analytics": "^2.0.1",
-    "ai": "^7.0.177",
+    "ai": "^7.0.187",
     "babel-plugin-react-compiler": "^1.0.0",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -41,54 +42,45 @@
     "drizzle-orm": "^0.45.4",
     "feed": "^6.0.0",
     "graphql": "^16.15.0",
-    "lucide-react": "^1.76.0",
-    "next": "16.4.6",
+    "lucide-react": "^1.86.0",
+    "next": "16.5.0",
     "next-themes": "^0.4.6",
-    "payload": "4.0.0-beta.10",
+    "payload": "4.0.0-beta.12",
     "prism-react-renderer": "^2.4.1",
-    "radix-ui": "^1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-tweet": "^3.3.1",
-    "sharp": "^0.35.5",
-    "simple-icons": "16.38.0",
-    "tailwind-merge": "^3.7.1",
+    "sharp": "^0.35.6",
+    "simple-icons": "16.39.0",
+    "tailwind-merge": "^3.7.3",
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
-    "@next/playwright": "16.4.6",
-    "@playwright/test": "^1.65.1",
+    "@biomejs/biome": "2.6.9",
+    "@next/playwright": "16.5.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.6",
-    "@types/react": "^19.3.0",
+    "@types/node": "^24.19.0",
+    "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "dotenv": "^18.0.10",
     "esbuild": "^0.28.2",
-    "knip": "^6.49.0",
-    "postcss": "^8.5.33",
+    "knip": "^6.50.0",
+    "postcss": "^8.5.34",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "ultracite": "8.3.1",
-    "vite": "^8.3.8",
-    "vitest": "^5.1.1"
+    "ultracite": "8.3.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
   "engines": {
-    "node": "^26.13.1"
+    "node": "^24.22.3"
   },
-  "packageManager": "pnpm@10.30.0",
+  "packageManager": "pnpm@12.5.1",
   "browserslist": [
     "chrome >= 87",
     "edge >= 88",
     "firefox >= 78",
     "safari >= 14"
-  ],
-  "pnpm": {
-    "overrides": {
-      "undici@<7.29.1": "^7.29.1",
-      "fast-uri@<3.1.8": "^3.1.8",
-      "esbuild@<0.25.0": "^0.25.12",
-      "@payloadcms/transformer-sharp>sharp": "$sharp"
-    }
-  }
+  ]
 }
