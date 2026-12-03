@@ -1,5 +1,5 @@
-import type { SQL } from "@payloadcms/db-vercel-postgres/drizzle";
-import { PgDialect } from "@payloadcms/db-vercel-postgres/drizzle/pg-core";
+import type { SQL } from "@payloadcms/db-postgres/drizzle";
+import { PgDialect } from "@payloadcms/db-postgres/drizzle/pg-core";
 import { NextRequest } from "next/server";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { GET } from "@/app/api/search/route";

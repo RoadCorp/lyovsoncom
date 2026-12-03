@@ -7,8 +7,22 @@ allowBuilds:
   sharp: true
   utf-8-validate: true
 
+# Temporary bypass for Next.js 16.5.0 security patch before cooldown expires (2026-12-03 15:54Z).
+minimumReleaseAgeExclude:
+  - "next@16.5.0"
+  - "@next/env@16.5.0"
+  - "@next/playwright@16.5.0"
+  - "@next/swc-darwin-arm64@16.5.0"
+  - "@next/swc-darwin-x64@16.5.0"
+  - "@next/swc-linux-arm64-gnu@16.5.0"
+  - "@next/swc-linux-arm64-musl@16.5.0"
+  - "@next/swc-linux-x64-gnu@16.5.0"
+  - "@next/swc-linux-x64-musl@16.5.0"
+  - "@next/swc-win32-arm64-msvc@16.5.0"
+  - "@next/swc-win32-x64-msvc@16.5.0"
+
 overrides:
   "undici@<7.29.1": "^7.29.1"
   "fast-uri@<3.1.8": "^3.1.8"
   "esbuild@<0.25.0": "^0.25.12"
-  "@payloadcms/transformer-sharp>sharp": "$sharp"
+  "@payloadcms/transformer-sharp>sharp": "^0.35.6"

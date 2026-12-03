@@ -1,8 +1,5 @@
-import type {
-  MigrateDownArgs,
-  MigrateUpArgs,
-} from "@payloadcms/db-vercel-postgres";
-import { sql } from "@payloadcms/db-vercel-postgres";
+import type { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { sql } from "@payloadcms/db-postgres";
 
 // Hybrid search (semantic + full-text + trigram, fused by reciprocal rank).
 // These functions previously existed only in production, applied by hand from

@@ -1,5 +1,5 @@
-import type { SQL } from "@payloadcms/db-vercel-postgres/drizzle";
-import { sql } from "@payloadcms/db-vercel-postgres/drizzle";
+import type { SQL } from "@payloadcms/db-postgres/drizzle";
+import { sql } from "@payloadcms/db-postgres/drizzle";
 
 const SEARCH_RRF_K = 60;
 /**

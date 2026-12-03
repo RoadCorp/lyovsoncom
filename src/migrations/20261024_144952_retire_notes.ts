@@ -1,8 +1,5 @@
-import type {
-  MigrateDownArgs,
-  MigrateUpArgs,
-} from "@payloadcms/db-vercel-postgres";
-import { sql } from "@payloadcms/db-vercel-postgres";
+import type { MigrateDownArgs, MigrateUpArgs } from "@payloadcms/db-postgres";
+import { sql } from "@payloadcms/db-postgres";
 
 export async function up({ db }: MigrateUpArgs): Promise<void> {
   // Global search ranks through hybrid_search_content, which read notes

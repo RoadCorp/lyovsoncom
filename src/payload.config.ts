@@ -2,7 +2,7 @@
 
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { vercelPostgresAdapter } from "@payloadcms/db-vercel-postgres";
+import { postgresAdapter } from "@payloadcms/db-postgres";
 import { resendAdapter } from "@payloadcms/email-resend";
 import { vercelBlobStorage } from "@payloadcms/storage-vercel-blob";
 import { sharpTransformer } from "@payloadcms/transformer-sharp";
@@ -106,7 +106,7 @@ export default buildConfig({
   },
   // This config helps us configure global or default features that the other editors can inherit
   editor: defaultLexical,
-  db: vercelPostgresAdapter({
+  db: postgresAdapter({
     // Development schema push is opt-in so a shared or production database is
     // never altered by `next dev`. Use migrations, or PAYLOAD_DB_PUSH=true on
     // a disposable database.
