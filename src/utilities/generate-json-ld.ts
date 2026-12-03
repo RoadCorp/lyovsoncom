@@ -1,22 +1,26 @@
 /**
- * JSON-LD Schema generation utilities for SEO
+ * JSON-LD Schema generation utilities for SEO.
  *
- * This module provides utilities for generating Schema.org structured data in JSON-LD format.
- * Follows Schema.org standards and 2025 SEO best practices for rich snippets, search engine
- * understanding, and AI discovery.
+ * Uses top-level `@context` only (never repeated on nested nodes) and stable
+ * `@id` identifiers so Organization, WebSite, and Person graphs link cleanly.
  *
  * @module generate-json-ld
- * @see https://schema.org for full Schema.org documentation
- * @see https://developers.google.com/search/docs/appearance/structured-data for Google's guide
+ * @see https://schema.org
+ * @see https://developers.google.com/search/docs/appearance/structured-data
  */
 
+import type { Reference } from "@/payload-types";
 import type {
   ArticleSchema,
   BreadcrumbListSchema,
   CollectionPageSchema,
+  NestedOrganizationSchema,
+  NestedPersonSchema,
   OrganizationSchema,
   PersonSchema,
   ProfilePageSchema,
+  ReferenceEntitySchema,
+  ReviewSchemaNested,
   WebSiteSchema,
 } from "@/types/schema";
 
@@ -32,9 +36,40 @@ import {
 const DEFAULT_IMAGE_HEIGHT = 630;
 const DEFAULT_IMAGE_WIDTH = 1200;
 
-const siteMemberSchemas: PersonSchema[] = getSiteEntityAuthorData().map(
+const SITE_ORIGIN = getCanonicalSiteOrigin();
+const ORGANIZATION_ID = `${SITE_ORIGIN}/#organization`;
+const WEBSITE_ID = `${SITE_ORIGIN}/#website`;
+
+interface PersonDataParams {
+  avatarUrl?: string;
+  bio?: string;
+  email?: string;
+  expertise?: string[];
+  jobTitle?: string;
+  name: string;
+  sameAs?: string[];
+  username: string;
+}
+
+function buildNestedPerson(data: PersonDataParams): NestedPersonSchema {
+  const personUrl = absoluteUrl(lyovsonRoute(data.username));
+  return {
+    "@type": "Person",
+    "@id": `${personUrl}#person`,
+    name: data.name,
+    url: personUrl,
+    email: data.email ?? getKnownLyovsonContactEmail(data.username),
+    image: data.avatarUrl,
+    jobTitle: data.jobTitle,
+    description: data.bio,
+    sameAs: data.sameAs?.length ? data.sameAs : undefined,
+    knowsAbout: data.expertise,
+  };
+}
+
+const siteMemberSchemas: NestedPersonSchema[] = getSiteEntityAuthorData().map(
   (author) =>
-    generatePersonSchema({
+    buildNestedPerson({
       name: author.name,
       username: author.username,
       email: author.email,
@@ -42,15 +77,11 @@ const siteMemberSchemas: PersonSchema[] = getSiteEntityAuthorData().map(
     })
 );
 
-/**
- * Organization data (reused across schemas)
- * Contains the publisher information for all content on the site
- */
-const organizationData: OrganizationSchema = {
-  "@context": "https://schema.org",
+const nestedOrganizationData: NestedOrganizationSchema = {
   "@type": "Organization",
+  "@id": ORGANIZATION_ID,
   name: siteConfig.name,
-  url: getCanonicalSiteOrigin(),
+  url: SITE_ORIGIN,
   email: PUBLIC_CONTACT_EMAIL,
   logo: {
     "@type": "ImageObject",
@@ -64,83 +95,54 @@ const organizationData: OrganizationSchema = {
     "Website and blog of Rafa and Jess Lyóvson featuring writing, projects, and research.",
 };
 
+const organizationData: OrganizationSchema = {
+  "@context": "https://schema.org",
+  ...nestedOrganizationData,
+};
+
 const websiteData: WebSiteSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
+  "@id": WEBSITE_ID,
   name: siteConfig.name,
   alternateName: [...siteConfig.alternateNames],
-  url: getCanonicalSiteOrigin(),
+  url: SITE_ORIGIN,
   description: organizationData.description,
   inLanguage: "en-US",
   potentialAction: {
     "@type": "SearchAction",
-    target: `${getCanonicalSiteOrigin()}/search?q={search_term_string}`,
+    target: `${SITE_ORIGIN}/search?q={search_term_string}`,
     "query-input": "required name=search_term_string",
   },
-  publisher: organizationData,
+  publisher: nestedOrganizationData,
   author: siteMemberSchemas,
 };
-
-/**
- * Parameters for generating an Article schema
- */
-interface ArticleAuthorParams {
-  avatarUrl?: string;
-  bio?: string;
-  name: string;
-  sameAs?: string[];
-  username: string;
-}
 
 interface ArticleDataParams {
   /** For case studies: the site the article describes. */
   about?: {
-    creators?: ArticleAuthorParams[];
+    creators?: PersonDataParams[];
     dateCreated?: string;
     keywords?: string[];
     name: string;
     url: string;
   };
-  authors?: ArticleAuthorParams[];
+  articleSection?: string;
+  authors?: PersonDataParams[];
   description?: string;
   imageHeight?: number;
   imageUrl?: string;
   imageWidth?: number;
   keywords?: string[];
-  pathPrefix?: string; // e.g., '/posts', '/activities' (defaults to '/posts')
+  pathPrefix?: string;
   publishedAt?: string;
   slug: string;
   title: string;
   updatedAt?: string;
-  url?: string; // Full URL override (takes precedence over pathPrefix)
+  url?: string;
   wordCount?: number;
 }
 
-/**
- * Generate Article schema for blog posts and articles
- *
- * Creates a Schema.org Article structured data object that helps search engines
- * understand the content, authorship, publication dates, and related metadata.
- * This enables rich snippets in search results with article preview, author info,
- * and publication date.
- *
- * @param data - Article metadata including title, description, authors, etc.
- * @returns Complete ArticleSchema object ready for JSON-LD embedding
- *
- * @example
- * ```typescript
- * const schema = generateArticleSchema({
- *   title: "Building Modern Web Apps",
- *   description: "A guide to Next.js 15",
- *   slug: "modern-web-apps",
- *   publishedAt: "2025-01-14T10:00:00Z",
- *   authors: [{ name: "Rafa Lyovson", username: "rafa" }],
- *   imageUrl: "https://www.lyovson.com/images/article.jpg",
- *   keywords: ["nextjs", "react", "web-development"],
- *   wordCount: 2500
- * });
- * ```
- */
 export function generateArticleSchema(data: ArticleDataParams): ArticleSchema {
   const pathPrefix = data.pathPrefix || "/posts";
   const articleUrl = data.url || absoluteUrl(`${pathPrefix}/${data.slug}`);
@@ -154,23 +156,14 @@ export function generateArticleSchema(data: ArticleDataParams): ArticleSchema {
       }
     : undefined;
 
-  const authorSchemas =
+  const authorSchemas: NestedPersonSchema[] =
     data.authors && data.authors.length > 0
-      ? data.authors.map((author) => ({
-          ...generatePersonSchema({
-            name: author.name,
-            username: author.username,
-            avatarUrl: author.avatarUrl,
-            bio: author.bio,
-            sameAs: author.sameAs,
-          }),
-        }))
+      ? data.authors.map((author) => buildNestedPerson(author))
       : [
           {
-            "@context": "https://schema.org" as const,
-            "@type": "Person" as const,
+            "@type": "Person",
             name: "Lyóvson Team",
-            url: getCanonicalSiteOrigin(),
+            url: SITE_ORIGIN,
           },
         ];
 
@@ -184,21 +177,20 @@ export function generateArticleSchema(data: ArticleDataParams): ArticleSchema {
       data.publishedAt || data.updatedAt || new Date().toISOString(),
     dateModified: data.updatedAt || new Date().toISOString(),
     author: authorSchemas,
-    publisher: organizationData,
+    publisher: nestedOrganizationData,
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": articleUrl,
     },
     keywords: data.keywords?.join(", "),
+    articleSection: data.articleSection,
     about: data.about
       ? {
           "@type": "WebSite",
           name: data.about.name,
           url: data.about.url,
           creator: data.about.creators?.length
-            ? data.about.creators.map((creator) =>
-                generatePersonSchema(creator)
-              )
+            ? data.about.creators.map((creator) => buildNestedPerson(creator))
             : undefined,
           dateCreated: data.about.dateCreated,
           keywords: data.about.keywords?.join(", "),
@@ -209,58 +201,10 @@ export function generateArticleSchema(data: ArticleDataParams): ArticleSchema {
   };
 }
 
-/**
- * Parameters for generating a Person schema
- */
-interface PersonDataParams {
-  avatarUrl?: string;
-  bio?: string;
-  email?: string;
-  expertise?: string[];
-  jobTitle?: string;
-  name: string;
-  sameAs?: string[];
-  username: string;
-}
-
-/**
- * Generate Person schema for author and profile pages
- *
- * Creates a Schema.org Person structured data object that helps search engines
- * understand the author's identity, social profiles, and areas of expertise.
- * Useful for author pages, team pages, and establishing authorship authority.
- *
- * @param data - Person metadata including name, bio, social links, etc.
- * @returns Complete PersonSchema object ready for JSON-LD embedding
- *
- * @example
- * ```typescript
- * const schema = generatePersonSchema({
- *   name: "Rafa Lyovson",
- *   username: "rafa",
- *   bio: "Software engineer and writer",
- *   avatarUrl: "https://www.lyovson.com/images/rafa.jpg",
- *   jobTitle: "Full-stack Developer",
- *   socialLinks: {
- *     twitter: "https://x.com/rafalyovson",
- *     github: "https://github.com/rafalyovson"
- *   },
- *   expertise: ["JavaScript", "React", "Next.js"]
- * });
- * ```
- */
 export function generatePersonSchema(data: PersonDataParams): PersonSchema {
   return {
     "@context": "https://schema.org",
-    "@type": "Person",
-    name: data.name,
-    url: absoluteUrl(lyovsonRoute(data.username)),
-    email: data.email ?? getKnownLyovsonContactEmail(data.username),
-    image: data.avatarUrl,
-    jobTitle: data.jobTitle,
-    description: data.bio,
-    sameAs: data.sameAs?.length ? data.sameAs : undefined,
-    knowsAbout: data.expertise,
+    ...buildNestedPerson(data),
   };
 }
 
@@ -270,47 +214,26 @@ export function generateProfilePageSchema({
   url,
 }: {
   description?: string;
-  person: PersonSchema;
+  person: PersonSchema | NestedPersonSchema;
   url: string;
 }): ProfilePageSchema {
+  const { "@context": _context, ...nestedPerson } = person as PersonSchema;
   return {
     "@context": "https://schema.org",
     "@type": "ProfilePage",
-    name: person.name,
+    name: nestedPerson.name,
     description,
     url,
-    mainEntity: person,
+    mainEntity: nestedPerson,
     inLanguage: "en-US",
   };
 }
 
-/**
- * Breadcrumb item for navigation paths
- */
 interface BreadcrumbItem {
   name: string;
   url?: string;
 }
 
-/**
- * Generate BreadcrumbList schema for navigation
- *
- * Creates a Schema.org BreadcrumbList structured data object that helps search
- * engines understand the page hierarchy and navigation path. This enables breadcrumb
- * rich snippets in search results, showing the site structure.
- *
- * @param items - Array of breadcrumb items (name and optional URL)
- * @returns Complete BreadcrumbListSchema object ready for JSON-LD embedding
- *
- * @example
- * ```typescript
- * const schema = generateBreadcrumbSchema([
- *   { name: "Home", url: "https://www.lyovson.com" },
- *   { name: "Posts", url: "https://www.lyovson.com/posts" },
- *   { name: "Article Title" } // Current page (no URL)
- * ]);
- * ```
- */
 export function generateBreadcrumbSchema(
   items: BreadcrumbItem[]
 ): BreadcrumbListSchema {
@@ -326,17 +249,133 @@ export function generateBreadcrumbSchema(
   };
 }
 
-/**
- * Parameters for generating a CollectionPage schema
- */
-interface CollectionPageDataParams {
-  /** For a writing series: the series the listed posts belong to. */
-  about?: {
-    creators?: ArticleAuthorParams[];
-    endDate?: string;
-    name: string;
-    startDate?: string;
+const REFERENCE_SCHEMA_TYPES: Record<
+  Reference["type"],
+  ReferenceEntitySchema["@type"]
+> = {
+  article: "Article",
+  book: "Book",
+  course: "Thing",
+  event: "Event",
+  match: "SportsEvent",
+  movie: "Movie",
+  music: "MusicAlbum",
+  organization: "Organization",
+  other: "Thing",
+  person: "Person",
+  place: "Place",
+  podcast: "PodcastSeries",
+  series: "CreativeWorkSeries",
+  software: "SoftwareApplication",
+  tvShow: "TVSeries",
+  video: "VideoObject",
+  videoGame: "VideoGame",
+};
+
+interface ReferenceReviewInput {
+  author: PersonDataParams;
+  datePublished?: string;
+  note?: string | null;
+  rating?: number | null;
+}
+
+const NON_CREATIVE_AUTHOR_TYPES = new Set<Reference["type"]>([
+  "match",
+  "person",
+  "organization",
+]);
+
+function getMatchTeam(
+  party: Reference["home"] | Reference["away"]
+): { "@type": "SportsTeam"; name: string } | undefined {
+  if (typeof party === "object" && party?.title) {
+    return { "@type": "SportsTeam", name: party.title };
+  }
+  return undefined;
+}
+
+function buildReferenceReviews(
+  reviews: ReferenceReviewInput[]
+): ReviewSchemaNested[] | undefined {
+  const mapped: ReviewSchemaNested[] = reviews
+    .filter(
+      (review) =>
+        Boolean(review.note?.trim()) ||
+        (review.rating !== null && review.rating !== undefined)
+    )
+    .map((review) => ({
+      "@type": "Review",
+      author: buildNestedPerson(review.author),
+      datePublished: review.datePublished,
+      reviewBody: review.note?.trim() || undefined,
+      reviewRating:
+        review.rating !== null && review.rating !== undefined
+          ? {
+              "@type": "Rating",
+              ratingValue: review.rating,
+              bestRating: 10,
+              worstRating: 1,
+            }
+          : undefined,
+    }));
+  return mapped.length > 0 ? mapped : undefined;
+}
+
+export function generateReferenceAboutSchema({
+  description,
+  imageUrl,
+  makers,
+  reference,
+  reviews = [],
+  url,
+}: {
+  description?: string;
+  imageUrl?: string;
+  makers?: string | null;
+  reference: Reference;
+  reviews?: ReferenceReviewInput[];
+  url: string;
+}): ReferenceEntitySchema {
+  const entityType = REFERENCE_SCHEMA_TYPES[reference.type] ?? "Thing";
+  const isMatch = reference.type === "match";
+  const locationName = [reference.venue, reference.location]
+    .filter(Boolean)
+    .join(", ");
+
+  return {
+    "@type": entityType,
+    name: reference.title,
+    url,
+    description,
+    image: imageUrl,
+    sameAs: reference.url || undefined,
+    datePublished: reference.year ? String(reference.year) : undefined,
+    author:
+      makers && !NON_CREATIVE_AUTHOR_TYPES.has(reference.type)
+        ? { "@type": "Person", name: makers }
+        : undefined,
+    startDate:
+      isMatch || reference.type === "event"
+        ? reference.kickoff || undefined
+        : undefined,
+    location: locationName
+      ? { "@type": "Place", name: locationName }
+      : undefined,
+    homeTeam: isMatch ? getMatchTeam(reference.home) : undefined,
+    awayTeam: isMatch ? getMatchTeam(reference.away) : undefined,
+    review: buildReferenceReviews(reviews),
   };
+}
+
+interface CollectionPageDataParams {
+  about?:
+    | {
+        creators?: PersonDataParams[];
+        endDate?: string;
+        name: string;
+        startDate?: string;
+      }
+    | ReferenceEntitySchema;
   description?: string;
   itemCount?: number;
   items?: Array<{ url: string }>;
@@ -344,30 +383,28 @@ interface CollectionPageDataParams {
   url: string;
 }
 
-/**
- * Generate CollectionPage schema for listing pages
- *
- * Creates a Schema.org CollectionPage structured data object for pages that display
- * collections of items (e.g., blog post lists, project galleries). Helps search engines
- * understand the collection and its items, enabling rich snippets for list pages.
- *
- * @param data - Collection metadata including name, description, items, etc.
- * @returns Complete CollectionPageSchema object ready for JSON-LD embedding
- *
- * @example
- * ```typescript
- * const schema = generateCollectionPageSchema({
- *   name: "All Blog Posts",
- *   description: "Browse all articles and writing",
- *   url: "https://www.lyovson.com/posts",
- *   itemCount: 42,
- *   items: [
- *     { url: "https://www.lyovson.com/posts/article-1" },
- *     { url: "https://www.lyovson.com/posts/article-2" }
- *   ]
- * });
- * ```
- */
+function normalizeCollectionAbout(
+  about: CollectionPageDataParams["about"],
+  url: string
+): CollectionPageSchema["about"] {
+  if (!about) {
+    return undefined;
+  }
+  if ("@type" in about) {
+    return about;
+  }
+  return {
+    "@type": "CreativeWorkSeries",
+    name: about.name,
+    url,
+    author: about.creators?.length
+      ? about.creators.map((creator) => buildNestedPerson(creator))
+      : undefined,
+    startDate: about.startDate,
+    endDate: about.endDate,
+  };
+}
+
 export function generateCollectionPageSchema(
   data: CollectionPageDataParams
 ): CollectionPageSchema {
@@ -377,20 +414,7 @@ export function generateCollectionPageSchema(
     name: data.name,
     description: data.description,
     url: data.url,
-    about: data.about
-      ? {
-          "@type": "CreativeWorkSeries",
-          name: data.about.name,
-          url: data.url,
-          author: data.about.creators?.length
-            ? data.about.creators.map((creator) =>
-                generatePersonSchema(creator)
-              )
-            : undefined,
-          startDate: data.about.startDate,
-          endDate: data.about.endDate,
-        }
-      : undefined,
+    about: normalizeCollectionAbout(data.about, data.url),
     mainEntity:
       data.itemCount === undefined
         ? undefined

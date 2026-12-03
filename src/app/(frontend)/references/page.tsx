@@ -26,7 +26,6 @@ import {
   activitiesRoute,
   homeRoute,
   referencesRoute,
-  referenceUrl,
 } from "@/utilities/routes";
 import {
   buildSeoMetadata,
@@ -85,9 +84,6 @@ async function ReferencesDirectoryContent() {
       "Every person, organization, club, series, software tool, book, film, show, game, and match in the Lyóvson knowledge graph.",
     url: absoluteUrl(referencesRoute()),
     itemCount: references.length,
-    items: references
-      .filter((ref) => Boolean(ref.slug))
-      .map((ref) => ({ url: referenceUrl(ref.slug as string) })),
   });
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: absoluteUrl(homeRoute()) },

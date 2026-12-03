@@ -1,7 +1,7 @@
 const DEFAULT_CANONICAL_ORIGIN = "https://www.lyovson.com";
 const DEFAULT_RUNTIME_ORIGIN = "http://localhost:7300";
 const DEFAULT_OG_IMAGE_PATH = "/og-image.png";
-const DEFAULT_LOGO_PATH = "/android-chrome-512x512.png";
+const DEFAULT_LOGO_PATH = "/android-chrome-maskable-512x512.png";
 
 function trimTrailingSlash(value: string) {
   return value.endsWith("/") ? value.slice(0, -1) : value;

@@ -88,7 +88,8 @@ async function PageContent({ params: paramsPromise }: PageProps) {
 
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: absoluteUrl(homeRoute()) },
-    { name: topicName, url: absoluteUrl(topicRoute(slug)) },
+    { name: "Topics", url: absoluteUrl(topicsRoute()) },
+    { name: topicName },
   ]);
 
   return (

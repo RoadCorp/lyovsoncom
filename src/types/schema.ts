@@ -1,16 +1,13 @@
 // Schema.org TypeScript types for SEO-optimized structured data
-// Following https://schema.org specifications for 2025
 
-// Base Schema.org type
 type SchemaContext = "https://schema.org";
 
-// Common properties shared across types
 interface BaseSchema {
   "@context": SchemaContext;
+  "@id"?: string;
   "@type": string;
 }
 
-// ImageObject for media representations (when used as nested object)
 interface ImageObjectNested {
   "@type": "ImageObject";
   caption?: string;
@@ -19,52 +16,98 @@ interface ImageObjectNested {
   width?: number;
 }
 
-// Person schema for authors and contributors
-export type PersonSchema = BaseSchema & {
+export interface NestedPersonSchema {
+  "@id"?: string;
   "@type": "Person";
-  name: string;
-  url?: string;
+  description?: string;
+  email?: string;
   image?: string | ImageObjectNested;
   jobTitle?: string;
-  description?: string;
-  sameAs?: string[]; // Social media profiles
-  knowsAbout?: string[]; // Areas of expertise
-  email?: string;
-};
-
-// Organization schema for publisher information
-export type OrganizationSchema = BaseSchema & {
-  "@type": "Organization";
+  knowsAbout?: string[];
   name: string;
-  url: string;
-  logo?: ImageObjectNested;
   sameAs?: string[];
+  url?: string;
+}
+
+export type PersonSchema = BaseSchema & NestedPersonSchema;
+
+export interface NestedOrganizationSchema {
+  "@id"?: string;
+  "@type": "Organization";
   description?: string;
   email?: string;
-  member?: PersonSchema[];
-};
+  logo?: ImageObjectNested;
+  member?: NestedPersonSchema[];
+  name: string;
+  sameAs?: string[];
+  url: string;
+}
 
-// The site a case study is about (nested, so no @context).
+export type OrganizationSchema = BaseSchema & NestedOrganizationSchema;
+
 interface AboutWebSite {
   "@type": "WebSite";
-  creator?: PersonSchema[];
+  creator?: NestedPersonSchema[];
   dateCreated?: string;
   keywords?: string;
   name: string;
   url: string;
 }
 
-// The writing series a project page collects (nested, so no @context).
 interface AboutSeries {
   "@type": "CreativeWorkSeries";
-  author?: PersonSchema[];
+  author?: NestedPersonSchema[];
   endDate?: string;
   name: string;
   startDate?: string;
   url: string;
 }
 
-// Article schema for blog posts
+export interface ReviewSchemaNested {
+  "@type": "Review";
+  author: NestedPersonSchema;
+  datePublished?: string;
+  reviewBody?: string;
+  reviewRating?: {
+    "@type": "Rating";
+    bestRating: number;
+    ratingValue: number;
+    worstRating: number;
+  };
+}
+
+export interface ReferenceEntitySchema {
+  "@type":
+    | "Article"
+    | "Book"
+    | "CreativeWorkSeries"
+    | "Event"
+    | "Movie"
+    | "MusicAlbum"
+    | "Organization"
+    | "Person"
+    | "Place"
+    | "PodcastSeries"
+    | "SoftwareApplication"
+    | "SportsEvent"
+    | "TVSeries"
+    | "Thing"
+    | "VideoGame"
+    | "VideoObject";
+  author?: { "@type": "Person" | "Organization"; name: string };
+  awayTeam?: { "@type": "SportsTeam"; name: string };
+  datePublished?: string;
+  description?: string;
+  homeTeam?: { "@type": "SportsTeam"; name: string };
+  image?: string;
+  location?: { "@type": "Place"; name: string };
+  name: string;
+  review?: ReviewSchemaNested[];
+  sameAs?: string;
+  startDate?: string;
+  url?: string;
+}
+
 export type ArticleSchema = BaseSchema & {
   "@type": "Article" | "BlogPosting" | "TechArticle";
   headline: string;
@@ -72,8 +115,8 @@ export type ArticleSchema = BaseSchema & {
   image?: string | ImageObjectNested | Array<string | ImageObjectNested>;
   datePublished: string;
   dateModified?: string;
-  author: PersonSchema | PersonSchema[];
-  publisher: OrganizationSchema;
+  author: NestedPersonSchema | NestedPersonSchema[];
+  publisher: NestedOrganizationSchema;
   mainEntityOfPage: {
     "@type": "WebPage";
     "@id": string;
@@ -85,7 +128,6 @@ export type ArticleSchema = BaseSchema & {
   inLanguage?: string;
 };
 
-// BreadcrumbList schema for navigation
 interface BreadcrumbListItem {
   "@type": "ListItem";
   item?: string;
@@ -98,13 +140,12 @@ export type BreadcrumbListSchema = BaseSchema & {
   itemListElement: BreadcrumbListItem[];
 };
 
-// CollectionPage schema for listing pages
 export type CollectionPageSchema = BaseSchema & {
   "@type": "CollectionPage";
   name: string;
   description?: string;
   url: string;
-  about?: AboutSeries;
+  about?: AboutSeries | ReferenceEntitySchema;
   mainEntity?: {
     "@type": "ItemList";
     numberOfItems: number;
@@ -122,11 +163,10 @@ export type ProfilePageSchema = BaseSchema & {
   name: string;
   description?: string;
   url: string;
-  mainEntity: PersonSchema;
+  mainEntity: NestedPersonSchema;
   inLanguage?: string;
 };
 
-// WebSite schema for the entire site
 export type WebSiteSchema = BaseSchema & {
   "@type": "WebSite";
   name: string;
@@ -139,11 +179,10 @@ export type WebSiteSchema = BaseSchema & {
     target: string;
     "query-input": string;
   };
-  publisher?: OrganizationSchema;
-  author?: PersonSchema | PersonSchema[];
+  publisher?: NestedOrganizationSchema;
+  author?: NestedPersonSchema | NestedPersonSchema[];
 };
 
-// Union type for all schemas
 type Schema =
   | ArticleSchema
   | PersonSchema
@@ -153,7 +192,6 @@ type Schema =
   | ProfilePageSchema
   | WebSiteSchema;
 
-// Helper type for JSON-LD script tag
 export interface JsonLdProps {
   data: Schema | Schema[];
 }

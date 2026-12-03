@@ -6,14 +6,12 @@ import { getCanonicalSiteOrigin } from "@/utilities/site-config";
 export default async function robots(): Promise<MetadataRoute.Robots> {
   "use cache";
   cacheTag("robots");
-  cacheLife("static"); // Robots.txt changes very rarely
+  cacheLife("static");
 
-  const SITE_URL = getCanonicalSiteOrigin();
-  const HOSTNAME = new URL(SITE_URL).host;
-  const sharedDisallowRules = [
-    "/api/*",
-    "/api/media/*",
-    "/admin/*",
+  const siteUrl = getCanonicalSiteOrigin();
+  const disallow = [
+    "/api/",
+    "/admin/",
     "/ai-docs",
     "/.well-known/ai-resources",
     "/playground",
@@ -21,9 +19,9 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     "/rafa/search?*",
     "/jess/search?*",
     "/vercel-blob-client-upload-route",
-    "/private/*",
-    "/temp/*",
-    "/drafts/*",
+    "/private/",
+    "/temp/",
+    "/drafts/",
   ];
 
   return {
@@ -31,36 +29,15 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       {
         userAgent: "*",
         allow: "/",
-        disallow: sharedDisallowRules,
+        disallow,
       },
-      {
-        userAgent: "Googlebot",
-        allow: "/",
-        disallow: sharedDisallowRules,
-        crawlDelay: 1,
-      },
-      {
-        userAgent: "Bingbot",
-        allow: "/",
-        disallow: sharedDisallowRules,
-        crawlDelay: 1,
-      },
-      // Social media crawlers
-      {
-        userAgent: ["facebookexternalhit", "Twitterbot", "LinkedInBot"],
-        allow: "/",
-        disallow: sharedDisallowRules,
-        crawlDelay: 2,
-      },
-      // Research and academic crawlers
       {
         userAgent: ["archive.org_bot", "ia_archiver", "Wayback"],
         allow: "/",
-        disallow: sharedDisallowRules,
+        disallow,
         crawlDelay: 10,
       },
     ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
-    host: HOSTNAME,
+    sitemap: `${siteUrl}/sitemap.xml`,
   };
 }

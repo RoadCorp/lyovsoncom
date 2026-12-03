@@ -10,8 +10,10 @@ import { Pagination } from "@/components/Pagination";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { ACTIVITY_PREVIEW_LIMIT } from "@/utilities/activity-preview";
 import {
+  generateBreadcrumbSchema,
   generateCollectionPageSchema,
   generatePersonSchema,
+  generateProfilePageSchema,
 } from "@/utilities/generate-json-ld";
 import { getLatestLyovsonActivities } from "@/utilities/get-activity";
 import { getLyovsonFeed } from "@/utilities/get-lyovson-feed";
@@ -21,6 +23,7 @@ import {
 } from "@/utilities/lyovson-person";
 import {
   absoluteUrl,
+  homeRoute,
   lyovsonPageRoute,
   lyovsonRoute,
   postUrl,
@@ -57,13 +60,25 @@ async function PageContent({ params }: PageProps) {
 
   const { items, totalItems, totalPages, user } = response;
   const displayName = getLyovsonDisplayName(user, username);
+  const profileUrl = absoluteUrl(lyovsonRoute(username));
   const personInput = getLyovsonPersonInput(user);
   const personSchema = personInput ? generatePersonSchema(personInput) : null;
+  const profilePageSchema = personSchema
+    ? generateProfilePageSchema({
+        person: personSchema,
+        description: user.quote || `Writing and activities by ${displayName}.`,
+        url: profileUrl,
+      })
+    : null;
+  const breadcrumbSchema = generateBreadcrumbSchema([
+    { name: "Home", url: absoluteUrl(homeRoute()) },
+    { name: displayName },
+  ]);
 
   const collectionPageSchema = generateCollectionPageSchema({
     name: `${displayName} - Posts`,
     description: `Published posts by ${displayName}.`,
-    url: absoluteUrl(lyovsonRoute(username)),
+    url: profileUrl,
     itemCount: totalItems,
     items: items
       .map((item) =>
@@ -79,9 +94,9 @@ async function PageContent({ params }: PageProps) {
       <h1 className="sr-only">{displayName}</h1>
       <JsonLd
         data={
-          personSchema
-            ? [collectionPageSchema, personSchema]
-            : collectionPageSchema
+          profilePageSchema
+            ? [profilePageSchema, collectionPageSchema, breadcrumbSchema]
+            : [collectionPageSchema, breadcrumbSchema]
         }
       />
       {items.length > 0 ? (
