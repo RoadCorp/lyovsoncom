@@ -35,7 +35,6 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{ __html: ENTERED_SESSION_SCRIPT }}
         />
         {/* Performance hints */}
-        <link href="//vercel.live" rel="dns-prefetch" />
         <link href="//vitals.vercel-insights.com" rel="dns-prefetch" />
       </head>
       <body>
@@ -157,11 +156,7 @@ export const metadata: Metadata = {
     "msvalidate.01": process.env.BING_SITE_VERIFICATION || "",
     "facebook-domain-verification":
       process.env.FACEBOOK_DOMAIN_VERIFICATION || "",
-    "apple-mobile-web-app-capable": "yes",
-    "apple-mobile-web-app-status-bar-style": "default",
     "mobile-web-app-capable": "yes",
-    HandheldFriendly: "true",
-    MobileOptimized: "320",
     "ai-content-license": "attribution-required",
     "ai-content-type": "blog-articles",
     "ai-preferred-access": "feeds",

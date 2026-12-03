@@ -29,7 +29,10 @@ import { publishedPostsWhere } from "@/utilities/content-queries";
 import { formatShortDate } from "@/utilities/date";
 import { ensureStaticParams } from "@/utilities/ensure-static-params";
 import { extractLexicalHeadings } from "@/utilities/extract-lexical-headings";
-import { getFirstParagraphLength } from "@/utilities/extract-lexical-text";
+import {
+  extractLexicalText,
+  getFirstParagraphLength,
+} from "@/utilities/extract-lexical-text";
 import {
   generateArticleSchema,
   generateBreadcrumbSchema,
@@ -52,6 +55,8 @@ import {
 } from "@/utilities/seo-metadata";
 
 export const prefetch = "partial";
+
+const WHITESPACE_SPLIT = /\s+/u;
 
 interface Args {
   params: Promise<{
@@ -266,6 +271,11 @@ async function PostPageContent({ params: paramsPromise }: Args) {
     isArticle && getFirstParagraphLength(post.content) >= 120;
   const canonicalUrl = absoluteUrl(postRoute(slug));
   const railFlags = { hasContents, hasReferences };
+  const plainText = extractLexicalText(post.content).trim();
+  const wordCount = plainText
+    ? plainText.split(WHITESPACE_SPLIT).length
+    : undefined;
+  const articleSection = keywords?.[0];
 
   const articleSchema = generateArticleSchema({
     title: post.seo?.title || post.title,
@@ -284,7 +294,9 @@ async function PostPageContent({ params: paramsPromise }: Args) {
             : null
         )
         .filter((author) => author !== null) || undefined,
+    articleSection,
     keywords,
+    wordCount,
   });
 
   const breadcrumbSchema = generateBreadcrumbSchema([

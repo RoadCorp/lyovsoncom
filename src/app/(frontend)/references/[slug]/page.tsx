@@ -24,6 +24,7 @@ import { ensureStaticParams } from "@/utilities/ensure-static-params";
 import {
   generateBreadcrumbSchema,
   generateCollectionPageSchema,
+  generateReferenceAboutSchema,
 } from "@/utilities/generate-json-ld";
 import {
   getActivitiesByKind,
@@ -38,6 +39,7 @@ import {
   getShownReviews,
   hubHasOwnWords,
 } from "@/utilities/get-reference";
+import { getLyovsonPersonInput } from "@/utilities/lyovson-person";
 import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import type { LinkedReference } from "@/utilities/reference-links";
@@ -48,11 +50,11 @@ import {
 } from "@/utilities/reference-taxonomy";
 import {
   absoluteUrl,
-  activitiesRoute,
   activityUrl,
   homeRoute,
   postUrl,
   referenceRoute,
+  referencesRoute,
 } from "@/utilities/routes";
 import {
   buildNotFoundMetadata,
@@ -161,10 +163,55 @@ function describeReference(reference: Reference) {
   return `${typeLabel}${byline}${year}.`;
 }
 
+const MIN_META_DESCRIPTION_LENGTH = 55;
+
 function getHubDescription(reference: Reference) {
-  return (
-    reference.description ||
-    `${describeReference(reference)} The Lyovsons' notes, reviews and writing on ${reference.title}.`
+  const custom = reference.description?.trim();
+  if (custom && custom.length >= MIN_META_DESCRIPTION_LENGTH) {
+    return custom;
+  }
+  const suffix = `The Lyóvsons' notes, reviews, and writing on ${reference.title}.`;
+  if (custom) {
+    return custom.endsWith(".")
+      ? `${custom} ${suffix}`
+      : `${custom}. ${suffix}`;
+  }
+  return `${describeReference(reference)} ${suffix}`;
+}
+
+function getReferenceSeoTitle(reference: Reference, makers: string | null) {
+  if (!makers) {
+    return reference.title;
+  }
+  if (reference.type === "match") {
+    return `${reference.title} — ${makers}`;
+  }
+  return `${reference.title} by ${makers}`;
+}
+
+function collectSchemaReviews(activities: Activity[]) {
+  return activities.flatMap((activity) =>
+    getShownReviews(activity).flatMap((review) => {
+      if (typeof review.lyovson !== "object" || !review.lyovson) {
+        return [];
+      }
+      const author = getLyovsonPersonInput(review.lyovson);
+      if (!author) {
+        return [];
+      }
+      return [
+        {
+          author,
+          datePublished:
+            activity.finishedAt ||
+            activity.startedAt ||
+            activity.publishedAt ||
+            undefined,
+          note: review.note,
+          rating: review.rating,
+        },
+      ];
+    })
   );
 }
 
@@ -232,17 +279,30 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
     isSparseHub ? getActivityYearCounts() : null,
   ]);
   const itemUrls = getHubItemUrls(hub);
+  const referenceImage =
+    reference.image && typeof reference.image === "object"
+      ? reference.image
+      : null;
+  const aboutSchema = generateReferenceAboutSchema({
+    description: getHubDescription(reference),
+    imageUrl: referenceImage?.url ? absoluteUrl(referenceImage.url) : undefined,
+    makers: makerNames(reference),
+    reference,
+    reviews: collectSchemaReviews(activities),
+    url,
+  });
 
   const collectionSchema = generateCollectionPageSchema({
     name: reference.title,
     description: getHubDescription(reference),
     url,
+    about: aboutSchema,
     itemCount: itemUrls.length,
     items: itemUrls,
   });
   const breadcrumbSchema = generateBreadcrumbSchema([
     { name: "Home", url: absoluteUrl(homeRoute()) },
-    { name: "Activities", url: absoluteUrl(activitiesRoute()) },
+    { name: "References", url: absoluteUrl(referencesRoute()) },
     { name: reference.title },
   ]);
 
@@ -388,7 +448,7 @@ export async function generateMetadata({
   });
 
   return buildSeoMetadata({
-    title: makers ? `${reference.title} by ${makers}` : reference.title,
+    title: getReferenceSeoTitle(reference, makers),
     description: getHubDescription(reference),
     canonicalPath: referenceRoute(slug),
     modifiedTime: reference.updatedAt,

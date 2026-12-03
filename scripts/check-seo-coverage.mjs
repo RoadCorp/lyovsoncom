@@ -8,7 +8,13 @@ const requiredMetadataDirectories = ["src/app/(frontend)", "src/app/(payload)"];
 const requiredCanonicalFiles = [
   "src/app/(frontend)/posts/page.tsx",
   "src/app/(frontend)/activities/page.tsx",
+  "src/app/(frontend)/activities/kind/[kind]/page.tsx",
+  "src/app/(frontend)/activities/year/[year]/page.tsx",
+  "src/app/(frontend)/references/page.tsx",
   "src/app/(frontend)/projects/page.tsx",
+  "src/app/(frontend)/topics/page.tsx",
+  "src/app/(frontend)/now/page.tsx",
+  "src/app/(frontend)/about/page.tsx",
   "src/app/(frontend)/search/page.tsx",
   "src/app/(frontend)/posts/[slug]/page.tsx",
   "src/app/(frontend)/references/[slug]/page.tsx",
@@ -17,6 +23,7 @@ const requiredCanonicalFiles = [
   "src/app/(frontend)/[lyovson]/page.tsx",
   "src/app/(frontend)/[lyovson]/posts/page.tsx",
   "src/app/(frontend)/[lyovson]/activities/page.tsx",
+  "src/app/(frontend)/[lyovson]/activities/kind/[kind]/page.tsx",
   "src/app/(frontend)/[lyovson]/portfolio/page.tsx",
   "src/app/(frontend)/[lyovson]/bio/page.tsx",
   "src/app/(frontend)/[lyovson]/contact/page.tsx",
@@ -28,15 +35,22 @@ const requiredCanonicalFiles = [
 const requiredJsonLdFiles = [
   "src/app/(frontend)/posts/[slug]/page.tsx",
   "src/app/(frontend)/references/[slug]/page.tsx",
+  "src/app/(frontend)/references/page.tsx",
   "src/app/(frontend)/projects/[project]/page.tsx",
   "src/app/(frontend)/topics/[slug]/page.tsx",
+  "src/app/(frontend)/topics/page.tsx",
   "src/app/(frontend)/posts/page.tsx",
   "src/app/(frontend)/activities/page.tsx",
+  "src/app/(frontend)/activities/kind/[kind]/page.tsx",
+  "src/app/(frontend)/activities/year/[year]/page.tsx",
   "src/app/(frontend)/projects/page.tsx",
+  "src/app/(frontend)/now/page.tsx",
   "src/app/(frontend)/posts/page/[pageNumber]/page.tsx",
   "src/app/(frontend)/activities/page/[pageNumber]/page.tsx",
   "src/app/(frontend)/projects/[project]/page/[pageNumber]/page.tsx",
   "src/app/(frontend)/topics/[slug]/page/[pageNumber]/page.tsx",
+  "src/app/(frontend)/[lyovson]/page.tsx",
+  "src/app/(frontend)/[lyovson]/bio/page.tsx",
   "src/app/(frontend)/page.tsx",
   "src/app/(frontend)/page/[pageNumber]/page.tsx",
 ];
@@ -288,9 +302,9 @@ async function checkApexLiterals() {
 async function checkLogoAssetAndLlmsRoute() {
   const issues = [];
 
-  if (!(await fileExists("public/android-chrome-512x512.png"))) {
+  if (!(await fileExists("public/android-chrome-maskable-512x512.png"))) {
     issues.push(
-      "Missing structured-data logo asset: public/android-chrome-512x512.png"
+      "Missing opaque structured-data logo asset: public/android-chrome-maskable-512x512.png"
     );
   }
 
