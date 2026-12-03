@@ -13,7 +13,7 @@ The website of Rafa and Jess Lyóvson: posts, projects, portfolio case studies, 
 
 ## Local development
 
-Use Node.js 26.13.1 and pnpm 10.30.0 through `mise`; [mise.toml](mise.toml) pins both, matching `engines` and `packageManager` in package.json. Run `mise trust` once in a new checkout or worktree.
+Use Node.js 24.22.3 and pnpm 12.5.1 through `mise`; [mise.toml](mise.toml) pins both, matching `engines` and `packageManager` in package.json. Run `mise trust` once in a new checkout or worktree.
 
 ```sh
 mise exec -- pnpm install --frozen-lockfile

@@ -209,6 +209,12 @@
   }
 
   @media screen and (width < 840px) {
+    /* Monogram/colophon panels without a photograph size to their contents
+       instead of reserving a 358px square on phones. */
+    .grid-hero-media:not(:has(> .media-frame)) {
+      aspect-ratio: auto;
+    }
+
     /* On phones, detail and utility heroes open with their title, standfirst
        and action before the picture; profile portraits (no .grid-hero-stage),
        home leads and wider layouts stay picture-first. Scoped to screen so
@@ -219,12 +225,6 @@
 
     .grid-slot-hero:has(> .grid-hero-stage) > .grid-hero-media {
       grid-row: 4 / 7;
-    }
-
-    /* Monogram/colophon panels without a photograph size to their contents
-       instead of reserving a 358px square on phones. */
-    .grid-hero-media:not(:has(> .media-frame)) {
-      aspect-ratio: auto;
     }
 
     /* Matted covers on phone heroes hold a poised height instead of

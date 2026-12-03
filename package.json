@@ -56,11 +56,11 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.8",
+    "@biomejs/biome": "2.6.9",
     "@next/playwright": "16.4.6",
     "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
-    "@types/node": "^26.6.6",
+    "@types/node": "^24.19.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "dotenv": "^18.0.10",
@@ -69,26 +69,18 @@
     "postcss": "^8.5.33",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
-    "ultracite": "8.3.1",
+    "ultracite": "8.3.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
   },
   "engines": {
-    "node": "^26.13.1"
+    "node": "^24.22.3"
   },
-  "packageManager": "pnpm@10.30.0",
+  "packageManager": "pnpm@12.5.1",
   "browserslist": [
     "chrome >= 87",
     "edge >= 88",
     "firefox >= 78",
     "safari >= 14"
-  ],
-  "pnpm": {
-    "overrides": {
-      "undici@<7.29.1": "^7.29.1",
-      "fast-uri@<3.1.8": "^3.1.8",
-      "esbuild@<0.25.0": "^0.25.12",
-      "@payloadcms/transformer-sharp>sharp": "$sharp"
-    }
-  }
+  ]
 }

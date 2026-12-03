@@ -117,8 +117,8 @@
       color var(--duration-settle) var(--ease-settle);
   }
 
-  .prose-heading:focus-within .prose-heading-anchor,
-  .prose-heading-anchor:focus-visible {
+  .prose-heading-anchor:focus-visible,
+  .prose-heading:focus-within .prose-heading-anchor {
     opacity: 1;
   }
 
@@ -127,12 +127,12 @@
       opacity: 0;
     }
 
-    .prose-heading:hover .prose-heading-anchor {
-      opacity: 1;
-    }
-
     .prose-heading-anchor:hover {
       color: var(--gilt);
+    }
+
+    .prose-heading:hover .prose-heading-anchor {
+      opacity: 1;
     }
   }
 
@@ -527,8 +527,7 @@
 
   /* Bulleted lists are pointed with the crest's solid diamond. A real
      list marker prints and follows forced colours on its own. */
-  .content-prose ul,
-  .docs-shell ul:not(.list-inside) {
+  .content-prose ul {
     list-style-type: "\25C6\2002";
   }
 
@@ -773,6 +772,10 @@
   .docs-shell ul,
   .docs-shell ol {
     padding-left: 1.15rem;
+  }
+
+  .docs-shell ul:not(.list-inside) {
+    list-style-type: "\25C6\2002";
   }
 
   .docs-shell .list-inside {
@@ -1154,12 +1157,43 @@
       break-inside: avoid;
     }
 
+    .surface-quote p,
+    .content-prose blockquote p {
+      break-inside: avoid;
+    }
+
     .content-prose :is(h1, h2, h3, h4),
     .prose-heading,
     .content-prose > p:has(+ blockquote),
-    .content-prose > p:has(+ .content-block--text),
+    .content-prose > p:has(+ .content-block--text) {
+      break-after: avoid;
+    }
+
+    /* Engraved letterpress initial in print: solid black ink inside a fine
+       rule, legible at 21:1 even when browser "Background graphics" is off. */
+    .content-prose--article > p:first-of-type::first-letter,
+    .woodcut-initial {
+      color: black;
+      background: none;
+      border: 1.5px solid black;
+    }
+
+    .content-prose--article > p:first-of-type,
+    .woodcut-initial {
+      --initial-block: none;
+      --initial-cut: black;
+      --initial-mark: black;
+    }
+
     .content-prose > p:has(> strong:only-child) {
       break-after: avoid;
+    }
+
+    .dark .content-prose--article > p:first-of-type,
+    .dark .woodcut-initial {
+      --initial-block: none;
+      --initial-cut: black;
+      --initial-mark: black;
     }
 
     .content-prose figure,
@@ -1175,29 +1209,6 @@
     .content-prose blockquote,
     .content-prose figure.surface-quote {
       break-inside: auto;
-    }
-
-    .surface-quote p,
-    .content-prose blockquote p {
-      break-inside: avoid;
-    }
-
-    /* Engraved letterpress initial in print: solid black ink inside a fine
-       rule, legible at 21:1 even when browser "Background graphics" is off. */
-    .content-prose--article > p:first-of-type::first-letter,
-    .woodcut-initial {
-      color: black;
-      background: none;
-      border: 1.5px solid black;
-    }
-
-    .content-prose--article > p:first-of-type,
-    .woodcut-initial,
-    .dark .content-prose--article > p:first-of-type,
-    .dark .woodcut-initial {
-      --initial-block: none;
-      --initial-cut: black;
-      --initial-mark: black;
     }
 
     /* Any remaining labelled section (references, project colophon) sets its
