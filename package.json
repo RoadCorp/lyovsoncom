@@ -16,7 +16,7 @@
     "typecheck": "tsc --noEmit",
     "audit": "pnpm audit --audit-level=high",
     "knip": "knip",
-    "check": "pnpm lint && pnpm typecheck && pnpm audit && pnpm knip",
+    "check": "pnpm lint && pnpm typecheck && pnpm run audit && pnpm knip",
     "payload": "cross-env NODE_OPTIONS=--no-deprecation payload",
     "seo:check": "node scripts/check-seo-coverage.mjs",
     "reinstall": "cross-env NODE_OPTIONS=--no-deprecation rm -rf node_modules && rm pnpm-lock.yaml && pnpm --ignore-workspace install",
