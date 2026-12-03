@@ -60,7 +60,7 @@ export default async function Page() {
     <>
       <JsonLd data={collectionPageSchema} />
       <GridCardArchiveTitle
-        description="The books, films, music and games we read, watch, listen to and play."
+        description="The books, films, shows, music, games, and matches we read, watch, listen to, play, visit, and learn."
         eyebrow="Archive"
         status={`${totalDocs} ${totalDocs === 1 ? "entry" : "entries"}`}
         title="Activities & Consumption"
@@ -90,7 +90,7 @@ export const metadata: Metadata = {
       url: buildDynamicOgImageUrl({
         eyebrow: "Ledger",
         title: "Activities & Consumption",
-        meta: "Read · Watch · Listen · Play",
+        meta: "Books · Movies · TV Shows · Games · Matches",
       }),
       width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
       height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,

@@ -16,7 +16,8 @@ ${siteConfig.name} is a personal website showcasing technical writing, creative 
 
 - [Writing & Articles](${siteUrl}/posts): essays and articles
 - [Projects & Research](${siteUrl}/projects): post series and portfolio case studies
-- [Activities](${siteUrl}/activities): what we read, watch, listen to, play, visit and learn; each links to a page for the book, film, album or game with our notes and reviews
+- [Activities](${siteUrl}/activities): what we read, watch, listen to, play, visit and learn; browsable by kind (/activities/kind/books, /activities/kind/movies, /activities/kind/matches, etc.) and year
+- [References](${siteUrl}/references): every person, organization, club, series, software tool, book, film, show, game, and match in our archive
 - [Topics](${siteUrl}/topics): everything grouped by topic
 - [Rafa Lyóvson](${siteUrl}/rafa): posts and activities
 - [Jess Lyóvson](${siteUrl}/jess): posts and activities

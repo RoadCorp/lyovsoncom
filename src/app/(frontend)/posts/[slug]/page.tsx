@@ -177,6 +177,68 @@ function collectPostReferences(post: Post) {
   };
 }
 
+function PostPrimaryReferences({
+  chunks,
+  hasContents,
+  notes,
+  primaryLabel,
+}: {
+  chunks: Reference[][];
+  hasContents: boolean;
+  notes?: Record<number, string | undefined>;
+  primaryLabel: string;
+}) {
+  if (hasContents) {
+    return (
+      <GridCardReferences
+        label={primaryLabel}
+        notes={notes}
+        references={chunks[0] ?? []}
+      />
+    );
+  }
+
+  return (
+    <div className="flex flex-col gap-(--grid-row-gap)">
+      {chunks.map((chunk, index) => (
+        <GridCardReferences
+          key={chunk[0]?.id ?? index}
+          label={index === 0 ? primaryLabel : "More References"}
+          notes={notes}
+          references={chunk}
+        />
+      ))}
+    </div>
+  );
+}
+
+function PostOverflowReferences({
+  chunks,
+  notes,
+}: {
+  chunks: Reference[][];
+  notes?: Record<number, string | undefined>;
+}) {
+  if (chunks.length === 0) {
+    return null;
+  }
+
+  return (
+    <PostTransitionBoundary variant="rail">
+      <div className="g2:col-start-1 g2:col-end-3 g2:grid-cols-2 g3:col-start-2 g3:col-end-4 grid w-full grid-cols-1 gap-x-(--grid-gap) gap-y-(--grid-row-gap)">
+        {chunks.map((chunk, index) => (
+          <GridCardReferences
+            key={chunk[0]?.id ?? index}
+            label="More References"
+            notes={notes}
+            references={chunk}
+          />
+        ))}
+      </div>
+    </PostTransitionBoundary>
+  );
+}
+
 async function PostPageContent({ params: paramsPromise }: Args) {
   const { slug } = await paramsPromise;
 
@@ -284,16 +346,12 @@ async function PostPageContent({ params: paramsPromise }: Args) {
         {hasReferences ? (
           <PostTransitionBoundary variant="rail">
             <div className={getPostRailItemClass("references", railFlags)}>
-              <div className="flex flex-col gap-(--grid-row-gap)">
-                {referenceChunks.map((chunk, index) => (
-                  <GridCardReferences
-                    key={chunk[0]?.id ?? index}
-                    label={index === 0 ? primaryRefsLabel : "More References"}
-                    notes={referenceNotes}
-                    references={chunk}
-                  />
-                ))}
-              </div>
+              <PostPrimaryReferences
+                chunks={referenceChunks}
+                hasContents={hasContents}
+                notes={referenceNotes}
+                primaryLabel={primaryRefsLabel}
+              />
             </div>
           </PostTransitionBoundary>
         ) : null}
@@ -319,6 +377,13 @@ async function PostPageContent({ params: paramsPromise }: Args) {
             </OptionalErrorBoundary>
           </div>
         </PostTransitionBoundary>
+
+        {hasContents ? (
+          <PostOverflowReferences
+            chunks={referenceChunks.slice(1)}
+            notes={referenceNotes}
+          />
+        ) : null}
       </aside>
     </>
   );

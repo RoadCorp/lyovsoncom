@@ -70,6 +70,8 @@ const related = {
 const LUCIDE_ICON = /class="lucide[\s"]/u;
 const PANEL = /class="[^"]*\bsurface-panel\b/gu;
 const ROW_THREE_TILE = /col-start-\d col-end-\d row-start-3 row-end-4/u;
+const ACTIVE_MATCH_LEDGER_LINK =
+  /<a[^>]*activity-seal-panel--active[^>]*data-reference-tone="match"/u;
 
 const html = (card: ReactElement) => renderToStaticMarkup(card);
 
@@ -421,7 +423,7 @@ describe("detail cards carry no icon-tile anatomy", () => {
     expect(ledgerHtml).toContain('href="/activities/kind/books"');
     expect(ledgerHtml).toContain('href="/activities/year/2026"');
     expect(ledgerHtml).toContain('href="/references"');
-    expect(ledgerHtml).toContain('data-reference-tone="match"');
+    expect(ledgerHtml).toMatch(ACTIVE_MATCH_LEDGER_LINK);
 
     const ratedActivity = {
       ...activity,

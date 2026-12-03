@@ -122,11 +122,12 @@ async function ReferencesDirectoryContent() {
                 const meta = getReferenceMeta(type);
                 return (
                   <a
-                    className="surface-row ui-interactive group relative flex items-center justify-between gap-2 px-3 py-2"
+                    className="surface-row ui-interactive group relative flex items-center justify-between gap-1.5 px-2.5 py-2"
+                    data-reference-tone={meta.tone}
                     href={`#kind-${meta.slug}`}
                     key={type}
                   >
-                    <span className="flex min-w-0 items-center gap-2">
+                    <span className="flex min-w-0 items-center gap-1.5">
                       <Icon
                         aria-hidden="true"
                         className="h-3.5 w-3.5 shrink-0"
