@@ -16,14 +16,21 @@ import {
   getReferenceSlugs,
   hubHasOwnWords,
 } from "@/utilities/get-reference";
+import {
+  ACTIVITY_KIND_TYPES,
+  getReferenceKindSlug,
+} from "@/utilities/reference-taxonomy";
 import { getRelationId } from "@/utilities/relations";
 import {
   aboutRoute,
   absoluteUrl,
+  activitiesKindRoute,
   activitiesPageRoute,
   activitiesRoute,
   activitiesTypeRoute,
+  activitiesYearRoute,
   contactRoute,
+  getActivityDateValue,
   lyovsonActivitiesPageRoute,
   lyovsonActivitiesRoute,
   lyovsonBioRoute,
@@ -41,6 +48,7 @@ import {
   projectPageRoute,
   projectsRoute,
   projectUrl,
+  referencesRoute,
   referenceUrl,
   topicPageRoute,
   topicRoute,
@@ -94,6 +102,7 @@ export function getStaticRoutes(now: Date): Sitemap {
     // Main section pages - high priority
     sitemapEntry(absoluteUrl(postsRoute()), now, "daily", 0.9),
     sitemapEntry(absoluteUrl(activitiesRoute()), now, "daily", 0.9),
+    sitemapEntry(absoluteUrl(referencesRoute()), now, "weekly", 0.8),
     sitemapEntry(absoluteUrl(projectsRoute()), now, "weekly", 0.9),
     sitemapEntry(absoluteUrl(topicsRoute()), now, "weekly", 0.8),
     sitemapEntry(absoluteUrl(nowRoute()), now, "daily", 0.8),
@@ -249,11 +258,44 @@ function getActivityRoutes(activities: Activity[], now: Date): Sitemap {
   const loggedTypes = new Set(
     activities.map((activity) => activity.activityType)
   );
-  const routes: Sitemap = ACTIVITY_FILTER_TYPES.filter((type) =>
-    loggedTypes.has(type)
-  ).map((type) =>
-    sitemapEntry(absoluteUrl(activitiesTypeRoute(type)), now, "daily", 0.75)
+  const loggedKinds = new Set(
+    activities
+      .map((activity) =>
+        typeof activity.reference === "object" ? activity.reference?.type : null
+      )
+      .filter(Boolean)
   );
+  const loggedYears = new Set(
+    activities
+      .map((activity) => {
+        const raw = getActivityDateValue(activity);
+        if (!raw) {
+          return null;
+        }
+        const year = new Date(raw).getUTCFullYear();
+        return Number.isFinite(year) ? year : null;
+      })
+      .filter((year): year is number => year !== null)
+  );
+  const routes: Sitemap = [
+    ...ACTIVITY_KIND_TYPES.filter((kind) => loggedKinds.has(kind)).map((kind) =>
+      sitemapEntry(
+        absoluteUrl(activitiesKindRoute(getReferenceKindSlug(kind))),
+        now,
+        "daily",
+        0.8
+      )
+    ),
+    ...[...loggedYears]
+      .sort((a, b) => b - a)
+      .map((year) =>
+        sitemapEntry(absoluteUrl(activitiesYearRoute(year)), now, "weekly", 0.7)
+      ),
+    ...ACTIVITY_FILTER_TYPES.filter((type) => loggedTypes.has(type)).map(
+      (type) =>
+        sitemapEntry(absoluteUrl(activitiesTypeRoute(type)), now, "daily", 0.75)
+    ),
+  ];
   routes.push(
     ...paginatedRoutes({
       pageRoute: activitiesPageRoute,

@@ -26,6 +26,7 @@ import {
 } from "@/utilities/match";
 import { cleanReferenceDescription } from "@/utilities/reference-description";
 import { getWholes, groupCredits } from "@/utilities/reference-links";
+import { getReferenceTone } from "@/utilities/reference-taxonomy";
 import {
   activitiesRoute,
   referenceRoute,
@@ -165,9 +166,11 @@ function ReferenceMatchDetails({ reference }: { reference: Reference }) {
 export const GridCardHeroReference = ({
   className,
   reference,
+  seriesProgress,
 }: {
   className?: string;
   reference: Reference;
+  seriesProgress?: { logged: number; total: number } | null;
 }) => {
   if (!reference.slug) {
     return null;
@@ -178,6 +181,7 @@ export const GridCardHeroReference = ({
       ? reference.image
       : null;
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
+  const referenceTone = getReferenceTone(reference.type);
   const host = reference.url ? linkHost(reference.url) : null;
   const placeOrEventMeta = formatPlaceOrEventMeta(reference);
   const cleanedDescription = cleanReferenceDescription(reference.description, {
@@ -242,9 +246,18 @@ export const GridCardHeroReference = ({
               <span>Activities</span>
             </IntentLink>
             <HeroEyebrow>
-              <span className="card-eyebrow" key="type">
+              <span
+                className="card-eyebrow"
+                data-reference-tone={referenceTone}
+                key="type"
+              >
                 {typeLabel}
               </span>
+              {seriesProgress && seriesProgress.total > 0 ? (
+                <span className="tone-muted" key="progress">
+                  {seriesProgress.logged} of {seriesProgress.total} logged
+                </span>
+              ) : null}
               {eyebrowDate}
             </HeroEyebrow>
           </div>

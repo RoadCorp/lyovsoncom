@@ -1,34 +1,56 @@
+import { ArrowRight } from "lucide-react";
 import { GridCard } from "@/components/grid/card";
-import { getActivityTypeIcon } from "@/components/grid/card/activity/shared";
+import {
+  getActivityReferenceIcon,
+  getActivityTypeIcon,
+} from "@/components/grid/card/activity/shared";
 import { GridCardSection } from "@/components/grid/card/section";
 import { IntentLink } from "@/components/intent-link";
-import { ActivitySeal } from "@/components/ornaments";
+import { ActivitySeal, Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { ActivityFilterType } from "@/utilities/activity-type";
 import {
   ACTIVITY_FILTER_SHORT_LABELS,
   ACTIVITY_FILTER_TYPES,
 } from "@/utilities/activity-type";
-import type { ActivityTypeCounts } from "@/utilities/get-activity";
+import type {
+  ActivityKindCounts,
+  ActivityTypeCounts,
+  ActivityYearCount,
+} from "@/utilities/get-activity";
+import type { ReferenceType } from "@/utilities/reference-taxonomy";
 import {
+  getReferenceKindSlug,
+  getReferenceMeta,
+  REFERENCE_TYPES,
+} from "@/utilities/reference-taxonomy";
+import {
+  activitiesKindRoute,
   activitiesRoute,
   activitiesTypeRoute,
+  activitiesYearRoute,
+  referencesRoute,
   transitionTypes,
 } from "@/utilities/routes";
 
 export interface GridCardActivityLedgerProps {
+  activeKind?: ReferenceType | null;
   activeType?: ActivityFilterType | null;
+  activeYear?: number | null;
   baseHref?: string;
   className?: string;
-  counts: ActivityTypeCounts;
+  /** Legacy verb counts; used only when `kindCounts` is not passed. */
+  counts?: ActivityTypeCounts;
+  getKindHref?: (kindSlug: string) => string;
   getTypeHref?: (type: ActivityFilterType) => string;
+  /** Primary reference-kind counts (Books, Movies, TV Shows, Matches, ...). */
+  kindCounts?: ActivityKindCounts;
+  /** Optional link to the `/references` directory in the card's footer. */
+  showDirectoryLink?: boolean;
+  /** Optional annual archive links (e.g. 2026, 2025). */
+  years?: ActivityYearCount[];
 }
 
-/**
- * The ledger's tiles, by how many types it shows: below g2 one compact
- * strip, so the first entry stays on a phone's first screen; from g2 a 1×1
- * card, two by two for four types and stacked for fewer.
- */
 const LEDGER_LAYOUTS: Record<number, string> = {
   2: "[--grid-internal-cols:2] g2:[--grid-internal-cols:1] g2:[--grid-internal-rows:2]",
   3: "[--grid-internal-cols:3] g2:[--grid-internal-cols:1] g2:[--grid-internal-rows:3]",
@@ -37,15 +59,164 @@ const LEDGER_LAYOUTS: Record<number, string> = {
   6: "[--grid-internal-cols:6] g2:[--grid-internal-cols:2] g2:[--grid-internal-rows:3]",
 };
 
-export const GridCardActivityLedger = ({
-  activeType = null,
+function renderKindLedger({
+  activeKind = null,
+  activeYear = null,
   baseHref = activitiesRoute(),
   className,
-  counts,
-  getTypeHref = activitiesTypeRoute,
-}: GridCardActivityLedgerProps) => {
-  // Like the post formats card, a type with nothing logged has no filter: a
-  // tile leading to an empty page is noise, and a faded label fails contrast.
+  getKindHref = activitiesKindRoute,
+  kindCounts,
+  showDirectoryLink = true,
+  years = [],
+}: Required<Pick<GridCardActivityLedgerProps, "kindCounts">> &
+  Omit<GridCardActivityLedgerProps, "kindCounts">) {
+  const visibleKinds = REFERENCE_TYPES.filter(
+    (type) => (kindCounts[type] ?? 0) > 0 || activeKind === type
+  ).sort(
+    (a, b) =>
+      (kindCounts[b] ?? 0) - (kindCounts[a] ?? 0) ||
+      REFERENCE_TYPES.indexOf(a) - REFERENCE_TYPES.indexOf(b)
+  );
+
+  if (visibleKinds.length < 2 && years.length < 2) {
+    return null;
+  }
+
+  const isFiltered = Boolean(activeKind || activeYear);
+  const useTwoColumns = visibleKinds.length >= 5;
+  const visibleYears = years.slice(0, 4);
+
+  return (
+    <GridCard
+      aria-label="Filter activities by kind"
+      as="nav"
+      className={cn("grid-card--phone-auto", className)}
+      frameLabel={isFiltered ? "Ledger · Filtered" : "Ledger"}
+    >
+      <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-3">
+        <div
+          className={cn(
+            "grid gap-1.5",
+            useTwoColumns ? "grid-cols-2" : "grid-cols-1"
+          )}
+        >
+          {visibleKinds.map((type) => {
+            const Icon = getActivityReferenceIcon(type);
+            const meta = getReferenceMeta(type);
+            const count = kindCounts[type] ?? 0;
+            const isActive = activeKind === type;
+            const href = isActive
+              ? baseHref
+              : getKindHref(getReferenceKindSlug(type));
+
+            return (
+              <IntentLink
+                aria-current={isActive ? "page" : undefined}
+                aria-label={
+                  isActive
+                    ? `Showing ${meta.pluralLabel} (${count}). Click to show all activities`
+                    : `Filter activities by ${meta.pluralLabel} (${count})`
+                }
+                className={cn(
+                  "surface-row ui-interactive group relative flex items-center justify-between gap-2 px-3 py-2",
+                  isActive && "activity-seal-panel--active"
+                )}
+                href={href}
+                key={type}
+                transitionTypes={[transitionTypes.section]}
+              >
+                <span className="flex min-w-0 items-center gap-2">
+                  <Icon
+                    aria-hidden="true"
+                    className="h-3.5 w-3.5 shrink-0"
+                    data-reference-tone={meta.tone}
+                  />
+                  <span
+                    className="type-eyebrow truncate font-bold"
+                    data-reference-tone={meta.tone}
+                  >
+                    {meta.pluralLabel}
+                  </span>
+                </span>
+                <span className="type-eyebrow tone-muted flex shrink-0 items-center gap-1">
+                  {isActive ? (
+                    <Lozenge className="ornament-gilt" size={5} />
+                  ) : null}
+                  <span className="tone-heading font-mono text-xs font-semibold tabular-nums">
+                    {count}
+                  </span>
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="activity-spine"
+                  data-reference-tone={meta.tone}
+                />
+              </IntentLink>
+            );
+          })}
+        </div>
+
+        {visibleYears.length > 1 || showDirectoryLink ? (
+          <div className="hero-footer flex flex-wrap items-center justify-between gap-2 pt-2">
+            {visibleYears.length > 1 ? (
+              <div className="flex flex-wrap items-center gap-2">
+                {visibleYears.map(({ count, year }) => {
+                  const isYearActive = activeYear === year;
+                  return (
+                    <IntentLink
+                      aria-current={isYearActive ? "page" : undefined}
+                      className={cn(
+                        "ui-meta-link type-eyebrow font-mono tabular-nums",
+                        isYearActive && "ornament-gilt font-semibold"
+                      )}
+                      href={isYearActive ? baseHref : activitiesYearRoute(year)}
+                      key={year}
+                      title={`${year} (${count})`}
+                      transitionTypes={[transitionTypes.section]}
+                    >
+                      {year}
+                    </IntentLink>
+                  );
+                })}
+              </div>
+            ) : (
+              <span />
+            )}
+
+            {showDirectoryLink ? (
+              <IntentLink
+                className="ui-meta-link type-eyebrow"
+                href={referencesRoute()}
+                transitionTypes={[transitionTypes.section]}
+              >
+                <span>Directory</span>
+                <ArrowRight aria-hidden="true" className="h-3 w-3" />
+              </IntentLink>
+            ) : null}
+          </div>
+        ) : null}
+      </GridCardSection>
+    </GridCard>
+  );
+}
+
+export const GridCardActivityLedger = (props: GridCardActivityLedgerProps) => {
+  if (props.kindCounts) {
+    return renderKindLedger({ ...props, kindCounts: props.kindCounts });
+  }
+
+  const {
+    activeType = null,
+    baseHref = activitiesRoute(),
+    className,
+    counts,
+    getTypeHref = activitiesTypeRoute,
+  } = props;
+
+  if (!counts) {
+    return null;
+  }
+
   const visibleTypes = ACTIVITY_FILTER_TYPES.filter(
     (type) => (counts[type] ?? 0) > 0 || activeType === type
   );

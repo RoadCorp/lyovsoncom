@@ -56,6 +56,16 @@ describe("match utilities", () => {
     expect(
       formatMatchScore({
         ...baseMatch,
+        scoreAway: 1,
+        scoreHome: 1,
+        scoreNote: "4–3 pens",
+        status: "final",
+      })
+    ).toBe("1–1 (4–3 pens)");
+
+    expect(
+      formatMatchScore({
+        ...baseMatch,
         scoreAway: 0,
         scoreHome: 0,
         status: "final",

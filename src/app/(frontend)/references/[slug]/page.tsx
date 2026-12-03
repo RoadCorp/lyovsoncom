@@ -26,8 +26,10 @@ import {
   generateCollectionPageSchema,
 } from "@/utilities/generate-json-ld";
 import {
+  getActivitiesByKind,
   getActivitiesByType,
-  getActivityTypeCounts,
+  getActivityKindCounts,
+  getActivityYearCounts,
 } from "@/utilities/get-activity";
 import type { ReferenceHub } from "@/utilities/get-reference";
 import {
@@ -40,6 +42,10 @@ import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import type { LinkedReference } from "@/utilities/reference-links";
 import { getRelatedLists, makerNames } from "@/utilities/reference-links";
+import {
+  getReferenceMeta,
+  getRevisitActivityIds,
+} from "@/utilities/reference-taxonomy";
 import {
   absoluteUrl,
   activitiesRoute,
@@ -78,21 +84,12 @@ function isFilterType(
   return (ACTIVITY_FILTER_TYPES as readonly string[]).includes(type);
 }
 
-/**
- * What else the Lyovsons read, watched, heard or played, newest first: the
- * other references from the latest entries of this hub's first kind.
- */
-async function getAlsoReferences(
-  type: ActivityFilterType,
-  referenceId: number
-): Promise<Reference[]> {
-  const { docs } = await getActivitiesByType(
-    type,
-    1,
-    MAX_VISIBLE_REFERENCES * 2
-  );
-  const seen = new Set<number>([referenceId]);
-  return docs
+function collectUniqueOtherReferences(
+  activities: Activity[],
+  excludeId: number
+): Reference[] {
+  const seen = new Set<number>([excludeId]);
+  return activities
     .flatMap((activity) => {
       const other = getActivityReference(activity);
       if (!other?.slug || seen.has(other.id)) {
@@ -102,6 +99,46 @@ async function getAlsoReferences(
       return [other];
     })
     .slice(0, MAX_VISIBLE_REFERENCES);
+}
+
+/**
+ * Prefer other logged works of the same reference kind ("More Books",
+ * "More Matches"), falling back to the same activity verb ("Also watched")
+ * when fewer than three entries exist for this kind.
+ */
+async function getAlsoReferences(
+  reference: Reference,
+  verb: ActivityFilterType | null
+): Promise<{ label: string; references: Reference[] } | null> {
+  const meta = getReferenceMeta(reference.type);
+  if (meta.role === "experience" && reference.type !== "other") {
+    const { docs } = await getActivitiesByKind(
+      reference.type,
+      1,
+      MAX_VISIBLE_REFERENCES * 2
+    );
+    const sameKind = collectUniqueOtherReferences(docs, reference.id);
+    if (sameKind.length > 0) {
+      return {
+        label: `More ${meta.pluralLabel}`,
+        references: sameKind,
+      };
+    }
+  }
+
+  if (!verb) {
+    return null;
+  }
+
+  const { docs } = await getActivitiesByType(
+    verb,
+    1,
+    MAX_VISIBLE_REFERENCES * 2
+  );
+  const sameVerb = collectUniqueOtherReferences(docs, reference.id);
+  return sameVerb.length > 0
+    ? { label: ALSO_LABELS[verb], references: sameVerb }
+    : null;
 }
 
 interface Args {
@@ -145,9 +182,40 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
   if (!hub) {
     return notFound();
   }
-  const { activities, posts, reference } = hub;
+  const { activities, loggedPartIds, posts, reference } = hub;
   const url = absoluteUrl(referenceRoute(slug));
-  const relatedLists = getRelatedLists(reference);
+  const loggedPartSet = new Set(loggedPartIds);
+  const relatedLists = getRelatedLists(reference).map((list) => {
+    if (reference.type !== "series" || list.label !== "In this series") {
+      return list;
+    }
+    return {
+      ...list,
+      items: list.items.map((item) => {
+        if (!loggedPartSet.has(item.reference.id)) {
+          return item;
+        }
+        return {
+          ...item,
+          note: item.note ? `${item.note} · Logged` : "Logged",
+        };
+      }),
+    };
+  });
+  const seriesPartsList =
+    reference.type === "series"
+      ? relatedLists.find((list) => list.label === "In this series")
+      : null;
+  const seriesProgress =
+    seriesPartsList && seriesPartsList.items.length > 0
+      ? {
+          logged: seriesPartsList.items.filter((item) =>
+            loggedPartSet.has(item.reference.id)
+          ).length,
+          total: seriesPartsList.items.length,
+        }
+      : null;
+  const revisitIds = getRevisitActivityIds(activities);
   const kind = activities[0]?.activityType;
   const alsoType = kind && isFilterType(kind) ? kind : null;
   const cardCount =
@@ -157,9 +225,11 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
     ) +
     relatedLists.length +
     posts.length;
-  const [alsoReferences, counts] = await Promise.all([
-    alsoType ? getAlsoReferences(alsoType, reference.id) : [],
-    cardCount < SPARSE_HUB_CARDS ? getActivityTypeCounts() : null,
+  const isSparseHub = cardCount < SPARSE_HUB_CARDS;
+  const [alsoSection, kindCounts, years] = await Promise.all([
+    getAlsoReferences(reference, alsoType),
+    isSparseHub ? getActivityKindCounts() : null,
+    isSparseHub ? getActivityYearCounts() : null,
   ]);
   const itemUrls = getHubItemUrls(hub);
 
@@ -181,7 +251,10 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
       <JsonLd data={collectionSchema} />
       <JsonLd data={breadcrumbSchema} />
 
-      <GridCardHeroReference reference={reference} />
+      <GridCardHeroReference
+        reference={reference}
+        seriesProgress={seriesProgress}
+      />
 
       {activities.map((activity, index) => (
         <ActivityWithReviews
@@ -189,6 +262,7 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
           className={index === 0 ? GRID_SLOTS.referenceFirstEntry : undefined}
           key={activity.id}
           referenceTitle={reference.title}
+          revisit={revisitIds.has(activity.id)}
         />
       ))}
 
@@ -198,13 +272,18 @@ async function ReferencePageContent({ params: paramsPromise }: Args) {
 
       <ArchiveItems items={toArchiveItems(posts, "post")} />
 
-      {alsoType && alsoReferences.length > 0 ? (
+      {alsoSection ? (
         <GridCardReferences
-          label={ALSO_LABELS[alsoType]}
-          references={alsoReferences}
+          label={alsoSection.label}
+          references={alsoSection.references}
         />
       ) : null}
-      {counts ? <GridCardActivityLedger counts={counts} /> : null}
+      {kindCounts ? (
+        <GridCardActivityLedger
+          kindCounts={kindCounts}
+          years={years ?? undefined}
+        />
+      ) : null}
     </ViewTransition>
   );
 }
@@ -238,10 +317,12 @@ function ActivityWithReviews({
   activity,
   className,
   referenceTitle,
+  revisit,
 }: {
   activity: ReferenceHub["activities"][number];
   className?: string;
   referenceTitle: string;
+  revisit?: boolean;
 }) {
   return (
     <>
@@ -249,6 +330,7 @@ function ActivityWithReviews({
         activity={activity}
         className={className}
         referenceTitle={referenceTitle}
+        revisit={revisit}
       />
       {getShownReviews(activity).map((review) => {
         const reviewerId =

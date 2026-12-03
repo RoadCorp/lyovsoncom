@@ -29,6 +29,7 @@ export const Activities: CollectionConfig = {
     reference: true,
     activityType: true,
     context: true,
+    abandoned: true,
     startedAt: true,
     finishedAt: true,
   },
@@ -137,6 +138,16 @@ export const Activities: CollectionConfig = {
         components: {
           Field: "@/collections/Activities/admin/fields#TodayDateField",
         },
+      },
+    },
+    {
+      name: "abandoned",
+      type: "checkbox",
+      label: "Set aside (DNF)",
+      defaultValue: false,
+      admin: {
+        position: "sidebar",
+        description: "Check if you started this and decided not to finish",
       },
     },
     {

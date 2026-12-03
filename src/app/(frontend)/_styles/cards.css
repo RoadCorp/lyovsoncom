@@ -804,6 +804,51 @@
     color: var(--activity-learn);
   }
 
+  [data-reference-tone="book"] {
+    --activity-tint: var(--activity-read);
+    color: var(--activity-read);
+  }
+
+  [data-reference-tone="movie"] {
+    --activity-tint: var(--activity-watch);
+    color: var(--activity-watch);
+  }
+
+  [data-reference-tone="tv"] {
+    --activity-tint: var(--activity-series);
+    color: var(--activity-series);
+  }
+
+  [data-reference-tone="match"] {
+    --activity-tint: var(--activity-sport);
+    color: var(--activity-sport);
+  }
+
+  [data-reference-tone="audio"] {
+    --activity-tint: var(--activity-listen);
+    color: var(--activity-listen);
+  }
+
+  [data-reference-tone="game"] {
+    --activity-tint: var(--activity-play);
+    color: var(--activity-play);
+  }
+
+  [data-reference-tone="place"] {
+    --activity-tint: var(--activity-visit);
+    color: var(--activity-visit);
+  }
+
+  [data-reference-tone="learn"] {
+    --activity-tint: var(--activity-learn);
+    color: var(--activity-learn);
+  }
+
+  [data-reference-tone="entity"] {
+    --activity-tint: var(--gilt);
+    color: var(--fg-muted);
+  }
+
   /* Heraldic activity seal plaque and book-spine row accents. By day the
      plaque is the plain well and the seal carries the type's tint in its
      struck rings (below): a wash of colour on warm paper reads as a stain.

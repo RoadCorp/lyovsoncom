@@ -54,29 +54,6 @@ const activityTypeIcons: Record<Activity["activityType"], LucideIcon> = {
   learn: GraduationCap,
 };
 
-const ACTIVITY_REFERENCE_ICON_OVERRIDES: Partial<
-  Record<
-    Activity["activityType"],
-    Partial<Record<Reference["type"], LucideIcon>>
-  >
-> = {
-  listen: {
-    book: Headphones,
-    podcast: Mic,
-  },
-  read: {
-    article: FileText,
-  },
-  visit: {
-    event: Ticket,
-  },
-  watch: {
-    match: Trophy,
-    tvShow: Tv,
-    video: Video,
-  },
-};
-
 export function getActivityReference(activity: Activity): Reference | null {
   return typeof activity.reference === "object" ? activity.reference : null;
 }
@@ -91,18 +68,22 @@ export function getActivityReferenceIcon(type: Reference["type"]): LucideIcon {
   return referenceTypeIcons[type] ?? LinkIcon;
 }
 
+/**
+ * Noun-first activity icon: the reference type owns its icon (`Trophy`, `Tv`,
+ * `Mic`, `Ticket`, `Film`, `Book`, ...), with one natural verb modifier:
+ * listening to a book (`audiobook`) renders `Headphones`.
+ */
 export function getActivityTypeIcon(
   activityType: Activity["activityType"],
   referenceType?: Reference["type"]
 ): LucideIcon {
-  if (referenceType === "match") {
-    return Trophy;
+  if (activityType === "listen" && referenceType === "book") {
+    return Headphones;
   }
   if (referenceType) {
-    const override =
-      ACTIVITY_REFERENCE_ICON_OVERRIDES[activityType]?.[referenceType];
-    if (override) {
-      return override;
+    const refIcon = referenceTypeIcons[referenceType];
+    if (refIcon) {
+      return refIcon;
     }
   }
   return activityTypeIcons[activityType] ?? LinkIcon;
@@ -110,7 +91,11 @@ export function getActivityTypeIcon(
 
 export function getActivityTypeLabel(
   activityType: Activity["activityType"],
-  options?: { finishedAt?: string | null }
+  options?: {
+    abandoned?: boolean | null;
+    finishedAt?: string | null;
+    revisit?: boolean;
+  }
 ) {
   return getSharedActivityTypeLabel(activityType, options);
 }

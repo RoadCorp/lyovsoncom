@@ -177,6 +177,33 @@ export function activitiesTypePageRoute(
     : typedRoute(`/activities/type/${activityType}/page/${pageNumber}`);
 }
 
+export function activitiesKindRoute(kindSlug: string) {
+  return typedRoute(`/activities/kind/${kindSlug}`);
+}
+
+export function activitiesKindPageRoute(kindSlug: string, pageNumber: number) {
+  return pageNumber <= 1
+    ? activitiesKindRoute(kindSlug)
+    : typedRoute(`/activities/kind/${kindSlug}/page/${pageNumber}`);
+}
+
+export function activitiesYearRoute(year: number | string) {
+  return typedRoute(`/activities/year/${year}`);
+}
+
+export function activitiesYearPageRoute(
+  year: number | string,
+  pageNumber: number
+) {
+  return pageNumber <= 1
+    ? activitiesYearRoute(year)
+    : typedRoute(`/activities/year/${year}/page/${pageNumber}`);
+}
+
+export function referencesRoute() {
+  return typedRoute("/references");
+}
+
 export function referenceRoute(slug: string) {
   return typedRoute(`/references/${slug}`);
 }
@@ -273,6 +300,20 @@ export function lyovsonActivitiesTypePageRoute(
     : typedRoute(
         `/${username}/activities/type/${activityType}/page/${pageNumber}`
       );
+}
+
+export function lyovsonActivitiesKindRoute(username: string, kindSlug: string) {
+  return typedRoute(`/${username}/activities/kind/${kindSlug}`);
+}
+
+export function lyovsonActivitiesKindPageRoute(
+  username: string,
+  kindSlug: string,
+  pageNumber: number
+) {
+  return pageNumber <= 1
+    ? lyovsonActivitiesKindRoute(username, kindSlug)
+    : typedRoute(`/${username}/activities/kind/${kindSlug}/page/${pageNumber}`);
 }
 
 export function lyovsonPageRoute(username: string, pageNumber: number) {

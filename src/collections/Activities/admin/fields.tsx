@@ -13,7 +13,8 @@ import type { DateFieldClientProps, SelectFieldClientProps } from "payload";
 import type React from "react";
 import { useEffect, useRef } from "react";
 
-import type { Activity, Reference } from "@/payload-types";
+import type { Reference } from "@/payload-types";
+import { ACTIVITY_TYPE_BY_REFERENCE_TYPE } from "@/utilities/reference-taxonomy";
 import { getRelationId } from "@/utilities/relations";
 
 /**
@@ -21,24 +22,6 @@ import { getRelationId } from "@/utilities/relations";
  * the activity type follows the reference type, and a new activity is
  * finished today. Both stay editable.
  */
-
-const ACTIVITY_TYPE_BY_REFERENCE_TYPE: Partial<
-  Record<Reference["type"], Activity["activityType"]>
-> = {
-  article: "read",
-  // Every book logged so far was an audiobook (11 of 11, Oct 2026).
-  book: "listen",
-  course: "learn",
-  event: "visit",
-  match: "watch",
-  movie: "watch",
-  music: "listen",
-  place: "visit",
-  podcast: "listen",
-  tvShow: "watch",
-  video: "watch",
-  videoGame: "play",
-};
 
 export const ActivityTypeField: React.FC<SelectFieldClientProps> = (props) => {
   const { path } = props;

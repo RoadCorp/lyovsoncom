@@ -113,7 +113,7 @@ export const matchFields: Field[] = [
         type: "date",
         label: "Kick-off",
         admin: {
-          width: "40%",
+          width: "34%",
           date: {
             pickerAppearance: "dayAndTime",
             displayFormat: "d MMM yyyy HH:mm",
@@ -126,7 +126,7 @@ export const matchFields: Field[] = [
         type: "select",
         options: [...MATCH_STATUSES],
         admin: {
-          width: "20%",
+          width: "18%",
           description: "Score shows publicly only when Final",
         },
       },
@@ -135,14 +135,23 @@ export const matchFields: Field[] = [
         type: "number",
         label: "Home score",
         min: 0,
-        admin: { width: "20%" },
+        admin: { width: "14%" },
       },
       {
         name: "scoreAway",
         type: "number",
         label: "Away score",
         min: 0,
-        admin: { width: "20%" },
+        admin: { width: "14%" },
+      },
+      {
+        name: "scoreNote",
+        type: "text",
+        label: "Score note",
+        admin: {
+          width: "20%",
+          placeholder: "AET, 4–3 pens",
+        },
       },
     ],
   },

@@ -108,6 +108,9 @@ function EntryCentre({
       </p>
     );
   }
+  if (activity.abandoned) {
+    return <p className="register-entry-pending">Set aside</p>;
+  }
   return <p className="register-entry-pending">Still under way</p>;
 }
 
@@ -121,13 +124,17 @@ export function GridCardActivityEntry({
   activity,
   className,
   referenceTitle,
+  revisit = false,
 }: {
   activity: Activity;
   className?: string;
   referenceTitle?: string;
+  revisit?: boolean;
 }) {
   const activityLabel = getActivityTypeLabel(activity.activityType, {
+    abandoned: activity.abandoned,
     finishedAt: activity.finishedAt,
+    revisit,
   });
   const format = activity.format ? FORMAT_LABELS[activity.format] : null;
   const context = activity.context?.trim() || null;
@@ -137,6 +144,7 @@ export function GridCardActivityEntry({
   // Without notes the finish day is the entry's centre; the label line
   // doesn't repeat it.
   const datedInBody = !activity.notes && finishDateParts !== null;
+  const emptyDateStatus = activity.abandoned ? "Set aside" : "In progress";
   const entryLabel = dateLabel
     ? `${activityLabel}, ${dateLabel}`
     : activityLabel;
@@ -168,7 +176,7 @@ export function GridCardActivityEntry({
               {dateLabel ? (
                 <time dateTime={dateValue ?? undefined}>{dateLabel}</time>
               ) : (
-                "In progress"
+                emptyDateStatus
               )}
             </span>
           )}

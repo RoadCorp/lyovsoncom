@@ -9,6 +9,7 @@ export async function getSitemapData() {
   cacheTag("projects");
   cacheTag("topics");
   cacheTag("activities");
+  cacheTag("references");
   cacheTag("lyovsons");
   cacheLife("sitemap");
 
@@ -54,15 +55,17 @@ export async function getSitemapData() {
     }),
     payload.find({
       collection: "activities",
-      depth: 0,
+      depth: 1,
       overrideAccess: false,
       pagination: false,
+      populate: { references: { type: true } },
       where: {
         _status: { equals: "published" },
         visibility: { equals: "public" },
       },
       select: {
         activityType: true,
+        reference: true,
         slug: true,
         updatedAt: true,
         finishedAt: true,

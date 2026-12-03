@@ -89,6 +89,7 @@ const pageFactories = {
     "src/utilities/create-paginated-archive-page.tsx",
   "create-filtered-archive-page":
     "src/utilities/create-filtered-archive-page.tsx",
+  "create-kind-archive-page": "src/utilities/create-kind-archive-page.tsx",
   "create-lyovson-feed-page":
     "src/app/(frontend)/[lyovson]/_utilities/create-lyovson-feed-page.tsx",
   "create-entity-archive-page": "src/utilities/create-entity-archive-page.tsx",

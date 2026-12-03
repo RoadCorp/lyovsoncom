@@ -13,6 +13,7 @@ import {
   getPostRailItemClass,
   TableOfContentsDisclosure,
 } from "@/components/grid";
+import { MAX_VISIBLE_REFERENCES } from "@/components/grid/card/references/grid-card-references";
 import { JsonLd } from "@/components/json-ld";
 import { OptionalErrorBoundary } from "@/components/optional-error-boundary";
 import { Finis } from "@/components/ornaments";
@@ -23,7 +24,7 @@ import RichText from "@/components/RichText";
 import { ReadingProgress } from "@/components/reading-progress";
 import { Skeleton } from "@/components/ui/skeleton";
 import { cn } from "@/lib/utils";
-import type { Lyovson, Media, Post } from "@/payload-types";
+import type { Lyovson, Media, Post, Reference } from "@/payload-types";
 import { publishedPostsWhere } from "@/utilities/content-queries";
 import { formatShortDate } from "@/utilities/date";
 import { ensureStaticParams } from "@/utilities/ensure-static-params";
@@ -141,6 +142,41 @@ function getPostOtherMetadata(post: Post, keywords: string[] | undefined) {
   };
 }
 
+function collectPostReferences(post: Post) {
+  const reviewedIds = new Set<number>();
+  const refs: Reference[] = [];
+  const seenIds = new Set<number>();
+
+  for (const ref of post.reference ?? []) {
+    if (typeof ref === "object" && ref !== null && !seenIds.has(ref.id)) {
+      seenIds.add(ref.id);
+      reviewedIds.add(ref.id);
+      refs.push(ref);
+    }
+  }
+  for (const ref of post.references ?? []) {
+    if (typeof ref === "object" && ref !== null && !seenIds.has(ref.id)) {
+      seenIds.add(ref.id);
+      refs.push(ref);
+    }
+  }
+
+  const chunks: Reference[][] = [];
+  for (let start = 0; start < refs.length; start += MAX_VISIBLE_REFERENCES) {
+    chunks.push(refs.slice(start, start + MAX_VISIBLE_REFERENCES));
+  }
+
+  const isReviewWithSubject = post.type === "review" && reviewedIds.size > 0;
+  return {
+    chunks,
+    hasReferences: refs.length > 0,
+    notes: isReviewWithSubject
+      ? Object.fromEntries([...reviewedIds].map((id) => [id, "Reviewed"]))
+      : undefined,
+    primaryLabel: isReviewWithSubject ? "Reviewed & Referenced" : "References",
+  };
+}
+
 async function PostPageContent({ params: paramsPromise }: Args) {
   const { slug } = await paramsPromise;
 
@@ -155,10 +191,12 @@ async function PostPageContent({ params: paramsPromise }: Args) {
       : null;
   const imageUrl = postImage?.url ? absoluteUrl(postImage.url) : undefined;
   const keywords = getPostKeywords(post);
-  // Only populated references render a card; without one, related posts take its slot.
-  const hasReferences = Boolean(
-    post.references?.some((ref) => typeof ref === "object" && ref !== null)
-  );
+  const {
+    chunks: referenceChunks,
+    hasReferences,
+    notes: referenceNotes,
+    primaryLabel: primaryRefsLabel,
+  } = collectPostReferences(post);
   const headings = extractLexicalHeadings(post.content);
   const hasContents = headings.length >= 3;
   const isArticle = (post.type || "article") === "article";
@@ -246,7 +284,16 @@ async function PostPageContent({ params: paramsPromise }: Args) {
         {hasReferences ? (
           <PostTransitionBoundary variant="rail">
             <div className={getPostRailItemClass("references", railFlags)}>
-              <GridCardReferences references={post.references ?? []} />
+              <div className="flex flex-col gap-(--grid-row-gap)">
+                {referenceChunks.map((chunk, index) => (
+                  <GridCardReferences
+                    key={chunk[0]?.id ?? index}
+                    label={index === 0 ? primaryRefsLabel : "More References"}
+                    notes={referenceNotes}
+                    references={chunk}
+                  />
+                ))}
+              </div>
             </div>
           </PostTransitionBoundary>
         ) : null}

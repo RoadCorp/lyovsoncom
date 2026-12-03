@@ -53,6 +53,7 @@ export const References: CollectionConfig = {
     round: true,
     scoreHome: true,
     scoreAway: true,
+    scoreNote: true,
     status: true,
   },
   admin: {

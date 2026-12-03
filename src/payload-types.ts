@@ -703,6 +703,7 @@ export interface Reference {
   status?: ('scheduled' | 'live' | 'final') | null;
   scoreHome?: number | null;
   scoreAway?: number | null;
+  scoreNote?: string | null;
   competitionMatches?: {
     docs?: (number | Reference)[];
     hasNextPage?: boolean;
@@ -1023,6 +1024,10 @@ export interface Activity {
    * When did you finish? Clear it while still in progress
    */
   finishedAt?: string | null;
+  /**
+   * Check if you started this and decided not to finish
+   */
+  abandoned?: boolean | null;
   /**
    * Who can see this activity?
    */
@@ -1513,6 +1518,7 @@ export interface ReferencesSelect<T extends boolean = true> {
   status?: T;
   scoreHome?: T;
   scoreAway?: T;
+  scoreNote?: T;
   competitionMatches?: T;
   homeMatches?: T;
   awayMatches?: T;
@@ -1567,6 +1573,7 @@ export interface ActivitiesSelect<T extends boolean = true> {
   participants?: T;
   startedAt?: T;
   finishedAt?: T;
+  abandoned?: T;
   visibility?: T;
   notes?: T;
   reviews?:

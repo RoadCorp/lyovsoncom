@@ -71,8 +71,12 @@ test.each([
     expect(selectArg).not.toHaveProperty("embedding_text_hash");
     expect(selectArg).not.toHaveProperty("content_text");
     expect(selectArg).not.toHaveProperty("notes");
-    // A card's dek needs a review's plain-text note, and nothing else of it.
-    expect(selectArg.reviews).toEqual({ lyovson: true, note: true });
+    // A card's dek and score badge need a review's plain-text note and rating.
+    expect(selectArg.reviews).toEqual({
+      lyovson: true,
+      note: true,
+      rating: true,
+    });
   }
 );
 

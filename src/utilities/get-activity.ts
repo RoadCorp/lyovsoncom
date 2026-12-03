@@ -1,5 +1,5 @@
 import { cacheLife, cacheTag } from "next/cache";
-import type { PaginatedDocs } from "payload";
+import type { PaginatedDocs, Where } from "payload";
 import type { Activity } from "@/payload-types";
 import { ACTIVITY_PREVIEW_LIMIT } from "@/utilities/activity-preview";
 import { findSortedActivitiesPage } from "@/utilities/activity-sort";
@@ -12,7 +12,8 @@ import {
 } from "@/utilities/content-queries";
 import { getLyovsonProfile } from "@/utilities/get-lyovson-profile";
 import { getPayloadClient } from "@/utilities/payload-client";
-import { getActivityDateSlug } from "@/utilities/routes";
+import type { ReferenceType } from "@/utilities/reference-taxonomy";
+import { getActivityDateSlug, getActivityDateValue } from "@/utilities/routes";
 
 export async function getActivityByDateAndSlug(
   date: string,
@@ -63,6 +64,9 @@ export async function getOngoingActivities(): Promise<Activity[]> {
     page: 1,
     where: {
       ...publicActivitiesWhere(),
+      abandoned: {
+        not_equals: true,
+      },
       finishedAt: {
         exists: false,
       },
@@ -262,4 +266,256 @@ export async function getLyovsonActivitiesByType(
       },
     },
   });
+}
+
+export type ActivityKindCounts = Partial<Record<ReferenceType, number>>;
+
+async function countActivitiesByKindWhere(
+  where: Where,
+  overrideAccess: boolean
+): Promise<ActivityKindCounts> {
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "activities",
+    depth: 1,
+    limit: 2000,
+    overrideAccess,
+    pagination: false,
+    populate: { references: { type: true } },
+    select: { reference: true },
+    where,
+  });
+
+  const counts: ActivityKindCounts = {};
+  for (const doc of docs) {
+    const type =
+      typeof doc.reference === "object" && doc.reference?.type
+        ? doc.reference.type
+        : null;
+    if (type) {
+      counts[type] = (counts[type] ?? 0) + 1;
+    }
+  }
+  return counts;
+}
+
+export async function getActivityKindCounts(): Promise<ActivityKindCounts> {
+  "use cache";
+  cacheTag("activities");
+  cacheTag("references");
+  cacheTag("activity-count");
+  cacheLife("activities");
+
+  return await countActivitiesByKindWhere(publicActivitiesWhere(), false);
+}
+
+export async function getActivitiesByKind(
+  kind: ReferenceType,
+  pageNumber = 1,
+  limit = 12
+): Promise<PaginatedDocs<Activity>> {
+  "use cache";
+  cacheTag("activities");
+  cacheTag("references");
+  cacheTag(`activities-kind-${kind}`);
+  cacheTag(`activities-kind-${kind}-page-${pageNumber}`);
+  cacheLife("activities");
+
+  const payload = await getPayloadClient();
+  return findSortedActivitiesPage(payload, {
+    limit,
+    page: pageNumber,
+    where: {
+      ...publicActivitiesWhere(),
+      "reference.type": {
+        equals: kind,
+      },
+    },
+  });
+}
+
+export async function getLyovsonActivityKindCounts(
+  username: string
+): Promise<ActivityKindCounts | null> {
+  "use cache";
+  cacheTag("activities");
+  cacheTag("references");
+  cacheTag("lyovsons");
+  cacheTag(`lyovson-${username}`);
+  cacheTag(`lyovson-${username}-activities`);
+  cacheLife("activities");
+
+  const user = await getLyovsonProfile(username);
+  if (!user) {
+    return null;
+  }
+
+  return await countActivitiesByKindWhere(
+    lyovsonActivitiesWhere(user.id),
+    true
+  );
+}
+
+export async function getLyovsonActivitiesByKind(
+  username: string,
+  kind: ReferenceType,
+  pageNumber = 1,
+  limit = 12
+): Promise<PaginatedDocs<Activity> | null> {
+  "use cache";
+  cacheTag("activities");
+  cacheTag("references");
+  cacheTag("lyovsons");
+  cacheTag(`lyovson-${username}`);
+  cacheTag(`lyovson-${username}-activities`);
+  cacheTag(`lyovson-${username}-activities-kind-${kind}`);
+  cacheLife("activities");
+
+  const user = await getLyovsonProfile(username);
+  if (!user) {
+    return null;
+  }
+
+  const payload = await getPayloadClient();
+  return findSortedActivitiesPage(payload, {
+    limit,
+    page: pageNumber,
+    where: {
+      ...lyovsonActivitiesWhere(user.id),
+      "reference.type": {
+        equals: kind,
+      },
+    },
+  });
+}
+
+export interface ActivityYearCount {
+  count: number;
+  year: number;
+}
+
+function getActivityDisplayYear(
+  activity: Pick<
+    Activity,
+    "createdAt" | "finishedAt" | "publishedAt" | "startedAt"
+  >
+): number | null {
+  const raw = getActivityDateValue(activity);
+  if (!raw) {
+    return null;
+  }
+  const year = new Date(raw).getUTCFullYear();
+  return Number.isFinite(year) ? year : null;
+}
+
+export async function getActivityYearCounts(): Promise<ActivityYearCount[]> {
+  "use cache";
+  cacheTag("activities");
+  cacheTag("activity-count");
+  cacheLife("activities");
+
+  const payload = await getPayloadClient();
+  const { docs } = await payload.find({
+    collection: "activities",
+    depth: 0,
+    limit: 2000,
+    overrideAccess: false,
+    pagination: false,
+    select: {
+      createdAt: true,
+      finishedAt: true,
+      publishedAt: true,
+      startedAt: true,
+    },
+    where: publicActivitiesWhere(),
+  });
+
+  const counts = new Map<number, number>();
+  for (const doc of docs) {
+    const year = getActivityDisplayYear(doc);
+    if (year !== null) {
+      counts.set(year, (counts.get(year) ?? 0) + 1);
+    }
+  }
+
+  return [...counts.entries()]
+    .map(([year, count]) => ({ count, year }))
+    .sort((a, b) => b.year - a.year);
+}
+
+export async function getActivitiesByYear(
+  year: number,
+  pageNumber = 1,
+  limit = 12
+): Promise<PaginatedDocs<Activity>> {
+  "use cache";
+  cacheTag("activities");
+  cacheTag(`activities-year-${year}`);
+  cacheTag(`activities-year-${year}-page-${pageNumber}`);
+  cacheLife("activities");
+
+  const start = `${year}-01-01T00:00:00.000Z`;
+  const end = `${year + 1}-01-01T00:00:00.000Z`;
+  const payload = await getPayloadClient();
+
+  const matching = await findSortedActivitiesPage(payload, {
+    limit: 500,
+    page: 1,
+    where: {
+      ...publicActivitiesWhere(),
+      or: [
+        {
+          finishedAt: {
+            greater_than_equal: start,
+            less_than: end,
+          },
+        },
+        {
+          and: [
+            { finishedAt: { exists: false } },
+            {
+              startedAt: {
+                greater_than_equal: start,
+                less_than: end,
+              },
+            },
+          ],
+        },
+        {
+          and: [
+            { finishedAt: { exists: false } },
+            { startedAt: { exists: false } },
+            {
+              publishedAt: {
+                greater_than_equal: start,
+                less_than: end,
+              },
+            },
+          ],
+        },
+      ],
+    },
+  });
+
+  const filtered = matching.docs.filter(
+    (doc) => getActivityDisplayYear(doc) === year
+  );
+  const totalDocs = filtered.length;
+  const totalPages = Math.max(1, Math.ceil(totalDocs / limit));
+  const safePage = Math.max(1, pageNumber);
+  const offset = (safePage - 1) * limit;
+  const docs = filtered.slice(offset, offset + limit);
+
+  return {
+    docs,
+    hasNextPage: safePage < totalPages,
+    hasPrevPage: safePage > 1,
+    limit,
+    nextPage: safePage < totalPages ? safePage + 1 : null,
+    page: safePage,
+    pagingCounter: offset + 1,
+    prevPage: safePage > 1 ? safePage - 1 : null,
+    totalDocs,
+    totalPages,
+  };
 }

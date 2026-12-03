@@ -19,7 +19,8 @@ import {
 } from "@/utilities/generate-json-ld";
 import {
   getActivityCount,
-  getActivityTypeCounts,
+  getActivityKindCounts,
+  getActivityYearCounts,
   getLatestActivities,
   getOngoingActivities,
 } from "@/utilities/get-activity";
@@ -61,14 +62,16 @@ async function NowPageContent() {
     ongoingActivities,
     latestActivities,
     activityCount,
-    counts,
+    kindCounts,
+    years,
     latestPosts,
     postCount,
   ] = await Promise.all([
     getOngoingActivities(),
     getLatestActivities(BASE_NOW_ACTIVITY_COUNT + 6),
     getActivityCount(),
-    getActivityTypeCounts(),
+    getActivityKindCounts(),
+    getActivityYearCounts(),
     getLatestPosts(RECENT_POST_COUNT),
     getPostCount(),
   ]);
@@ -230,7 +233,7 @@ async function NowPageContent() {
         </GridCard>
       ) : null}
 
-      <GridCardActivityLedger counts={counts} />
+      <GridCardActivityLedger kindCounts={kindCounts} years={years} />
 
       {recentFinished.length > 0 ? (
         <ActivitiesArchive activities={recentFinished} />
