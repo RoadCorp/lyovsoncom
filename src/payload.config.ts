@@ -29,6 +29,32 @@ const DEV_POOL_MAX = 3;
 // Neon pooled (pgbouncer) endpoint: a few connections per instance let
 // parallel queries in one request and concurrent requests run together.
 const PROD_POOL_MAX = 5;
+const LOCAL_DB_HOSTS = new Set(["localhost", "127.0.0.1", "::1"]);
+
+/**
+ * Standard `pg` disables TLS unless `sslmode` is present, whereas Neon
+ * rejects unencrypted connections. Default remote hosts to `verify-full`
+ * while keeping local/CI Postgres connections untouched.
+ */
+function resolvePostgresConnectionString(rawUrl: string): string {
+  if (!rawUrl) {
+    return "";
+  }
+  try {
+    const parsed = new URL(rawUrl);
+    if (
+      !(
+        parsed.searchParams.has("sslmode") ||
+        LOCAL_DB_HOSTS.has(parsed.hostname)
+      )
+    ) {
+      parsed.searchParams.set("sslmode", "verify-full");
+    }
+    return parsed.toString();
+  } catch {
+    return rawUrl;
+  }
+}
 
 export default buildConfig({
   // Development optimizations
@@ -112,7 +138,9 @@ export default buildConfig({
     // a disposable database.
     push: process.env.PAYLOAD_DB_PUSH === "true",
     pool: {
-      connectionString: process.env.POSTGRES_URL || "",
+      connectionString: resolvePostgresConnectionString(
+        process.env.POSTGRES_URL || ""
+      ),
       // Optimized settings for faster schema introspection
       max: process.env.NODE_ENV === "production" ? PROD_POOL_MAX : DEV_POOL_MAX,
       min: 0, // No minimum connections
