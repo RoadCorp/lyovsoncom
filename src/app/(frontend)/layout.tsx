@@ -1,4 +1,5 @@
 import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import type { Metadata, Viewport } from "next";
 import type React from "react";
 import { ENTERED_SESSION_SCRIPT } from "@/components/first-load-entrance";
@@ -46,6 +47,7 @@ export default function RootLayout({
           <Grid nav={<GridCardNav />}>{children}</Grid>
         </Providers>
         <Analytics />
+        <SpeedInsights />
       </body>
     </html>
   );
