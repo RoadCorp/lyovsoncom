@@ -1,7 +1,7 @@
 import type React from "react";
 import { AppLink } from "@/components/app-link";
 import type { ButtonProps } from "@/components/ui/button";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { postReferenceRoute } from "@/utilities/routes";
 
@@ -91,17 +91,21 @@ export const CMSLink: React.FC<CMSLinkType> = ({
     );
   }
 
+  const buttonClassName = cn(
+    buttonVariants({ variant: appearance, size, className })
+  );
+
+  if (referenceHref || isInternalHref) {
+    return (
+      <AppLink className={buttonClassName} href={href} {...newTabProps}>
+        {content}
+      </AppLink>
+    );
+  }
+
   return (
-    <Button asChild className={className} size={size} variant={appearance}>
-      {referenceHref || isInternalHref ? (
-        <AppLink className={cn(className)} href={href} {...newTabProps}>
-          {content}
-        </AppLink>
-      ) : (
-        <a className={cn(className)} href={href} {...newTabProps}>
-          {content}
-        </a>
-      )}
-    </Button>
+    <a className={buttonClassName} href={href} {...newTabProps}>
+      {content}
+    </a>
   );
 };
