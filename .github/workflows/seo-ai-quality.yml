@@ -44,11 +44,8 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
-      - name: Lint
-        run: pnpm lint
-
-      - name: Typecheck
-        run: pnpm exec tsc --noEmit
+      - name: Check (lint, typecheck, audit, knip)
+        run: pnpm check
 
       - name: Unit and API contract tests
         run: pnpm test

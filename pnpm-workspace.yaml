@@ -22,6 +22,8 @@ minimumReleaseAgeExclude:
   - "@next/swc-win32-x64-msvc@16.5.0"
 
 overrides:
+  "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0"
+  "ws@>=8.0.0 <8.23.0": "^8.23.0"
   "undici@<7.29.1": "^7.29.1"
   "fast-uri@<3.1.8": "^3.1.8"
   "esbuild@<0.25.0": "^0.25.12"

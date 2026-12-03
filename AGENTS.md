@@ -26,13 +26,13 @@ Use mise and pnpm with the committed versions. [package.json](package.json) owns
 Use focused checks during edits. Before pushing to `main`, run:
 
 ```sh
-pnpm lint
+pnpm check
 pnpm test
 pnpm seo:check
 pnpm build
 ```
 
-`pnpm lint` fails on warnings. `pnpm test` and `pnpm seo:check` do not need a database. `pnpm build` needs the cloud `PAYLOAD_SECRET` and a non-production `POSTGRES_URL`. Follow [test coverage](docs/test-coverage.md) for browser scope and safe preview commands; inspect affected views, themes, keyboard behavior, and narrow layouts.
+`pnpm check` runs `lint` (fails on warnings), `typecheck`, `audit`, and `knip`. `pnpm test` and `pnpm seo:check` do not need a database. `pnpm build` needs the cloud `PAYLOAD_SECRET` and a non-production `POSTGRES_URL`. Follow [test coverage](docs/test-coverage.md) for browser scope and safe preview commands; inspect affected views, themes, keyboard behavior, and narrow layouts.
 
 Work in batches. Test. Push straight to `main`. Verify the live deploy. Fix forward.
 

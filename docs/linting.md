@@ -1,6 +1,6 @@
 # Linting
 
-Reviewed November 20, 2026 against the installed Biome 2.6.8 and Ultracite 8.3.1 presets.
+Reviewed December 3, 2026 against the installed Biome 2.6.9 and Ultracite 8.3.2 presets.
 
 `pnpm lint` runs Biome through Ultracite and fails on errors **or warnings**. `pnpm lint:fix` applies automatic fixes. CI runs lint separately from the build, as Next.js 16 no longer runs lint during `next build`.
 
