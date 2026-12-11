@@ -294,6 +294,51 @@ function getMatchTeam(
   return undefined;
 }
 
+/** Assumed match length (90 min + half-time + stoppage) when no end time is stored. */
+const MATCH_DURATION_MS = 2 * 60 * 60 * 1000;
+
+function getEventEndDate(reference: Reference): string | undefined {
+  if (reference.type !== "match" || !reference.kickoff) {
+    return undefined;
+  }
+  const start = new Date(reference.kickoff).getTime();
+  if (Number.isNaN(start)) {
+    return undefined;
+  }
+  return new Date(start + MATCH_DURATION_MS).toISOString();
+}
+
+function getEventOrganizer(
+  reference: Reference
+): { "@type": "Organization"; name: string; url?: string } | undefined {
+  const competition = reference.competition;
+  if (typeof competition === "object" && competition?.title) {
+    return {
+      "@type": "Organization",
+      name: competition.title,
+      url: competition.url || undefined,
+    };
+  }
+  return undefined;
+}
+
+function getEventLocation(
+  reference: Reference
+): ReferenceEntitySchema["location"] {
+  const venue = reference.venue?.trim();
+  const locality = reference.location?.trim();
+  if (!(venue || locality)) {
+    return undefined;
+  }
+  return {
+    "@type": "Place",
+    name: venue || locality || "",
+    address: locality
+      ? { "@type": "PostalAddress", addressLocality: locality }
+      : undefined,
+  };
+}
+
 function buildReferenceReviews(
   reviews: ReferenceReviewInput[]
 ): ReviewSchemaNested[] | undefined {
@@ -338,6 +383,9 @@ export function generateReferenceAboutSchema({
 }): ReferenceEntitySchema {
   const entityType = REFERENCE_SCHEMA_TYPES[reference.type] ?? "Thing";
   const isMatch = reference.type === "match";
+  const isEventLike = isMatch || reference.type === "event";
+  const homeTeam = isMatch ? getMatchTeam(reference.home) : undefined;
+  const awayTeam = isMatch ? getMatchTeam(reference.away) : undefined;
   const locationName = [reference.venue, reference.location]
     .filter(Boolean)
     .join(", ");
@@ -354,15 +402,24 @@ export function generateReferenceAboutSchema({
       makers && !NON_CREATIVE_AUTHOR_TYPES.has(reference.type)
         ? { "@type": "Person", name: makers }
         : undefined,
-    startDate:
-      isMatch || reference.type === "event"
-        ? reference.kickoff || undefined
-        : undefined,
-    location: locationName
-      ? { "@type": "Place", name: locationName }
+    startDate: isEventLike ? reference.kickoff || undefined : undefined,
+    endDate: isEventLike ? getEventEndDate(reference) : undefined,
+    eventStatus: isEventLike ? "https://schema.org/EventScheduled" : undefined,
+    eventAttendanceMode: isEventLike
+      ? "https://schema.org/OfflineEventAttendanceMode"
       : undefined,
-    homeTeam: isMatch ? getMatchTeam(reference.home) : undefined,
-    awayTeam: isMatch ? getMatchTeam(reference.away) : undefined,
+    organizer: isEventLike ? getEventOrganizer(reference) : undefined,
+    performer:
+      homeTeam || awayTeam
+        ? [homeTeam, awayTeam].filter((team) => team !== undefined)
+        : undefined,
+    location: isEventLike
+      ? getEventLocation(reference)
+      : locationName
+        ? { "@type": "Place", name: locationName }
+        : undefined,
+    homeTeam,
+    awayTeam,
     review: buildReferenceReviews(reviews),
   };
 }

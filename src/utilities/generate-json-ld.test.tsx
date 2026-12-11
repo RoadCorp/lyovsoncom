@@ -162,6 +162,14 @@ describe("structured data graphs", () => {
       "@type": "SportsTeam",
       name: "Manchester United",
     });
+    expect(matchAbout.endDate).toBe("2026-12-02T22:15:00.000Z");
+    expect(matchAbout.eventStatus).toBe("https://schema.org/EventScheduled");
+    expect(matchAbout.performer).toHaveLength(2);
+    expect(matchAbout.location).toEqual({
+      "@type": "Place",
+      name: "St. James' Park",
+      address: undefined,
+    });
   });
 
   it("escapes < characters in JsonLd output to prevent script breakout", () => {

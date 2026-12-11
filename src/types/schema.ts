@@ -98,10 +98,19 @@ export interface ReferenceEntitySchema {
   awayTeam?: { "@type": "SportsTeam"; name: string };
   datePublished?: string;
   description?: string;
+  endDate?: string;
+  eventAttendanceMode?: "https://schema.org/OfflineEventAttendanceMode";
+  eventStatus?: "https://schema.org/EventScheduled";
   homeTeam?: { "@type": "SportsTeam"; name: string };
   image?: string;
-  location?: { "@type": "Place"; name: string };
+  location?: {
+    "@type": "Place";
+    name: string;
+    address?: { "@type": "PostalAddress"; addressLocality: string };
+  };
   name: string;
+  organizer?: { "@type": "Organization"; name: string; url?: string };
+  performer?: Array<{ "@type": "SportsTeam"; name: string }>;
   review?: ReviewSchemaNested[];
   sameAs?: string;
   startDate?: string;

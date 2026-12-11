@@ -12,7 +12,7 @@ const isPlace = (data?: { type?: unknown }) => data?.type === "place";
 const isEvent = (data?: { type?: unknown }) => data?.type === "event";
 const hasVenue = (data?: { type?: unknown }) => isMatch(data) || isEvent(data);
 const hasLocation = (data?: { type?: unknown }) =>
-  isPlace(data) || isEvent(data);
+  isPlace(data) || isEvent(data) || isMatch(data);
 const hasVenueOrLocation = (data?: { type?: unknown }) =>
   hasVenue(data) || hasLocation(data);
 const isOrganization = (data?: { type?: unknown }) =>
