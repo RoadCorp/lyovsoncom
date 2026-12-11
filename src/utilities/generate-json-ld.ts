@@ -339,6 +339,19 @@ function getEventLocation(
   };
 }
 
+function getReferenceLocation(
+  reference: Reference,
+  isEventLike: boolean
+): ReferenceEntitySchema["location"] {
+  if (isEventLike) {
+    return getEventLocation(reference);
+  }
+  const locationName = [reference.venue, reference.location]
+    .filter(Boolean)
+    .join(", ");
+  return locationName ? { "@type": "Place", name: locationName } : undefined;
+}
+
 function buildReferenceReviews(
   reviews: ReferenceReviewInput[]
 ): ReviewSchemaNested[] | undefined {
@@ -386,9 +399,6 @@ export function generateReferenceAboutSchema({
   const isEventLike = isMatch || reference.type === "event";
   const homeTeam = isMatch ? getMatchTeam(reference.home) : undefined;
   const awayTeam = isMatch ? getMatchTeam(reference.away) : undefined;
-  const locationName = [reference.venue, reference.location]
-    .filter(Boolean)
-    .join(", ");
 
   return {
     "@type": entityType,
@@ -413,11 +423,7 @@ export function generateReferenceAboutSchema({
       homeTeam || awayTeam
         ? [homeTeam, awayTeam].filter((team) => team !== undefined)
         : undefined,
-    location: isEventLike
-      ? getEventLocation(reference)
-      : locationName
-        ? { "@type": "Place", name: locationName }
-        : undefined,
+    location: getReferenceLocation(reference, isEventLike),
     homeTeam,
     awayTeam,
     review: buildReferenceReviews(reviews),
