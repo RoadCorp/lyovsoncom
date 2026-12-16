@@ -459,11 +459,39 @@ describe("detail cards carry no icon-tile anatomy", () => {
             slug: "the-expanse",
             title: "The Expanse",
             type: "series",
+            url: "https://www.wikidata.org/wiki/Q23015772",
+            grokipediaUrl:
+              "https://grokipedia.com/page/The_Expanse_(novel_series)",
           } as unknown as Reference
         }
         seriesProgress={{ logged: 5, total: 9 }}
       />
     );
     expect(seriesHero).toContain("5 of 9 logged");
+    expect(seriesHero).toContain(
+      'href="https://www.wikidata.org/wiki/Q23015772"'
+    );
+    expect(seriesHero).toContain(
+      'href="https://grokipedia.com/page/The_Expanse_(novel_series)"'
+    );
+    expect(seriesHero).toContain("grokipedia.com");
+
+    const deduplicatedHero = html(
+      <GridCardHeroReference
+        reference={
+          {
+            id: 41,
+            slug: "dune",
+            title: "Dune",
+            type: "book",
+            url: "https://grokipedia.com/page/Dune_(novel)",
+            grokipediaUrl: "https://grokipedia.com/page/Dune_(novel)",
+          } as unknown as Reference
+        }
+      />
+    );
+    expect(
+      deduplicatedHero.match(/grokipedia\.com\/page\/Dune_\(novel\)/gu)
+    ).toHaveLength(1);
   });
 });

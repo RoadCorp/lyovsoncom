@@ -122,20 +122,58 @@ interface Entity {
   claims?: Record<string, Claim[]>;
   descriptions?: { en?: { value: string } };
   labels?: { en?: { value: string } };
+  sitelinks?: { enwiki?: { title?: string } };
 }
 
-async function getEntities(ids: string[], props: string) {
+const MAX_ENTITY_BATCH = 50;
+
+async function getEntities(
+  ids: string[],
+  props: string,
+  extra: Record<string, string> = {}
+) {
   const params = new URLSearchParams({
     action: "wbgetentities",
     format: "json",
     ids: ids.join("|"),
     languages: "en",
     props,
+    ...extra,
   });
   const { entities } = await fetchJson<{ entities: Record<string, Entity> }>(
     `${API}?${params}`
   );
   return entities;
+}
+
+/** The English Wikipedia article title for a Wikidata item, if one exists. */
+export async function getWikidataEnwikiTitle(id: string) {
+  const entity = (
+    await getEntities([id], "sitelinks", { sitefilter: "enwiki" })
+  )[id];
+  return entity?.sitelinks?.enwiki?.title;
+}
+
+/**
+ * Batch-fetches English Wikipedia article titles for Wikidata items using
+ * Wikidata's 50-id wbgetentities limit.
+ */
+export async function getWikidataEnwikiTitles(ids: string[]) {
+  const unique = [...new Set(ids)];
+  const titles = new Map<string, string>();
+  for (let start = 0; start < unique.length; start += MAX_ENTITY_BATCH) {
+    const batch = unique.slice(start, start + MAX_ENTITY_BATCH);
+    const entities = await getEntities(batch, "sitelinks", {
+      sitefilter: "enwiki",
+    });
+    for (const id of batch) {
+      const title = entities[id]?.sitelinks?.enwiki?.title;
+      if (title) {
+        titles.set(id, title);
+      }
+    }
+  }
+  return titles;
 }
 
 /** The preferred claims of a property, else its normal ones. */
@@ -246,7 +284,11 @@ export type WikidataLinks = ReturnType<typeof linksOf>;
  * from Wikidata itself, the creator and year.
  */
 export async function getWikidataFacts(id: string) {
-  const entity = (await getEntities([id], "claims|descriptions"))[id];
+  const entity = (
+    await getEntities([id], "claims|descriptions|sitelinks", {
+      sitefilter: "enwiki",
+    })
+  )[id];
   if (!entity) {
     return {};
   }
@@ -275,6 +317,7 @@ export async function getWikidataFacts(id: string) {
     commonsFile: logo ?? photo,
     creator: creators.filter(Boolean).join(", ") || undefined,
     description: entity.descriptions?.en?.value,
+    enwikiTitle: entity.sitelinks?.enwiki?.title,
     links: linksOf(entity),
     steamAppId,
     year: yearOfTime(date),

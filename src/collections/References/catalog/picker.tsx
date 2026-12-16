@@ -77,6 +77,7 @@ export const CatalogPicker: React.FC = () => {
   const source = useField<CatalogSource>("catalogSource");
   const url = useField<string>("url");
   const wikidataId = useField<string>("wikidataId");
+  const grokipediaUrl = useField<string>("grokipediaUrl");
   const description = useField<string>("description");
 
   const [query, setQuery] = useState("");
@@ -191,7 +192,13 @@ export const CatalogPicker: React.FC = () => {
   };
 
   const unlink = () => {
-    fill({ catalogId: null, catalogSource: null, url: null, wikidataId: null });
+    fill({
+      catalogId: null,
+      catalogSource: null,
+      grokipediaUrl: null,
+      url: null,
+      wikidataId: null,
+    });
     setSearching(true);
   };
 
@@ -231,6 +238,18 @@ export const CatalogPicker: React.FC = () => {
             ) : (
               " · no Wikidata match"
             )}
+            {grokipediaUrl ? (
+              <>
+                {" · "}
+                <a
+                  href={grokipediaUrl}
+                  rel="noopener noreferrer"
+                  target="_blank"
+                >
+                  Grokipedia
+                </a>
+              </>
+            ) : null}
             {description ? (
               <span className="catalog-picker__muted"> · {description}</span>
             ) : null}

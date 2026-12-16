@@ -183,6 +183,17 @@ export const GridCardHeroReference = ({
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
   const referenceTone = getReferenceTone(reference.type);
   const host = reference.url ? linkHost(reference.url) : null;
+  const grokipediaHost = reference.grokipediaUrl
+    ? linkHost(reference.grokipediaUrl)
+    : null;
+  const externalLinks = [
+    reference.url && host ? { href: reference.url, label: host } : null,
+    reference.grokipediaUrl &&
+    grokipediaHost &&
+    reference.grokipediaUrl !== reference.url
+      ? { href: reference.grokipediaUrl, label: grokipediaHost }
+      : null,
+  ].filter((link): link is { href: string; label: string } => link !== null);
   const placeOrEventMeta = formatPlaceOrEventMeta(reference);
   const cleanedDescription = cleanReferenceDescription(reference.description, {
     creator: reference.creator,
@@ -290,17 +301,22 @@ export const GridCardHeroReference = ({
               </p>
             ) : null}
           </div>
-          {reference.url && host ? (
-            <a
-              className="ui-meta-link type-eyebrow inline-flex items-center gap-1.5 self-start"
-              href={reference.url}
-              rel="noopener"
-              target="_blank"
-            >
-              {host}
-              <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
-              <span className="sr-only">(opens in a new tab)</span>
-            </a>
+          {externalLinks.length > 0 ? (
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              {externalLinks.map((link) => (
+                <a
+                  className="ui-meta-link type-eyebrow inline-flex items-center gap-1.5"
+                  href={link.href}
+                  key={link.href}
+                  rel="noopener"
+                  target="_blank"
+                >
+                  {link.label}
+                  <ExternalLink aria-hidden="true" className="h-3.5 w-3.5" />
+                  <span className="sr-only">(opens in a new tab)</span>
+                </a>
+              ))}
+            </div>
           ) : null}
         </div>
       </HeroStage>

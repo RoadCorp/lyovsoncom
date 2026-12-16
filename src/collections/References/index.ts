@@ -3,6 +3,7 @@ import { lyovsonOrAgent } from "@/access/agents";
 import { anyone } from "@/access/anyone";
 import { slugField } from "@/fields/slug";
 import type { Reference } from "@/payload-types";
+import { validateGrokipediaUrl } from "@/utilities/grokipedia";
 import {
   hasPublicChanges,
   resolveFullDocForRevalidation,
@@ -11,6 +12,7 @@ import {
 import { matchFields } from "./fields/match";
 import { relationFields } from "./fields/relations";
 import { referenceTypeField } from "./fields/type";
+import { populateGrokipediaUrlHook } from "./hooks/populate-grokipedia-url";
 
 const WIKIDATA_ID = /^Q\d+$/u;
 
@@ -44,6 +46,7 @@ export const References: CollectionConfig = {
     year: true,
     url: true,
     wikidataId: true,
+    grokipediaUrl: true,
     competition: true,
     home: true,
     away: true,
@@ -139,6 +142,18 @@ export const References: CollectionConfig = {
       },
     },
     {
+      name: "grokipediaUrl",
+      type: "text",
+      label: "Grokipedia URL",
+      validate: validateGrokipediaUrl,
+      admin: {
+        position: "sidebar",
+        placeholder: "https://grokipedia.com/page/...",
+        description:
+          "Verified Grokipedia article; filled from Wikidata on create or import",
+      },
+    },
+    {
       type: "row",
       admin: { position: "sidebar" },
       fields: [
@@ -165,6 +180,7 @@ export const References: CollectionConfig = {
     slugField(),
   ],
   hooks: {
+    beforeValidate: [populateGrokipediaUrlHook],
     afterChange: [
       ({ context, doc, operation, previousDoc, req, select }) => {
         if (context?.skipRevalidation) {

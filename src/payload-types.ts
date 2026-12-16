@@ -787,6 +787,10 @@ export interface Reference {
    */
   image?: (number | null) | Media;
   wikidataId?: string | null;
+  /**
+   * Verified Grokipedia article; filled from Wikidata on create or import
+   */
+  grokipediaUrl?: string | null;
   catalogSource?: ('openLibrary' | 'tmdb' | 'igdb' | 'musicBrainz' | 'itunes' | 'wikidata') | null;
   catalogId?: string | null;
   slug: string;
@@ -1553,6 +1557,7 @@ export interface ReferencesSelect<T extends boolean = true> {
   memberOf?: T;
   image?: T;
   wikidataId?: T;
+  grokipediaUrl?: T;
   catalogSource?: T;
   catalogId?: T;
   slug?: T;
