@@ -4,35 +4,35 @@ import { populateGrokipediaUrlHook } from "./populate-grokipedia-url";
 afterEach(() => vi.unstubAllGlobals());
 
 function run(args: {
-  context?: Record<string, unknown>;
   data: Record<string, unknown>;
   operation?: "create" | "update";
   originalDoc?: Record<string, unknown>;
 }) {
   return populateGrokipediaUrlHook({
-    context: args.context ?? {},
     data: args.data,
     operation: args.operation ?? "create",
     originalDoc: args.originalDoc,
   } as never);
 }
 
+function wikidataResponse(id: string, enwikiTitle: string) {
+  return new Response(
+    JSON.stringify({
+      entities: {
+        [id]: {
+          sitelinks: { enwiki: { title: enwikiTitle } },
+        },
+      },
+    }),
+    { status: 200 }
+  );
+}
+
 describe("populateGrokipediaUrlHook", () => {
   it("resolves Wikidata enwiki sitelink and stores verified Grokipedia URL on create", async () => {
     const fetchMock = vi
       .fn<typeof fetch>()
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            entities: {
-              Q188695: {
-                sitelinks: { enwiki: { title: "Dune (novel)" } },
-              },
-            },
-          }),
-          { status: 200 }
-        )
-      )
+      .mockResolvedValueOnce(wikidataResponse("Q188695", "Dune (novel)"))
       .mockResolvedValueOnce(new Response(null, { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
 
@@ -49,16 +49,7 @@ describe("populateGrokipediaUrlHook", () => {
     const fetchMock = vi
       .fn<typeof fetch>()
       .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            entities: {
-              Q57407419: {
-                sitelinks: { enwiki: { title: "UEFA Conference League" } },
-              },
-            },
-          }),
-          { status: 200 }
-        )
+        wikidataResponse("Q57407419", "UEFA Conference League")
       )
       .mockResolvedValueOnce(new Response(null, { status: 404 }));
     vi.stubGlobal("fetch", fetchMock);
@@ -97,23 +88,12 @@ describe("populateGrokipediaUrlHook", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("fills on update only when wikidataId is linked for the first time, including Admin null submits, without overwriting edits or clears", async () => {
-    const mockDuneResponse = () =>
-      new Response(
-        JSON.stringify({
-          entities: {
-            Q188695: {
-              sitelinks: { enwiki: { title: "Dune (novel)" } },
-            },
-          },
-        }),
-        { status: 200 }
-      );
+  it("fills on update when wikidataId is linked for the first time, without refilling clears", async () => {
     const fetchMock = vi
       .fn<typeof fetch>()
-      .mockResolvedValueOnce(mockDuneResponse())
+      .mockResolvedValueOnce(wikidataResponse("Q188695", "Dune (novel)"))
       .mockResolvedValueOnce(new Response(null, { status: 200 }))
-      .mockResolvedValueOnce(mockDuneResponse())
+      .mockResolvedValueOnce(wikidataResponse("Q188695", "Dune (novel)"))
       .mockResolvedValueOnce(new Response(null, { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
 
@@ -157,6 +137,60 @@ describe("populateGrokipediaUrlHook", () => {
       },
     });
     expect(cleared?.grokipediaUrl).toBe("");
+    expect(fetchMock).toHaveBeenCalledTimes(4);
+  });
+
+  it("re-resolves or clears a stale Grokipedia URL when wikidataId is changed on update", async () => {
+    const fetchMock = vi
+      .fn<typeof fetch>()
+      .mockResolvedValueOnce(wikidataResponse("Q6535598", "Leviathan Wakes"))
+      .mockResolvedValueOnce(new Response(null, { status: 200 }))
+      .mockResolvedValueOnce(
+        wikidataResponse("Q57407419", "UEFA Conference League")
+      )
+      .mockResolvedValueOnce(new Response(null, { status: 404 }));
+    vi.stubGlobal("fetch", fetchMock);
+
+    const relinked = await run({
+      data: {
+        grokipediaUrl: "https://grokipedia.com/page/Dune_(novel)",
+        wikidataId: "Q6535598",
+      },
+      operation: "update",
+      originalDoc: {
+        grokipediaUrl: "https://grokipedia.com/page/Dune_(novel)",
+        wikidataId: "Q188695",
+      },
+    });
+    expect(relinked?.grokipediaUrl).toBe(
+      "https://grokipedia.com/page/Leviathan_Wakes"
+    );
+
+    const relinkedTo404 = await run({
+      data: {
+        grokipediaUrl: "https://grokipedia.com/page/Dune_(novel)",
+        wikidataId: "Q57407419",
+      },
+      operation: "update",
+      originalDoc: {
+        grokipediaUrl: "https://grokipedia.com/page/Dune_(novel)",
+        wikidataId: "Q188695",
+      },
+    });
+    expect(relinkedTo404?.grokipediaUrl).toBeNull();
+
+    const relinkedWithExplicitClear = await run({
+      data: {
+        grokipediaUrl: "",
+        wikidataId: "Q6535598",
+      },
+      operation: "update",
+      originalDoc: {
+        grokipediaUrl: "https://grokipedia.com/page/Dune_(novel)",
+        wikidataId: "Q188695",
+      },
+    });
+    expect(relinkedWithExplicitClear?.grokipediaUrl).toBe("");
     expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 });
