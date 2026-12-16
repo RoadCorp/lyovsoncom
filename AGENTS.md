@@ -1,6 +1,6 @@
 # Lyovson.com instructions
 
-Use mise and pnpm with the committed versions. [package.json](package.json) owns commands. [biome.jsonc](biome.jsonc) and [linting notes](docs/linting.md) own style rules and deliberate exceptions; do not duplicate the Ultracite rule catalog in agent files. Use Conventional Commits.
+[package.json](package.json) owns commands. [biome.jsonc](biome.jsonc) and [linting notes](docs/linting.md) own style rules and deliberate exceptions; do not duplicate the Ultracite rule catalog in agent files. Use Conventional Commits.
 
 ## Project contracts
 
@@ -23,7 +23,7 @@ Use mise and pnpm with the committed versions. [package.json](package.json) owns
 
 ## Verification
 
-Use focused checks during edits. Before pushing to `main`, run:
+For code changes targeting `main`, run:
 
 ```sh
 pnpm check
@@ -34,9 +34,9 @@ pnpm build
 
 `pnpm check` runs `lint` (fails on warnings), `typecheck`, `audit`, and `knip`. `pnpm test` and `pnpm seo:check` do not need a database. `pnpm build` needs the cloud `PAYLOAD_SECRET` and a non-production `POSTGRES_URL`. Follow [test coverage](docs/test-coverage.md) for browser scope and safe preview commands; inspect affected views, themes, keyboard behavior, and narrow layouts.
 
-Work in batches. Test. Push straight to `main`. Verify the live deploy. Fix forward.
+Reviewed PRs target `main`, the production branch.
 
-Documentation-only edits need formatting and reference checks. Do not clear build caches or delete lockfiles as routine setup; use those repairs only for a diagnosed problem.
+Do not clear build caches or delete lockfiles as routine setup; use those repairs only for a diagnosed problem.
 
 ## Cursor Cloud
 

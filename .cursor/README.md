@@ -47,4 +47,4 @@ Do not add these names. They call paid providers or can write production resourc
 
 Never touch production machines or the production database. Run no migrations. Use no paid APIs.
 
-Work in batches. Test. Push straight to `main` (this repository has no `master` branch; `main` is the branch that deploys). Verify the live deploy. Fix forward.
+Follow [verification and release](../AGENTS.md#verification).
