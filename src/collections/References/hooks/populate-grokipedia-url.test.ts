@@ -97,31 +97,54 @@ describe("populateGrokipediaUrlHook", () => {
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it("fills on update only when wikidataId is linked for the first time, never overwriting edits or clears", async () => {
+  it("fills on update only when wikidataId is linked for the first time, including Admin null submits, without overwriting edits or clears", async () => {
+    const mockDuneResponse = () =>
+      new Response(
+        JSON.stringify({
+          entities: {
+            Q188695: {
+              sitelinks: { enwiki: { title: "Dune (novel)" } },
+            },
+          },
+        }),
+        { status: 200 }
+      );
     const fetchMock = vi
       .fn<typeof fetch>()
-      .mockResolvedValueOnce(
-        new Response(
-          JSON.stringify({
-            entities: {
-              Q188695: {
-                sitelinks: { enwiki: { title: "Dune (novel)" } },
-              },
-            },
-          }),
-          { status: 200 }
-        )
-      )
+      .mockResolvedValueOnce(mockDuneResponse())
+      .mockResolvedValueOnce(new Response(null, { status: 200 }))
+      .mockResolvedValueOnce(mockDuneResponse())
       .mockResolvedValueOnce(new Response(null, { status: 200 }));
     vi.stubGlobal("fetch", fetchMock);
 
-    const firstLink = await run({
+    const partialUpdate = await run({
       data: { wikidataId: "Q188695" },
       operation: "update",
       originalDoc: { grokipediaUrl: null, title: "Dune", wikidataId: null },
     });
-    expect(firstLink?.grokipediaUrl).toBe(
+    expect(partialUpdate?.grokipediaUrl).toBe(
       "https://grokipedia.com/page/Dune_(novel)"
+    );
+
+    const adminFormUpdate = await run({
+      data: { grokipediaUrl: null, wikidataId: "Q188695" },
+      operation: "update",
+      originalDoc: { grokipediaUrl: null, title: "Dune", wikidataId: null },
+    });
+    expect(adminFormUpdate?.grokipediaUrl).toBe(
+      "https://grokipedia.com/page/Dune_(novel)"
+    );
+
+    const explicitOnFirstLink = await run({
+      data: {
+        grokipediaUrl: "https://grokipedia.com/page/Custom_Page",
+        wikidataId: "Q188695",
+      },
+      operation: "update",
+      originalDoc: { grokipediaUrl: null, title: "Dune", wikidataId: null },
+    });
+    expect(explicitOnFirstLink?.grokipediaUrl).toBe(
+      "https://grokipedia.com/page/Custom_Page"
     );
 
     const cleared = await run({
@@ -134,6 +157,6 @@ describe("populateGrokipediaUrlHook", () => {
       },
     });
     expect(cleared?.grokipediaUrl).toBe("");
-    expect(fetchMock).toHaveBeenCalledTimes(2);
+    expect(fetchMock).toHaveBeenCalledTimes(4);
   });
 });

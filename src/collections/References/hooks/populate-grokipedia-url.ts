@@ -22,18 +22,24 @@ export const populateGrokipediaUrlHook: CollectionBeforeValidateHook = async ({
     return data;
   }
 
+  const isCreate = operation === "create";
   const isFirstWikidataLink =
     operation === "update" &&
     !originalDoc?.wikidataId &&
-    !originalDoc?.grokipediaUrl &&
-    data.grokipediaUrl === undefined;
+    !originalDoc?.grokipediaUrl;
 
-  if (operation !== "create" && !isFirstWikidataLink) {
+  if (!(isCreate || isFirstWikidataLink)) {
     return data;
   }
 
-  // Respect an explicit URL or an explicit `null` (opt-out).
-  if (data.grokipediaUrl !== undefined && data.grokipediaUrl !== "") {
+  // On create, respect an explicit URL or an explicit `null` (opt-out).
+  // On a first-time Wikidata link update, Admin submits the stored `null`
+  // alongside the new `wikidataId`, so fill whenever no URL was supplied.
+  if (
+    isCreate
+      ? data.grokipediaUrl !== undefined && data.grokipediaUrl !== ""
+      : Boolean(data.grokipediaUrl)
+  ) {
     return data;
   }
 
