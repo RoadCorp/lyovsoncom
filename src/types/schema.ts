@@ -112,7 +112,7 @@ export interface ReferenceEntitySchema {
   organizer?: { "@type": "Organization"; name: string; url?: string };
   performer?: Array<{ "@type": "SportsTeam"; name: string }>;
   review?: ReviewSchemaNested[];
-  sameAs?: string;
+  sameAs?: string | string[];
   startDate?: string;
   url?: string;
 }

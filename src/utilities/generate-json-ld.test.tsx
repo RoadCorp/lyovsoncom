@@ -126,6 +126,26 @@ describe("structured data graphs", () => {
     });
     expect(bookAbout["@type"]).toBe("Book");
     expect(bookAbout.sameAs).toBe("https://openlibrary.org/works/OL16060248W");
+
+    const linkedBookAbout = generateReferenceAboutSchema({
+      reference: {
+        id: 11,
+        slug: "dune",
+        title: "Dune",
+        type: "book",
+        year: 1965,
+        url: "https://openlibrary.org/works/OL893415W",
+        wikidataId: "Q188695",
+        grokipediaUrl: "https://grokipedia.com/page/Dune_(novel)",
+      } as unknown as Reference,
+      makers: "Frank Herbert",
+      url: "https://www.lyovson.com/references/dune",
+    });
+    expect(linkedBookAbout.sameAs).toEqual([
+      "https://openlibrary.org/works/OL893415W",
+      "https://www.wikidata.org/wiki/Q188695",
+      "https://grokipedia.com/page/Dune_(novel)",
+    ]);
     expect(bookAbout.author).toEqual({
       "@type": "Person",
       name: "James S. A. Corey",

@@ -379,6 +379,25 @@ function buildReferenceReviews(
   return mapped.length > 0 ? mapped : undefined;
 }
 
+function buildReferenceSameAs(
+  reference: Reference
+): string | string[] | undefined {
+  const wikidataUrl = reference.wikidataId
+    ? `https://www.wikidata.org/wiki/${reference.wikidataId}`
+    : null;
+  const urls = [
+    ...new Set(
+      [reference.url, wikidataUrl, reference.grokipediaUrl]
+        .map((value) => value?.trim())
+        .filter((value): value is string => Boolean(value))
+    ),
+  ];
+  if (urls.length === 0) {
+    return undefined;
+  }
+  return urls.length === 1 ? urls[0] : urls;
+}
+
 export function generateReferenceAboutSchema({
   description,
   imageUrl,
@@ -406,7 +425,7 @@ export function generateReferenceAboutSchema({
     url,
     description,
     image: imageUrl,
-    sameAs: reference.url || undefined,
+    sameAs: buildReferenceSameAs(reference),
     datePublished: reference.year ? String(reference.year) : undefined,
     author:
       makers && !NON_CREATIVE_AUTHOR_TYPES.has(reference.type)
