@@ -140,7 +140,9 @@ async function syncCollection(
       continue;
     }
 
-    const result = await generateEmbeddingFor(collection, id, payload);
+    const result = await generateEmbeddingFor(collection, id, payload, {
+      force,
+    });
 
     summary.processed += 1;
     if (!result.success) {

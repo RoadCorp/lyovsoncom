@@ -94,6 +94,15 @@ export const EMBEDDABLE_COLLECTIONS: readonly EmbeddableCollection[] = [
   "activities",
 ];
 
+/** Embedding columns persisted directly on embeddable tables and mirrored to `_<collection>_v`. */
+export const EMBEDDING_COLUMNS = [
+  "embedding_vector",
+  "embedding_model",
+  "embedding_dimensions",
+  "embedding_generated_at",
+  "embedding_text_hash",
+] as const;
+
 const PUBLISHED: Where = { _status: { equals: "published" } };
 const PUBLISHED_AND_PUBLIC: Where = {
   _status: { equals: "published" },
@@ -214,7 +223,7 @@ async function persistEmbedding(args: {
 }): Promise<boolean> {
   const { collection, id, payload } = args;
   const table = payload.db.tables[collection];
-  const embeddingFields = {
+  const embeddingFields: Record<(typeof EMBEDDING_COLUMNS)[number], unknown> = {
     embedding_vector: `[${args.vector.join(",")}]`,
     embedding_model: args.model,
     embedding_dimensions: args.dimensions,
@@ -223,7 +232,7 @@ async function persistEmbedding(args: {
   };
   const written = await payload.db.drizzle
     .update(table)
-    .set(embeddingFields as Record<string, unknown>)
+    .set(embeddingFields)
     .where(and(eq(table.id, id), eq(table.updatedAt, args.readUpdatedAt)))
     .returning({ id: table.id });
 
