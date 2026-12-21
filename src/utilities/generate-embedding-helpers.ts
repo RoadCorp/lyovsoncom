@@ -171,9 +171,36 @@ export function buildEmbeddingText(
 }
 
 /**
- * Writes the embedding straight to the table (no version row), but only if
- * the document is unchanged since it was read. A save during the provider
- * call leaves the stale marker in place for the next sync.
+ * Mirrors system-owned embedding and recommendation fields onto the latest
+ * version row so subsequent Payload updates (which hydrate read-only fields
+ * from `_<collection>_v` where `latest = true`) keep them intact.
+ */
+export async function syncLatestVersionFields(
+  payload: Payload,
+  collection: EmbeddableCollection,
+  id: number,
+  fields: Record<string, unknown>
+): Promise<void> {
+  const versionTable = payload.db.tables[`_${collection}_v`];
+  if (!versionTable) {
+    return;
+  }
+
+  const versionFields = Object.fromEntries(
+    Object.entries(fields).map(([key, value]) => [`version_${key}`, value])
+  );
+
+  await payload.db.drizzle
+    .update(versionTable)
+    .set(versionFields)
+    .where(and(eq(versionTable.parent, id), eq(versionTable.latest, true)));
+}
+
+/**
+ * Writes the embedding straight to the table and mirrors it onto the latest
+ * version row (no new version row, `updatedAt` unchanged), but only if the
+ * document is unchanged since it was read. A save during the provider call
+ * leaves the stale marker in place for the next sync.
  */
 async function persistEmbedding(args: {
   collection: EmbeddableCollection;
@@ -187,15 +214,16 @@ async function persistEmbedding(args: {
 }): Promise<boolean> {
   const { collection, id, payload } = args;
   const table = payload.db.tables[collection];
+  const embeddingFields = {
+    embedding_vector: `[${args.vector.join(",")}]`,
+    embedding_model: args.model,
+    embedding_dimensions: args.dimensions,
+    embedding_generated_at: new Date().toISOString(),
+    embedding_text_hash: args.textHash,
+  };
   const written = await payload.db.drizzle
     .update(table)
-    .set({
-      embedding_vector: `[${args.vector.join(",")}]`,
-      embedding_model: args.model,
-      embedding_dimensions: args.dimensions,
-      embedding_generated_at: new Date().toISOString(),
-      embedding_text_hash: args.textHash,
-    } as Record<string, unknown>)
+    .set(embeddingFields as Record<string, unknown>)
     .where(and(eq(table.id, id), eq(table.updatedAt, args.readUpdatedAt)))
     .returning({ id: table.id });
 
@@ -205,6 +233,8 @@ async function persistEmbedding(args: {
     );
     return false;
   }
+
+  await syncLatestVersionFields(payload, collection, id, embeddingFields);
 
   return true;
 }
@@ -340,15 +370,19 @@ async function computeRecommendations(
     const similar = await recommendations.findSimilar(id, RECOMMENDATION_LIMIT);
     const recommendedIds = similar.map((item) => item.id);
 
-    // Direct write: no version row, updatedAt unchanged.
+    // Direct write: no new version row, updatedAt unchanged; mirror to latest version row.
     const table = payload.db.tables[collection];
+    const recommendationFields = { [recommendations.column]: recommendedIds };
     await payload.db.drizzle
       .update(table)
-      .set({ [recommendations.column]: recommendedIds } as Record<
-        string,
-        unknown
-      >)
+      .set(recommendationFields as Record<string, unknown>)
       .where(eq(table.id, id));
+    await syncLatestVersionFields(
+      payload,
+      collection,
+      id,
+      recommendationFields
+    );
 
     if (doc.slug) {
       refreshRecommendationCache(
