@@ -15,25 +15,11 @@ import { getPayload } from "payload";
 import {
   EMBEDDABLE,
   EMBEDDABLE_COLLECTIONS,
+  EMBEDDING_COLUMNS,
   syncLatestVersionFields,
 } from "@/utilities/generate-embedding-helpers";
 
 const write = process.env.BACKFILL_WRITE === "1";
-
-const EMBEDDING_COLUMNS = [
-  "embedding_vector",
-  "embedding_model",
-  "embedding_dimensions",
-  "embedding_generated_at",
-  "embedding_text_hash",
-] as const;
-
-function normalizeForCompare(value: unknown): string {
-  if (value instanceof Date) {
-    return value.toISOString();
-  }
-  return JSON.stringify(value ?? null);
-}
 
 function collectDriftedFields(
   row: Record<string, unknown>,
@@ -46,7 +32,7 @@ function collectDriftedFields(
       continue;
     }
     const versionValue = row[`version_${column}`];
-    if (normalizeForCompare(mainValue) !== normalizeForCompare(versionValue)) {
+    if (JSON.stringify(mainValue) !== JSON.stringify(versionValue ?? null)) {
       drifted[column] = mainValue;
     }
   }

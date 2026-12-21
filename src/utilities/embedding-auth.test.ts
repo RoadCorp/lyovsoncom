@@ -10,6 +10,7 @@ import { GET as getEmbeddings } from "@/app/api/embeddings/route";
 import { GET as getStatus } from "@/app/api/embeddings/status/route";
 import { GET as cronSync, POST as sync } from "@/app/api/embeddings/sync/route";
 import { authorizeEmbeddingMutation } from "./embedding-auth";
+import { generateEmbeddingFor } from "./generate-embedding-helpers";
 
 vi.mock("@payload-config", () => ({ default: {} }));
 vi.mock("payload", () => ({ getPayload: vi.fn() }));
@@ -166,5 +167,31 @@ describe("scheduled embedding sync", () => {
       limitPerCollection: 25,
     });
     expect(find).toHaveBeenCalledTimes(2);
+  });
+
+  it("forwards force to generateEmbeddingFor when POST /api/embeddings/sync sets force: true", async () => {
+    const find = vi.fn().mockResolvedValue({ docs: [{ id: 31 }] });
+    const payload = { find };
+    vi.mocked(getPayload).mockResolvedValue(payload as never);
+    vi.mocked(generateEmbeddingFor).mockResolvedValue({
+      success: true,
+      skipped: false,
+    });
+
+    const response = await sync(
+      new NextRequest("https://www.lyovson.com/api/embeddings/sync", {
+        method: "POST",
+        headers: {
+          authorization: "Bearer test-cron-secret",
+          "content-type": "application/json",
+        },
+        body: JSON.stringify({ collections: ["posts"], force: true }),
+      })
+    );
+
+    expect(response.status).toBe(200);
+    expect(generateEmbeddingFor).toHaveBeenCalledWith("posts", 31, payload, {
+      force: true,
+    });
   });
 });
