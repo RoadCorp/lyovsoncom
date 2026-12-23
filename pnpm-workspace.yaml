@@ -7,20 +7,6 @@ allowBuilds:
   sharp: true
   utf-8-validate: true
 
-# Temporary bypass for Next.js 16.5.0 security patch before cooldown expires (2026-12-03 15:54Z).
-minimumReleaseAgeExclude:
-  - "next@16.5.0"
-  - "@next/env@16.5.0"
-  - "@next/playwright@16.5.0"
-  - "@next/swc-darwin-arm64@16.5.0"
-  - "@next/swc-darwin-x64@16.5.0"
-  - "@next/swc-linux-arm64-gnu@16.5.0"
-  - "@next/swc-linux-arm64-musl@16.5.0"
-  - "@next/swc-linux-x64-gnu@16.5.0"
-  - "@next/swc-linux-x64-musl@16.5.0"
-  - "@next/swc-win32-arm64-msvc@16.5.0"
-  - "@next/swc-win32-x64-msvc@16.5.0"
-
 overrides:
   "cross-spawn@>=7.0.0 <7.1.0": "^7.1.0"
   "ws@>=8.0.0 <8.23.0": "^8.23.0"
