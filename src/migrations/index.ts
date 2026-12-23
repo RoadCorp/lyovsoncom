@@ -22,6 +22,8 @@ import * as migration_20261202_202600_sports_match from "./20261202_202600_sport
 import * as migration_20261202_224032_reference_activity_polish from "./20261202_224032_reference_activity_polish";
 import * as migration_20261203_081339_activity_abandoned_score_note from "./20261203_081339_activity_abandoned_score_note";
 import * as migration_20261216_134653_reference_grokipedia_url from "./20261216_134653_reference_grokipedia_url";
+import * as migration_20261223_173842_row_ids from "./20261223_173842_row_ids";
+import * as migration_20261223_174617_agents_api_key_index from "./20261223_174617_agents_api_key_index";
 
 export const migrations = [
   {
@@ -143,5 +145,15 @@ export const migrations = [
     up: migration_20261216_134653_reference_grokipedia_url.up,
     down: migration_20261216_134653_reference_grokipedia_url.down,
     name: "20261216_134653_reference_grokipedia_url",
+  },
+  {
+    up: migration_20261223_173842_row_ids.up,
+    down: migration_20261223_173842_row_ids.down,
+    name: "20261223_173842_row_ids",
+  },
+  {
+    up: migration_20261223_174617_agents_api_key_index.up,
+    down: migration_20261223_174617_agents_api_key_index.down,
+    name: "20261223_174617_agents_api_key_index",
   },
 ];
