@@ -23,7 +23,7 @@
 
 ## Verification
 
-For code changes targeting `main`, run:
+For code changes targeting `master`, run:
 
 ```sh
 pnpm check
@@ -34,7 +34,7 @@ pnpm build
 
 `pnpm check` runs `lint` (fails on warnings), `typecheck`, `audit`, and `knip`. `pnpm test` and `pnpm seo:check` do not need a database. `pnpm build` needs the cloud `PAYLOAD_SECRET` and a non-production `POSTGRES_URL`. Follow [test coverage](docs/test-coverage.md) for browser scope and safe preview commands; inspect affected views, themes, keyboard behavior, and narrow layouts.
 
-Reviewed PRs target `main`, the production branch.
+Reviewed PRs target `master`, the production branch.
 
 Do not clear build caches or delete lockfiles as routine setup; use those repairs only for a diagnosed problem.
 
