@@ -40,4 +40,4 @@ Do not clear build caches or delete lockfiles as routine setup; use those repair
 
 ## Cursor Cloud
 
-[`.cursor/install.sh`](.cursor/install.sh) installs Node 24.22.3 and pnpm 12.30.1, then `pnpm install --frozen-lockfile`. It does not migrate, seed, or call providers. Secret names and the checks are in [`.cursor/README.md`](.cursor/README.md). Never touch production machines or the production database. Run no migrations. Use no paid APIs.
+[`.cursor/install.sh`](.cursor/install.sh) installs Node 26.15.1 and pnpm 12.30.1, then `pnpm install --frozen-lockfile`. It does not migrate, seed, or call providers. Secret names and the checks are in [`.cursor/README.md`](.cursor/README.md). Never touch production machines or the production database. Run no migrations. Use no paid APIs.

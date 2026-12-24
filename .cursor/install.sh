@@ -4,7 +4,7 @@
 # Does not migrate, seed, start Postgres, or call paid providers.
 set -euo pipefail
 
-NODE_VERSION="24.22.3"
+NODE_VERSION="26.15.1"
 PNPM_VERSION="12.30.1"
 NODE_PREFIX="/usr/local/lib/node-v${NODE_VERSION}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
