@@ -38,7 +38,7 @@ Point `POSTGRES_URL` at a Neon development branch, never at the production `main
 mise exec -- pnpm dev
 ```
 
-Payload's development schema push is off unless `PAYLOAD_DB_PUSH=true`. Apply schema changes with migrations, and enable push only on a disposable database. Disabling push does not prevent application writes. For public browsing checks against an existing database, the preview commands also enforce read-only database transactions and clear the OpenAI and Resend keys:
+Payload's development schema push is off unless `PAYLOAD_DB_PUSH=true`. Apply schema changes with migrations, and enable push only on a disposable database. Every Vercel build runs `payload migrate` first: production on the live database, each preview on its own Neon branch `preview/<git-branch>`, a copy of production. Disabling push does not prevent application writes. For public browsing checks against an existing database, the preview commands also enforce read-only database transactions and clear the OpenAI and Resend keys:
 
 ```sh
 mise exec -- pnpm preview:experience:build
