@@ -4,7 +4,7 @@
 # Does not migrate, seed, start Postgres, or call paid providers.
 set -euo pipefail
 
-NODE_VERSION="24.22.3"
+NODE_VERSION="26.15.1"
 PNPM_VERSION="12.30.1"
 NODE_PREFIX="/usr/local/lib/node-v${NODE_VERSION}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -13,6 +13,12 @@ if [[ "$(id -u)" -eq 0 ]]; then
   SUDO=()
 else
   SUDO=(sudo)
+fi
+
+# Node 26 needs libatomic, which a minimal Ubuntu does not include.
+if [[ "$(ldconfig -p)" != *libatomic.so.1* ]]; then
+  "${SUDO[@]}" apt-get update
+  "${SUDO[@]}" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libatomic1
 fi
 
 if [[ "$(/usr/local/bin/node -v 2>/dev/null || true)" != "v${NODE_VERSION}" ]]; then
