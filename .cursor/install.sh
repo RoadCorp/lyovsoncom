@@ -15,6 +15,12 @@ else
   SUDO=(sudo)
 fi
 
+# Node 26 needs libatomic, which a minimal Ubuntu does not include.
+if [[ "$(ldconfig -p)" != *libatomic.so.1* ]]; then
+  "${SUDO[@]}" apt-get update
+  "${SUDO[@]}" env DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends libatomic1
+fi
+
 if [[ "$(/usr/local/bin/node -v 2>/dev/null || true)" != "v${NODE_VERSION}" ]]; then
   tmp="$(mktemp -d)"
   curl -fsSL "https://nodejs.org/dist/v${NODE_VERSION}/node-v${NODE_VERSION}-linux-x64.tar.xz" |
