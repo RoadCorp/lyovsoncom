@@ -249,4 +249,19 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default withPayload(nextConfig);
+const payloadConfig = withPayload(nextConfig);
+
+export default {
+  ...payloadConfig,
+  // Payload asks browsers for their colour scheme on every route, and
+  // Critical-CH makes Chromium restart a visitor's first request to send it.
+  // Only the admin panel reads the hint, so only the admin panel asks.
+  async headers() {
+    const rules = (await payloadConfig.headers?.()) ?? [];
+    return rules.map((rule) =>
+      rule.headers.some(({ key }) => key === "Critical-CH")
+        ? { ...rule, source: "/admin/:path*" }
+        : rule
+    );
+  },
+} satisfies NextConfig;
