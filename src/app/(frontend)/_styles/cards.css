@@ -1066,28 +1066,23 @@
     text-align: center;
   }
 
-  /* Notes read as a margin note in the reader's hand: Newsreader italic,
-     centred. */
+  /* A note records facts (who came, which edition), so it is set in the
+     reading face at its size: a remark centred under the day, a report
+     (a match's, a season's) from the left across the card. */
   .register-entry-notes {
     width: 100%;
-    max-width: 32ch;
-    min-height: 0;
-    overflow: hidden;
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-style: italic;
-    line-height: 1.3;
-    color: var(--fg-heading);
+    max-width: 34ch;
+    font-family: var(--font-serif);
   }
 
   .register-entry-notes .content-prose {
-    font-size: var(--text-xl);
-    line-height: 1.3;
+    font-size: var(--text-base);
+    line-height: 1.5;
   }
 
-  .register-entry-notes--long .content-prose {
-    font-size: var(--text-base);
-    line-height: 1.45;
+  .register-entry-notes--report {
+    max-width: none;
+    text-align: start;
   }
 
   .register-entry-date time {
@@ -1819,6 +1814,83 @@
     filter: none;
   }
 
+  /* A match (ReferencePicture): both crests with the scoreline between
+     them, set on the logo mat, which the crests are drawn for in both
+     themes. In a square frame the scoreline drops beneath the crests. A
+     frame without a height of its own (a phone hero) takes 3:2. */
+  .match-plate {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 3 / 2;
+    container: match-plate / size;
+    background: var(--logo-mat);
+  }
+
+  .match-plate-field {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    gap: 4cqi;
+    place-content: center;
+    place-items: center;
+    height: 100%;
+    padding-inline: 5cqi;
+  }
+
+  .match-plate-crest {
+    width: 100%;
+    height: min(58cqh, 26cqi);
+  }
+
+  .media-frame .match-plate-crest .media-image {
+    object-fit: contain;
+    border-radius: 0;
+    filter: none;
+  }
+
+  .match-plate-score {
+    display: flex;
+    gap: 0.12em;
+    align-items: baseline;
+    font-family: var(--font-display);
+    font-size: var(--text-score);
+    font-weight: 600;
+    font-variant-numeric: lining-nums tabular-nums;
+    line-height: 1;
+    color: var(--logo-mat-ink);
+  }
+
+  .match-plate-dash {
+    font-weight: 400;
+    color: color-mix(in oklab, var(--logo-mat-ink) 45%, var(--logo-mat));
+  }
+
+  /* What decided it: extra time, penalties. */
+  .match-plate-note {
+    grid-column: 1 / -1;
+    font-size: var(--text-score-note);
+    line-height: 1.2;
+    color: var(--logo-mat-ink);
+    white-space: nowrap;
+  }
+
+  @container match-plate (max-aspect-ratio: 5 / 4) {
+    .match-plate-field {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7cqi 9cqi;
+      padding-inline: 13cqi;
+    }
+
+    .match-plate-crest {
+      height: 34cqi;
+    }
+
+    .match-plate-score {
+      grid-row: 2;
+      grid-column: 1 / -1;
+      font-size: var(--text-score-stacked);
+    }
+  }
+
   @media (min-width: 744px) {
     .media-frame[data-shape="base"] {
       aspect-ratio: auto;
@@ -1874,6 +1946,69 @@
       object-fit: contain;
       border-radius: calc(var(--radius) - 8px);
       box-shadow: var(--shadow-media-mat);
+    }
+  }
+
+  /* The references directory: one card a kind, across the grid, its rows
+     in 20rem columns. The legend rides the card's top edge like any
+     frame's, but in the flow and sticky, so the kind stays named while its
+     rows scroll past. The index fills the row it shares with the title. */
+  .reference-group,
+  .reference-index {
+    grid-column: 1 / -1;
+    justify-self: stretch;
+    width: auto;
+  }
+
+  .reference-group {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .reference-group-legend {
+    position: sticky;
+    top: 0.75rem;
+    left: auto;
+    align-self: start;
+    justify-self: center;
+    /* Half out of the frame, and no row of its own. */
+    margin-top: calc(-1 * var(--grid-frame-padding) - 0.75rem);
+    margin-bottom: calc(0.375rem - var(--grid-section-gap));
+    transform: none;
+  }
+
+  .reference-group-rows,
+  .reference-index-links {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+    gap: 0.5rem;
+  }
+
+  .reference-index-links {
+    grid-template-columns: repeat(auto-fill, minmax(9.5rem, 1fr));
+    gap: 0.375rem;
+  }
+
+  .reference-group-row {
+    display: grid;
+    grid-template-columns: 4.5rem minmax(0, 1fr);
+    gap: 0.75rem;
+    align-items: center;
+    height: 4.5rem;
+    padding-inline-end: 0.75rem;
+    /* A row reached by keyboard stops clear of the sticky legend. */
+    scroll-margin-top: 2.75rem;
+  }
+
+  .reference-group-picture {
+    display: grid;
+    align-items: center;
+    height: 4.5rem;
+  }
+
+  @media (min-width: 1260px) {
+    .reference-index {
+      grid-column: 3 / -1;
+      align-self: stretch;
     }
   }
 

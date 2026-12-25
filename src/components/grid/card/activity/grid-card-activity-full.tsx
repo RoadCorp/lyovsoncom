@@ -1,22 +1,26 @@
 import { ViewTransition } from "react";
 import {
-  referenceMediaSubject,
-  showsLogo,
-} from "@/collections/References/fields/type";
-import {
   CardByline,
   CardInitialPlate,
   ClampWords,
   GridCardCaptioned,
 } from "@/components/grid/card/caption";
 import { IntentLink } from "@/components/intent-link";
-import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
+import {
+  hasReferencePicture,
+  ReferencePicture,
+} from "@/components/Media/reference-picture";
 import type { Activity, Reference } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
-import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
+import {
+  formatMatchCaption,
+  formatMatchScore,
+  formatPlaceOrEventMeta,
+  getMatchCrests,
+} from "@/utilities/match";
 import {
   formatActivityRating,
   getReferenceMeta,
@@ -34,7 +38,6 @@ import {
 import {
   getActivityDateMeta,
   getActivityReference,
-  getActivityReferenceImage,
   getActivityTypeLabel,
   UNKNOWN_ACTIVITY_REFERENCE_TITLE,
 } from "./shared";
@@ -115,7 +118,7 @@ function getActivityDek(
   if (note) {
     return note;
   }
-  const matchSummary = formatMatchSummary(reference);
+  const matchSummary = formatMatchCaption(reference);
   if (matchSummary) {
     return matchSummary;
   }
@@ -207,13 +210,16 @@ export const GridCardActivityFull = ({
 
   const referenceTitle =
     referenceObj?.title ?? UNKNOWN_ACTIVITY_REFERENCE_TITLE;
-  const referenceImage = getActivityReferenceImage(referenceObj);
   const { dateValue } = getActivityDateMeta(activity);
   const activityTypeLabel = getActivityTypeLabel(activityType, {
     abandoned: activity.abandoned,
     finishedAt: activity.finishedAt,
   });
   const rating = formatActivityRating(activity);
+  // The score is on the match plate, inside a link readers skip.
+  const plateScore = getMatchCrests(referenceObj)
+    ? formatMatchScore(referenceObj)
+    : null;
   const people = getUniqueParticipants(activity).map((participant) => ({
     firstName: getLyovsonFirstName(participant.name) || participant.username,
     href: lyovsonRoute(participant.username),
@@ -234,7 +240,7 @@ export const GridCardActivityFull = ({
         />
       }
       media={
-        referenceImage ? (
+        hasReferencePicture(referenceObj) ? (
           // Pointer shortcut only: the title link is the card's one tab stop.
           <IntentLink
             aria-hidden="true"
@@ -253,15 +259,12 @@ export const GridCardActivityFull = ({
             >
               {/* Covers are portrait, square or wide: the fit rule shows a
                   cover whole on its mat, as on the lead and the hero. */}
-              <Media
-                className="media-frame flex h-full items-center justify-center"
+              <ReferencePicture
                 frame={MEDIA_FRAMES.caption}
-                logo={showsLogo(referenceObj?.type ?? "")}
-                resource={referenceImage}
+                loading={loading}
+                priority={priority}
+                reference={referenceObj}
                 size={CARD_FULL_IMAGE_SIZE}
-                subject={referenceMediaSubject(referenceObj?.type)}
-                {...(loading ? { loading } : {})}
-                {...(priority ? { priority } : {})}
               />
             </ViewTransition>
           </IntentLink>
@@ -283,6 +286,9 @@ export const GridCardActivityFull = ({
           >
             <h2 className="card-title ui-drawn-title tone-heading text-lg">
               <ClampWords text={referenceTitle} />
+              {plateScore ? (
+                <span className="sr-only">, {plateScore}</span>
+              ) : null}
             </h2>
           </ViewTransition>
         </IntentLink>

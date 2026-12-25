@@ -2,11 +2,9 @@ import type { Metadata } from "next/types";
 import {
   GridCard,
   GridCardArchiveTitle,
-  GridCardReferences,
+  GridCardReferenceGroup,
   GridCardSection,
 } from "@/components/grid";
-import { getActivityReferenceIcon } from "@/components/grid/card/activity/shared";
-import { MAX_VISIBLE_REFERENCES } from "@/components/grid/card/references/grid-card-references";
 import { JsonLd } from "@/components/json-ld";
 import { PublicPageBoundary } from "@/components/public-page-boundary";
 import type { Reference } from "@/payload-types";
@@ -66,14 +64,6 @@ function groupReferences(references: Reference[]) {
   return [...entityGroups, ...workGroups];
 }
 
-function chunkReferences(items: Reference[]): Reference[][] {
-  const chunks: Reference[][] = [];
-  for (let start = 0; start < items.length; start += MAX_VISIBLE_REFERENCES) {
-    chunks.push(items.slice(start, start + MAX_VISIBLE_REFERENCES));
-  }
-  return chunks;
-}
-
 async function ReferencesDirectoryContent() {
   const references = await getReferencesDirectory();
   const groups = groupReferences(references);
@@ -106,35 +96,27 @@ async function ReferencesDirectoryContent() {
 
       {groups.length > 1 ? (
         <GridCard
-          aria-label="Jump to reference category"
+          aria-label="Jump to a kind"
           as="nav"
-          className="grid-card--phone-auto"
+          className="reference-index"
           frameLabel="Index"
+          variant="content"
         >
-          <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center">
-            <div className="grid grid-cols-2 gap-1.5">
+          <GridCardSection className="surface-rail-panel flex flex-col justify-center">
+            <div className="reference-index-links">
               {groups.map(({ docs, type }) => {
-                const Icon = getActivityReferenceIcon(type);
                 const meta = getReferenceMeta(type);
                 return (
                   <a
                     className="surface-row ui-interactive group relative flex items-center justify-between gap-1.5 px-2.5 py-2"
-                    data-reference-tone={meta.tone}
                     href={`#kind-${meta.slug}`}
                     key={type}
                   >
-                    <span className="flex min-w-0 items-center gap-1.5">
-                      <Icon
-                        aria-hidden="true"
-                        className="h-3.5 w-3.5 shrink-0"
-                        data-reference-tone={meta.tone}
-                      />
-                      <span
-                        className="type-eyebrow truncate font-bold"
-                        data-reference-tone={meta.tone}
-                      >
-                        {meta.pluralLabel}
-                      </span>
+                    <span
+                      className="type-eyebrow font-bold"
+                      data-reference-tone={meta.tone}
+                    >
+                      {meta.pluralLabel}
                     </span>
                     <span className="tone-heading font-mono text-xs font-semibold tabular-nums">
                       {docs.length}
@@ -152,26 +134,13 @@ async function ReferencesDirectoryContent() {
         </GridCard>
       ) : null}
 
-      {groups.flatMap(({ docs, type }) => {
-        const meta = getReferenceMeta(type);
-        const chunks = chunkReferences(docs);
-        return chunks.map((chunk, index) => (
-          <div
-            className="contents"
-            id={index === 0 ? `kind-${meta.slug}` : undefined}
-            key={`${type}-${chunk[0]?.id ?? index}`}
-          >
-            <GridCardReferences
-              label={
-                index === 0
-                  ? `${meta.pluralLabel} · ${docs.length}`
-                  : meta.pluralLabel
-              }
-              references={chunk}
-            />
-          </div>
-        ));
-      })}
+      {groups.map(({ docs, type }) => (
+        <GridCardReferenceGroup
+          key={type}
+          meta={getReferenceMeta(type)}
+          references={docs}
+        />
+      ))}
     </>
   );
 }

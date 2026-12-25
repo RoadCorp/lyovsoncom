@@ -1,6 +1,7 @@
 import type { PaginatedDocs, Payload, Where } from "payload";
 import type { Activity } from "@/payload-types";
 import { activitySummarySelect } from "@/utilities/activity-summary";
+import { hydrateReferenceImages } from "@/utilities/hydrate-reference-images";
 import { getActivityDateValue } from "@/utilities/routes";
 
 type ActivityDateOrderInput = Pick<
@@ -89,9 +90,12 @@ export async function findSortedActivitiesPage(
         },
       },
     });
-    const byId = new Map(
-      (hydrated.docs as Activity[]).map((doc) => [doc.id, doc])
+    const activities = hydrated.docs as Activity[];
+    await hydrateReferenceImages(
+      payload,
+      activities.map((activity) => activity.reference)
     );
+    const byId = new Map(activities.map((doc) => [doc.id, doc]));
     docs = pageIds
       .map((id) => byId.get(id))
       .filter((doc): doc is Activity => doc !== undefined);

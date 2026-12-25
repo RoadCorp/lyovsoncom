@@ -726,14 +726,6 @@
     list-style: none;
   }
 
-  .content-fade-bottom {
-    background: linear-gradient(
-      to top,
-      color-mix(in oklab, var(--surface-1) 98%, transparent),
-      transparent
-    );
-  }
-
   .docs-shell {
     color: var(--fg-body);
   }
@@ -809,8 +801,12 @@
     color: var(--ornament-ink);
   }
 
+  /* An opinion is the page's voice: the display face, as large as its
+     length allows (GridCardActivityReview). */
   .review-note-copy {
-    color: var(--fg-body);
+    font-family: var(--font-display);
+    line-height: 1.35;
+    color: var(--fg-heading);
   }
 
   .review-note-empty {

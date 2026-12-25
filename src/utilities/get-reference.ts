@@ -1,12 +1,13 @@
 import { cacheLife, cacheTag } from "next/cache";
 import { References } from "@/collections/References";
-import type { Activity, Media, Reference } from "@/payload-types";
+import type { Activity, Reference } from "@/payload-types";
 import { sortActivitiesByDisplayDate } from "@/utilities/activity-sort";
 import {
   publicActivitiesWhere,
   publishedPostsWhere,
 } from "@/utilities/content-queries";
 import { extractLexicalText } from "@/utilities/extract-lexical-text";
+import { hydrateReferenceImages } from "@/utilities/hydrate-reference-images";
 import { getPayloadClient } from "@/utilities/payload-client";
 import type { PostSummary } from "@/utilities/post-summary";
 import { findPostSummaries } from "@/utilities/post-summary";
@@ -51,51 +52,6 @@ function getJoinedReferenceDocs(reference: Reference): Reference[] {
   return joined;
 }
 
-/**
- * Payload join fields stop before populating nested `image` uploads on joined
- * references, leaving numeric media IDs that fall back to generic icons.
- * Batch-hydrate any numeric image IDs across join docs in one read.
- */
-async function hydrateJoinedReferenceImages(
-  payload: Awaited<ReturnType<typeof getPayloadClient>>,
-  reference: Reference
-): Promise<Reference> {
-  const joinedDocs = getJoinedReferenceDocs(reference);
-  const ids = [
-    ...new Set(
-      joinedDocs
-        .map((item) => item.image)
-        .filter((image): image is number => typeof image === "number")
-    ),
-  ];
-
-  if (ids.length === 0) {
-    return reference;
-  }
-
-  const { docs: mediaDocs } = await payload.find({
-    collection: "media",
-    depth: 0,
-    limit: ids.length,
-    pagination: false,
-    where: { id: { in: ids } },
-  });
-  const mediaById = new Map<number, Media>(
-    mediaDocs.map((media) => [media.id, media])
-  );
-
-  for (const item of joinedDocs) {
-    if (typeof item.image === "number") {
-      const hydrated = mediaById.get(item.image);
-      if (hydrated) {
-        item.image = hydrated;
-      }
-    }
-  }
-
-  return reference;
-}
-
 export async function getReferenceHub(
   slug: string
 ): Promise<ReferenceHub | null> {
@@ -130,50 +86,50 @@ export async function getReferenceHub(
           .filter((id): id is number => typeof id === "number")
       : [];
 
-  const [hydratedReference, activities, posts, partActivities] =
-    await Promise.all([
-      hydrateJoinedReferenceImages(payload, reference),
-      payload.find({
-        collection: "activities",
-        depth: 1,
-        limit: MAX_HUB_ACTIVITIES,
-        // Participants and reviewers are Lyovsons, which anonymous reads
-        // can't populate; publicActivitiesWhere keeps private rows out.
-        overrideAccess: true,
-        pagination: false,
-        select: publicContentSelect,
-        sort: "-finishedAt",
-        where: {
-          ...publicActivitiesWhere(),
-          reference: { equals: reference.id },
-        },
-      }),
-      findPostSummaries(
-        {
-          ...publishedPostsWhere(),
-          or: [
-            { reference: { contains: reference.id } },
-            { references: { contains: reference.id } },
-          ],
-        },
-        { limit: MAX_HUB_POSTS }
-      ),
-      partIds.length > 0
-        ? payload.find({
-            collection: "activities",
-            depth: 0,
-            limit: partIds.length * 4,
-            overrideAccess: false,
-            pagination: false,
-            select: { reference: true },
-            where: {
-              ...publicActivitiesWhere(),
-              abandoned: { not_equals: true },
-              reference: { in: partIds },
-            },
-          })
-        : Promise.resolve({ docs: [] }),
-    ]);
+  const [, activities, posts, partActivities] = await Promise.all([
+    // Payload joins stop before the joined references' own pictures.
+    hydrateReferenceImages(payload, getJoinedReferenceDocs(reference)),
+    payload.find({
+      collection: "activities",
+      depth: 1,
+      limit: MAX_HUB_ACTIVITIES,
+      // Participants and reviewers are Lyovsons, which anonymous reads
+      // can't populate; publicActivitiesWhere keeps private rows out.
+      overrideAccess: true,
+      pagination: false,
+      select: publicContentSelect,
+      sort: "-finishedAt",
+      where: {
+        ...publicActivitiesWhere(),
+        reference: { equals: reference.id },
+      },
+    }),
+    findPostSummaries(
+      {
+        ...publishedPostsWhere(),
+        or: [
+          { reference: { contains: reference.id } },
+          { references: { contains: reference.id } },
+        ],
+      },
+      { limit: MAX_HUB_POSTS }
+    ),
+    partIds.length > 0
+      ? payload.find({
+          collection: "activities",
+          depth: 0,
+          limit: partIds.length * 4,
+          overrideAccess: false,
+          pagination: false,
+          select: { reference: true },
+          where: {
+            ...publicActivitiesWhere(),
+            abandoned: { not_equals: true },
+            reference: { in: partIds },
+          },
+        })
+      : Promise.resolve({ docs: [] }),
+  ]);
 
   const loggedPartIds = [
     ...new Set(
@@ -191,7 +147,7 @@ export async function getReferenceHub(
     activities: sortActivitiesByDisplayDate(activities.docs as Activity[]),
     loggedPartIds,
     posts: posts.docs,
-    reference: hydratedReference,
+    reference,
   };
 }
 
@@ -251,7 +207,8 @@ export async function getReferencesDirectory(): Promise<Reference[]> {
   const payload = await getPayloadClient();
   const { docs } = await payload.find({
     collection: "references",
-    depth: 1,
+    // Match → team → crest.
+    depth: 2,
     limit: 1000,
     pagination: false,
     sort: "title",

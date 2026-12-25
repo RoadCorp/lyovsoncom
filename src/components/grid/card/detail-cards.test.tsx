@@ -100,6 +100,47 @@ describe("detail cards carry no icon-tile anatomy", () => {
     expect(markup).toContain('aria-label="9 out of 10"');
   });
 
+  it("a short note sits under the finish day; a report takes its place", () => {
+    const withNode = (node: object) =>
+      html(
+        <GridCardActivityEntry
+          activity={
+            {
+              ...activity,
+              notes: { root: { type: "root", children: [node] } },
+            } as unknown as Activity
+          }
+        />
+      );
+    const withNote = (text: string) =>
+      withNode({ type: "paragraph", children: [{ type: "text", text }] });
+    const remark = withNote("With Lili.");
+    expect(remark).toContain("register-entry-date");
+    expect(remark).toContain("register-entry-notes");
+    expect(remark).not.toContain("register-entry-notes--report");
+
+    const report = withNote("Full time. ".repeat(20));
+    expect(report).toContain("register-entry-notes--report");
+    expect(report).not.toContain("register-entry-date");
+
+    expect(withNote(" ")).not.toContain("register-entry-notes");
+    // A note of one picture, with no text of its own.
+    expect(
+      withNode({ type: "block", fields: { blockType: "mediaBlock" } })
+    ).toContain("register-entry-notes");
+  });
+
+  it("a review speaks as large as its length allows, and is never cut", () => {
+    const voice = (note: string) =>
+      html(
+        <GridCardActivityReview review={{ lyovson: rafa as never, note }} />
+      );
+    expect(voice("Funny and kind.")).toContain("text-xl");
+    expect(voice("Funny. ".repeat(30))).toContain("text-lg");
+    const long = `${"Funny. ".repeat(120)}The end.`;
+    expect(voice(long)).toContain("The end.");
+  });
+
   it("a project's facts are a colophon, not icon rows", () => {
     const markup = html(<GridCardProjectFacts project={project} />);
     expect(markup).not.toMatch(LUCIDE_ICON);

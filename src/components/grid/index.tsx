@@ -59,7 +59,7 @@ export {
 export { GridCardNav } from "./card/nav";
 export { GridCardPostFull, GridCardPostLedger } from "./card/post";
 export { GridCardProjectHero } from "./card/project";
-export { GridCardReferences } from "./card/references";
+export { GridCardReferenceGroup, GridCardReferences } from "./card/references";
 export { GridCardRelatedPosts } from "./card/related";
 export { GridCardSection } from "./card/section";
 export {

@@ -1,4 +1,4 @@
-import type { Reference } from "@/payload-types";
+import type { Media, Reference } from "@/payload-types";
 
 type MatchReferenceLike = Partial<
   Pick<
@@ -102,6 +102,39 @@ export function getMatchParties(reference: MatchReferenceLike | undefined): {
     competition: populatedReference(reference.competition),
     home: populatedReference(reference.home),
   };
+}
+
+interface MatchSide {
+  crest: Media;
+  title: string;
+}
+
+function matchSide(team: Reference | null): MatchSide | null {
+  return team?.image && typeof team.image === "object"
+    ? { crest: team.image, title: team.title }
+    : null;
+}
+
+/** Both teams' crests, or null unless the match has the pair. */
+export function getMatchCrests(
+  reference: MatchReferenceLike | undefined
+): { away: MatchSide; home: MatchSide } | null {
+  const parties = getMatchParties(reference);
+  const away = matchSide(parties.away);
+  const home = matchSide(parties.home);
+  return away && home ? { away, home } : null;
+}
+
+/**
+ * The line beside a match's picture: the crests' plate shows the score, so
+ * it is left out there.
+ */
+export function formatMatchCaption(
+  reference: MatchReferenceLike | undefined
+): string | null {
+  return getMatchCrests(reference)
+    ? formatMatchMeta(reference)
+    : formatMatchSummary(reference);
 }
 
 /**

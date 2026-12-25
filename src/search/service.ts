@@ -11,6 +11,7 @@ import {
   EMBEDDING_VECTOR_DIMENSIONS,
   generateEmbedding,
 } from "@/utilities/generate-embedding";
+import { hydrateReferenceImages } from "@/utilities/hydrate-reference-images";
 import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
 import { getPayloadClient } from "@/utilities/payload-client";
 import type { PostSummary } from "@/utilities/post-summary";
@@ -242,6 +243,11 @@ export async function hydrateSearchResults(results: SearchResult[]) {
         })
       : Promise.resolve({ docs: [] as Activity[] }),
   ]);
+
+  await hydrateReferenceImages(
+    payload,
+    (activitiesResponse.docs as Activity[]).map(({ reference }) => reference)
+  );
 
   const postsMap = new Map(
     (postsResponse.docs as PostSummary[]).map((post) => [post.id, post])
