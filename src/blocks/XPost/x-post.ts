@@ -100,6 +100,10 @@ async function fetchXPost(postId: string): Promise<XPost | null> {
 export async function getXPost(postId: string) {
   "use cache";
   const post = await fetchXPost(postId).catch(() => null);
-  cacheLife(post ? "max" : "days");
+  if (post) {
+    cacheLife("max");
+  } else {
+    cacheLife("days");
+  }
   return post;
 }
