@@ -247,6 +247,7 @@ export interface Config {
   locale: null;
   widgets: {
     start: StartWidget;
+    work: WorkWidget;
     welcome: WelcomeWidget;
     collections: CollectionsWidget;
     'collection-query': CollectionQueryWidget;
@@ -1622,6 +1623,16 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
  * via the `definition` "start_widget".
  */
 export interface StartWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "work_widget".
+ */
+export interface WorkWidget {
   data?: {
     [k: string]: unknown;
   };

@@ -237,7 +237,8 @@ html {
   input,
   select,
   textarea,
-  .rs__control {
+  .rs__control,
+  .multi-value-label {
     font-size: 16px;
   }
 }

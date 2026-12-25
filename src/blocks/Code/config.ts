@@ -28,6 +28,9 @@ export const Code: Block = {
       name: "code",
       type: "code",
       required: true,
+      // Payload sets code at 11px. Its height sums 16px lines, so only the
+      // type size moves.
+      admin: { editorOptions: { fontSize: 13 } },
     },
   ],
 };
