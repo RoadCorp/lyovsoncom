@@ -667,14 +667,10 @@
   }
 
   /* Cap low-resolution GIF / GIPHY clips at their native ~480px width on a
-     calm well mat so they stay sharp and never stretch across the essay. */
+     calm mat so they stay sharp and never stretch across the essay. */
   .gif-block {
     width: 100%;
     max-width: min(100%, 30rem);
-  }
-
-  .gif-block-stage {
-    background: var(--surface-well);
   }
 
   .gif-block-frame {

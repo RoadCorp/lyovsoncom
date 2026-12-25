@@ -1,4 +1,4 @@
-type RelationId = number | string;
+export type RelationId = number | string;
 
 /**
  * Returns the id of a relationship value, whether Payload gave us the raw id

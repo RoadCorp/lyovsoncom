@@ -24,13 +24,9 @@ export default function manifest(): MetadataRoute.Manifest {
       "lifestyle",
       "productivity",
     ],
+    // No scalable icon: an install would take it at every size, and the shield
+    // in icon.svg is drawn for a browser tab. Large sizes carry the crest.
     icons: [
-      {
-        src: "/icon.svg",
-        sizes: "any",
-        type: "image/svg+xml",
-        purpose: "any",
-      },
       {
         src: "/favicon-16x16.png",
         sizes: "16x16",

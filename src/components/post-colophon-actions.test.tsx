@@ -1,6 +1,15 @@
+import { useSyncExternalStore } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it } from "vitest";
+import { describe, expect, it, vi } from "vitest";
 import { PostColophonActions } from "./post-colophon-actions";
+
+vi.mock("react", async (importOriginal) => {
+  const react = await importOriginal<typeof import("react")>();
+  return {
+    ...react,
+    useSyncExternalStore: vi.fn(react.useSyncExternalStore),
+  };
+});
 
 const URL_ = "https://www.lyovson.com/posts/the-vercel-stack";
 const TITLE = "The Vercel Stack & Why";
@@ -33,6 +42,16 @@ describe("the end of an article", () => {
     // The social sites open in a new tab and say so; email doesn't.
     expect(html.match(NEW_TAB)).toHaveLength(2);
     expect(html).not.toContain("<script");
+  });
+
+  it("adds the system sheet to the links where there is one", () => {
+    vi.mocked(useSyncExternalStore).mockReturnValueOnce(true);
+    const withSheet = renderToStaticMarkup(
+      <PostColophonActions title={TITLE} url={URL_} />
+    );
+    expect(html).not.toContain("Share…");
+    expect(withSheet).toContain("Share…");
+    expect(hrefs(withSheet)).toEqual(hrefs(html));
   });
 
   it("leaves the feeds to the head, /contact and /about", () => {

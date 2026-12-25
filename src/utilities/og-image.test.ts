@@ -14,6 +14,15 @@ describe("buildDynamicOgImageUrl", () => {
     );
   });
 
+  it("names the page's picture by its media id", () => {
+    expect(buildDynamicOgImageUrl({ imageId: 145, title: "Laurel" })).toBe(
+      "/og?title=Laurel&image=145"
+    );
+    expect(buildDynamicOgImageUrl({ imageId: null, title: "Laurel" })).toBe(
+      "/og?title=Laurel"
+    );
+  });
+
   it("clamps overly long titles with an ellipsis", () => {
     const longTitle = "A".repeat(140);
     const url = buildDynamicOgImageUrl({ title: longTitle });
