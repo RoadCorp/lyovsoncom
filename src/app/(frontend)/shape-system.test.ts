@@ -26,7 +26,7 @@ const STEP_CLASS =
 /** A component writes no length in brackets (p-[5px_7px]), and Tailwind's
  * quarter steps (gap-1.25 is 0.3125rem) fall between ours. */
 const SPACE_CLASS =
-  /(?<![\w-])-?(?:[mp][trblxyse]?|gap(?:-[xy])?|space-[xy])-(?:\d*\.(?:25|75)(?!\d)|\[(?:[^\]]*[^\w.\]])?[\d.]+(?:rem|px)[^\]]*\])/gu;
+  /(?<![\w-])-?(?:[mp](?:[trblxyse]|[bi][se])?|gap(?:-[xy])?|space-[xy])-(?:\d*\.(?:25|75)(?!\d)|\[[^\]]*\d(?:rem|px)[^\]]*\])/gu;
 
 const sheets = [
   "globals.css",
