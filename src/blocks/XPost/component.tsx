@@ -53,14 +53,16 @@ async function XPostContent({
             <header className="flex items-center justify-between gap-4">
               <p className="min-w-0 [overflow-wrap:anywhere]">
                 <span className="tone-heading font-semibold">{post.name}</span>{" "}
-                <span className="tone-muted text-sm">@{post.handle}</span>
+                <span className="tone-muted font-sans text-sm">
+                  @{post.handle}
+                </span>
               </p>
               <XIcon className="tone-muted shrink-0" size={16} />
             </header>
             <blockquote className="tone-body mx-0 mt-3 mb-4 text-base leading-relaxed [overflow-wrap:anywhere]">
               <XPostText linkClassName="content-link" post={post} />
             </blockquote>
-            <p className="tone-muted flex flex-wrap gap-x-2 text-sm">
+            <p className="tone-muted flex flex-wrap gap-x-2 font-sans text-sm">
               {post.postedAt && (
                 <>
                   <span>{post.postedAt}</span>
