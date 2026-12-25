@@ -54,7 +54,6 @@
     "prism-react-renderer": "^2.4.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
-    "react-tweet": "^3.3.1",
     "sharp": "^0.35.6",
     "simple-icons": "16.39.0",
     "tailwind-merge": "^3.7.3",
