@@ -89,7 +89,7 @@ const nextConfig: NextConfig = {
       "style-src 'self' 'unsafe-inline' fonts.googleapis.com",
       "font-src 'self' fonts.gstatic.com data:",
       [
-        "img-src 'self' data: blob: *.vercel-insights.com pbs.twimg.com abs.twimg.com *.twimg.com *.giphy.com i.ytimg.com img.youtube.com",
+        "img-src 'self' data: blob: *.vercel-insights.com *.giphy.com i.ytimg.com img.youtube.com",
         // Reference catalog thumbnails in the admin search; Open Library and
         // the Cover Art Archive redirect to archive.org.
         "covers.openlibrary.org coverartarchive.org archive.org *.archive.org image.tmdb.org images.igdb.com *.mzstatic.com",
@@ -97,13 +97,10 @@ const nextConfig: NextConfig = {
       ]
         .filter(Boolean)
         .join(" "),
-      [
-        "media-src 'self' blob: video.twimg.com *.giphy.com",
-        VERCEL_BLOB_CSP_SOURCE,
-      ]
+      ["media-src 'self' blob: *.giphy.com", VERCEL_BLOB_CSP_SOURCE]
         .filter(Boolean)
         .join(" "),
-      "connect-src 'self' api.giphy.com *.vercel-insights.com cdn.syndication.twimg.com vitals.vercel-insights.com",
+      "connect-src 'self' api.giphy.com *.vercel-insights.com vitals.vercel-insights.com",
       "frame-src 'self' www.youtube-nocookie.com",
       "worker-src 'self' blob:",
       "child-src 'self' blob:",
