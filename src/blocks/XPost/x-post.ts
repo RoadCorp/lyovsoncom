@@ -5,7 +5,6 @@ interface OEmbedResponse {
   author_name: string;
   author_url: string;
   html: string;
-  url: string;
 }
 
 interface XPost {
@@ -17,7 +16,6 @@ interface XPost {
   /** The text in order; line breaks are "\n", and links carry an href. */
   parts: { href?: string; text: string }[];
   postedAt: string | null;
-  url: string;
 }
 
 const TEXT = /<p(?<attributes>[^>]*)>(?<html>.*?)<\/p>/su;
@@ -66,7 +64,6 @@ export function parseOEmbed({
   author_name: name,
   author_url: authorUrl,
   html,
-  url,
 }: OEmbedResponse): XPost {
   const { attributes = "", html: text = "" } = html.match(TEXT)?.groups ?? {};
   const date = html.match(DATE)?.groups?.value;
@@ -78,7 +75,6 @@ export function parseOEmbed({
     name,
     parts: toParts(text),
     postedAt: date ? formatShortDate(`${date} UTC`) : null,
-    url,
   };
 }
 
@@ -94,8 +90,8 @@ async function fetchXPost(postId: string): Promise<XPost | null> {
 
 /**
  * A post from X's public oEmbed endpoint, or null when X has no such post or
- * can't be reached. A found post is kept for good, since posts don't change;
- * a miss is asked for again after a day.
+ * can't be reached. Posts rarely change, so a found one is read again after a
+ * month; a miss, after a day.
  */
 export async function getXPost(postId: string) {
   "use cache";

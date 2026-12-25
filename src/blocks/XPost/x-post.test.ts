@@ -6,7 +6,6 @@ const embed = (html: string) =>
     author_name: "Theo - t3.gg",
     author_url: "https://x.com/theo",
     html,
-    url: "https://x.com/theo/status/1",
   });
 
 describe("X post embeds", () => {
@@ -25,7 +24,6 @@ describe("X post embeds", () => {
         { href: "https://t.co/a?b=1&c=2", text: "https://t.co/a" },
       ],
       postedAt: "14 Nov 2023",
-      url: "https://x.com/theo/status/1",
     });
   });
 

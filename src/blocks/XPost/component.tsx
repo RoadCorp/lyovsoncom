@@ -71,7 +71,7 @@ async function XPostContent({
               )}
               <a
                 className="content-link"
-                href={post.url}
+                href={postUrl}
                 rel="noopener"
                 target="_blank"
               >
