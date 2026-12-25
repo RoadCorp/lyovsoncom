@@ -113,7 +113,7 @@ async function ReferencesDirectoryContent() {
                     key={type}
                   >
                     <span
-                      className="type-eyebrow font-bold"
+                      className="type-eyebrow font-semibold"
                       data-reference-tone={meta.tone}
                     >
                       {meta.pluralLabel}

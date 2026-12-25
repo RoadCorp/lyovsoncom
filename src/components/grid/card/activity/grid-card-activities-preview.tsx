@@ -146,7 +146,7 @@ export function GridCardActivitiesPreview({
                         data-reference-tone={referenceTone}
                       />
                       <span
-                        className="type-eyebrow shrink-0 font-bold"
+                        className="type-eyebrow shrink-0 font-semibold"
                         data-activity-type={activity.activityType}
                         data-reference-tone={referenceTone}
                       >

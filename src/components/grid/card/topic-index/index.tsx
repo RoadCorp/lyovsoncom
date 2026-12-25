@@ -54,7 +54,6 @@ export function GridCardTopicIndex({ topics }: { topics: TopicIndexEntry[] }) {
           {topics.map((topic) => (
             <li className="topic-index-entry" key={topic.id}>
               <AppLink
-                aria-label={`${topic.name}: ${topic.postCount} ${plural(topic.postCount)}`}
                 className="topic-index-link group"
                 href={topicRoute(topic.slug)}
                 prefetch={false}
@@ -64,8 +63,9 @@ export function GridCardTopicIndex({ topics }: { topics: TopicIndexEntry[] }) {
                   {topic.name}
                 </span>
                 <span aria-hidden="true" className="topic-index-leader" />
-                <span aria-hidden="true" className="topic-index-count">
+                <span className="topic-index-count">
                   {topic.postCount}
+                  <span className="sr-only"> {plural(topic.postCount)}</span>
                 </span>
               </AppLink>
               {topic.latest ? (

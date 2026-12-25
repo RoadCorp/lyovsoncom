@@ -1,8 +1,5 @@
 import type React from "react";
 import { AppLink } from "@/components/app-link";
-import type { ButtonProps } from "@/components/ui/button";
-import { buttonVariants } from "@/components/ui/button";
-import { cn } from "@/lib/utils";
 import { postReferenceRoute } from "@/utilities/routes";
 
 type LinkReferenceValue =
@@ -15,7 +12,6 @@ type LinkReferenceValue =
     };
 
 interface CMSLinkType {
-  appearance?: "inline" | ButtonProps["variant"];
   children?: React.ReactNode;
   className?: string;
   label?: string | null;
@@ -24,7 +20,6 @@ interface CMSLinkType {
     relationTo: string;
     value: LinkReferenceValue;
   } | null;
-  size?: ButtonProps["size"] | null;
   type?: "custom" | "reference" | null;
   url?: string | null;
 }
@@ -41,13 +36,11 @@ function getReferenceSlug(
 
 export const CMSLink: React.FC<CMSLinkType> = ({
   type,
-  appearance = "inline",
   children,
   className,
   label,
   newTab,
   reference,
-  size: sizeFromProps,
   url,
 }) => {
   const referenceHref =
@@ -64,7 +57,6 @@ export const CMSLink: React.FC<CMSLinkType> = ({
   }
 
   const isInternalHref = href.startsWith("/");
-  const size = appearance === "link" ? null : sizeFromProps;
   const newTabProps = newTab
     ? { rel: "noopener noreferrer", target: "_blank" as const }
     : {};
@@ -75,36 +67,16 @@ export const CMSLink: React.FC<CMSLinkType> = ({
     </>
   );
 
-  if (appearance === "inline") {
-    if (referenceHref || isInternalHref) {
-      return (
-        <AppLink className={cn(className)} href={href} {...newTabProps}>
-          {content}
-        </AppLink>
-      );
-    }
-
-    return (
-      <a className={cn(className)} href={href} {...newTabProps}>
-        {content}
-      </a>
-    );
-  }
-
-  const buttonClassName = cn(
-    buttonVariants({ variant: appearance, size, className })
-  );
-
   if (referenceHref || isInternalHref) {
     return (
-      <AppLink className={buttonClassName} href={href} {...newTabProps}>
+      <AppLink className={className} href={href} {...newTabProps}>
         {content}
       </AppLink>
     );
   }
 
   return (
-    <a className={buttonClassName} href={href} {...newTabProps}>
+    <a className={className} href={href} {...newTabProps}>
       {content}
     </a>
   );

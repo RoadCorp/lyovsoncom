@@ -132,7 +132,6 @@ export function CardByline({
             <span key={person.id}>
               {index > 0 ? " and " : null}
               <AppLink
-                aria-label={`View ${person.name || person.firstName}'s profile`}
                 className="card-byline-link font-medium"
                 href={person.href}
                 prefetch={false}

@@ -70,7 +70,7 @@ for (const theme of ["light", "dark"] as const) {
     await page.goto("/posts");
     expect(await tokenColour(page, "--gilt")).not.toBe("");
     await expectGiltFocus(page, ".surface-title-stage a");
-    await expectGiltFocus(page, 'a[aria-label^="View posts about"]');
+    await expectGiltFocus(page, ".rubric-tag-link");
     await page.goto("/activities");
     await expectGiltFocus(page, '[aria-label="Pagination"] a');
   });

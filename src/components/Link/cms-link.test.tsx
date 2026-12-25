@@ -8,7 +8,7 @@ import { CMSLink } from "./index";
 describe("base-nova UI primitives and CMSLink", () => {
   it("renders Button, Input, and Label on Base UI / native elements with data-slot attributes", () => {
     const buttonHtml = renderToStaticMarkup(
-      <Button size="sm" variant="code">
+      <Button size="icon-sm" variant="code">
         Copy
       </Button>
     );
@@ -27,26 +27,17 @@ describe("base-nova UI primitives and CMSLink", () => {
     expect(fieldHtml).toContain('type="search"');
   });
 
-  it("renders CMSLink button appearances as native links styled via buttonVariants", () => {
+  it("renders CMSLink as a native link, in a new tab when the editor asks", () => {
     const internalHtml = renderToStaticMarkup(
-      <CMSLink
-        appearance="raised"
-        label="About"
-        size="pill"
-        type="custom"
-        url="/about"
-      />
+      <CMSLink label="About" type="custom" url="/about" />
     );
     expect(internalHtml).toContain('href="/about"');
-    expect(internalHtml).toContain("rounded-full");
-    expect(internalHtml).not.toContain("<button");
+    expect(internalHtml).not.toContain("target=");
 
     const externalHtml = renderToStaticMarkup(
       <CMSLink
-        appearance="raised"
         label="Example"
         newTab={true}
-        size="pill"
         type="custom"
         url="https://example.com"
       />

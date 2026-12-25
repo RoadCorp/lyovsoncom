@@ -100,7 +100,7 @@ export function PostHeroFooter({
 
   return (
     <footer className="hero-footer flex flex-col gap-3 pt-4">
-      <p className="tone-muted flex flex-wrap items-baseline gap-x-1.5 text-sm">
+      <p className="tone-muted flex flex-wrap items-baseline gap-x-1.5 gap-y-1 text-sm">
         {authors.length > 0 ? <span>By</span> : null}
         {authors.map((author, index) => (
           <span key={author.id}>
@@ -129,7 +129,7 @@ export function PostHeroFooter({
       </p>
       {topics.length > 0 ? (
         <div className="flex flex-wrap gap-1.5">
-          <TopicTagList itemLabel="posts" max={4} topics={topics} />
+          <TopicTagList max={4} topics={topics} />
         </div>
       ) : null}
     </footer>

@@ -51,7 +51,9 @@ test("inner pages show their title on the first screen", async ({ page }) => {
 test("the home page keeps the full nav card", async ({ page }) => {
   await page.goto("/");
   await expect(
-    page.getByRole("link", { name: "Rafa", exact: true })
+    page
+      .getByRole("navigation", { name: "Main navigation" })
+      .getByRole("link", { name: "Rafa", exact: true })
   ).toBeVisible();
   await expect(page.locator("#nav-compact-trigger")).toHaveCount(0);
 });

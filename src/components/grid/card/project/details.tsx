@@ -76,13 +76,13 @@ export function GridCardProjectFacts({ project }: { project: Project }) {
               <dd className="colophon-value">
                 {href ? (
                   <a
-                    aria-label={`${term}: ${value} (opens in a new tab)`}
                     className="content-link"
                     href={href}
                     rel="noopener"
                     target="_blank"
                   >
                     {value}
+                    <span className="sr-only"> (opens in a new tab)</span>
                   </a>
                 ) : (
                   value

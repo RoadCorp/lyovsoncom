@@ -118,7 +118,7 @@
    Restore additive blending lost when overriding the browser's animation list. */
 ::view-transition-image-pair(.vt-share-media) {
   overflow: clip;
-  border-radius: calc(var(--radius) - 4px);
+  border-radius: var(--radius-sm);
   isolation: isolate;
 }
 

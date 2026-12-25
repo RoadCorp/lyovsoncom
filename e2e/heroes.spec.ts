@@ -94,7 +94,8 @@ test("an article's standfirst is never cut", async ({ page }) => {
   ]) {
     await page.goto(href);
     const cut = await page
-      .locator(`${HERO} .grid-hero-stage p`)
+      // The byline's links overflow it with their tap targets, not text.
+      .locator(`${HERO} .grid-hero-stage p:not(:has(.content-link))`)
       .evaluateAll((paragraphs) =>
         paragraphs
           .filter(

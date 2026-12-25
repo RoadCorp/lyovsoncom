@@ -129,7 +129,7 @@ function renderKindLedger({
                     data-reference-tone={meta.tone}
                   />
                   <span
-                    className="type-eyebrow truncate font-bold"
+                    className="type-eyebrow truncate font-semibold"
                     data-reference-tone={meta.tone}
                   >
                     {meta.pluralLabel}
