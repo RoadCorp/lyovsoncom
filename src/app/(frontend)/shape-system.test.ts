@@ -20,12 +20,13 @@ const CALC = /calc\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)/gu;
 const SPACING =
   /(?:^|[\s{;])(?<property>(?:margin|padding)[a-z-]*|(?:row-|column-)?gap|--[a-z-]*(?:gap|padding)[a-z-]*):\s*(?<value>[^;]+);/gu;
 const LENGTH = /(?<value>\d*\.?\d+)(?<unit>rem|px)/gu;
-const ARBITRARY_SHAPE =
-  /(?<![\w-])(?:rounded(?:-[a-z]{1,2})?-\[[^\]]+\]|rounded(?![\w-])|-?(?:[mp][trblxyse]?|gap(?:-[xy])?|space-[xy])-\[[\d.]+(?:rem|px)\])/gu;
-
-/** Tailwind's quarter steps (gap-1.25 is 0.3125rem) fall between ours. */
-const QUARTER_STEP =
-  /(?<![\w-])-?(?:[mp][trblxyse]?|gap(?:-[xy])?|space-[xy])-\d*\.(?:25|75)(?![\d])/gu;
+const CORNER_CLASS = /(?<![\w-])rounded(?!\w)(?:-(?:\w+|\[[^\]]*\]))*/gu;
+const STEP_CLASS =
+  /^rounded-(?:(?:[trblse]|[trbl]{2}|[se]{2})-)?(?:tag|2xs|xs|sm|md|lg|xl|full|none)$/u;
+/** A component writes no length in brackets (p-[5px_7px]), and Tailwind's
+ * quarter steps (gap-1.25 is 0.3125rem) fall between ours. */
+const SPACE_CLASS =
+  /(?<![\w-])-?(?:[mp][trblxyse]?|gap(?:-[xy])?|space-[xy])-(?:\d*\.(?:25|75)(?!\d)|\[(?:[^\]]*[^\w.\]])?[\d.]+(?:rem|px)[^\]]*\])/gu;
 
 const sheets = [
   "globals.css",
@@ -83,10 +84,11 @@ describe("shape system", () => {
       const source = readFileSync(path.join(SRC, file), "utf8")
         .replace(COMMENT, "")
         .replace(LINE_COMMENT, "");
-      for (const pattern of [ARBITRARY_SHAPE, QUARTER_STEP]) {
-        for (const [shape] of source.matchAll(pattern)) {
-          offenders.push(`${file}: ${shape}`);
-        }
+      const corners = [...source.matchAll(CORNER_CLASS)].filter(
+        ([shape]) => !STEP_CLASS.test(shape)
+      );
+      for (const [shape] of [...corners, ...source.matchAll(SPACE_CLASS)]) {
+        offenders.push(`${file}: ${shape}`);
       }
     }
     expect(offenders).toEqual([]);

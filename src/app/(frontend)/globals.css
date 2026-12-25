@@ -200,12 +200,12 @@
     var(--line-1) 80%,
     color-mix(in oklab, var(--ink) 62%, var(--paper)) 20%
   );
-  /* The same line inside a card, between its parts. */
   --ornament-accent-line: color-mix(
     in oklab,
     var(--ornament-accent) 55%,
     transparent
   );
+  /* The same line inside a card, between its parts. */
   --ornament-line-soft: color-mix(
     in oklab,
     var(--ornament-line) 76%,
