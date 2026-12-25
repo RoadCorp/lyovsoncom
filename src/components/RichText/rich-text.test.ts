@@ -89,6 +89,31 @@ describe("stored rich text", () => {
     expect(html).toContain("example.com</a>");
   });
 
+  it("renders a link that stores a paragraph as plain inline text, or not at all when empty", () => {
+    const link = (children: unknown[]) => ({
+      type: "paragraph",
+      children: [
+        {
+          type: "link",
+          fields: { linkType: "custom", url: "https://example.com" },
+          children: [{ type: "paragraph", children }],
+        },
+      ],
+    });
+    const html = renderToStaticMarkup(
+      createElement(RichText, {
+        content: {
+          root: {
+            children: [link([]), link([{ type: "text", text: "Example" }])],
+          },
+        },
+      })
+    );
+    expect(html).toContain(
+      '<p></p><p><a class="content-link" href="https://example.com">Example</a></p>'
+    );
+  });
+
   it("assigns deduplicated anchor IDs and section links to h2 and h3 headings", () => {
     const html = renderToStaticMarkup(
       createElement(RichText, {

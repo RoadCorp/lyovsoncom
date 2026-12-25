@@ -189,12 +189,27 @@ function serializeTextNode(
   return text;
 }
 
+/**
+ * Pasted content can store a paragraph inside a link. Rendered as is, that is
+ * a <p> in the paragraph around the link: the browser closes the outer one
+ * early and React fails to hydrate the page. Keep the text, drop the <p>.
+ */
+function unwrapParagraphs(children: NodeTypes[]): NodeTypes[] {
+  return children.flatMap((child) =>
+    child.type === "paragraph" ? (child.children as NodeTypes[]) : [child]
+  );
+}
+
 function normalizeChildren(node: NodeTypes): NodeTypes[] | null {
   if (!hasChildren(node)) {
     return null;
   }
 
   const children = node.children as NodeTypes[];
+
+  if (node.type === "link" || node.type === "autolink") {
+    return unwrapParagraphs(children);
+  }
 
   if (node.type !== "list" || node.listType !== "check") {
     return children;
@@ -355,6 +370,11 @@ function renderElementNode(
       return <KnotRule key={key} />;
     case "autolink":
     case "link": {
+      // Without text there is nothing to click, only a nameless tab stop.
+      if (!normalizeChildren(node)?.length) {
+        return null;
+      }
+
       const isInternalLink = node.fields.linkType === "internal";
 
       return (
