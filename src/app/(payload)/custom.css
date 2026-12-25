@@ -236,7 +236,8 @@ html {
   .form-input,
   input,
   select,
-  textarea {
+  textarea,
+  .rs__control {
     font-size: 16px;
   }
 }

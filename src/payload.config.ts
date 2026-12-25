@@ -143,7 +143,6 @@ export default buildConfig({
             limit: 5,
           },
         },
-        { widgetSlug: "activity", width: "full" },
       ],
     },
     livePreview: {
