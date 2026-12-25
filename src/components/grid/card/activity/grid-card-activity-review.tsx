@@ -22,13 +22,9 @@ interface GridCardActivityReviewProps {
 const RATING_MAX = 10;
 const STAR_COUNT = 5;
 const POINTS_PER_STAR = RATING_MAX / STAR_COUNT;
-// A review is set as large as its length lets it sit in the square card;
-// past the last step it keeps the reading size and the card grows.
-const REVIEW_VOICES = [
-  { className: "text-xl", maxChars: 130 },
-  { className: "text-lg", maxChars: 280 },
-  { className: "text-base", maxChars: Number.POSITIVE_INFINITY },
-] as const;
+// A review is set as large as its length lets it sit in the square card, and
+// never as small as the logging note beside it: past that, the card grows.
+const SHORT_REVIEW_CHARS = 130;
 
 function buildStarKeys(prefix: string, count: number): string[] {
   return Array.from({ length: count }, (_, index) => `${prefix}-${index + 1}`);
@@ -108,7 +104,7 @@ export function GridCardActivityReview({
   const rating: number | null =
     typeof review.rating === "number" ? review.rating : null;
 
-  const voice = REVIEW_VOICES.find(({ maxChars }) => note.length <= maxChars);
+  const voice = note.length <= SHORT_REVIEW_CHARS ? "text-xl" : "text-lg";
 
   // A review is a quotation signed by its reviewer: the note on the well,
   // the signature and the score beneath it on the card's paper.
@@ -139,7 +135,7 @@ export function GridCardActivityReview({
             <p
               className={cn(
                 "review-note-copy text-pretty break-words whitespace-pre-line",
-                voice?.className
+                voice
               )}
             >
               {note}

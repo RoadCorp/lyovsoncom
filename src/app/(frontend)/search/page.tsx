@@ -1,7 +1,5 @@
 import type { Metadata } from "next/types";
-import { Suspense } from "react";
-import { SkeletonGrid } from "@/components/grid";
-import { LoadingTransition } from "@/components/loading-transition";
+import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { SearchPageContent } from "@/search/page-content";
 import { MAX_SEARCH_QUERY_LENGTH, normalizeSearchQuery } from "@/search/query";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
@@ -23,15 +21,9 @@ export default function SuspendedSearchPage({
   searchParams: searchParamsPromise,
 }: Args) {
   return (
-    <Suspense
-      fallback={
-        <LoadingTransition>
-          <SkeletonGrid count={3} lead={true} />
-        </LoadingTransition>
-      }
-    >
+    <PublicPageBoundary skeleton="index">
       <SearchPage searchParams={searchParamsPromise} />
-    </Suspense>
+    </PublicPageBoundary>
   );
 }
 
