@@ -49,6 +49,21 @@ describe("extractLexicalHeadings", () => {
     ]);
   });
 
+  it("skips a heading stored inside a link, which renders without an anchor", () => {
+    const heading = {
+      type: "heading",
+      tag: "h2",
+      children: [{ type: "text", text: "Card title" }],
+    };
+    const link = { type: "link", children: [heading] };
+
+    expect(
+      extractLexicalHeadings({
+        root: { children: [{ type: "paragraph", children: [link] }] },
+      })
+    ).toEqual([]);
+  });
+
   it("falls back to 'section' for symbol-only headings", () => {
     const slugger = createHeadingSlugger();
     expect(slugger("◇ ◇ ◇")).toBe("section");

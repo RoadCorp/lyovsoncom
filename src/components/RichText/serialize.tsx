@@ -189,12 +189,39 @@ function serializeTextNode(
   return text;
 }
 
+/**
+ * Pasted content can store paragraphs or headings inside a link, which itself
+ * sits in a paragraph. Rendered as is, the browser closes that paragraph early
+ * and React fails to hydrate the page. A link keeps the inline content alone,
+ * with a line break where one block ended and the next began.
+ */
+function getInlineContent(children: NodeTypes[]): NodeTypes[] {
+  const inline: NodeTypes[] = [];
+  let afterBlock = false;
+  for (const child of children) {
+    const isBlock = hasChildren(child);
+    const content = isBlock ? getInlineContent(child.children) : [child];
+    if (content.length > 0) {
+      if (inline.length > 0 && (isBlock || afterBlock)) {
+        inline.push({ type: "linebreak", version: 1 });
+      }
+      inline.push(...content);
+      afterBlock = isBlock;
+    }
+  }
+  return inline;
+}
+
 function normalizeChildren(node: NodeTypes): NodeTypes[] | null {
   if (!hasChildren(node)) {
     return null;
   }
 
   const children = node.children as NodeTypes[];
+
+  if (node.type === "link" || node.type === "autolink") {
+    return getInlineContent(children);
+  }
 
   if (node.type !== "list" || node.listType !== "check") {
     return children;
@@ -355,6 +382,11 @@ function renderElementNode(
       return <KnotRule key={key} />;
     case "autolink":
     case "link": {
+      // Without text there is nothing to click, only a nameless tab stop.
+      if (!normalizeChildren(node)?.length) {
+        return null;
+      }
+
       const isInternalLink = node.fields.linkType === "internal";
 
       return (
