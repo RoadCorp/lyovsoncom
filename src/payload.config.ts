@@ -82,6 +82,70 @@ export default buildConfig({
       afterLogin: ["@/components/admin/login-text"],
       afterNavLinks: ["@/components/admin/view-site-link"],
     },
+    // What is unfinished and what came last, not a second sidebar. Applies
+    // until an editor arranges a dashboard of their own. Opening a create
+    // page autosaves an empty draft, so each list asks for a name.
+    dashboard: {
+      widgets: [
+        {
+          slug: "start",
+          Component: "@/components/admin/start-widget#StartWidget",
+          label: "Start something",
+        },
+      ],
+      defaultLayout: [
+        { widgetSlug: "welcome", width: "full" },
+        { widgetSlug: "start", width: "full" },
+        {
+          widgetSlug: "collection-query",
+          width: "small",
+          data: {
+            title: "Drafts",
+            relatedCollection: "posts",
+            where: {
+              and: [
+                { _status: { equals: "draft" } },
+                { title: { exists: true } },
+              ],
+            },
+            sortField: "updatedAt",
+            sortDirection: "desc",
+            limit: 5,
+          },
+        },
+        {
+          widgetSlug: "collection-query",
+          width: "small",
+          data: {
+            title: "In progress",
+            relatedCollection: "activities",
+            where: {
+              and: [
+                { reference: { exists: true } },
+                { finishedAt: { exists: false } },
+                { abandoned: { not_equals: true } },
+              ],
+            },
+            sortField: "startedAt",
+            sortDirection: "desc",
+            limit: 5,
+          },
+        },
+        {
+          widgetSlug: "collection-query",
+          width: "small",
+          data: {
+            title: "Last logged",
+            relatedCollection: "activities",
+            where: { reference: { exists: true } },
+            sortField: "createdAt",
+            sortDirection: "desc",
+            limit: 5,
+          },
+        },
+        { widgetSlug: "activity", width: "full" },
+      ],
+    },
     livePreview: {
       breakpoints: [
         {

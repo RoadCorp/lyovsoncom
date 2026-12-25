@@ -23,6 +23,7 @@ const PRIVATE_AUTH_FIELDS = [
 
 export const Lyovsons: CollectionConfig = {
   slug: "lyovsons",
+  labels: { singular: "Lyóvson", plural: "Lyóvsons" },
   // Fields returned when another document references this one.
   defaultPopulate: {
     name: true,
@@ -40,9 +41,9 @@ export const Lyovsons: CollectionConfig = {
   },
   admin: {
     group: "People",
-    defaultColumns: ["avatar", "name", "username", "email"],
+    defaultColumns: ["name", "username", "email", "updatedAt"],
     useAsTitle: "name",
-    description: "Lyovson family members",
+    description: "The people who write here",
   },
   auth: {
     loginWithUsername: {
@@ -58,7 +59,7 @@ export const Lyovsons: CollectionConfig = {
       required: false,
       admin: {
         position: "sidebar",
-        description: "Profile picture for this user",
+        description: "The portrait on your profile page",
       },
     },
     {
@@ -73,7 +74,7 @@ export const Lyovsons: CollectionConfig = {
       ],
       admin: {
         position: "sidebar",
-        description: "Preferred font family for this user's page",
+        description: "The voice of your profile card and bio",
       },
     },
     {
@@ -81,16 +82,12 @@ export const Lyovsons: CollectionConfig = {
       tabs: [
         {
           label: "Profile",
-          description: "Basic profile information",
           fields: [
             {
               name: "name",
               type: "text",
               saveToJWT: true,
               required: true,
-              admin: {
-                description: "Full name of the user",
-              },
             },
             {
               name: "username",
@@ -98,8 +95,8 @@ export const Lyovsons: CollectionConfig = {
               unique: true,
               required: true,
               admin: {
-                description: "Unique username for this user",
-                placeholder: "johndoe",
+                // Payload's own login field above edits the same value.
+                disabled: true,
               },
             },
             {
@@ -108,32 +105,24 @@ export const Lyovsons: CollectionConfig = {
               required: false,
               maxLength: 150,
               admin: {
-                description: "A short tagline or quote (like X/Facebook bio)",
-                placeholder: "Your tagline here...",
+                description: "One line under your name, up to 150 characters",
               },
             },
           ],
         },
         {
           label: "Social",
-          description: "Biography and social media links",
           fields: [
             {
               name: "bio",
               type: "richText",
               required: false,
               editor: bioEditorConfig,
-              admin: {
-                description: "A brief biography or description about this user",
-              },
             },
             {
               name: "socialLinks",
               type: "array",
               required: false,
-              admin: {
-                description: "Social media profiles and links",
-              },
               fields: [
                 {
                   name: "platform",

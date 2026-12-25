@@ -31,9 +31,9 @@ export const Topics: CollectionConfig = {
     slugField: "slug",
   },
   admin: {
-    group: "Organization",
+    group: "Library",
     useAsTitle: "name",
-    defaultColumns: ["name", "slug", "parent"],
+    defaultColumns: ["name", "color", "slug", "updatedAt"],
   },
   fields: [
     {

@@ -52,7 +52,7 @@ export const Projects: CollectionConfig = {
     update: lyovsonOrAgent,
   },
   admin: {
-    group: "Organization",
+    group: "Content",
     useAsTitle: "name",
     defaultColumns: ["name", "kind", "people", "_status"],
   },

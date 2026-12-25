@@ -1,0 +1,5 @@
+.start-widget {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer-2);
+}

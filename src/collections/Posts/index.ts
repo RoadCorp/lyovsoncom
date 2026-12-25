@@ -35,7 +35,13 @@ export const Posts: CollectionConfig = {
   },
   admin: {
     group: "Content",
-    defaultColumns: ["title", "type", "slug", "updatedAt"],
+    defaultColumns: [
+      "title",
+      "featuredImage",
+      "_status",
+      "authors",
+      "updatedAt",
+    ],
     ...previewAdmin("posts"),
     useAsTitle: "title",
   },
@@ -45,7 +51,7 @@ export const Posts: CollectionConfig = {
       type: "text",
       required: true,
       admin: {
-        description: "The main title of your post",
+        description: "About 60 characters fit in search results",
       },
     },
     {
@@ -54,7 +60,8 @@ export const Posts: CollectionConfig = {
       relationTo: "media",
       admin: {
         position: "sidebar",
-        description: "Main image used in cards and social sharing",
+        description:
+          "Leads the card, the page and shared links; 1600px wide or more",
       },
     },
     {
@@ -62,8 +69,8 @@ export const Posts: CollectionConfig = {
       type: "textarea",
       admin: {
         position: "sidebar",
-        description: "Brief description for previews and SEO",
-        placeholder: "Write a compelling description...",
+        description:
+          "Cards show about two lines, so put the point in the first 90 characters",
       },
     },
     seoField,
@@ -76,12 +83,11 @@ export const Posts: CollectionConfig = {
               name: "content",
               type: "richText",
               editor: richEditorConfig,
-              label: false,
+              label: "Text",
               required: true,
             },
           ],
           label: "Content",
-          description: "Write your post content here",
         },
         {
           fields: [
@@ -97,9 +103,6 @@ export const Posts: CollectionConfig = {
               ],
               defaultValue: "article",
               required: true,
-              admin: {
-                description: "What type of content is this?",
-              },
             },
             {
               name: "rating",
@@ -107,7 +110,7 @@ export const Posts: CollectionConfig = {
               min: 1,
               max: 10,
               admin: {
-                description: "Rate from 1-10 stars",
+                description: "Out of 10",
                 condition: (data) => data.type === "review",
               },
             },
@@ -117,7 +120,7 @@ export const Posts: CollectionConfig = {
               relationTo: "references",
               hasMany: true,
               admin: {
-                description: "What are you reviewing? (can select multiple)",
+                description: "The works this post reviews",
                 condition: (data) => data.type === "review",
               },
             },
@@ -142,7 +145,6 @@ export const Posts: CollectionConfig = {
             },
           ],
           label: "Type & Reviews",
-          description: "Set the content type and review details",
         },
         {
           fields: [
@@ -151,17 +153,13 @@ export const Posts: CollectionConfig = {
               type: "relationship",
               relationTo: "topics",
               hasMany: true,
-              admin: {
-                description: "Tag this post with relevant topics",
-              },
             },
             {
               name: "project",
               type: "relationship",
               relationTo: "projects",
               admin: {
-                description:
-                  "Group this post into a series or project (optional)",
+                description: "The series or project this belongs to",
               },
             },
             {
@@ -171,13 +169,11 @@ export const Posts: CollectionConfig = {
               hasMany: true,
               admin: {
                 description:
-                  "People, companies, works, and web media referenced in this post",
+                  "People, companies, works and web pages the post mentions",
               },
             },
           ],
           label: "Connections",
-          description:
-            "Connect this post to other content in your knowledge base",
         },
       ],
     },
@@ -190,7 +186,6 @@ export const Posts: CollectionConfig = {
       type: "relationship",
       admin: {
         position: "sidebar",
-        description: "Who authored this post",
       },
       hasMany: true,
       relationTo: "lyovsons",

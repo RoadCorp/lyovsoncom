@@ -3,36 +3,28 @@ import type { GroupField } from "payload";
 export const seoField: GroupField = {
   name: "seo",
   type: "group",
+  label: "SEO",
   admin: {
     position: "sidebar",
     description:
-      "Optional explicit overrides for search and social metadata. Leave blank to use content defaults.",
+      "Search results and share cards already use this page's own title, text and picture. Fill these in only to say something different.",
   },
   fields: [
     {
       name: "title",
       type: "text",
       admin: {
-        description:
-          "Optional raw page title. Do not include site branding here.",
+        description: "The site name is added for you",
       },
     },
     {
       name: "description",
       type: "textarea",
-      admin: {
-        description:
-          "Optional search and social description override for this page.",
-      },
     },
     {
       name: "image",
       type: "upload",
       relationTo: "media",
-      admin: {
-        description:
-          "Optional social sharing image override. Falls back to the content image or the default OG image.",
-      },
     },
   ],
 };

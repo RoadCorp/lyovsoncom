@@ -35,11 +35,20 @@ export const Activities: CollectionConfig = {
   },
   admin: {
     group: "Content",
-    defaultColumns: ["reference", "activityType", "startedAt", "updatedAt"],
+    useAsTitle: "title",
+    defaultColumns: ["title", "activityType", "participants", "startedAt"],
     description:
       "Log reading, watching, listening, playing, visiting, and learning activities",
   },
   fields: [
+    {
+      // The work's own title, resolved on read (no column): it names the
+      // entry in lists, breadcrumbs and pickers instead of its ID.
+      name: "title",
+      type: "text",
+      virtual: "reference.title",
+      admin: { hidden: true },
+    },
     {
       name: "reference",
       type: "relationship",
@@ -112,7 +121,7 @@ export const Activities: CollectionConfig = {
       },
       admin: {
         position: "sidebar",
-        description: "Who participated in this activity?",
+        description: "Everyone who took part",
       },
     },
     {
@@ -120,7 +129,6 @@ export const Activities: CollectionConfig = {
       type: "date",
       admin: {
         position: "sidebar",
-        description: "When did you start?",
         date: {
           pickerAppearance: "dayOnly",
         },
@@ -131,7 +139,7 @@ export const Activities: CollectionConfig = {
       type: "date",
       admin: {
         position: "sidebar",
-        description: "When did you finish? Clear it while still in progress",
+        description: "Leave empty while it is still in progress",
         date: {
           pickerAppearance: "dayOnly",
         },
@@ -147,7 +155,7 @@ export const Activities: CollectionConfig = {
       defaultValue: false,
       admin: {
         position: "sidebar",
-        description: "Check if you started this and decided not to finish",
+        description: "Started, and decided not to finish",
       },
     },
     {
@@ -160,7 +168,6 @@ export const Activities: CollectionConfig = {
       defaultValue: "public",
       admin: {
         position: "sidebar",
-        description: "Who can see this activity?",
       },
     },
     {
@@ -174,7 +181,7 @@ export const Activities: CollectionConfig = {
               type: "richText",
               editor: richEditorConfig,
               admin: {
-                description: "General information about this activity",
+                description: "What the activity page says about it",
               },
             },
           ],
@@ -187,25 +194,22 @@ export const Activities: CollectionConfig = {
               type: "array",
               admin: {
                 description:
-                  "Notes from participants (each can include a note and/or rating)",
+                  "One per person: a line of their own, a rating, or both",
               },
               fields: [
                 {
                   name: "lyovson",
                   type: "relationship",
+                  label: "Written by",
                   relationTo: "lyovsons",
                   required: true,
                   defaultValue: ({ user }) => actingLyovsonId(user),
-                  admin: {
-                    description: "Who wrote this note?",
-                  },
                 },
                 {
                   name: "note",
                   type: "text",
                   admin: {
-                    description:
-                      "Optional personal note about this activity (plain text)",
+                    description: "Plain text",
                   },
                 },
                 {
@@ -214,7 +218,7 @@ export const Activities: CollectionConfig = {
                   min: 1,
                   max: 10,
                   admin: {
-                    description: "Optional rating out of 10",
+                    description: "Out of 10",
                   },
                 },
               ],

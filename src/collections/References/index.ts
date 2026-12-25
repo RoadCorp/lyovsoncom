@@ -60,7 +60,7 @@ export const References: CollectionConfig = {
     status: true,
   },
   admin: {
-    group: "Organization",
+    group: "Library",
     useAsTitle: "title",
     defaultColumns: ["title", "type", "creator", "year", "updatedAt"],
     description:
