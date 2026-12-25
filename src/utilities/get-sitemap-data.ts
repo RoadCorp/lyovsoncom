@@ -1,5 +1,9 @@
 import { cacheLife, cacheTag } from "next/cache";
 import type { Activity, Lyovson, Post, Project, Topic } from "@/payload-types";
+import {
+  publicActivitiesWhere,
+  publishedPostsWhere,
+} from "@/utilities/content-queries";
 import { getPayloadClient } from "@/utilities/payload-client";
 
 export async function getSitemapData() {
@@ -20,14 +24,18 @@ export async function getSitemapData() {
       collection: "posts",
       overrideAccess: false,
       pagination: false,
-      where: { _status: { equals: "published" } },
-      depth: 1,
+      where: publishedPostsWhere(),
+      depth: 0,
       select: {
         id: true,
         slug: true,
         updatedAt: true,
+        createdAt: true,
+        publishedAt: true,
         project: true,
         topics: true,
+        reference: true,
+        references: true,
       },
     }),
     payload.find({
@@ -58,14 +66,14 @@ export async function getSitemapData() {
       depth: 1,
       overrideAccess: false,
       pagination: false,
-      populate: { references: { type: true } },
-      where: {
-        _status: { equals: "published" },
-        visibility: { equals: "public" },
-      },
+      populate: { references: { type: true, slug: true, updatedAt: true } },
+      where: publicActivitiesWhere(),
       select: {
         activityType: true,
         reference: true,
+        // A reference page is indexed for the words written about it.
+        notes: true,
+        reviews: true,
         slug: true,
         updatedAt: true,
         finishedAt: true,

@@ -210,7 +210,9 @@ export function getShownReviews(activity: Activity) {
  * out of the index: a citing post shows only its card here, and the post
  * page is the one that should rank.
  */
-export function hubHasOwnWords({ activities }: ReferenceHub) {
+export function hubHasOwnWords({
+  activities,
+}: Pick<ReferenceHub, "activities">) {
   return activities.some(
     (activity) =>
       Boolean(extractLexicalText(activity.notes).trim()) ||
@@ -218,7 +220,7 @@ export function hubHasOwnWords({ activities }: ReferenceHub) {
   );
 }
 
-/** Slugs of every reference, for static params and the sitemap. */
+/** Slugs of every reference, for static params. */
 export async function getReferenceSlugs() {
   "use cache";
   // Creating a reference refreshes no tag; publishing what cites it does.
@@ -233,7 +235,7 @@ export async function getReferenceSlugs() {
     depth: 0,
     limit: 1000,
     pagination: false,
-    select: { slug: true, updatedAt: true },
+    select: { slug: true },
   });
   return docs.filter(
     (doc): doc is typeof doc & { slug: string } => typeof doc.slug === "string"

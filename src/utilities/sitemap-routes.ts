@@ -1,5 +1,12 @@
 import type { MetadataRoute } from "next";
-import type { Activity, Lyovson, Post, Project, Topic } from "@/payload-types";
+import type {
+  Activity,
+  Lyovson,
+  Post,
+  Project,
+  Reference,
+  Topic,
+} from "@/payload-types";
 import { ACTIVITY_FILTER_TYPES } from "@/utilities/activity-type";
 import {
   ACTIVITIES_PER_PAGE,
@@ -10,17 +17,12 @@ import {
   TOPIC_POSTS_PER_PAGE,
 } from "@/utilities/archive";
 import { getLyovsonFeedCounts } from "@/utilities/get-lyovson-feed";
-import type { ReferenceHub } from "@/utilities/get-reference";
-import {
-  getReferenceHub,
-  getReferenceSlugs,
-  hubHasOwnWords,
-} from "@/utilities/get-reference";
+import { hubHasOwnWords } from "@/utilities/get-reference";
 import {
   ACTIVITY_KIND_TYPES,
   getReferenceKindSlug,
 } from "@/utilities/reference-taxonomy";
-import { getRelationId } from "@/utilities/relations";
+import { getRelationId, isPopulated } from "@/utilities/relations";
 import {
   aboutRoute,
   absoluteUrl,
@@ -309,29 +311,46 @@ function getActivityRoutes(activities: Activity[], now: Date): Sitemap {
 }
 
 /** The newest edit among a hub's reference and what it lists. */
-function hubLastModified({ activities, posts, reference }: ReferenceHub) {
+function hubLastModified(
+  reference: Reference,
+  activities: Activity[],
+  posts: Post[]
+) {
+  const citingPosts = posts.filter((post) =>
+    [...(post.reference ?? []), ...(post.references ?? [])].some(
+      (relation) => getRelationId(relation) === reference.id
+    )
+  );
   const dates = [
     reference.updatedAt,
     ...activities.map((activity) => activity.updatedAt),
-    // Post summaries carry no updatedAt.
-    ...posts.map((post) => post.publishedAt ?? post.createdAt),
+    // Posts count from publication: an edit to one redates its own page only.
+    ...citingPosts.map((post) => post.publishedAt ?? post.createdAt),
   ];
   return new Date(Math.max(...dates.map((date) => new Date(date).getTime())));
 }
 
 /** Only hubs with the Lyovsons' own words; the rest are noindex. */
-async function getReferenceRoutes(): Promise<Sitemap> {
-  const slugs = await getReferenceSlugs();
-  const hubs = await Promise.all(
-    slugs.map(({ slug }) => getReferenceHub(slug))
-  );
+function getReferenceRoutes(activities: Activity[], posts: Post[]): Sitemap {
+  const hubs = new Map<
+    number,
+    { activities: Activity[]; reference: Reference }
+  >();
+  for (const activity of activities) {
+    const { reference } = activity;
+    if (isPopulated(reference)) {
+      const hub = hubs.get(reference.id) ?? { activities: [], reference };
+      hub.activities.push(activity);
+      hubs.set(reference.id, hub);
+    }
+  }
 
-  return hubs.flatMap((hub) =>
-    hub?.reference.slug && hubHasOwnWords(hub)
+  return [...hubs.values()].flatMap((hub) =>
+    hub.reference.slug && hubHasOwnWords(hub)
       ? [
           sitemapEntry(
             referenceUrl(hub.reference.slug),
-            hubLastModified(hub),
+            hubLastModified(hub.reference, hub.activities, posts),
             "weekly",
             0.8
           ),
@@ -469,7 +488,7 @@ export async function getContentRoutes(
     ...getProjectRoutes(projects, projectPostCounts),
     ...getTopicRoutes(topics, topicPostCounts),
     ...getActivityRoutes(activities, now),
-    ...(await getReferenceRoutes()),
+    ...getReferenceRoutes(activities, posts),
     ...(await getAllLyovsonRoutes(lyovsons, projects, now)),
   ];
 }
