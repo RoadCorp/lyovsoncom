@@ -2,6 +2,7 @@ import type { CollectionConfig } from "payload";
 import { lyovsonOrAgent } from "@/access/agents";
 import { anyone } from "@/access/anyone";
 import { captionEditor } from "@/fields/default-lexical";
+import type { Media as MediaDoc } from "@/payload-types";
 import {
   hasPublicChanges,
   resolveFullDocForRevalidation,
@@ -80,7 +81,12 @@ export const Media: CollectionConfig = {
   upload: {
     // Files live in Vercel Blob (see payload.config.ts); only media the site
     // renders is accepted.
-    adminThumbnail: "thumbnail",
+    // A function, not the size's name: for a name, the admin's lists select
+    // only that size's filename, and Payload then builds a URL without the
+    // file's own Blob folder (404). For a function they select every upload
+    // field, so the size's stored URL comes back whole.
+    adminThumbnail: ({ doc }) =>
+      (doc as Partial<MediaDoc>).variants?.thumbnail?.url ?? null,
     mimeTypes: ["image/*", "video/mp4", "video/webm"],
   },
 };
