@@ -9,10 +9,14 @@ import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { PostDrillInLink } from "@/components/post-transitions/post-drill-in-link";
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
-import type { Topic } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
 import { dedupeRelationItemsById } from "@/utilities/dedupe-relation-items-by-id";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
+import {
+  getLabelTopic,
+  getPostLabel,
+  getPostTopics,
+} from "@/utilities/post-label";
 import type { PostSummary } from "@/utilities/post-summary";
 import { lyovsonRoute, postRoute, topicRoute } from "@/utilities/routes";
 
@@ -28,8 +32,10 @@ const CARD_TOPICS = 2;
 
 function PostCardByline({
   post,
+  topics,
 }: {
-  post: Pick<PostSummary, "populatedAuthors" | "topics">;
+  post: Pick<PostSummary, "populatedAuthors">;
+  topics: ReturnType<typeof getPostTopics>;
 }) {
   const people = dedupeRelationItemsById(post.populatedAuthors).flatMap(
     (author) =>
@@ -44,17 +50,11 @@ function PostCardByline({
           ]
         : []
   );
-  const items = dedupeRelationItemsById(post.topics)
-    .filter(
-      (topic): topic is Topic & { slug: string } =>
-        typeof topic === "object" && Boolean(topic.slug)
-    )
-    .slice(0, CARD_TOPICS)
-    .map((topic) => ({
-      href: topicRoute(topic.slug),
-      key: topic.id,
-      label: topic.name,
-    }));
+  const items = topics.slice(0, CARD_TOPICS).map((topic) => ({
+    href: topicRoute(topic.slug),
+    key: topic.id,
+    label: topic.name,
+  }));
 
   return <CardByline items={items} people={people} />;
 }
@@ -72,17 +72,22 @@ export const GridCardPostFull = ({
   }
 
   const postHref = postRoute(slug);
-  const postType = type || "article";
+  // The topic on the label line isn't repeated in the byline.
+  const labelTopic = getLabelTopic(post);
+  const topics = getPostTopics(post.topics).filter(
+    ({ id }) => id !== labelTopic?.id
+  );
 
   return (
     <PostTransitionBoundary variant="cardShell">
       <GridCardCaptioned
-        byline={<PostCardByline post={post} />}
+        byline={<PostCardByline post={post} topics={topics} />}
         className={className}
         dek={description}
         eyebrow={
-          <span className="card-eyebrow" data-post-type={postType}>
-            {postType}
+          // Text, not a link: the title stays the card's first tab stop.
+          <span className="card-eyebrow" data-post-type={type}>
+            {getPostLabel(post)}
           </span>
         }
         media={

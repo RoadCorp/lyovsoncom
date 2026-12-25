@@ -96,14 +96,18 @@ export interface CardBylineItem {
 
 /**
  * "by Rafa and Jess ◆ Tech, Programming", or a project's "for RoadCorp ◆
- * Next.js, Payload", on one line. Whatever doesn't fit wraps out of sight a
+ * Next.js, Payload", on one line. "By" is for a post's authors: an activity
+ * names who took part (`byAuthors={false}`), as the work isn't theirs.
+ * Whatever doesn't fit wraps out of sight a
  * whole item at a time, never mid-word.
  */
 export function CardByline({
+  byAuthors = true,
   client,
   items = [],
   people = [],
 }: {
+  byAuthors?: boolean;
   /** Whom a project was made for, in place of the people. */
   client?: string | null;
   items?: CardBylineItem[];
@@ -123,7 +127,7 @@ export function CardByline({
       ) : null}
       {people.length > 0 ? (
         <span className="card-byline-item">
-          by{" "}
+          {byAuthors ? "by " : null}
           {people.map((person, index) => (
             <span key={person.id}>
               {index > 0 ? " and " : null}

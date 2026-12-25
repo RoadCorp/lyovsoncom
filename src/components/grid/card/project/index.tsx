@@ -376,11 +376,7 @@ export const GridCardProjectHero = ({
               {project.role ? (
                 <p className="tone-muted text-sm text-pretty">{project.role}</p>
               ) : null}
-              {description ? (
-                <p className="tone-muted text-base leading-relaxed text-pretty">
-                  {description}
-                </p>
-              ) : null}
+              {description ? <p className="standfirst">{description}</p> : null}
             </div>
             {project.url && host ? (
               <a

@@ -419,7 +419,7 @@ describe("detail cards carry no icon-tile anatomy", () => {
         ]}
       />
     );
-    expect(ledgerHtml).toContain("Ledger · Filtered");
+    expect(ledgerHtml).toContain("Browse · Filtered");
     expect(ledgerHtml).toContain('href="/activities/kind/books"');
     expect(ledgerHtml).toContain('href="/activities/year/2026"');
     expect(ledgerHtml).toContain('href="/references"');

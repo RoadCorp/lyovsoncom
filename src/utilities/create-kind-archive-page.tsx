@@ -282,7 +282,7 @@ export async function getActivityKindMetadata({
       canonicalPath: activitiesKindRoute(kindSlug),
       image: {
         url: buildDynamicOgImageUrl({
-          eyebrow: "Ledger",
+          eyebrow: "Activities",
           title: meta.pluralLabel,
           meta: "Lyóvson Family Archive",
         }),
@@ -650,7 +650,7 @@ export async function renderActivityYearArchive({
       }
       page={page}
       plate={{
-        eyebrow: "Annual Ledger",
+        eyebrow: "Activities",
         status: isPaginated
           ? `Page ${pageNumber} of ${totalPages}`
           : `${totalDocs} ${totalDocs === 1 ? "entry" : "entries"}`,
@@ -691,7 +691,7 @@ export async function getActivityYearMetadata({
       canonicalPath: activitiesYearRoute(year),
       image: {
         url: buildDynamicOgImageUrl({
-          eyebrow: "Annual Ledger",
+          eyebrow: "Activities",
           title: `${year} in Review`,
           meta: `${match.count} logged ${match.count === 1 ? "entry" : "entries"}`,
         }),

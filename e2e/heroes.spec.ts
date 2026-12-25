@@ -235,8 +235,12 @@ test("the activities archive leads with its title", async ({ page }) => {
   await expect(page.locator("h1")).toHaveCount(1);
   await expect(page.locator("h1")).toBeVisible();
   // Visible to sighted readers too, not a screen-reader-only heading.
+  const size = await page
+    .locator("h1")
+    .evaluate((node) => Number.parseFloat(getComputedStyle(node).fontSize));
+  expect(size).toBeGreaterThanOrEqual(24);
   const heading = await page.locator("h1").boundingBox();
-  expect(heading?.height ?? 0).toBeGreaterThanOrEqual(24);
+  expect(heading?.width ?? 0).toBeGreaterThan(100);
   await page.setViewportSize(PHONE);
   await page.goto("/activities");
   const title = await page.locator("main h1").boundingBox();

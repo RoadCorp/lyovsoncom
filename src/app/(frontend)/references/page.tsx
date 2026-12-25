@@ -79,9 +79,9 @@ async function ReferencesDirectoryContent() {
   const groups = groupReferences(references);
 
   const collectionPageSchema = generateCollectionPageSchema({
-    name: "References Directory",
+    name: "References",
     description:
-      "Every person, organization, club, series, software tool, book, film, show, game, and match in the Lyóvson knowledge graph.",
+      "Every person, organization, club, series, software tool, book, film, show, game, and match in the Lyóvson archive.",
     url: absoluteUrl(referencesRoute()),
     itemCount: references.length,
   });
@@ -100,7 +100,7 @@ async function ReferencesDirectoryContent() {
         back={{ href: activitiesRoute(), label: "Activities" }}
         description="Every person, club, organization, series, tool, book, film, show, game, and match linked across our posts and activity log."
         eyebrow="Directory"
-        status={`${references.length} ${references.length === 1 ? "hub" : "hubs"}`}
+        status={`${references.length} ${references.length === 1 ? "entry" : "entries"}`}
         title="References"
       />
 
@@ -186,7 +186,7 @@ export default function ReferencesPage() {
 
 export const metadata: Metadata = {
   ...buildSeoMetadata({
-    title: "References Directory",
+    title: "References",
     description:
       "Browse every person, organization, club, series, tool, book, film, show, game, and match in the Lyóvson archive.",
     canonicalPath: referencesRoute(),
@@ -198,7 +198,7 @@ export const metadata: Metadata = {
       }),
       width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
       height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
-      alt: "References Directory",
+      alt: "References",
     },
   }),
 };

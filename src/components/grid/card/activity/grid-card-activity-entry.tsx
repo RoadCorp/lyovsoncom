@@ -39,7 +39,7 @@ function getFinishDateParts(activity: Activity) {
   };
 }
 
-/** "by Rafa and Jess", each name a link to the person. */
+/** "Rafa and Jess", each name a link to the person. */
 function EntryByline({ activity }: { activity: Activity }) {
   const people = getUniqueParticipants(activity);
   if (people.length === 0) {
@@ -48,7 +48,6 @@ function EntryByline({ activity }: { activity: Activity }) {
 
   return (
     <p className="entry-byline tone-muted text-xs">
-      by{" "}
       {people.map((person, index) => (
         <Fragment key={person.id}>
           {index > 0 ? " and " : null}

@@ -44,7 +44,7 @@ async function ActivitiesContent() {
   const { docs, page, totalDocs, totalPages } = response;
 
   const collectionPageSchema = generateCollectionPageSchema({
-    name: "Activities & Consumption",
+    name: "What we read, watch & play",
     description:
       "Browse reading, watching, listening, and playing activities logged by the Lyóvson family.",
     url: absoluteUrl(activitiesRoute()),
@@ -61,10 +61,10 @@ async function ActivitiesContent() {
     <>
       <JsonLd data={collectionPageSchema} />
       <GridCardArchiveTitle
-        description="The books, films, shows, music, games, and matches we read, watch, listen to, play, visit, and learn."
-        eyebrow="Archive"
+        description="Every book, film, show, album, game and match, newest first."
+        eyebrow="Activities"
         status={`${totalDocs} ${totalDocs === 1 ? "entry" : "entries"}`}
-        title="Activities & Consumption"
+        title="What we read, watch & play"
       />
       <GridCardActivityLedger kindCounts={kindCounts} years={years} />
       <ActivitiesArchive activities={docs} lead={true} />
@@ -91,19 +91,19 @@ export default function Page() {
 
 export const metadata: Metadata = {
   ...buildSeoMetadata({
-    title: "All Activities & Consumption",
+    title: "Activities: What We Read, Watch & Play",
     description:
       "Browse reading, watching, listening, and playing activities logged by the Lyóvson family.",
     canonicalPath: activitiesRoute(),
     image: {
       url: buildDynamicOgImageUrl({
-        eyebrow: "Ledger",
-        title: "Activities & Consumption",
+        eyebrow: "Activities",
+        title: "What we read, watch & play",
         meta: "Books · Movies · TV Shows · Games · Matches",
       }),
       width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
       height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
-      alt: "All Activities & Consumption",
+      alt: "What we read, watch & play",
     },
   }),
 };

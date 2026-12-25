@@ -10,19 +10,17 @@ export default function AmPage() {
       crest={true}
       description={
         <>
-          <p>
-            A future section for Armenian articles and writing published on
-            Lyóvson.com.
+          <p lang="hy">
+            Այստեղ կլինեն մեր հայերեն հոդվածները։ Դեռ ոչինչ չի հրապարակվել։
           </p>
           <p>
-            The page exists now so the main menu links to a real destination
-            while the content model and publishing flow are prepared.
+            Our articles in Armenian will be here. Nothing is published yet.
           </p>
         </>
       }
-      eyebrow="AM"
+      eyebrow="Armenian"
       slot="wideTop"
-      title="Armenian Articles"
+      title="In Armenian"
       titleAs="h1"
       variant="content"
     />
@@ -31,8 +29,8 @@ export default function AmPage() {
 
 export const metadata: Metadata = {
   ...buildSeoMetadata({
-    title: "AM",
-    description: "Future Armenian articles section on Lyóvson.com.",
+    title: "In Armenian",
+    description: "Armenian writing on Lyóvson.com.",
     canonicalPath: "/am",
     // Placeholder until written: reachable, but kept out of search.
     robots: { index: false, follow: true },

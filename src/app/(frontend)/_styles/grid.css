@@ -67,10 +67,10 @@
   }
 
   /* An archive card (GridCardCaptioned): the picture across the top and the
-     caption beneath, sized so both one- and two-line titles sit with a
-     two-line dek inside the same track and titles share a line across a row. */
+     caption beneath, sized so both one- and two-line titles sit with a dek
+     inside the same track and titles share a line across a row. */
   .grid-card--captioned {
-    grid-template-rows: minmax(0, 1.55fr) minmax(min-content, 1fr);
+    grid-template-rows: minmax(0, 1.2fr) minmax(min-content, 1fr);
     grid-template-columns: minmax(0, 1fr);
   }
 
@@ -798,6 +798,13 @@
       font-size: var(--text-xl);
       line-height: var(--text-xl--line-height);
       text-wrap: nowrap;
+
+      /* Centre the capitals, not the line box, which sits high in the band.
+         Only the line's end is clipped: descenders hang below the box. */
+      @supports (text-box: trim-both cap alphabetic) {
+        overflow: clip visible;
+        text-box: trim-both cap alphabetic;
+      }
     }
 
     .site-grid:has(

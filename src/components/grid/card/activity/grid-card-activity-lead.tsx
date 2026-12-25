@@ -168,8 +168,7 @@ export function GridCardActivityLead({
       ].filter(Boolean)}
       footer={
         <footer className="flex items-end justify-between gap-4 pt-2">
-          {/* The square cards' caption byline: "by Rafa and Jess". */}
-          <CardByline people={people} />
+          <CardByline byAuthors={false} people={people} />
           {/* The activity's seal, its type already named in the eyebrow. */}
           <span
             aria-hidden="true"

@@ -159,7 +159,8 @@ async function AboutPageContent() {
             <MonogramPlate />
             <span className="card-eyebrow type-eyebrow">Family Archive</span>
             <p className="tone-muted max-w-[26ch] text-xs leading-relaxed">
-              Est. as a permanent shared notebook for Rafa &amp; Jess Lyóvson.
+              Rafa &amp; Jess Lyóvson&rsquo;s shared notebook, on a domain of
+              its own.
             </p>
           </div>
         </GridCardSection>
@@ -224,7 +225,7 @@ async function AboutPageContent() {
               href={nowRoute()}
               transitionTypes={[transitionTypes.section]}
             >
-              <span>Browse Now &amp; Lately</span>
+              <span>What we&rsquo;re up to now</span>
               <ArrowRight aria-hidden="true" className="h-3.5 w-3.5" />
             </IntentLink>
           </div>

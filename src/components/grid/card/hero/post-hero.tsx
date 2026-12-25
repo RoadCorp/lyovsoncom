@@ -30,7 +30,7 @@ import { HeroEyebrow, HeroStage, heroTitleProps } from "./hero-stage";
 function PostHeroDescription({ description }: { description: string }) {
   return (
     <PostTransitionBoundary variant="dek">
-      <p className="tone-muted text-base">{description}</p>
+      <p className="standfirst">{description}</p>
     </PostTransitionBoundary>
   );
 }
@@ -55,7 +55,7 @@ function HeroBackLink({ href, label }: { href: string; label: string }) {
 }
 
 /**
- * Type, date and, where the body is at hand, reading time: the eyebrow over
+ * Type (an article, the default, goes unnamed), date and, where the body is at hand, reading time: the eyebrow over
  * a post's title, on its hero and on a listing's lead.
  */
 export function postEyebrowItems(
@@ -66,9 +66,11 @@ export function postEyebrowItems(
     ? estimateReadingTimeMinutes(post.content)
     : null;
   return [
-    <span className="card-eyebrow" data-post-type={postType} key="type">
-      {postType}
-    </span>,
+    postType === "article" ? null : (
+      <span className="card-eyebrow" data-post-type={postType} key="type">
+        {postType}
+      </span>
+    ),
     post.publishedAt ? (
       <time className="tone-muted" dateTime={post.publishedAt} key="date">
         {formatShortDate(post.publishedAt)}
