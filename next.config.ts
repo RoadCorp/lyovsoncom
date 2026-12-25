@@ -6,9 +6,13 @@ import { getRuntimeSiteOrigin } from "./src/utilities/site-config";
 // Image quality presets for Next.js Image Optimization
 // 75 is the next/image default; cards request 80.
 const IMAGE_QUALITIES: number[] = [75, 80];
-const IMAGE_SIZES: number[] = [
-  16, 32, 48, 64, 96, 128, 256, 384, 400, 800, 1200,
-];
+// An image with a px `sizes` lists every width here in its srcset, twice when
+// it has a mat, so each one costs page weight on every card. These cover the
+// three slots (Media/image-sizes.ts) at 1x, 2x and 3x: 120px takes 128, 256
+// and 400; 400px takes 400, 828 and 1200; 816px takes 828 and 1920.
+const THUMBNAIL_WIDTHS: number[] = [128, 256];
+// 1200 is also the width share images ask for (seo-metadata.ts).
+const IMAGE_WIDTHS: number[] = [400, 828, 1200, 1920];
 
 const NEXT_PUBLIC_SERVER_URL = getRuntimeSiteOrigin();
 const VERCEL_BLOB_STORE_ID = process.env.BLOB_READ_WRITE_TOKEN?.match(
@@ -67,11 +71,8 @@ const nextConfig: NextConfig = {
     // AVIF first: typically 30-50% smaller than WebP. The slower first encode
     // is paid once per variant, which is then cached for 30 days.
     formats: ["image/avif", "image/webp"],
-    // Optimize image sizes for 400px grid system
-    // Includes 400px (1x), 800px (2x retina), 1200px (3x high-DPI)
-    // This ensures Next.js serves appropriately-sized images for our grid cards
-    // instead of defaulting to 640px (smallest deviceSize)
-    imageSizes: IMAGE_SIZES,
+    deviceSizes: IMAGE_WIDTHS,
+    imageSizes: THUMBNAIL_WIDTHS,
     // Blob uploads are immutable (a re-upload gets a new name), so optimized
     // variants can be cached for 30 days.
     minimumCacheTTL: 2_592_000,
