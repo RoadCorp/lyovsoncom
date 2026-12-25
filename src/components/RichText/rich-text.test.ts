@@ -89,14 +89,15 @@ describe("stored rich text", () => {
     expect(html).toContain("example.com</a>");
   });
 
-  it("renders a link that stores a paragraph as plain inline text, or not at all when empty", () => {
-    const link = (children: unknown[]) => ({
+  it("renders only inline content in a link that stores blocks, and drops an empty link", () => {
+    const text = (value: string) => ({ type: "text", text: value });
+    const link = (...children: unknown[]) => ({
       type: "paragraph",
       children: [
         {
           type: "link",
           fields: { linkType: "custom", url: "https://example.com" },
-          children: [{ type: "paragraph", children }],
+          children,
         },
       ],
     });
@@ -104,13 +105,20 @@ describe("stored rich text", () => {
       createElement(RichText, {
         content: {
           root: {
-            children: [link([]), link([{ type: "text", text: "Example" }])],
+            children: [
+              link({ type: "paragraph", children: [] }),
+              link(
+                { type: "heading", tag: "h3", children: [text("Title")] },
+                { type: "paragraph", children: [text("One")] },
+                { type: "paragraph", children: [text("Two")] }
+              ),
+            ],
           },
         },
       })
     );
     expect(html).toContain(
-      '<p></p><p><a class="content-link" href="https://example.com">Example</a></p>'
+      '<p></p><p><a class="content-link" href="https://example.com">Title<br/>One<br/>Two</a></p>'
     );
   });
 

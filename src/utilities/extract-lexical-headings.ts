@@ -9,6 +9,8 @@ export interface LexicalHeading {
 const COMBINING_DIACRITICS_PATTERN = /[\u0300-\u036f]/gu;
 const NON_SLUG_CHARS_PATTERN = /[^a-z0-9]+/gu;
 const EDGE_HYPHENS_PATTERN = /^-+|-+$/gu;
+// A link renders a heading stored inside it as plain text, without an anchor.
+const LINK_TYPES = new Set<unknown>(["link", "autolink"]);
 
 function slugifyHeadingBase(text: string): string {
   const normalized = text
@@ -70,7 +72,7 @@ function collectHeadings(
       continue;
     }
 
-    if ("children" in record && Array.isArray(record.children)) {
+    if (!LINK_TYPES.has(record.type) && Array.isArray(record.children)) {
       collectHeadings(record.children, slugger, out);
     }
   }

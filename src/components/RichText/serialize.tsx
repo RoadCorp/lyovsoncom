@@ -190,14 +190,26 @@ function serializeTextNode(
 }
 
 /**
- * Pasted content can store a paragraph inside a link. Rendered as is, that is
- * a <p> in the paragraph around the link: the browser closes the outer one
- * early and React fails to hydrate the page. Keep the text, drop the <p>.
+ * Pasted content can store paragraphs or headings inside a link, which itself
+ * sits in a paragraph. Rendered as is, the browser closes that paragraph early
+ * and React fails to hydrate the page. A link keeps the inline content alone,
+ * with a line break where one block ended and the next began.
  */
-function unwrapParagraphs(children: NodeTypes[]): NodeTypes[] {
-  return children.flatMap((child) =>
-    child.type === "paragraph" ? (child.children as NodeTypes[]) : [child]
-  );
+function getInlineContent(children: NodeTypes[]): NodeTypes[] {
+  const inline: NodeTypes[] = [];
+  let afterBlock = false;
+  for (const child of children) {
+    const isBlock = hasChildren(child);
+    const content = isBlock ? getInlineContent(child.children) : [child];
+    if (content.length > 0) {
+      if (inline.length > 0 && (isBlock || afterBlock)) {
+        inline.push({ type: "linebreak", version: 1 });
+      }
+      inline.push(...content);
+      afterBlock = isBlock;
+    }
+  }
+  return inline;
 }
 
 function normalizeChildren(node: NodeTypes): NodeTypes[] | null {
@@ -208,7 +220,7 @@ function normalizeChildren(node: NodeTypes): NodeTypes[] | null {
   const children = node.children as NodeTypes[];
 
   if (node.type === "link" || node.type === "autolink") {
-    return unwrapParagraphs(children);
+    return getInlineContent(children);
   }
 
   if (node.type !== "list" || node.listType !== "check") {
