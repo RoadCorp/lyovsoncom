@@ -68,16 +68,12 @@ Each row covers its page-local helper components and metadata/static-parameter f
 | Source                                                | Decision and evidence required                                                                                                                              |
 | ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `src/app/(frontend)/[lyovson]/layout.tsx`             | Profile awaits URL data before children. Place profile-slot Suspense at the correct level; preserve profile across child changes and distinguish authors.   |
-| `src/app/(frontend)/[lyovson]/loading.tsx`            | Match the destination grid slots and landmarks; verify direct load AND client entry from each shared-layout depth. Never duplicate nav/profile in fallback. |
 | `src/app/(frontend)/[lyovson]/template.tsx`           | Retain transition policy; audit remount/key behavior against Activity and history before moving/removing this boundary.                                     |
 | `src/app/(frontend)/error.tsx`                        | Retain retry(); usable recovery without swallowing notFound/redirect, preserving the surrounding navigation.                                                |
 | `src/app/(frontend)/layout.tsx`                       | Persistent public grid/nav/theme. Audit navigation search-param suspension without blanking frame.                                                          |
-| `src/app/(frontend)/loading.tsx`                      | Match the destination grid slots and landmarks; verify direct load AND client entry from each shared-layout depth. Never duplicate nav/profile in fallback. |
 | `src/app/(frontend)/not-found.tsx`                    | Preserve genuine missing-content semantics, metadata and route recovery; verify streamed vs pre-stream missing detection and no misleading successful page. |
-| `src/app/(frontend)/projects/[project]/loading.tsx`   | Match the destination grid slots and landmarks; verify direct load AND client entry from each shared-layout depth. Never duplicate nav/profile in fallback. |
 | `src/app/(frontend)/projects/[project]/not-found.tsx` | Preserve genuine missing-content semantics, metadata and route recovery; verify streamed vs pre-stream missing detection and no misleading successful page. |
 | `src/app/(frontend)/template.tsx`                     | Retain transition policy; audit remount/key behavior against Activity and history before moving/removing this boundary.                                     |
-| `src/app/(frontend)/topics/[slug]/loading.tsx`        | Match the destination grid slots and landmarks; verify direct load AND client entry from each shared-layout depth. Never duplicate nav/profile in fallback. |
 | `src/app/global-not-found.tsx`                        | Preserve genuine missing-content semantics, metadata and route recovery; verify streamed vs pre-stream missing detection and no misleading successful page. |
 
 ## Component work packages

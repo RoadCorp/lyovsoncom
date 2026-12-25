@@ -178,7 +178,7 @@ async function ReferencesDirectoryContent() {
 
 export default function ReferencesPage() {
   return (
-    <PublicPageBoundary skeleton="listing">
+    <PublicPageBoundary skeleton="index">
       <ReferencesDirectoryContent />
     </PublicPageBoundary>
   );

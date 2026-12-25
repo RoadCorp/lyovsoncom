@@ -17,6 +17,27 @@ const SEARCH = "/search?q=vercel";
 // Reduced motion: the first-load entrance would move cards mid-measure.
 test.use({ reducedMotion: "reduce" });
 
+test("the masthead holds still from page to page", async ({ page }) => {
+  for (const width of [768, 1440]) {
+    await page.setViewportSize({ width, height: 900 });
+    const places = new Set<string>();
+    for (const route of ["/", "/about", "/posts", "/activities", "/jess"]) {
+      await page.goto(route);
+      // One reading: the streamed masthead replaces its fallback as it lands.
+      places.add(
+        await page.evaluate(() =>
+          [".nav-plate-crest", ".nav-plate-links"]
+            .map((part) => document.querySelector(`.nav-plate ${part}`))
+            .map((element) => element?.getBoundingClientRect())
+            .map((box) => `${box?.top.toFixed()}+${box?.height.toFixed()}`)
+            .join(" ")
+        )
+      );
+    }
+    expect([...places], `${width}px`).toHaveLength(1);
+  }
+});
+
 test("the masthead crest is a static mask, not an optimizer URL", async ({
   page,
 }) => {
@@ -110,7 +131,9 @@ test("a topic leads back to the index", async ({ page }) => {
 function sideMargins(page: Page) {
   return page.evaluate(() => {
     const cards = [
-      ...document.querySelectorAll(".site-grid > .grid-card, main .grid-card"),
+      ...document.querySelectorAll(
+        ".site-content > .grid-card, main .grid-card"
+      ),
     ].map((card) => card.getBoundingClientRect());
     const left = Math.min(...cards.map((rect) => rect.left));
     const right = Math.max(...cards.map((rect) => rect.right));
@@ -218,7 +241,7 @@ for (const viewport of [PHONE, DESKTOP]) {
           });
           const cards = [
             ...document.querySelectorAll(
-              ".site-grid > .grid-card, main .grid-card"
+              ".site-content > .grid-card, main .grid-card"
             ),
           ].map((card) => {
             const box = card.getBoundingClientRect();

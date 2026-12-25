@@ -4,6 +4,7 @@ import {
   BriefcaseBusiness,
   Compass,
   FileText,
+  Library,
   Mail,
   Radio,
   Search,
@@ -17,7 +18,6 @@ import { useCharacterShortcutsDisabled } from "@/utilities/keyboard-shortcuts";
 import {
   aboutRoute,
   activitiesRoute,
-  contactRoute,
   lyovsonActivitiesRoute,
   lyovsonBioRoute,
   lyovsonContactRoute,
@@ -26,9 +26,11 @@ import {
   nowRoute,
   postsRoute,
   projectsRoute,
+  referencesRoute,
   topicsRoute,
 } from "@/utilities/routes";
 import { GridCardSection } from "../section";
+import { currentFor } from "./current-for";
 import { GridCardNavItem } from "./grid-card-nav-item";
 import type { ManualMenuMode, NavRouteContext } from "./types";
 
@@ -36,14 +38,6 @@ interface MenuLink {
   href: string;
   icon: LucideIcon;
   label: string;
-}
-
-/** "page" on the tile's own page, "true" anywhere inside its section. */
-function currentFor(href: string, pathname: string) {
-  if (pathname === href) {
-    return "page";
-  }
-  return href !== "/" && pathname.startsWith(`${href}/`) ? "true" : undefined;
 }
 
 function getMenuLinks(routeContext: NavRouteContext): MenuLink[] {
@@ -79,16 +73,16 @@ function getMenuLinks(routeContext: NavRouteContext): MenuLink[] {
       label: "Topics",
     },
     {
-      href: aboutRoute(),
-      icon: BookOpenText,
-      label: "About",
+      href: nowRoute(),
+      icon: Compass,
+      label: "Now",
     },
   ];
 }
 
 /**
- * The tile grid: the archives and pages, then Search, Close and Contact (the
- * site's own, or the person's ornament where their contact sits above).
+ * The tile grid: the site's archives, then its ways in, then Search, Close
+ * and About, which leads to Contact (a person's own contact sits above).
  * Close takes the bottom-centre tile, where Menu opened it, so a misclick is
  * undone where it was made; on the compact phone nav the bar's toggle
  * closes instead, and that slot holds the eternity knot ornament while the
@@ -149,12 +143,12 @@ export const MenuMode = ({
       {routeContext.mode === "global" ? (
         <GridCardNavItem
           className="surface-nav-tile col-start-3 col-end-4 row-start-1 row-end-2"
-          current={currentFor(nowRoute(), pathname)}
-          href={nowRoute()}
+          current={currentFor(referencesRoute(), pathname)}
+          href={referencesRoute()}
           variant="link"
         >
-          <Compass aria-hidden="true" className="h-7 w-7" />
-          <span>Now</span>
+          <Library aria-hidden="true" className="h-7 w-7" />
+          <span>References</span>
         </GridCardNavItem>
       ) : (
         <GridCardSection
@@ -223,12 +217,12 @@ export const MenuMode = ({
       {routeContext.mode === "global" ? (
         <GridCardNavItem
           className="surface-nav-tile col-start-3 col-end-4 row-start-3 row-end-4"
-          current={currentFor(contactRoute(), pathname)}
-          href={contactRoute()}
+          current={currentFor(aboutRoute(), pathname)}
+          href={aboutRoute()}
           variant="link"
         >
-          <Mail aria-hidden="true" className="h-7 w-7" />
-          <span>Contact</span>
+          <BookOpenText aria-hidden="true" className="h-7 w-7" />
+          <span>About</span>
         </GridCardNavItem>
       ) : (
         <GridCardSection

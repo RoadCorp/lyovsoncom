@@ -334,7 +334,7 @@ test("a mat shows exactly where its frame's fit is the mat, at every width", asy
         return [...document.querySelectorAll(".media-frame[data-fit]")].flatMap(
           (frame) => {
             const fit =
-              width >= 840
+              width >= 744
                 ? (frame.getAttribute("data-fit-g2") ??
                   frame.getAttribute("data-fit"))
                 : frame.getAttribute("data-fit");

@@ -638,7 +638,9 @@ function Navigation({
                 hero: (
                   <HeroMode
                     disabled={!(interactive && ready)}
+                    intro={!compact}
                     logoHref={baseRoute}
+                    pathname={pathname}
                     routeContext={routeContext}
                     setMenuMode={changeMenuMode}
                   />

@@ -655,7 +655,7 @@
   /* Cap tall portrait editorial photos to 72vh on desktop using the frame's
      intrinsic --media-ratio so lazy images reserve exact space (0 CLS) before
      loading while staying comfortably inside one reading viewport. */
-  @media screen and (min-width: 840px) {
+  @media screen and (min-width: 744px) {
     .content-prose figure:not(.gif-block) .media-frame {
       max-width: min(
         100%,
@@ -891,6 +891,7 @@
     .hero-back-link,
     .nav-kbd,
     .nav-theme-seal,
+    .nav-plate-links,
     .site-nav .surface-nav-tile,
     .site-nav .site-nav-bar,
     .site-nav .site-nav-people,
@@ -941,6 +942,10 @@
       text-decoration: none;
     }
 
+    .site-content {
+      display: block;
+    }
+
     .site-grid {
       display: block;
       width: 100%;
@@ -970,6 +975,7 @@
     }
 
     .grid-card,
+    .site-grid .archive-head ~ .grid-slot-lead,
     .grid-slot-nav,
     .grid-slot-hero,
     .grid-slot-body-below-hero,

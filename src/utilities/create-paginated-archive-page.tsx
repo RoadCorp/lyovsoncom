@@ -5,9 +5,9 @@ import type { Metadata } from "next/types";
 import type { PaginatedDocs } from "payload";
 import type { ReactNode } from "react";
 import {
+  GRID_SLOTS,
   GridCardActivitiesPreview,
   GridCardArchiveTitle,
-  HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
@@ -214,7 +214,7 @@ export function createPaginatedArchivePage<TDoc, TIndex extends string>({
         {items}
         <GridCardActivitiesPreview
           activities={activities}
-          className={HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME}
+          className={GRID_SLOTS.activitiesPreviewRail}
         />
         {pagination}
       </>
@@ -244,7 +244,7 @@ export function createPaginatedArchivePage<TDoc, TIndex extends string>({
 
   function Page(props: PaginatedArchivePageArgs) {
     return (
-      <PublicPageBoundary>
+      <PublicPageBoundary skeleton={copy.plate ? "listing" : "home"}>
         <PageContent {...props} />
       </PublicPageBoundary>
     );

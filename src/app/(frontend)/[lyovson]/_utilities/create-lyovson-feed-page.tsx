@@ -2,9 +2,9 @@ import type { Route } from "next";
 import { notFound, redirect } from "next/navigation";
 import type { Metadata } from "next/types";
 import {
+  GRID_SLOTS,
   GridCardActivitiesPreview,
   GridCardEmptyState,
-  LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
@@ -152,7 +152,7 @@ export function createLyovsonFeedPage<TIndex extends string>({
         {feed}
         <GridCardActivitiesPreview
           activities={activities}
-          className={LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME}
+          className={GRID_SLOTS.activitiesPreviewRail}
         />
         <Pagination
           getPageHref={getPageHref}

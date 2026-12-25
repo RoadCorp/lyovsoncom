@@ -5,7 +5,7 @@ import { cn } from "@/lib/utils";
 import type { Props as MediaProps } from "../types";
 
 const GRID_IMAGE_SIZES =
-  "(min-width: 1260px) 816px, (min-width: 840px) 400px, 100vw";
+  "(min-width: 1260px) 816px, (min-width: 744px) 400px, 100vw";
 
 export const ImageMedia: React.FC<MediaProps & { mat?: boolean }> = (props) => {
   const {

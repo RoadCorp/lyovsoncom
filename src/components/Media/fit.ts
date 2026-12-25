@@ -37,7 +37,7 @@ export const FILL_CROP_LIMITS = {
  */
 type FrameShape = number | "image" | { max: number; min: number };
 
-/** One shape everywhere, or a phone shape and another from `g2` (840px). */
+/** One shape everywhere, or a phone shape and another from `g2` (744px). */
 export type MediaFrame = FrameShape | { base: FrameShape; g2: FrameShape };
 
 export type MediaFit = "fill" | "mat";

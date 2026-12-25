@@ -13,6 +13,7 @@ import {
   GRID_SLOT_GEOMETRY,
   GRID_SLOTS,
   getPostRailItemClass,
+  LEAD_BELOW_HEAD,
   PROFILE_PAGE_HERO,
 } from "./layout";
 import { ProfileSkeleton } from "./skeleton/profile-skeleton";
@@ -336,19 +337,36 @@ describe("grid layout geometry", () => {
         bp
       ),
       ...getLayoutViolations(
-        "home-lead-with-activities-rail",
+        "home",
         [
           { name: "nav", rect: GRID_SLOT_GEOMETRY.nav[bp] },
           { name: "lead", rect: GRID_SLOT_GEOMETRY.lead[bp] },
           {
-            name: "activitiesRailBelowLead",
-            rect: GRID_SLOT_GEOMETRY.activitiesRailBelowLead[bp],
+            name: "activitiesPreviewRail",
+            rect: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
           },
+        ],
+        bp
+      ),
+      ...getLayoutViolations(
+        "archive-lead-below-head",
+        [
+          { name: "nav", rect: GRID_SLOT_GEOMETRY.nav[bp] },
+          { name: "lead", rect: LEAD_BELOW_HEAD[bp] },
         ],
         bp
       ),
     ]);
     expect(violations).toEqual([]);
+  });
+
+  it("sets the newest entry beside the nav at every width with a second column", () => {
+    for (const bp of ["g2", "g3", "g4"] as const) {
+      expect(GRID_SLOT_GEOMETRY.lead[bp]).toMatchObject({
+        colStart: 2,
+        rowStart: 1,
+      });
+    }
   });
 
   it("defines every GRID_SLOTS and GRID_HERO_PANELS class in _styles/grid.css imported by globals.css", () => {

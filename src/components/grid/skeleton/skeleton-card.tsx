@@ -28,6 +28,21 @@ export function SkeletonCard({ className }: { className?: string }) {
   );
 }
 
+/** A listing's title plate (GridCardArchiveTitle). */
+export function SkeletonArchiveHead() {
+  return (
+    <GridCard
+      className="surface-card-loading archive-head"
+      interactive={false}
+      variant="content"
+    >
+      <GridCardSection className="archive-head-stage surface-title-stage surface-plate">
+        <Skeleton className="surface-chip h-6 w-2/5" />
+      </GridCardSection>
+    </GridCard>
+  );
+}
+
 /** A listing's lead spread (GridCardLead): picture beside its text. */
 export function SkeletonLead() {
   return (

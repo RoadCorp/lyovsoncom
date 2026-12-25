@@ -5,6 +5,7 @@ import {
   topicIndexCardCount,
 } from "@/components/grid/card/topic-index";
 import { JsonLd } from "@/components/json-ld";
+import { PublicPageBoundary } from "@/components/public-page-boundary";
 import {
   generateBreadcrumbSchema,
   generateCollectionPageSchema,
@@ -29,7 +30,7 @@ export const prefetch = "partial";
 const DESCRIPTION =
   "Every topic Rafa and Jess Lyóvson write about, with the number of posts in each.";
 
-export default async function TopicsPage() {
+async function TopicsContent() {
   const topics = await getTopicIndex();
 
   const collectionPageSchema = generateCollectionPageSchema({
@@ -76,6 +77,14 @@ export default async function TopicsPage() {
         <GridCardTopicIndex key={card[0]?.id} topics={card} />
       ))}
     </>
+  );
+}
+
+export default function TopicsPage() {
+  return (
+    <PublicPageBoundary skeleton="index">
+      <TopicsContent />
+    </PublicPageBoundary>
   );
 }
 

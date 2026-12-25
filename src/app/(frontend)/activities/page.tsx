@@ -7,6 +7,7 @@ import {
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
+import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { ACTIVITIES_PER_PAGE } from "@/utilities/archive";
 import { generateCollectionPageSchema } from "@/utilities/generate-json-ld";
 import {
@@ -29,7 +30,7 @@ import {
 
 export const prefetch = "partial";
 
-export default async function Page() {
+async function ActivitiesContent() {
   const [response, kindCounts, years] = await Promise.all([
     getLatestActivities(ACTIVITIES_PER_PAGE),
     getActivityKindCounts(),
@@ -77,6 +78,14 @@ export default async function Page() {
         />
       ) : null}
     </>
+  );
+}
+
+export default function Page() {
+  return (
+    <PublicPageBoundary skeleton="listing">
+      <ActivitiesContent />
+    </PublicPageBoundary>
   );
 }
 

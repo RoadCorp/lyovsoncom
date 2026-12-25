@@ -196,7 +196,7 @@ test("the narrow menu stays usable in both themes and restores keyboard focus", 
   ).toBeFocused();
 });
 
-test("the open menu marks the current page, reaches Contact and closes where it opened", async ({
+test("the open menu marks the current page, reaches References and closes where it opened", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
@@ -219,8 +219,8 @@ test("the open menu marks the current page, reaches Contact and closes where it 
     .evaluate((tile) => getComputedStyle(tile).boxShadow);
   expect(frame).toMatch(MARK_STROKE_FRAME);
   await expect(
-    nav.getByRole("link", { name: "Contact", exact: true })
-  ).toHaveAttribute("href", "/contact");
+    nav.getByRole("link", { name: "References", exact: true })
+  ).toHaveAttribute("href", "/references");
   // The theme stays the 44px corner seal in Menu too.
   const theme = nav.getByRole("button", { name: THEME_BUTTON_NAME });
   await expect(theme).toHaveCount(1);

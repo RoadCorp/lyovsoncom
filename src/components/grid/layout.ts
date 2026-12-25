@@ -9,7 +9,7 @@
 
 export const GRID_BREAKPOINTS = {
   g1: { minWidth: 420, cols: 1 },
-  g2: { minWidth: 840, cols: 2 },
+  g2: { minWidth: 744, cols: 2 },
   g3: { minWidth: 1260, cols: 3 },
   g4: { minWidth: 1680, cols: 4 },
   g5: { minWidth: 2100, cols: 5 },
@@ -31,7 +31,6 @@ export const GRID_SLOTS = {
   referenceFirstEntry: "grid-slot-reference-first",
   activitiesPreviewRail: "grid-slot-activities-rail",
   lead: "grid-slot-lead",
-  activitiesRailBelowLead: "grid-slot-activities-rail-below-lead",
   docTitle: "grid-slot-doc-title",
   docRail: "grid-slot-doc-rail",
   docBody: "grid-slot-doc-body",
@@ -188,21 +187,13 @@ export const GRID_SLOT_GEOMETRY: Record<
     g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
     g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
   },
-  // A listing's first item: a two-unit spread in the first full row at g2
-  // (row 1 holds the nav and the archive's title plate or its next item),
-  // beside the nav from g3.
+  // A listing's first item, beside the nav: tall as a hero at g2, a two-unit
+  // spread from g3. Under an archive's title plate: LEAD_BELOW_HEAD.
   lead: {
     g1: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 3 },
-    g2: { colStart: 1, colEnd: 3, rowStart: 2, rowEnd: 3 },
+    g2: { colStart: 2, colEnd: 3, rowStart: 1, rowEnd: 3 },
     g3: { colStart: 2, colEnd: 4, rowStart: 1, rowEnd: 2 },
     g4: { colStart: 2, colEnd: 4, rowStart: 1, rowEnd: 2 },
-  },
-  // Home's activities rail, one row lower at g2 to clear the lead spread.
-  activitiesRailBelowLead: {
-    g1: { colStart: 1, colEnd: 2, rowStart: 3, rowEnd: 4 },
-    g2: { colStart: 1, colEnd: 2, rowStart: 3, rowEnd: 6 },
-    g3: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
-    g4: { colStart: 1, colEnd: 2, rowStart: 2, rowEnd: 5 },
   },
   // A document page (the privacy and crawler policies): its title plate
   // beside the nav, its contents under the nav, its text beside them.
@@ -255,6 +246,12 @@ export const GRID_SLOT_GEOMETRY: Record<
 export const PROFILE_PAGE_HERO: Record<CheckedBreakpoint, GridRect> = {
   ...GRID_SLOT_GEOMETRY.hero,
   g1: { colStart: 1, colEnd: 2, rowStart: 4, rowEnd: 6 },
+};
+
+/** The lead under an archive's title plate, which stands beside the nav at g2. */
+export const LEAD_BELOW_HEAD: Record<CheckedBreakpoint, GridRect> = {
+  ...GRID_SLOT_GEOMETRY.lead,
+  g2: { colStart: 1, colEnd: 3, rowStart: 2, rowEnd: 3 },
 };
 
 function rectanglesOverlap(a: GridRect, b: GridRect): boolean {

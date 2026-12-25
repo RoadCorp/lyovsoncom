@@ -9,7 +9,7 @@ import { SiteFooter } from "./site-footer";
  * The page grid. The nav card is a grid item, so it can't be outside the grid
  * container; instead the container is a plain element, the nav comes first,
  * and page content sits in a `display: contents` <main> (no grid cell of its
- * own) that the skip link targets.
+ * own) that the skip link targets. The footer has a row of its own beneath.
  */
 export const Grid = ({
   children,
@@ -24,16 +24,18 @@ export const Grid = ({
       <div className="site-backdrop pointer-events-none fixed inset-0 -z-10" />
 
       <div className="site-grid">
-        {nav}
-        <main className="contents">
-          <Suspense fallback={null}>
-            <HistoryFade />
-          </Suspense>
-          <FirstLoadEntrance />
-          <MediaFailureWatch />
-          <span className="sr-only" id="main-content" tabIndex={-1} />
-          {children}
-        </main>
+        <div className="site-content">
+          {nav}
+          <main className="contents">
+            <Suspense fallback={null}>
+              <HistoryFade />
+            </Suspense>
+            <FirstLoadEntrance />
+            <MediaFailureWatch />
+            <span className="sr-only" id="main-content" tabIndex={-1} />
+            {children}
+          </main>
+        </div>
         <SiteFooter />
       </div>
     </>
@@ -46,8 +48,6 @@ export {
   GridCardActivityFull,
   GridCardActivityLedger,
   GridCardActivityReview,
-  HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
-  LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "./card/activity";
 export { GridCardArchiveTitle } from "./card/archive-title";
 export { GridCardEmptyState, GridCardNotFound } from "./card/empty-state";

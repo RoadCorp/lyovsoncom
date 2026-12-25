@@ -340,7 +340,7 @@ export async function generateStaticParams() {
 
 export default function Page(props: PageProps) {
   return (
-    <PublicPageBoundary>
+    <PublicPageBoundary skeleton="post">
       <PageContent {...props} />
     </PublicPageBoundary>
   );

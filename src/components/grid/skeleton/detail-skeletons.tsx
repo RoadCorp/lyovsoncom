@@ -7,9 +7,7 @@ import { cn } from "@/lib/utils";
 
 /*
  * Destination-shaped fallbacks for detail routes. Each one mirrors the
- * placement of the page it stands in for via shared `GRID_SLOTS`, and the
- * route's loading.tsx and its PublicPageBoundary render the same one, so
- * nothing jumps when the route fallback hands over to the page's own fallback.
+ * placement of the page it stands in for via shared `GRID_SLOTS`.
  */
 
 const PROSE_LINE_WIDTHS = [
@@ -174,7 +172,7 @@ export function PageSkeleton() {
   );
 }
 
-/** An index (topics): its title plate beside the nav, then index cards. */
+/** An index (topics, references): its title plate beside the nav, then index cards. */
 export function IndexSkeleton() {
   return (
     <>
