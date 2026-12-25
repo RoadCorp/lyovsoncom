@@ -74,11 +74,11 @@ const fontSerifItalic = localFont({
   preload: false,
 });
 
-// IBM Plex Sans ships as one variable file (weights 100–700). Declaring it
+// IBM Plex Sans ships as one variable file, cut to the weights in use. Declaring it
 // once loads it once and gives real bold instead of synthesized weights.
 const fontPlexSans = localFont({
   src: "./fonts/ibm-plex-sans-variable-latin.woff2",
-  weight: "100 700",
+  weight: "400 700",
   style: "normal",
   variable: "--font-plex-sans",
   display: "swap",
