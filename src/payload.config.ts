@@ -82,6 +82,27 @@ export default buildConfig({
       afterLogin: ["@/components/admin/login-text"],
       afterNavLinks: ["@/components/admin/view-site-link"],
     },
+    // What is unfinished and what came last, not a second sidebar. Applies
+    // until an editor arranges a dashboard of their own.
+    dashboard: {
+      widgets: [
+        {
+          slug: "start",
+          Component: "@/components/admin/start-widget#StartWidget",
+          label: "Start something",
+        },
+        {
+          slug: "work",
+          Component: "@/components/admin/work-widget#WorkWidget",
+          label: "Drafts and logs",
+        },
+      ],
+      defaultLayout: [
+        { widgetSlug: "welcome", width: "full" },
+        { widgetSlug: "start", width: "full" },
+        { widgetSlug: "work", width: "full" },
+      ],
+    },
     livePreview: {
       breakpoints: [
         {

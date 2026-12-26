@@ -21,7 +21,7 @@ export const Banner: Block = {
       name: "content",
       type: "richText",
       editor: captionEditor,
-      label: false,
+      label: "Text",
       required: true,
     },
   ],

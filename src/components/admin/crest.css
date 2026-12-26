@@ -1,11 +1,16 @@
-.admin-crest--on-dark {
-  display: none;
-}
-
-[data-theme="dark"] .admin-crest--on-light {
-  display: none;
-}
-
-[data-theme="dark"] .admin-crest--on-dark {
+/* The site's mark (components/Logo): one mask, in the theme's own ink. */
+.admin-crest {
   display: block;
+  width: 100%;
+  max-width: 150px;
+  aspect-ratio: 1;
+  background: var(--color-text);
+  mask: url("/crest-mask.webp") center / contain no-repeat;
+}
+
+@media (forced-colors: active) {
+  .admin-crest {
+    forced-color-adjust: none;
+    background: CanvasText;
+  }
 }

@@ -19,6 +19,14 @@
 }
 
 @font-face {
+  font-family: 'Newsreader';
+  src: url('../(frontend)/fonts/newsreader-italic-variable-latin.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
   font-family: 'IBM Plex Mono';
   src: url('../(frontend)/fonts/ibm-plex-mono-400-latin.woff2') format('woff2');
   font-weight: 400;
@@ -48,6 +56,7 @@
   --font-body: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
   --font-display: 'Newsreader', ui-serif, Georgia, serif;
+  --text-heading-family: var(--font-body);
 
   --site-paper: oklch(0.925 0.015 82);
   --site-foam: oklch(0.97 0.009 86);
@@ -62,8 +71,10 @@
   --ramp-grey-800: oklch(0.18 0.042 14);
   --ramp-grey-900: oklch(0.225 0.048 14);
 
-  --ramp-blue-200: oklch(0.935 0.018 14);
-  --ramp-blue-300: oklch(0.88 0.03 18);
+  /* Washes of burgundy in the paper itself (10% and 15%), so a selected row
+     stays as warm as the page around it. */
+  --ramp-blue-200: oklch(0.87 0.021 51);
+  --ramp-blue-300: oklch(0.843 0.025 42);
   --ramp-blue-400: oklch(0.82 0.04 22);
   --ramp-blue-500: oklch(0.38 0.115 13);
   --ramp-blue-600: oklch(0.34 0.105 13);
@@ -109,6 +120,14 @@
 
   --color-bg: var(--site-paper);
   --color-bg-elevated: var(--site-foam);
+  /* The line round a field or control: 3:1 on the paper (WCAG 1.4.11). */
+  --color-border-control: oklch(0.24 0.042 13 / 0.56);
+  --color-border-control-strong: oklch(0.24 0.042 13 / 0.78);
+  --field-color-border: var(--color-border-control);
+  --field-color-border-hover: var(--color-border-control-strong);
+  /* Buttons, list search and paging: 37px, a step over Payload's 28px. */
+  --button-height: var(--spacer-5);
+  --control-height: var(--spacer-5);
   /* Danger text one step deeper than the vermilion fill, so it keeps AA on
      the hover and danger fills Payload sets it on. */
   --color-text-danger: var(--ramp-red-700);
@@ -166,6 +185,8 @@
   /* Tertiary text one step brighter than Payload's white-400, so it keeps
      AA on the secondary button's grey-600 hover (4.0:1 before). */
   --color-text-tertiary: var(--ramp-white-500);
+  --color-border-control: oklch(0.925 0.018 84 / 0.44);
+  --color-border-control-strong: oklch(0.925 0.018 84 / 0.66);
 
   --admin-line-2: var(--ramp-grey-500);
   --admin-accent-soft: color-mix(in oklch, var(--color-bg-brand) 16%, var(--color-bg));
@@ -177,6 +198,49 @@
   --admin-shadow-strong:
     0 24px 54px oklch(0 0 0 / 0.42),
     0 8px 16px oklch(0 0 0 / 0.28);
+}
+
+/* An account's "Enhanced contrast" takes every line to Payload's stronger
+   step, which the unlayered values above would hold back. */
+html[data-enhanced-contrast] {
+  --color-border-control: var(--ramp-black-500);
+  --color-border-control-strong: var(--ramp-black-500);
+}
+
+html[data-enhanced-contrast][data-theme='dark'] {
+  --color-border-control: var(--ramp-white-500);
+  --color-border-control-strong: var(--ramp-white-500);
+}
+
+/* Payload's layout sets these to Inter and Roboto Mono with a class on html. */
+html:root {
+  --font-family-sans: var(--font-body);
+  --font-family-mono: var(--font-mono);
+}
+
+[data-sonner-toaster][data-sonner-toaster] {
+  font-family: var(--font-body);
+}
+
+/*
+ * Payload sizes its type, spacing and controls in rem from a 12px interface
+ * size. One root size sets all of them a step up: 0.75rem becomes 14px, and
+ * buttons and fields grow with it.
+ */
+html {
+  font-size: 116.667%;
+}
+
+/* A touch browser zooms the page into any field under 16px. */
+@media (pointer: coarse) {
+  .form-input,
+  input,
+  select,
+  textarea,
+  .rs__control,
+  .multi-value-label {
+    font-size: 16px;
+  }
 }
 
 h1 {
@@ -222,7 +286,37 @@ pre,
 
 .nav {
   border-right: 1px solid var(--color-border);
-  background: linear-gradient(180deg, var(--color-bg), var(--color-bg-secondary));
+  background: var(--color-bg);
+}
+
+/*
+ * Writing looks like reading: the editor sets an essay in the site's face,
+ * size and measure (prose.css), so a line breaks here about where it will
+ * on the page.
+ */
+.LexicalEditorTheme__paragraph,
+.LexicalEditorTheme__quote,
+.LexicalEditorTheme__ul,
+.LexicalEditorTheme__ol1 {
+  max-width: 569px;
+  font-family: var(--font-display);
+  font-size: 19px;
+  line-height: 1.55;
+  letter-spacing: normal;
+}
+
+.LexicalEditorTheme__h2,
+.LexicalEditorTheme__h3,
+.LexicalEditorTheme__h4 {
+  max-width: 569px;
+  font-family: var(--font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+/* The editor's box is a field too; Payload gives it a line of its own. */
+.rich-text-lexical:not(.error) {
+  --lexical-border-color: var(--field-color-border);
 }
 
 .nav-group__toggle {

@@ -183,6 +183,31 @@ describe("Payload admin palette matches globals.css", () => {
     }
   });
 
+  it.each([
+    ["light", adminLight],
+    ["dark", adminDark],
+  ] as const)(
+    "%s field borders reach 3:1 against the page (WCAG 1.4.11)",
+    (_theme, tokens) => {
+      const page = resolveColour("var(--color-bg)", tokens);
+      for (const name of [
+        "--field-color-border",
+        "--field-color-border-hover",
+      ]) {
+        const line = over(resolveColour(`var(${name})`, tokens), page);
+        expect(contrastRatio(line, lab(page)), name).toBeGreaterThanOrEqual(3);
+      }
+    }
+  );
+
+  it("the text editor's box takes the field border, not Payload's fainter one", () => {
+    expect(
+      readBlockTokens(adminCss, ".rich-text-lexical:not(.error)").get(
+        "--lexical-border-color"
+      )
+    ).toBe("var(--field-color-border)");
+  });
+
   it("login form text tokens reach WCAG AA (4.5:1) in both themes", () => {
     const lightBg = resolveColour("var(--color-bg)", adminLight);
     const white: Colour = [1, 0, 0, 1];

@@ -246,6 +246,8 @@ export interface Config {
   globalsSelect: {};
   locale: null;
   widgets: {
+    start: StartWidget;
+    work: WorkWidget;
     welcome: WelcomeWidget;
     collections: CollectionsWidget;
     'collection-query': CollectionQueryWidget;
@@ -313,45 +315,36 @@ export interface AgentAuthOperations {
 export interface Post {
   id: number;
   /**
-   * The main title of your post
+   * About 60 characters fit in search results
    */
   title: string;
   /**
-   * Main image used in cards and social sharing
+   * Leads the card, the page and shared links; 1600px wide or more
    */
   featuredImage?: (number | null) | Media;
   /**
-   * Brief description for previews and SEO
+   * Cards show about two lines, so put the point in the first 90 characters
    */
   description?: string | null;
   /**
-   * Optional explicit overrides for search and social metadata. Leave blank to use content defaults.
+   * Search results and share cards already use this page's own title, text and picture. Fill these in only to say something different.
    */
   seo?: {
     /**
-     * Optional raw page title. Do not include site branding here.
+     * The site name is added for you
      */
     title?: string | null;
-    /**
-     * Optional search and social description override for this page.
-     */
     description?: string | null;
-    /**
-     * Optional social sharing image override. Falls back to the content image or the default OG image.
-     */
     image?: (number | null) | Media;
   };
   content: LexicalRichText<LexicalNodes_91480D83>;
-  /**
-   * What type of content is this?
-   */
   type: 'article' | 'review' | 'video' | 'podcast' | 'photo';
   /**
-   * Rate from 1-10 stars
+   * Out of 10
    */
   rating?: number | null;
   /**
-   * What are you reviewing? (can select multiple)
+   * The works this post reviews
    */
   reference?: (number | Reference)[] | null;
   /**
@@ -362,25 +355,19 @@ export interface Post {
    * Spotify, Apple Podcasts, or other podcast embed URL
    */
   podcastEmbedUrl?: string | null;
-  /**
-   * Tag this post with relevant topics
-   */
   topics?: (number | Topic)[] | null;
   /**
-   * Group this post into a series or project (optional)
+   * The series or project this belongs to
    */
   project?: (number | null) | Project;
   /**
-   * People, companies, works, and web media referenced in this post
+   * People, companies, works and web pages the post mentions
    */
   references?: (number | Reference)[] | null;
   /**
    * When this post should be published
    */
   publishedAt?: string | null;
-  /**
-   * Who authored this post
-   */
   authors: (number | Lyovson)[];
   populatedAuthors?:
     | {
@@ -443,6 +430,9 @@ export interface Post {
  */
 export interface Media {
   id: number;
+  /**
+   * What the picture shows, for people who can't see it
+   */
   alt?: string | null;
   /**
    * Attribution the image's licence asks for. Shown with the image.
@@ -508,7 +498,7 @@ export interface Media {
   };
 }
 /**
- * Lyovson family members
+ * The people who write here
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "lyovsons".
@@ -516,29 +506,20 @@ export interface Media {
 export interface Lyovson {
   id: number;
   /**
-   * Profile picture for this user
+   * The portrait on your profile page
    */
   avatar?: (number | null) | Media;
   /**
-   * Preferred font family for this user's page
+   * The voice of your profile card and bio
    */
   font?: ('sans' | 'serif' | 'mono') | null;
-  /**
-   * Full name of the user
-   */
   name: string;
   username: string;
   /**
-   * A short tagline or quote (like X/Facebook bio)
+   * One line under your name, up to 150 characters
    */
   quote?: string | null;
-  /**
-   * A brief biography or description about this user
-   */
   bio?: LexicalRichText<LexicalNodes_52AC8EA2> | null;
-  /**
-   * Social media profiles and links
-   */
   socialLinks?:
     | {
         platform: 'x' | 'linkedin' | 'github' | 'instagram' | 'facebook' | 'youtube' | 'website';
@@ -823,20 +804,14 @@ export interface Topic {
    */
   color?: string | null;
   /**
-   * Optional explicit overrides for search and social metadata. Leave blank to use content defaults.
+   * Search results and share cards already use this page's own title, text and picture. Fill these in only to say something different.
    */
   seo?: {
     /**
-     * Optional raw page title. Do not include site branding here.
+     * The site name is added for you
      */
     title?: string | null;
-    /**
-     * Optional search and social description override for this page.
-     */
     description?: string | null;
-    /**
-     * Optional social sharing image override. Falls back to the content image or the default OG image.
-     */
     image?: (number | null) | Media;
   };
   slug: string;
@@ -945,20 +920,14 @@ export interface Project {
       }[]
     | null;
   /**
-   * Optional explicit overrides for search and social metadata. Leave blank to use content defaults.
+   * Search results and share cards already use this page's own title, text and picture. Fill these in only to say something different.
    */
   seo?: {
     /**
-     * Optional raw page title. Do not include site branding here.
+     * The site name is added for you
      */
     title?: string | null;
-    /**
-     * Optional search and social description override for this page.
-     */
     description?: string | null;
-    /**
-     * Optional social sharing image override. Falls back to the content image or the default OG image.
-     */
     image?: (number | null) | Media;
   };
   /**
@@ -997,6 +966,7 @@ export interface Project {
  */
 export interface Activity {
   id: number;
+  title?: string | null;
   /**
    * What are you reading/watching/listening to/playing?
    */
@@ -1011,44 +981,35 @@ export interface Activity {
    */
   context?: string | null;
   /**
-   * Who participated in this activity?
+   * Everyone who took part
    */
   participants: (number | Lyovson)[];
-  /**
-   * When did you start?
-   */
   startedAt?: string | null;
   /**
-   * When did you finish? Clear it while still in progress
+   * Leave empty while it is still in progress
    */
   finishedAt?: string | null;
   /**
-   * Check if you started this and decided not to finish
+   * Started, and decided not to finish
    */
   abandoned?: boolean | null;
-  /**
-   * Who can see this activity?
-   */
   visibility?: ('public' | 'private') | null;
   /**
-   * General information about this activity
+   * What the activity page says about it
    */
   notes?: LexicalRichText<LexicalNodes_91480D83> | null;
   /**
-   * Notes from participants (each can include a note and/or rating)
+   * One per person: a line of their own, a rating, or both
    */
   reviews?:
     | {
-        /**
-         * Who wrote this note?
-         */
         lyovson: number | Lyovson;
         /**
-         * Optional personal note about this activity (plain text)
+         * Plain text
          */
         note?: string | null;
         /**
-         * Optional rating out of 10
+         * Out of 10
          */
         rating?: number | null;
         id?: string | null;
@@ -1059,20 +1020,14 @@ export interface Activity {
    */
   publishedAt?: string | null;
   /**
-   * Optional explicit overrides for search and social metadata. Leave blank to use content defaults.
+   * Search results and share cards already use this page's own title, text and picture. Fill these in only to say something different.
    */
   seo?: {
     /**
-     * Optional raw page title. Do not include site branding here.
+     * The site name is added for you
      */
     title?: string | null;
-    /**
-     * Optional search and social description override for this page.
-     */
     description?: string | null;
-    /**
-     * Optional social sharing image override. Falls back to the content image or the default OG image.
-     */
     image?: (number | null) | Media;
   };
   slugSource?: string | null;
@@ -1565,6 +1520,7 @@ export interface ReferencesSelect<T extends boolean = true> {
  * via the `definition` "activities_select".
  */
 export interface ActivitiesSelect<T extends boolean = true> {
+  title?: T;
   reference?: T;
   activityType?: T;
   format?: T;
@@ -1661,6 +1617,26 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
   updatedBy?: T;
   updatedAt?: T;
   createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "start_widget".
+ */
+export interface StartWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "work_widget".
+ */
+export interface WorkWidget {
+  data?: {
+    [k: string]: unknown;
+  };
+  width: 'x-small' | 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

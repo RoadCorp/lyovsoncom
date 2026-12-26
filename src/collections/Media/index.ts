@@ -20,13 +20,16 @@ export const Media: CollectionConfig = {
     update: lyovsonOrAgent,
   },
   admin: {
-    group: "Media & Settings",
+    group: "Library",
+    pagination: { defaultLimit: 50 },
   },
   fields: [
     {
       name: "alt",
       type: "text",
-      //required: true,
+      admin: {
+        description: "What the picture shows, for people who can't see it",
+      },
     },
     {
       name: "credit",
