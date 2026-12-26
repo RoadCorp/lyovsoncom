@@ -56,13 +56,19 @@
     aspect-ratio: auto;
   }
 
+  /* A text card (About, Contact, the activity rail) is a square at least and
+     grows when its text needs more, so nothing is cut at a tablet's narrow
+     column or a larger text size, and its row grows with it; on a phone it
+     is only its content's height. */
+  .grid-card--fit {
+    grid-template-rows: auto;
+    align-self: stretch;
+    aspect-ratio: auto;
+  }
+
   @media screen and (width < 744px) {
-    /* Utility cards on phone (Contact / About) shrink cleanly to their
-       content instead of keeping a 400px square void below short panels. */
-    .grid-card--phone-auto {
-      grid-template-rows: auto;
+    .grid-card--fit {
       min-height: 0;
-      aspect-ratio: auto;
     }
   }
 
@@ -370,6 +376,31 @@
       )
       .grid-slot-hero {
       grid-row: 4 / 6;
+    }
+  }
+
+  /* A hero taller than two squares grows the plate's row, not the nav's,
+     which would part the nav from the plate. The page ends with its cards,
+     so a tall window's spare height does not reach the plate either. */
+  @media (744px <= width < 1260px) {
+    .site-content:has(
+        .grid-slot-profile-plate:not(
+            [style*="display: none"],
+            [style*="display: none"] *
+          )
+      ) {
+      grid-template-rows: auto 1fr;
+      align-self: start;
+    }
+
+    .grid-slot-profile-plate {
+      align-self: stretch;
+    }
+
+    /* The text card that follows a hero stands beside it, under the nav;
+       when that card grows, the two end level. */
+    .grid-slot-hero:has(+ .grid-card--fit) {
+      align-self: stretch;
     }
   }
 

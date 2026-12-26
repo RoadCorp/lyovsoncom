@@ -80,7 +80,7 @@ export function GridCardEmptyState({
         >
           {title}
         </Title>
-        <div className="tone-muted max-w-[46ch] space-y-2 text-sm leading-relaxed text-pretty">
+        <div className="tone-muted max-w-[46ch] space-y-2 text-base text-pretty">
           {description}
         </div>
         {children}

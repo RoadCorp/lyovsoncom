@@ -104,7 +104,7 @@ export function GridCardArchiveTitle({
         {description ? (
           <p
             className={cn(
-              "archive-head-description tone-muted text-sm",
+              "archive-head-description tone-muted text-base",
               slot ? "max-w-[44ch] text-balance" : "max-w-[30ch]"
             )}
           >
