@@ -359,7 +359,7 @@ export const metadata: Metadata = {
   ...buildSeoMetadata({
     title: "About",
     description:
-      "About Lyóvson.com — the shared family notebook, reading ledger, and studio archive of Rafa and Jess Lyóvson.",
+      "About Lyóvson.com — the shared family notebook, activity log, and studio archive of Rafa and Jess Lyóvson.",
     canonicalPath: aboutRoute(),
     image: {
       url: buildDynamicOgImageUrl({

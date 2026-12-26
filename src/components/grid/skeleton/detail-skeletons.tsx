@@ -172,11 +172,11 @@ export function PageSkeleton() {
   );
 }
 
-/** An index (topics, references): its title plate beside the nav, then index cards. */
-export function IndexSkeleton() {
+/** An index: its title plate beside the nav, then its cards. */
+export function IndexSkeleton({ slot }: { slot?: GridSlot }) {
   return (
     <>
-      <TitlePlateSkeleton className="g2:min-h-(--grid-card-1x1)" />
+      <TitlePlateSkeleton className="g2:min-h-(--grid-card-1x1)" slot={slot} />
       {TEXT_CARD_KEYS.map((key) => (
         <TextCardSkeleton key={key} />
       ))}

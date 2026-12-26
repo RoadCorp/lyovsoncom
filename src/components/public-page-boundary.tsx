@@ -13,6 +13,7 @@ import { LoadingTransition } from "@/components/loading-transition";
 
 export type PublicPageSkeleton =
   | "archive"
+  | "directory"
   | "document"
   | "home"
   | "index"
@@ -29,8 +30,10 @@ const SKELETONS: Record<PublicPageSkeleton, () => ReactNode> = {
   document: DocumentSkeleton,
   // Home and its archive pages: the lead spread, with no title plate.
   home: () => <SkeletonGrid lead={true} />,
-  // An index of its own (topics, references): title plate and index cards.
-  index: IndexSkeleton,
+  // References: a title plate one card wide, with the first card beside it.
+  directory: () => <IndexSkeleton />,
+  // Topics and search: a wide title plate, then their cards.
+  index: () => <IndexSkeleton slot="wideTop" />,
   // A listing that opens on its title plate and lead spread.
   listing: () => <SkeletonGrid head={true} lead={true} />,
   // A page of its own (about, now, contact): hero and text cards.

@@ -6,7 +6,7 @@ import {
 
 interface SkeletonGridProps {
   count?: number;
-  /** A listing names itself on its title plate; Home and search don't. */
+  /** A listing names itself on its title plate; Home doesn't. */
   head?: boolean;
   /** A listing opens on its lead spread, as `ArchiveItems` with `lead`. */
   lead?: boolean;

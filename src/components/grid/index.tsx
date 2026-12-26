@@ -74,4 +74,4 @@ export {
   GRID_SLOTS,
   getPostRailItemClass,
 } from "./layout";
-export { SkeletonCard, SkeletonGrid } from "./skeleton";
+export { SkeletonCard } from "./skeleton";
