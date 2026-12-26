@@ -5,7 +5,7 @@ The website of Rafa and Jess Lyóvson: posts, projects, portfolio case studies, 
 ## Stack
 
 - Next.js 16, React 19, and TypeScript
-- Payload CMS 3 with Lexical rich text
+- Payload CMS 4 with Lexical rich text
 - Neon Postgres with pgvector for search and recommendations
 - Tailwind CSS, Shadcn UI primitives, and native view transitions
 - Vercel hosting and Blob storage; Resend for email
@@ -45,11 +45,11 @@ mise exec -- pnpm preview:experience:build
 mise exec -- pnpm preview:experience
 ```
 
-The dev server and the preview both run at `http://localhost:7300`, inside lyovson.com's port range on Artemis (7300–7399; the 3000s belong to Avenews). Use an isolated database for CMS edits or migration work.
+The dev server, built app and read-only preview use `http://127.0.0.1:7300` by default. Use `pnpm dev:https` for HTTPS. Choose a separate worktree and an unused port from 7300–7399 for each concurrent session, for example `PORT=7301 pnpm dev`. Stop with Ctrl-C. For browser checks against another port, set `PLAYWRIGHT_BASE_URL` to the URL printed at startup.
 
 ## Database discovery
 
-For Neon operations, use Neon MCP and filter by the RoadCorp organization. The existing project lookup is `org-dry-credit-92650987` → `lyovsoncom-neon` (`silent-recipe-86860418`), with recorded main branch `br-frosty-field-04223759`. These identifiers are carried forward from the previous setup notes; confirm the current project, branch, and database before running operations. Use an isolated branch for schema qualification and the read-only preview commands above for public browsing checks.
+Confirm the project, development branch and endpoint in Neon before using any connection. Use an isolated branch for schema qualification and the read-only preview for public browsing checks.
 
 ## Source layout
 
@@ -67,15 +67,14 @@ For Neon operations, use Neon MCP and filter by the RoadCorp organization. The e
 ## Validation
 
 ```sh
-mise exec -- pnpm lint
-mise exec -- pnpm test
-mise exec -- pnpm seo:check
+# Export the approved development POSTGRES_URL and non-production PAYLOAD_SECRET first.
+mise exec -- pnpm verify
 mise exec -- pnpm preview:experience:build
 # With the preview running:
 mise exec -- pnpm test:browser
 ```
 
-`pnpm build` creates the normal production build. `pnpm generate:types` and `pnpm generate:importmap` update Payload's generated files after CMS configuration changes.
+`pnpm verify` reports the revision and checks the diff, then runs `pnpm check` (lint, route types, TypeScript, dependency audit, knip and unit tests), `pnpm seo:check` and `pnpm build`. Only CI prepares a disposable pgvector database. Local verification expects an existing development schema. `pnpm generate:types` and `pnpm generate:importmap` update Payload's generated files after CMS configuration changes.
 
 ## Documentation
 

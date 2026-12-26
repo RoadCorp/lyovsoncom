@@ -26,15 +26,15 @@ const database = new URL(
 );
 database.searchParams.set("options", "-c default_transaction_read_only=on");
 env.POSTGRES_URL = database.toString();
-const args =
+const options = { env, stdio: "inherit" };
+const child =
   command === "start"
-    ? ["start", "--hostname", "127.0.0.1", "--port", "7300"]
-    : ["build"];
-const child = spawn(
-  process.execPath,
-  [require.resolve("next/dist/bin/next"), ...args],
-  { env, stdio: "inherit" }
-);
+    ? spawn("sh", ["scripts/serve.sh", "start"], options)
+    : spawn(
+        process.execPath,
+        [require.resolve("next/dist/bin/next"), "build"],
+        options
+      );
 child.on("exit", (code) => process.exit(code ?? 1));
 process.on("SIGTERM", () => child.kill("SIGTERM"));
 process.on("SIGINT", () => child.kill("SIGINT"));

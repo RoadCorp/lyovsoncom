@@ -9,17 +9,14 @@ The script does not start the app, migrate, seed, or call a provider. Builds kee
 From the repository root:
 
 ```sh
-pnpm lint
-pnpm test
-pnpm seo:check
-pnpm build
+pnpm verify
 ```
 
-`pnpm lint` fails on warnings. `pnpm test` is Vitest. Database and provider calls in that suite are mocked, so it does not need `POSTGRES_URL`. `pnpm seo:check` reads the source tree. `pnpm build` is the production Next.js build and needs the two secrets below. The database it reads must already have the schema. Do not run `pnpm payload migrate`.
+`pnpm verify` runs `pnpm check` (including unit tests), SEO checks and the full build. `pnpm lint` fails on warnings. `pnpm test` is Vitest. Database and provider calls in that suite are mocked, so it does not need `POSTGRES_URL`. `pnpm seo:check` reads the source tree. `pnpm build` is the production Next.js build and needs the two secrets below. The database it reads must already have the schema. Do not run `pnpm payload migrate`.
 
 `pnpm test:browser` stays a local pre-release check against the read-only preview. It is outside this cloud gate.
 
-If `node -v` is not 24, run `export PATH="/usr/local/bin:$PATH"` in that shell. Login shells load this path from `/etc/profile.d/cursor-node.sh`.
+If `node -v` differs from `v26.15.1`, run `export PATH="/usr/local/bin:$PATH"` in that shell. Login shells load this path from `/etc/profile.d/cursor-node.sh`.
 
 ## Secrets
 
@@ -32,7 +29,7 @@ Add these names in Cursor Cloud Agents settings. This file lists names only. Nev
 
 `PAYLOAD_SECRET` is a non-production placeholder. It does not need to match production.
 
-`POSTGRES_URL` must be a Neon development branch. Never use the production `main` branch (`br-frosty-field-04223759` on `lyovsoncom-neon`). Leave `PAYLOAD_DB_PUSH` unset.
+`POSTGRES_URL` must be a Neon development branch. Never use the production `main` branch. Leave `PAYLOAD_DB_PUSH` unset.
 
 Do not add these names. They call paid providers or can write production resources, and cloud agents must leave them unset:
 
