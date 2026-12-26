@@ -46,6 +46,8 @@ mise exec -- pnpm preview:experience:build
 mise exec -- pnpm preview:experience
 ```
 
+The read-only preview keeps the configured Blob adapter for public images. Export the development database URL explicitly. A second database URL from a local file cannot override it.
+
 The dev server, built app and read-only preview use `http://127.0.0.1:7300` by default. Use `pnpm dev:https` for HTTPS. Choose a separate worktree and an unused port from 7300–7399 for each concurrent session, for example `PORT=7301 pnpm dev`. Use the same `PORT` for build and start. Stop with Ctrl-C. For browser checks against another port, set `PLAYWRIGHT_BASE_URL` to the URL printed at startup.
 
 ## Database discovery

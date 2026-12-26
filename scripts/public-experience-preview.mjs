@@ -12,7 +12,6 @@ const env = {
   ...process.env,
   PAYLOAD_DB_PUSH: "false",
   NEXT_TEST_MODE: "1",
-  BLOB_READ_WRITE_TOKEN: "",
   OPENAI_API_KEY: "",
   RESEND_API_KEY: "",
 };
