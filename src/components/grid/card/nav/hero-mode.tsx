@@ -1,6 +1,17 @@
 import { Atom, Flower, House, LucideMenu } from "lucide-react";
 import type { ReactNode } from "react";
-import { homeRoute, lyovsonRoute } from "@/utilities/routes";
+import {
+  activitiesRoute,
+  homeRoute,
+  lyovsonActivitiesRoute,
+  lyovsonBioRoute,
+  lyovsonPortfolioRoute,
+  lyovsonPostsRoute,
+  lyovsonRoute,
+  postsRoute,
+  projectsRoute,
+  referencesRoute,
+} from "@/utilities/routes";
 import { GridCardNavItem } from "./grid-card-nav-item";
 import { SiteTitleSection } from "./site-title-section";
 import type { ManualMenuMode, NavRouteContext } from "./types";
@@ -74,6 +85,23 @@ function getHeroLinks(routeContext: NavRouteContext): {
   };
 }
 
+/** The archives on the masthead plate: the site's, or the person's own. */
+function getPlateLinks({ username }: NavRouteContext) {
+  return username
+    ? [
+        { href: lyovsonPostsRoute(username), label: "Posts" },
+        { href: lyovsonActivitiesRoute(username), label: "Activities" },
+        { href: lyovsonPortfolioRoute(username), label: "Portfolio" },
+        { href: lyovsonBioRoute(username), label: "Bio" },
+      ]
+    : [
+        { href: postsRoute(), label: "Posts" },
+        { href: activitiesRoute(), label: "Activities" },
+        { href: referencesRoute(), label: "References" },
+        { href: projectsRoute(), label: "Projects" },
+      ];
+}
+
 /**
  * HeroMode's links for the compact nav (an inner page below g2), where the
  * bar's toggle opens the tile grid straight from HeroMode: one row of the
@@ -104,12 +132,16 @@ export const CompactHeroLinks = ({
 
 export const HeroMode = ({
   disabled = false,
+  intro,
   logoHref,
+  pathname,
   routeContext,
   setMenuMode,
 }: {
   disabled?: boolean;
+  intro: boolean;
   logoHref: string;
+  pathname: string;
   routeContext: NavRouteContext;
   setMenuMode: (menuMode: ManualMenuMode) => void;
 }) => {
@@ -117,7 +149,12 @@ export const HeroMode = ({
 
   return (
     <>
-      <SiteTitleSection href={logoHref} />
+      <SiteTitleSection
+        href={logoHref}
+        intro={intro}
+        links={getPlateLinks(routeContext)}
+        pathname={pathname}
+      />
 
       <HeroModeLink
         className="surface-nav-tile col-start-1 col-end-2 row-start-3 row-end-4"

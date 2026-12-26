@@ -14,6 +14,7 @@ import { LoadingTransition } from "@/components/loading-transition";
 export type PublicPageSkeleton =
   | "archive"
   | "document"
+  | "home"
   | "index"
   | "listing"
   | "page"
@@ -26,10 +27,12 @@ const SKELETONS: Record<PublicPageSkeleton, () => ReactNode> = {
   archive: () => <SkeletonGrid />,
   // A document page: title plate, contents, text.
   document: DocumentSkeleton,
-  // An index of its own (topics): title plate and index cards.
+  // Home and its archive pages: the lead spread, with no title plate.
+  home: () => <SkeletonGrid lead={true} />,
+  // An index of its own (topics, references): title plate and index cards.
   index: IndexSkeleton,
-  // A listing that opens on its lead spread.
-  listing: () => <SkeletonGrid lead={true} />,
+  // A listing that opens on its title plate and lead spread.
+  listing: () => <SkeletonGrid head={true} lead={true} />,
   // A page of its own (about, now, contact): hero and text cards.
   page: PageSkeleton,
   post: PostDetailSkeleton,
@@ -38,22 +41,10 @@ const SKELETONS: Record<PublicPageSkeleton, () => ReactNode> = {
 };
 
 /**
- * Fallback for a public page. A route's loading.tsx should render the same
- * `PublicPageSkeleton`, so the two fallbacks never swap shapes.
+ * A public page's loading state, in the shape the page lands in. Each page
+ * wraps its own content: a `loading.tsx` also wraps every route nested below
+ * it, and the outermost boundary is the one a direct visit paints first.
  */
-export function PublicPageFallback({
-  skeleton = "archive",
-}: {
-  skeleton?: PublicPageSkeleton;
-}) {
-  const Skeleton = SKELETONS[skeleton];
-  return (
-    <LoadingTransition>
-      <Skeleton />
-    </LoadingTransition>
-  );
-}
-
 export function PublicPageBoundary({
   children,
   skeleton = "archive",
@@ -61,8 +52,15 @@ export function PublicPageBoundary({
   children: ReactNode;
   skeleton?: PublicPageSkeleton;
 }) {
+  const Skeleton = SKELETONS[skeleton];
   return (
-    <Suspense fallback={<PublicPageFallback skeleton={skeleton} />}>
+    <Suspense
+      fallback={
+        <LoadingTransition>
+          <Skeleton />
+        </LoadingTransition>
+      }
+    >
       {children}
     </Suspense>
   );

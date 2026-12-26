@@ -3,6 +3,7 @@ import type { Metadata } from "next/types";
 import { GridCardArchiveTitle } from "@/components/grid";
 import { GridCardProject } from "@/components/grid/card/project";
 import { JsonLd } from "@/components/json-ld";
+import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { generateCollectionPageSchema } from "@/utilities/generate-json-ld";
 import { getProjects } from "@/utilities/get-projects";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
@@ -15,7 +16,7 @@ import {
 
 export const prefetch = "partial";
 
-export default async function Page() {
+async function ProjectsContent() {
   const response = await getProjects();
 
   if (!response) {
@@ -51,6 +52,14 @@ export default async function Page() {
         />
       ))}
     </>
+  );
+}
+
+export default function Page() {
+  return (
+    <PublicPageBoundary skeleton="listing">
+      <ProjectsContent />
+    </PublicPageBoundary>
   );
 }
 

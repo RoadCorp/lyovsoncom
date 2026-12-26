@@ -9,6 +9,7 @@ import {
   GridCardTableOfContents,
 } from "@/components/grid";
 import { Finis } from "@/components/ornaments";
+import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { formatShortDate } from "@/utilities/date";
 import type { LexicalHeading } from "@/utilities/extract-lexical-headings";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
@@ -108,7 +109,7 @@ function DocSection({
   );
 }
 
-export default async function AIDocsPage() {
+async function AIDocsContent() {
   const siteUrl = getCanonicalSiteOrigin();
   const lastUpdated = await getLastUpdatedLabel();
 
@@ -211,5 +212,13 @@ export default async function AIDocsPage() {
         </DocSection>
       </div>
     </>
+  );
+}
+
+export default function AIDocsPage() {
+  return (
+    <PublicPageBoundary skeleton="document">
+      <AIDocsContent />
+    </PublicPageBoundary>
   );
 }

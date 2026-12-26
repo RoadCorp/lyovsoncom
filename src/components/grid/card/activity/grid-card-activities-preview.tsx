@@ -6,7 +6,6 @@ import {
 import { GridCard } from "@/components/grid/card";
 import { ClampWords } from "@/components/grid/card/caption";
 import { GridCardSection } from "@/components/grid/card/section";
-import { GRID_SLOTS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
 import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
@@ -31,13 +30,6 @@ import {
   getActivityTypeLabel,
   UNKNOWN_ACTIVITY_REFERENCE_TITLE,
 } from "./shared";
-
-// Home's activities rail sits beneath the posts' lead spread; pagination flows
-// naturally as the final card at the end of the feed across every breakpoint.
-export const HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME =
-  GRID_SLOTS.activitiesRailBelowLead;
-export const LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME =
-  GRID_SLOTS.activitiesPreviewRail;
 
 function getRenderableActivities(activities: Activity[]) {
   // Transition names must be unique on a page, so only a reference's first

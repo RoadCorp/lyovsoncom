@@ -6,7 +6,7 @@ import { expect, test } from "@playwright/test";
 // italic, every nav tile's icon in one colour, and the masthead's focus
 // ring drawn where its panel doesn't cut it away.
 
-const NAV = ".site-grid > .grid-slot-nav";
+const NAV = ".site-content > .grid-slot-nav";
 const GAP_TOLERANCE = 1.5;
 
 test.use({ reducedMotion: "reduce", viewport: { width: 1300, height: 900 } });
@@ -35,7 +35,7 @@ test("/ai-docs leaves no holes beside or under the nav at g3", async ({
   const gap = await gridGap(page);
   const cards: Box[] = await page
     .locator(
-      ".site-grid > main > .grid-card, .site-grid > main > div > .grid-card"
+      ".site-content > main > .grid-card, .site-content > main > div > .grid-card"
     )
     .evaluateAll((elements) =>
       elements.map((element) => {
@@ -127,7 +127,7 @@ for (const theme of ["light", "dark"] as const) {
           tile: icon.closest(".surface-nav-tile")?.textContent?.trim() ?? "",
         }))
       );
-    // Posts, Activities, Now, Projects, Topics, About, Search, Contact, Theme.
+    // Posts, Activities, Now, Projects, Topics, References, About, Search, Theme.
     expect(colours.length).toBeGreaterThanOrEqual(9);
     const search = colours.find((icon) => icon.tile.includes("Search"));
     expect(search).toBeDefined();

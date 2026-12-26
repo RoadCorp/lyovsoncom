@@ -265,7 +265,7 @@
   /* A lead spread's standfirst gives way to its title: from g2, where the
      spread holds its row's height inside the crest frame's even padding
      (and, on an archive, under its rubric band), it stops at three lines. */
-  @media (min-width: 840px) {
+  @media (min-width: 744px) {
     .lead-dek {
       display: -webkit-box;
       -webkit-box-orient: vertical;
@@ -546,7 +546,7 @@
       var(--shadow-surface);
   }
 
-  @media (width < 840px) {
+  @media (width < 744px) {
     .site-nav--compact > .nav-theme-seal {
       display: none;
     }
@@ -618,6 +618,92 @@
     transition: transform var(--duration-settle) var(--ease-settle);
   }
 
+  /* The masthead plate: the crest and name as one link home, Home's
+     introduction under them, and from g2 the archives along its foot. */
+  .nav-plate {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .nav-plate > :last-child {
+    padding-bottom: 0.75rem;
+  }
+
+  /* The crest and name hold one place, so they stay put from page to page:
+     the room Home's introduction needs is left under them elsewhere. */
+  .nav-plate-home {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-height: 0;
+    padding-top: 0.875rem;
+  }
+
+  .nav-plate-crest {
+    flex: 0 1 7rem;
+    width: 7rem;
+    min-height: 0;
+  }
+
+  .nav-plate-intro {
+    max-width: 44ch;
+    padding-inline: 1rem;
+    font-family: var(--font-display);
+    font-size: var(--text-base);
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--fg-muted);
+    text-align: center;
+    text-wrap: balance;
+  }
+
+  .nav-plate-links {
+    display: none;
+  }
+
+  @media (width < 744px) {
+    .nav-plate-intro {
+      padding-bottom: 0.875rem;
+    }
+  }
+
+  /* Two columns narrower than 400px: one smaller crest for every page, as
+     Home's introduction needs the height. */
+  @media (744px <= width < 848px) {
+    .nav-plate-crest {
+      flex-basis: 4.75rem;
+      width: 4.75rem;
+    }
+  }
+
+  @media (min-width: 744px) {
+    .nav-plate-links {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 0.375rem;
+      font-size: var(--text-sm);
+    }
+
+    .nav-plate-links > li {
+      display: flex;
+      align-items: center;
+    }
+
+    .nav-plate-links .ui-meta-link {
+      padding-inline: 0.625rem;
+    }
+
+    .nav-plate-links [aria-current] > span {
+      text-decoration-thickness: 2px;
+      text-decoration-color: var(--gilt);
+    }
+  }
+
   /* The compact nav bar: the crest and title as one well and link, and the
      menu toggle as a square tile at its end. */
   .site-nav-bar-home {
@@ -656,6 +742,13 @@
 
     .site-nav-bar > .site-nav-bar-toggle {
       width: 3.75rem;
+    }
+  }
+
+  /* The narrowest phones keep the name whole and let the crest go. */
+  @media (width < 350px) {
+    .site-nav-bar-home > .nav-crest {
+      display: none;
     }
   }
 
@@ -1058,7 +1151,7 @@
     min-width: 0;
   }
 
-  @media (min-width: 840px) {
+  @media (min-width: 744px) {
     .topic-index-card {
       grid-template-rows: minmax(0, 1fr);
       align-self: stretch;
@@ -1148,7 +1241,7 @@
   /* Four links or more don't hold one line on a phone: set two by two,
      paired inward around a single vertical axis of gilt lozenges so short
      labels on one row never drift apart above wider labels on the next. */
-  @media (width < 840px) {
+  @media (width < 744px) {
     .link-line:has(> li:nth-child(4)) {
       display: grid;
       grid-template-columns: repeat(2, auto);
@@ -1716,7 +1809,7 @@
     filter: none;
   }
 
-  @media (min-width: 840px) {
+  @media (min-width: 744px) {
     .media-frame[data-shape="base"] {
       aspect-ratio: auto;
     }
@@ -1776,7 +1869,7 @@
 
   /* Below g2, reference row cards size to their content so 2-line titles
      and creator lines never slice vertically inside a 108px square row. */
-  @media (width < 840px) {
+  @media (width < 744px) {
     .reference-rows-card {
       grid-template-rows: auto;
       min-height: 0;
@@ -1951,7 +2044,7 @@
     row-gap: 0.125rem;
   }
 
-  @media (min-width: 840px) {
+  @media (min-width: 744px) {
     .site-footer-stage {
       flex-direction: row;
       justify-content: space-between;

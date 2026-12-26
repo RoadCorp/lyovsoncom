@@ -41,6 +41,8 @@ const GLOBALS_CSS = readFileSync(
 const BUTTON_TAG = /<button\b[^>]*>/gu;
 const ARIA_LABEL = /aria-label="(?<label>[^"]+)"/u;
 const ARIA_SHORTCUT = /aria-keyshortcuts="(?<keys>[^"]+)"/u;
+const CURRENT_POSTS = /<a[^>]*aria-current="true"[^>]*href="\/posts"/u;
+const CURRENT_JESS_BIO = /<a[^>]*aria-current="page"[^>]*href="\/jess\/bio"/u;
 const SEAL_SIZE = /\.nav-theme-seal\s*\{[^}]*--seal-size:\s*(?<value>[^;]+);/su;
 const SEAL_BLOCK = /\.nav-theme-seal\s*\{[^}]*\}/su;
 const UNCLIPPED_NAV = /^\s*\.site-nav\s*\{[^}]*overflow:\s*visible;/msu;
@@ -153,5 +155,28 @@ describe("masthead theme seal", () => {
     expect(submitButton).toContain("surface-plate");
     expect(submitButton).toContain('aria-label="Submit search"');
     expect(submitButton).not.toContain("bg-primary");
+  });
+});
+
+describe("masthead plate", () => {
+  it("introduces the site on Home and links the archives without the menu", () => {
+    state.pathname = "/";
+    const html = renderToStaticMarkup(<GridCardNav />);
+    expect(html).toContain("nav-plate-intro");
+    for (const href of ["/posts", "/activities", "/references", "/projects"]) {
+      expect(html).toContain(`href="${href}"`);
+    }
+  });
+
+  it("marks the current section and leads a person's pages to their own", () => {
+    state.pathname = "/posts/page/2";
+    const posts = renderToStaticMarkup(<GridCardNav />);
+    expect(posts).not.toContain("nav-plate-intro");
+    expect(posts).toMatch(CURRENT_POSTS);
+
+    state.pathname = "/jess/bio";
+    const jess = renderToStaticMarkup(<GridCardNav />);
+    expect(jess).toContain('href="/jess/activities"');
+    expect(jess).toMatch(CURRENT_JESS_BIO);
   });
 });

@@ -1,11 +1,9 @@
 import type { Metadata } from "next/types";
 import { CollectionArchive } from "@/components/CollectionArchive";
-import {
-  GridCardActivitiesPreview,
-  HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
-} from "@/components/grid";
+import { GRID_SLOTS, GridCardActivitiesPreview } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
+import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { ACTIVITY_PREVIEW_LIMIT } from "@/utilities/activity-preview";
 import { POSTS_PER_PAGE } from "@/utilities/archive";
 import { generateCollectionPageSchema } from "@/utilities/generate-json-ld";
@@ -24,7 +22,7 @@ export const prefetch = "partial";
 
 const HOME_TITLE = "Latest Posts";
 
-export default async function Page() {
+async function HomeContent() {
   const [postResponse, activityResponse] = await Promise.all([
     getLatestPosts(POSTS_PER_PAGE),
     getLatestActivities(ACTIVITY_PREVIEW_LIMIT),
@@ -49,7 +47,7 @@ export default async function Page() {
       <CollectionArchive lead={true} posts={docs} />
       <GridCardActivitiesPreview
         activities={activityResponse.docs}
-        className={HOME_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME}
+        className={GRID_SLOTS.activitiesPreviewRail}
       />
       {totalPages > 1 ? (
         <Pagination
@@ -59,6 +57,14 @@ export default async function Page() {
         />
       ) : null}
     </>
+  );
+}
+
+export default function Page() {
+  return (
+    <PublicPageBoundary skeleton="home">
+      <HomeContent />
+    </PublicPageBoundary>
   );
 }
 

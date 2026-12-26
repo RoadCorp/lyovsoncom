@@ -15,7 +15,7 @@ test("rail titles wrap to two lines instead of cutting mid-word", async ({
 }) => {
   await page.setViewportSize(DESKTOP);
   await page.goto("/");
-  const titles = page.locator(".grid-slot-activities-rail-below-lead h2");
+  const titles = page.locator(".grid-slot-activities-rail h2");
   await expect(titles.first()).toBeVisible();
   const cut = await titles.evaluateAll((nodes) =>
     nodes.flatMap((node) => {
@@ -32,7 +32,7 @@ test("rail titles wrap to two lines instead of cutting mid-word", async ({
 test("a rail's date is never clipped on a small phone", async ({ page }) => {
   await page.setViewportSize({ width: 360, height: 800 });
   await page.goto("/");
-  const dates = page.locator(".grid-slot-activities-rail-below-lead time");
+  const dates = page.locator(".grid-slot-activities-rail time");
   await expect(dates.first()).toBeAttached();
   const clipped = await dates.evaluateAll((nodes) =>
     nodes.flatMap((node) =>
@@ -131,7 +131,7 @@ for (const theme of ["light", "dark"] as const) {
   test(`print formats an article at reading measure without screen chrome (${theme})`, async ({
     page,
   }) => {
-    // Letter width (816px) is below g2 (840px): print must still use the page width.
+    // Letter width (816px) is a two-column g2: print must still use the page width.
     await page.setViewportSize({ width: 816, height: 1056 });
     await page.goto("/posts/the-vercel-stack");
     await page.evaluate((mode) => {

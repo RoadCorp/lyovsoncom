@@ -4,6 +4,7 @@ import { CollectionArchive } from "@/components/CollectionArchive";
 import { GridCardArchiveTitle, GridCardPostLedger } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
+import { PublicPageBoundary } from "@/components/public-page-boundary";
 import { POSTS_PER_PAGE } from "@/utilities/archive";
 import { generateCollectionPageSchema } from "@/utilities/generate-json-ld";
 import { getLatestPosts, getPostTypeCounts } from "@/utilities/get-post";
@@ -22,7 +23,7 @@ import {
 
 export const prefetch = "partial";
 
-export default async function Page() {
+async function PostsContent() {
   const [response, counts] = await Promise.all([
     getLatestPosts(POSTS_PER_PAGE),
     getPostTypeCounts(),
@@ -64,6 +65,14 @@ export default async function Page() {
         />
       ) : null}
     </>
+  );
+}
+
+export default function Page() {
+  return (
+    <PublicPageBoundary skeleton="listing">
+      <PostsContent />
+    </PublicPageBoundary>
   );
 }
 

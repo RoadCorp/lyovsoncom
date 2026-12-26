@@ -1,13 +1,13 @@
 import type { Page } from "@playwright/test";
 import { expect, test } from "@playwright/test";
 
-// A listing opens on a two-wide spread: from g2 the lead item spans two
-// grid units, one row high, in the crest frame; from g3 it sits beside the
-// nav. Every cell of the opening rows is filled, and the lead's title is set
+// A listing opens on its newest item, beside the nav: at g2 as tall as a
+// hero, from g3 a spread two grid units wide and one high. At g2 a listing's
+// title plate holds that place and the spread takes the row below. Every cell of the opening rows is filled, and the lead's title is set
 // whole, never clamped, at every width.
 
 const LEAD = "main article.grid-card--crest";
-const NAV = ".site-grid > .grid-slot-nav";
+const NAV = ".site-content > .grid-slot-nav";
 // --grid-gap
 // Rows part by --grid-row-gap: the gap and the legends' reach.
 const ROW_GAP = 24;
@@ -38,19 +38,23 @@ async function gridHoles(page: Page, rows: number): Promise<string[]> {
     const style = getComputedStyle(grid);
     const sizes = (value: string) => value.split(" ").map(Number.parseFloat);
     const gap = Number.parseFloat(style.rowGap);
-    const box = grid.getBoundingClientRect();
+    // The cards' rows, on the page grid's columns (a subgrid).
+    const content = grid.querySelector(".site-content") as Element;
+    const box = content.getBoundingClientRect();
     const columns = sizes(style.gridTemplateColumns);
-    const rowSizes = sizes(style.gridTemplateRows).slice(0, rowCount);
+    const rowSizes = sizes(getComputedStyle(content).gridTemplateRows).slice(
+      0,
+      rowCount
+    );
     const left =
       box.left +
       (box.width -
         columns.reduce((a, b) => a + b, 0) -
         gap * (columns.length - 1)) /
         2;
-    const top = box.top + Number.parseFloat(style.paddingTop);
     const items = [
-      ...grid.children,
-      ...(grid.querySelector("main")?.children ?? []),
+      ...content.children,
+      ...(content.querySelector("main")?.children ?? []),
     ]
       .filter((item) => getComputedStyle(item).display !== "contents")
       .map((item) => item.getBoundingClientRect())
@@ -58,7 +62,7 @@ async function gridHoles(page: Page, rows: number): Promise<string[]> {
     // Empty cells in reading order; those after the last item are the
     // list's end, not holes.
     const cells: { filled: boolean; name: string }[] = [];
-    let y = top;
+    let y = box.top;
     for (const [row, height] of rowSizes.entries()) {
       let x = left;
       for (const [column, width] of columns.entries()) {
@@ -98,7 +102,7 @@ async function clampedTitle(page: Page) {
 }
 
 for (const { cols, width } of WIDTHS) {
-  test(`the lead spans two units with no holes at ${width}px`, async ({
+  test(`the lead opens the page with no holes at ${width}px`, async ({
     page,
   }) => {
     await page.setViewportSize({ width, height: 1200 });
@@ -109,18 +113,22 @@ for (const { cols, width } of WIDTHS) {
       const nav = await page.locator(NAV).boundingBox();
       const lead = await page.locator(LEAD).first().boundingBox();
       const unit = nav?.width ?? 0;
-      // Two units and the gap between them; one unit high, like the nav.
-      expect(lead?.width ?? 0, route).toBeGreaterThan(unit * 2);
-      expect(lead?.width ?? 0, route).toBeLessThan(unit * 2 + 40);
+      const underPlate =
+        cols === 2 && (await page.locator("main .archive-head").count()) > 0;
+      // Two units wide and one high, like the nav; the other way round
+      // beside the nav at g2, where only one column is left.
+      const spread = cols > 2 || underPlate;
+      const [long, short] = spread
+        ? [lead?.width ?? 0, lead?.height ?? 0]
+        : [lead?.height ?? 0, lead?.width ?? 0];
+      expect(long, route).toBeGreaterThan(unit * 2);
+      expect(long, route).toBeLessThan(unit * 2 + 40);
       expect(
-        Math.abs((lead?.height ?? 0) - (nav?.height ?? 0)),
+        Math.abs(short - (spread ? (nav?.height ?? 0) : unit)),
         route
       ).toBeLessThan(2);
-      // Beside the nav from g3; in the first full row, under it, at g2.
       const top =
-        cols >= 3
-          ? (nav?.y ?? 0)
-          : (nav?.y ?? 0) + (nav?.height ?? 0) + ROW_GAP;
+        (nav?.y ?? 0) + (underPlate ? (nav?.height ?? 0) + ROW_GAP : 0);
       expect(Math.abs((lead?.y ?? 0) - top), route).toBeLessThan(1);
       expect(await gridHoles(page, 3), route).toEqual([]);
       expect(await clampedTitle(page), route).toMatchObject({

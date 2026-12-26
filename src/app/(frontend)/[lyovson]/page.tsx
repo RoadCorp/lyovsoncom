@@ -1,9 +1,9 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next/types";
 import {
+  GRID_SLOTS,
   GridCardActivitiesPreview,
   GridCardEmptyState,
-  LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME,
 } from "@/components/grid";
 import { JsonLd } from "@/components/json-ld";
 import { Pagination } from "@/components/Pagination";
@@ -109,7 +109,7 @@ async function PageContent({ params }: PageProps) {
       )}
       <GridCardActivitiesPreview
         activities={activities}
-        className={LYOVSON_ACTIVITIES_PREVIEW_RAIL_CLASS_NAME}
+        className={GRID_SLOTS.activitiesPreviewRail}
       />
       {totalPages > 1 ? (
         <Pagination

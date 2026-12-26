@@ -271,7 +271,7 @@ export function createEntityArchivePage<
 
   function Page(props: EntityArchivePageArgs<TParam>) {
     return (
-      <PublicPageBoundary>
+      <PublicPageBoundary skeleton={lead ? "listing" : "page"}>
         <PageContent {...props} />
       </PublicPageBoundary>
     );

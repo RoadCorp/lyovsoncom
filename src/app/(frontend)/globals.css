@@ -260,7 +260,8 @@
   --ease-exit: cubic-bezier(0.4, 0, 1, 1);
   --press-scale: 0.985;
 
-  /* Cards fit the grid's content box on mobile and keep 400px desktop units. */
+  /* Cards fit the grid's content box on mobile and keep 400px desktop units;
+     a tablet's two columns share its width (below). */
   --grid-unit: min(400px, 100cqw);
   --grid-gap: 1rem;
   /* Rows part wider than columns: a card's ornaments stand outside it at
@@ -293,6 +294,12 @@
   --rubric-tag-padding-block: 0.25rem;
   --rubric-tag-padding-inline: 0.4rem;
   color-scheme: light;
+}
+
+@media (min-width: 744px) {
+  :root {
+    --grid-unit: min(400px, calc((100cqw - var(--grid-gap)) / 2));
+  }
 }
 
 .dark {
@@ -700,7 +707,7 @@
   --color-scrim: var(--scrim);
   --color-scrim-foreground: var(--scrim-foreground);
   --breakpoint-g1: 420px;
-  --breakpoint-g2: 840px;
+  --breakpoint-g2: 744px;
   --breakpoint-g3: 1260px;
   --breakpoint-g4: 1680px;
   --breakpoint-g5: 2100px;
