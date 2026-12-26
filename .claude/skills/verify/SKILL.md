@@ -9,8 +9,7 @@ Done means observed evidence — report exact commands run and what you verified
 
 ## 1. Static & Security Gate
 
-- Run `pnpm check` (`lint`, `typecheck`, `audit`, `knip`), `pnpm test`, and `pnpm seo:check`.
-- Run `pnpm build` (against a Neon development branch, never production `main`) for any app, style, or config change.
+- Export a verified Neon development branch `POSTGRES_URL` and a non-production `PAYLOAD_SECRET`. Run `pnpm verify` for the revision, diff, static checks, unit tests, SEO checks and full build. Only CI prepares its disposable database.
 
 ## 2. Visual & Functional Check
 

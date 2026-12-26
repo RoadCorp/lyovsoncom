@@ -6,9 +6,9 @@ export default defineConfig({
   workers: 1,
   retries: 0,
   reporter: "list",
-  outputDir: "/private/tmp/lyovson-playwright-results",
+  outputDir: "tmp/lyovson-playwright-results",
   use: {
-    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://localhost:7300",
+    baseURL: process.env.PLAYWRIGHT_BASE_URL || "http://127.0.0.1:7300",
     trace: "retain-on-failure",
   },
   projects: [
