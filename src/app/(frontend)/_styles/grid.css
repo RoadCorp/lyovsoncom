@@ -379,16 +379,12 @@
     }
   }
 
-  /* A hero taller than two squares grows the plate's row, not the nav's,
-     which would part the nav from the plate. The page ends with its cards,
-     so a tall window's spare height does not reach the plate either. */
+  /* Beside a hero stand the nav and one more card. A hero taller than two
+     squares grows that card's row, not the nav's, which would part the two.
+     The page ends with its cards, so a tall window's spare height does not
+     reach that row either. */
   @media (744px <= width < 1260px) {
-    .site-content:has(
-        .grid-slot-profile-plate:not(
-            [style*="display: none"],
-            [style*="display: none"] *
-          )
-      ) {
+    .site-content:has(.grid-slot-hero) {
       grid-template-rows: auto 1fr;
       align-self: start;
     }
