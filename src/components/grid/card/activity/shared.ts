@@ -58,12 +58,6 @@ export function getActivityReference(activity: Activity): Reference | null {
   return typeof activity.reference === "object" ? activity.reference : null;
 }
 
-export function getActivityReferenceImage(reference: Reference | null) {
-  return reference?.image && typeof reference.image === "object"
-    ? reference.image
-    : null;
-}
-
 export function getActivityReferenceIcon(type: Reference["type"]): LucideIcon {
   return referenceTypeIcons[type] ?? LinkIcon;
 }

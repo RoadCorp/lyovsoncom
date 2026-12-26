@@ -1,19 +1,18 @@
-import {
-  REFERENCE_TYPE_LABELS,
-  referenceMediaSubject,
-  showsLogo,
-} from "@/collections/References/fields/type";
+import { REFERENCE_TYPE_LABELS } from "@/collections/References/fields/type";
 import { GridCard } from "@/components/grid/card";
 import { getActivityReferenceIcon } from "@/components/grid/card/activity/shared";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_CARD_ROWS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
-import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_THUMBNAIL_IMAGE_SIZE } from "@/components/Media/image-sizes";
+import {
+  hasReferencePicture,
+  ReferencePicture,
+} from "@/components/Media/reference-picture";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
-import { formatMatchSummary, formatPlaceOrEventMeta } from "@/utilities/match";
+import { formatMatchCaption, formatPlaceOrEventMeta } from "@/utilities/match";
 import { getReferenceTone } from "@/utilities/reference-taxonomy";
 import { referenceRoute, transitionTypes } from "@/utilities/routes";
 
@@ -58,15 +57,11 @@ export const GridCardReferences = ({
         const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
         const referenceTone = getReferenceTone(reference.type);
         const byline =
-          formatMatchSummary(reference) ??
+          formatMatchCaption(reference) ??
           formatPlaceOrEventMeta(reference) ??
           [reference.creator, reference.year].filter(Boolean).join(", ");
         const rowClass = GRID_CARD_ROWS[index];
 
-        const imageObj =
-          typeof reference.image === "object" && reference.image !== null
-            ? reference.image
-            : null;
         // What the reference is here: the page's own note on it (a part's
         // place, a member's role), else its summary. The picture's credit
         // stays with the picture, on the reference's page.
@@ -77,14 +72,11 @@ export const GridCardReferences = ({
             className="surface-row grid h-full grid-cols-3 grid-rows-1 gap-2"
             flush={true}
           >
-            {imageObj ? (
-              <Media
-                className="media-frame flex h-full items-center justify-center"
+            {hasReferencePicture(reference) ? (
+              <ReferencePicture
                 frame={MEDIA_FRAMES.thumbnail}
-                logo={showsLogo(reference.type)}
-                resource={imageObj}
+                reference={reference}
                 size={CARD_THUMBNAIL_IMAGE_SIZE}
-                subject={referenceMediaSubject(reference.type)}
               />
             ) : (
               <div className="relative isolate col-start-1 col-end-2 row-start-1 row-end-2 flex h-full items-center justify-center overflow-hidden">

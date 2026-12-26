@@ -143,6 +143,9 @@
 
   /* Logo images designed for white sit on this mat in both themes. */
   --logo-mat: oklch(0.978 0.006 86);
+  /* Type set on that mat (a match's scoreline): the day's ink in both
+     themes, as the mat is light in both. */
+  --logo-mat-ink: oklch(0.24 0.042 13);
   /* Pictures' mat (.media-frame): an ink hairline, and the tone pictures
      take on the page (none by day). */
   --media-hairline: color-mix(in oklab, var(--ink) 55%, var(--line-1));
@@ -578,6 +581,7 @@
     --surface-code: white;
     --surface-emphasis: white;
     --logo-mat: white;
+    --logo-mat-ink: black;
     --border: color-mix(in oklab, black 28%, white);
     --line-1: color-mix(in oklab, black 28%, white);
     --line-code: color-mix(in oklab, black 30%, white);
@@ -637,6 +641,12 @@
      optical size, scaling from 56px on phones to 88px on a wide plate. */
   --text-monument: clamp(3.5rem, 2.25rem + 5cqi, 5.5rem);
   --text-monument--line-height: 0.94;
+  /* A match's scoreline (.match-plate): a share of the plate's width, so it
+     keeps its place between the crests from a 72px row to a hero, and wider
+     where it has a line of its own beneath them. */
+  --text-score: 19cqi;
+  --text-score-stacked: 25cqi;
+  --text-score-note: max(var(--text-label), 4.5cqi);
   /* Code set inside running text, relative to it: Plex Mono's taller
      x-height reads larger than Newsreader's at the same size. */
   --text-code: 0.84em;

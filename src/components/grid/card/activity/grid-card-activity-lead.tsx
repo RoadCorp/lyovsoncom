@@ -1,21 +1,21 @@
 import type { ReactNode } from "react";
 import { ViewTransition } from "react";
-import {
-  referenceMediaSubject,
-  showsLogo,
-} from "@/collections/References/fields/type";
 import { CardByline } from "@/components/grid/card/caption";
 import { GridCardLead, leadTitleProps } from "@/components/grid/card/lead";
 import { IntentLink } from "@/components/intent-link";
-import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
+import {
+  hasReferencePicture,
+  ReferencePicture,
+} from "@/components/Media/reference-picture";
 import type { Activity } from "@/payload-types";
 import { getLyovsonFirstName } from "@/utilities/lyovson-person";
 import {
   formatMatchMeta,
   formatMatchScore,
   formatPlaceOrEventMeta,
+  getMatchCrests,
 } from "@/utilities/match";
 import { cleanReferenceDescription } from "@/utilities/reference-description";
 import {
@@ -36,7 +36,6 @@ import { getUniqueParticipants } from "./grid-card-activity-full";
 import {
   getActivityDateMeta,
   getActivityReference,
-  getActivityReferenceImage,
   getActivityTypeIcon,
   getActivityTypeLabel,
   UNKNOWN_ACTIVITY_REFERENCE_TITLE,
@@ -101,7 +100,6 @@ export function GridCardActivityLead({
   }
 
   const referenceTitle = reference?.title ?? UNKNOWN_ACTIVITY_REFERENCE_TITLE;
-  const image = getActivityReferenceImage(reference);
   const { dateLabel, dateValue } = getActivityDateMeta(activity);
   const typeLabel = getActivityTypeLabel(activity.activityType, {
     abandoned: activity.abandoned,
@@ -114,6 +112,7 @@ export function GridCardActivityLead({
   const titleProps = leadTitleProps(referenceTitle);
   const TypeIcon = getActivityTypeIcon(activity.activityType, reference?.type);
   const matchScore = formatMatchScore(reference);
+  const hasPlate = getMatchCrests(reference) !== null;
   const matchMeta = formatMatchMeta(reference);
   const placeOrEventMeta = formatPlaceOrEventMeta(reference);
   const activityContext = activity.context?.trim() || null;
@@ -131,7 +130,8 @@ export function GridCardActivityLead({
   const eyebrowMiddle = getLeadEyebrowMiddle({
     activityContext,
     creator: reference?.creator,
-    matchScore,
+    // The match plate shows the score; the label line has the competition.
+    matchScore: hasPlate ? null : matchScore,
   });
 
   return (
@@ -181,7 +181,7 @@ export function GridCardActivityLead({
         </footer>
       }
       media={
-        image ? (
+        hasReferencePicture(reference) ? (
           // Pointer shortcut only: the title link is the card's one tab stop.
           <IntentLink
             aria-hidden="true"
@@ -198,14 +198,11 @@ export function GridCardActivityLead({
               }
               {...frontendViewTransitionClasses.sharedMedia}
             >
-              <Media
-                className="media-frame flex h-full items-center justify-center"
+              <ReferencePicture
                 frame={MEDIA_FRAMES.lead}
-                logo={showsLogo(reference?.type ?? "")}
-                resource={image}
+                priority={priority}
+                reference={reference}
                 size={CARD_FULL_IMAGE_SIZE}
-                subject={referenceMediaSubject(reference?.type)}
-                {...(priority ? { priority } : {})}
               />
             </ViewTransition>
           </IntentLink>
@@ -225,6 +222,9 @@ export function GridCardActivityLead({
           >
             <h2 className={titleProps.className} style={titleProps.style}>
               {referenceTitle}
+              {hasPlate && matchScore ? (
+                <span className="sr-only">, {matchScore}</span>
+              ) : null}
             </h2>
           </ViewTransition>
         </IntentLink>

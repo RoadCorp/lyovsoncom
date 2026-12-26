@@ -1,15 +1,14 @@
 import { ViewTransition } from "react";
-import {
-  referenceMediaSubject,
-  showsLogo,
-} from "@/collections/References/fields/type";
 import { GridCard } from "@/components/grid/card";
 import { ClampWords } from "@/components/grid/card/caption";
 import { GridCardSection } from "@/components/grid/card/section";
 import { IntentLink } from "@/components/intent-link";
-import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_THUMBNAIL_IMAGE_SIZE } from "@/components/Media/image-sizes";
+import {
+  hasReferencePicture,
+  ReferencePicture,
+} from "@/components/Media/reference-picture";
 import { Lozenge } from "@/components/ornaments";
 import { cn } from "@/lib/utils";
 import type { Activity } from "@/payload-types";
@@ -25,7 +24,6 @@ import {
   getActivityDateMeta,
   getActivityReference,
   getActivityReferenceIcon,
-  getActivityReferenceImage,
   getActivityTypeIcon,
   getActivityTypeLabel,
   UNKNOWN_ACTIVITY_REFERENCE_TITLE,
@@ -77,7 +75,6 @@ export function GridCardActivitiesPreview({
         {renderableActivities.map(
           ({ activity, href, morphs, referenceSlug }) => {
             const reference = getActivityReference(activity);
-            const referenceImage = getActivityReferenceImage(reference);
             const referenceTitle =
               reference?.title ?? UNKNOWN_ACTIVITY_REFERENCE_TITLE;
             const referenceType = reference?.type ?? "other";
@@ -104,7 +101,7 @@ export function GridCardActivitiesPreview({
                   className="surface-row grid h-full grid-cols-3 grid-rows-1 gap-2"
                   flush={true}
                 >
-                  {referenceImage ? (
+                  {hasReferencePicture(reference) ? (
                     <ViewTransition
                       name={
                         morphs
@@ -113,13 +110,10 @@ export function GridCardActivitiesPreview({
                       }
                       {...frontendViewTransitionClasses.sharedMedia}
                     >
-                      <Media
-                        className="media-frame flex h-full items-center justify-center"
+                      <ReferencePicture
                         frame={MEDIA_FRAMES.thumbnail}
-                        logo={showsLogo(referenceType)}
-                        resource={referenceImage}
+                        reference={reference}
                         size={CARD_THUMBNAIL_IMAGE_SIZE}
-                        subject={referenceMediaSubject(referenceType)}
                       />
                     </ViewTransition>
                   ) : (

@@ -1,27 +1,27 @@
 import { ArrowLeft, ExternalLink } from "lucide-react";
 import type { ReactNode } from "react";
 import { Fragment, ViewTransition } from "react";
-import {
-  REFERENCE_TYPE_LABELS,
-  referenceMediaSubject,
-  showsLogo,
-} from "@/collections/References/fields/type";
+import { REFERENCE_TYPE_LABELS } from "@/collections/References/fields/type";
 import { AppLink } from "@/components/app-link";
 import { GridCard } from "@/components/grid/card";
 import { getActivityReferenceIcon } from "@/components/grid/card/activity/shared";
 import { GridCardSection } from "@/components/grid/card/section";
 import { GRID_HERO_PANELS } from "@/components/grid/layout";
 import { IntentLink } from "@/components/intent-link";
-import { Media } from "@/components/Media";
 import { MEDIA_FRAMES } from "@/components/Media/fit";
 import { CARD_FULL_IMAGE_SIZE } from "@/components/Media/image-sizes";
 import { MediaFallback } from "@/components/Media/media-fallback";
+import {
+  hasReferencePicture,
+  ReferencePicture,
+} from "@/components/Media/reference-picture";
 import { cn } from "@/lib/utils";
 import type { Reference } from "@/payload-types";
 import { formatShortDate } from "@/utilities/date";
 import {
   formatMatchScore,
   formatPlaceOrEventMeta,
+  getMatchCrests,
   getMatchParties,
 } from "@/utilities/match";
 import { cleanReferenceDescription } from "@/utilities/reference-description";
@@ -81,7 +81,8 @@ const capitalize = (text: string) =>
 function ReferenceByline({ reference }: { reference: Reference }) {
   const groups = groupCredits(reference.credits);
   if (groups.length === 0) {
-    return reference.creator ? (
+    // A match's creator is its competition, linked in its own line above.
+    return reference.creator && !getMatchParties(reference).competition ? (
       <p className="tone-muted text-sm">{reference.creator}</p>
     ) : null;
   }
@@ -123,7 +124,8 @@ function ReferenceMatchDetails({ reference }: { reference: Reference }) {
     return null;
   }
 
-  const score = formatMatchScore(reference);
+  // The match plate beside it already shows the score.
+  const score = getMatchCrests(reference) ? null : formatMatchScore(reference);
   const { competition } = getMatchParties(reference);
   const round = reference.round?.trim() || null;
   const venue = reference.venue?.trim() || null;
@@ -176,10 +178,6 @@ export const GridCardHeroReference = ({
     return null;
   }
 
-  const image =
-    reference.image && typeof reference.image === "object"
-      ? reference.image
-      : null;
   const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
   const referenceTone = getReferenceTone(reference.type);
   const host = reference.url ? linkHost(reference.url) : null;
@@ -225,15 +223,12 @@ export const GridCardHeroReference = ({
           name={getReferenceMediaTransitionName(reference.slug)}
           {...frontendViewTransitionClasses.sharedMedia}
         >
-          {image ? (
-            <Media
-              className="media-frame flex h-full items-center justify-center"
+          {hasReferencePicture(reference) ? (
+            <ReferencePicture
               frame={MEDIA_FRAMES.hero}
-              logo={showsLogo(reference.type)}
               priority={true}
-              resource={image}
+              reference={reference}
               size={CARD_FULL_IMAGE_SIZE}
-              subject={referenceMediaSubject(reference.type)}
             />
           ) : (
             <MediaFallback

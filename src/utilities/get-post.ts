@@ -2,6 +2,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import type { PaginatedDocs } from "payload";
 import type { Post } from "@/payload-types";
 import { publishedPostsWhere } from "@/utilities/content-queries";
+import { hydrateReferenceImages } from "@/utilities/hydrate-reference-images";
 import { getPayloadClient } from "@/utilities/payload-client";
 import type { PostSummary } from "@/utilities/post-summary";
 import { postSummarySelect } from "@/utilities/post-summary";
@@ -32,7 +33,12 @@ export async function getPost(slug: string): Promise<Post | null> {
     overrideAccess: true,
   });
 
-  return (response.docs[0] as Post) || null;
+  const post = (response.docs[0] as Post) || null;
+  await hydrateReferenceImages(payload, [
+    ...(post?.reference ?? []),
+    ...(post?.references ?? []),
+  ]);
+  return post;
 }
 
 export async function getLatestPosts(

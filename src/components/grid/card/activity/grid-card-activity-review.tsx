@@ -22,7 +22,13 @@ interface GridCardActivityReviewProps {
 const RATING_MAX = 10;
 const STAR_COUNT = 5;
 const POINTS_PER_STAR = RATING_MAX / STAR_COUNT;
-const REVIEW_EXCERPT_MAX_CHARS = 520;
+// A review is set as large as its length lets it sit in the square card;
+// past the last step it keeps the reading size and the card grows.
+const REVIEW_VOICES = [
+  { className: "text-xl", maxChars: 130 },
+  { className: "text-lg", maxChars: 280 },
+  { className: "text-base", maxChars: Number.POSITIVE_INFINITY },
+] as const;
 
 function buildStarKeys(prefix: string, count: number): string[] {
   return Array.from({ length: count }, (_, index) => `${prefix}-${index + 1}`);
@@ -97,15 +103,12 @@ export function GridCardActivityReview({
   const name = lyovson?.name || "Unknown";
   const firstName = getLyovsonFirstName(name);
   const username = lyovson?.username;
-  const hasNote = Boolean(review.note && review.note.trim().length > 0);
+  const note = review.note?.trim() ?? "";
+  const hasNote = note.length > 0;
   const rating: number | null =
     typeof review.rating === "number" ? review.rating : null;
 
-  const noteText = review.note || "";
-  const isTruncated = noteText.length > REVIEW_EXCERPT_MAX_CHARS;
-  const excerpt = isTruncated
-    ? noteText.slice(0, REVIEW_EXCERPT_MAX_CHARS).trimEnd()
-    : noteText;
+  const voice = REVIEW_VOICES.find(({ maxChars }) => note.length <= maxChars);
 
   // A review is a quotation signed by its reviewer: the note on the well,
   // the signature and the score beneath it on the card's paper.
@@ -113,33 +116,34 @@ export function GridCardActivityReview({
     <GridCard
       aria-label={`${firstName}'s review`}
       as="article"
-      className={cn("grid-card--review", className)}
+      // Square from g2, taller for a long review, its own height on a phone.
+      className={cn(
+        "grid-card--review g2:min-h-(--grid-card-1x1) min-h-72",
+        className
+      )}
+      variant="content"
     >
       <GridCardSection
         className={cn(
-          "review-note-panel flex h-full flex-col overflow-hidden",
+          "review-note-panel flex h-full flex-col",
           hasNote && "ornament-braid-rail"
         )}
         flush={true}
       >
         {hasNote ? (
-          <blockquote className="relative flex h-full flex-col justify-start py-5 ps-7 pe-5">
+          <blockquote className="flex flex-1 flex-col justify-center gap-3 py-6 ps-8 pe-6">
             <Quote
               aria-hidden="true"
-              className="review-quote-mark absolute top-4 left-6 h-4 w-4 rotate-180 opacity-60"
+              className="review-quote-mark h-5 w-5 shrink-0 rotate-180"
             />
-            <p className="review-note-copy overflow-hidden ps-6 pe-2 text-left font-serif text-base text-pretty break-words whitespace-pre-line not-italic">
-              {excerpt}
+            <p
+              className={cn(
+                "review-note-copy text-pretty break-words whitespace-pre-line",
+                voice?.className
+              )}
+            >
+              {note}
             </p>
-
-            {isTruncated ? (
-              <>
-                <div className="content-fade-bottom pointer-events-none absolute inset-x-0 bottom-0 h-14" />
-                <span className="tone-muted pointer-events-none absolute right-6 bottom-4 text-xs">
-                  ...
-                </span>
-              </>
-            ) : null}
           </blockquote>
         ) : (
           <div className="flex h-full flex-col items-center justify-center gap-3 px-6 py-6">

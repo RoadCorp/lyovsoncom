@@ -17,8 +17,12 @@ import {
   getActivityTypeLabel,
 } from "./shared";
 
-/** Notes up to this length fill the card at the display size. */
-const SHORT_NOTE_CHARS = 90;
+/**
+ * A note past this length (about four lines of the card) is a report to
+ * read, set from the left in place of the finish day; a shorter one is a
+ * fact about the day ("With Lili.") and sits beneath it.
+ */
+const REMARK_MAX_CHARS = 150;
 
 const FORMAT_LABELS: Record<NonNullable<Activity["format"]>, string> = {
   audiobook: "Audiobook",
@@ -65,34 +69,14 @@ function EntryByline({ activity }: { activity: Activity }) {
   );
 }
 
-/** The notes, else the finish day, else word that it is under way. */
-function EntryCentre({
+/** The day it was finished, else word that it is under way or set aside. */
+function EntryStatus({
   activity,
   finish,
 }: {
   activity: Activity;
   finish: ReturnType<typeof getFinishDateParts>;
 }) {
-  if (activity.notes) {
-    // A short note is set large, as an epigraph; a longer one at the size
-    // that keeps it whole in the card.
-    const long =
-      extractLexicalText(activity.notes).trim().length > SHORT_NOTE_CHARS;
-    return (
-      <div
-        className={cn(
-          "register-entry-notes",
-          long && "register-entry-notes--long"
-        )}
-      >
-        <RichText
-          content={activity.notes}
-          enableGutter={false}
-          enableProse={true}
-        />
-      </div>
-    );
-  }
   if (finish) {
     return (
       <p className="register-entry-date">
@@ -107,17 +91,19 @@ function EntryCentre({
       </p>
     );
   }
-  if (activity.abandoned) {
-    return <p className="register-entry-pending">Set aside</p>;
-  }
-  return <p className="register-entry-pending">Still under way</p>;
+  return (
+    <p className="register-entry-pending">
+      {activity.abandoned ? "Set aside" : "Still under way"}
+    </p>
+  );
 }
 
 /**
  * One activity on its reference hub, set as an entry in a register: what
- * was done and when on the label line, the notes (or, without notes, the
- * day it was finished) at the centre, and who did it beneath. Old activity
- * URLs redirect to its anchor.
+ * was done and when on the label line, the day it was finished with any
+ * short note (or a long note, to read) at the centre, and who did it
+ * beneath. Notes record facts, so they take the reading size; the display
+ * voice is the review's. Old activity URLs redirect to its anchor.
  */
 export function GridCardActivityEntry({
   activity,
@@ -140,9 +126,16 @@ export function GridCardActivityEntry({
   const finishDateParts = getFinishDateParts(activity);
   const { dateLabel, dateValue } = getActivityDateMeta(activity);
   const workTitle = referenceTitle ?? getActivityReference(activity)?.title;
-  // Without notes the finish day is the entry's centre; the label line
-  // doesn't repeat it.
-  const datedInBody = !activity.notes && finishDateParts !== null;
+  const noteLength = extractLexicalText(activity.notes).trim().length;
+  const isReport = noteLength > REMARK_MAX_CHARS;
+  // A cleared editor leaves an empty paragraph; a picture, a video or a
+  // quote is a note without any text of its own.
+  const hasNote =
+    noteLength > 0 ||
+    activity.notes?.root.children.some(({ type }) => type !== "paragraph");
+  // The finish day is the entry's centre unless a report takes its place;
+  // the label line doesn't repeat it.
+  const datedInBody = !isReport && finishDateParts !== null;
   const emptyDateStatus = activity.abandoned ? "Set aside" : "In progress";
   const entryLabel = dateLabel
     ? `${activityLabel}, ${dateLabel}`
@@ -186,7 +179,23 @@ export function GridCardActivityEntry({
           {workTitle ? (
             <h2 className="register-entry-title">{workTitle}</h2>
           ) : null}
-          <EntryCentre activity={activity} finish={finishDateParts} />
+          {isReport ? null : (
+            <EntryStatus activity={activity} finish={finishDateParts} />
+          )}
+          {activity.notes && hasNote ? (
+            <div
+              className={cn(
+                "register-entry-notes",
+                isReport && "register-entry-notes--report"
+              )}
+            >
+              <RichText
+                content={activity.notes}
+                enableGutter={false}
+                enableProse={true}
+              />
+            </div>
+          ) : null}
         </div>
 
         <EntryByline activity={activity} />

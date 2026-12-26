@@ -1,10 +1,12 @@
 import { describe, expect, it } from "vitest";
 import type { Reference } from "@/payload-types";
 import {
+  formatMatchCaption,
   formatMatchMeta,
   formatMatchScore,
   formatMatchSummary,
   formatPlaceOrEventMeta,
+  getMatchCrests,
   getMatchParties,
 } from "./match";
 
@@ -167,6 +169,33 @@ describe("match utilities", () => {
       competition: null,
       home: null,
     });
+  });
+
+  it("draws a match by its crests only when it has the pair, and then leaves the score to them", () => {
+    const final = {
+      ...baseMatch,
+      scoreAway: 1,
+      scoreHome: 2,
+      status: "final",
+    } as Reference;
+    expect(getMatchCrests(final)).toBeNull();
+    expect(formatMatchCaption(final)).toBe(
+      "2–1 · Premier League · Matchday 13 · St. James' Park"
+    );
+
+    const crested = {
+      ...final,
+      away: { ...manUnited, image: { id: 2 } },
+      home: { ...newcastle, image: { id: 1 } },
+    } as unknown as Reference;
+    expect(getMatchCrests(crested)).toMatchObject({
+      away: { title: "Manchester United" },
+      home: { title: "Newcastle United" },
+    });
+    expect(formatMatchCaption(crested)).toBe(
+      "Premier League · Matchday 13 · St. James' Park"
+    );
+    expect(getMatchCrests({ ...crested, home: 101 })).toBeNull();
   });
 
   it("formats location and venue metadata for place and event references", () => {

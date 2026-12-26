@@ -106,6 +106,15 @@ describe.each(Object.entries(themes))("%s theme", (_theme, tokens) => {
     }
   });
 
+  test("a match's scoreline reads at 4.5:1 on the logo mat", () => {
+    expect(
+      contrastRatio(
+        lab(opaque("--logo-mat-ink", tokens)),
+        lab(opaque("--logo-mat", tokens))
+      )
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
   test.each(CODE_MAT_TEXT)("%s reads at 4.5:1 on the code mat", (role) => {
     expect(
       contrastRatio(
