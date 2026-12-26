@@ -35,7 +35,7 @@ const HERO_ROW_BETWEEN_RE =
   /justify-between[^>]*>[\s\S]*?eyebrow-list[\s\S]*?hero-back-link/u;
 const IMG_SRC_YTIMG_RE = /img-src[^;]*i\.ytimg\.com/u;
 const CARD_DEK_MARKUP_RE = /class="card-dek"[^>]*>(?<markup>.*?)<\/p>/u;
-const CARD_DEK_CLAMP_TWO_RE = /\.card-dek\s*\{[^}]*-webkit-line-clamp:\s*2;/u;
+const CARD_DEK_CLAMP_RE = /\.card-dek\s*\{[^}]*-webkit-line-clamp:\s*3;/u;
 const MONUMENT_TOKEN_RE = /^\s*--text-monument:/mu;
 
 function extractAtRule(css: string, header: string): string {
@@ -196,7 +196,7 @@ describe("long-form reading and print contracts", () => {
       const dekMarkup = html.match(CARD_DEK_MARKUP_RE)?.groups?.markup;
       expect(dekMarkup).toBe(samplePost.description);
       expect(dekMarkup).not.toContain("clamp-word");
-      expect(cardsCss).toMatch(CARD_DEK_CLAMP_TWO_RE);
+      expect(cardsCss).toMatch(CARD_DEK_CLAMP_RE);
     });
   });
 

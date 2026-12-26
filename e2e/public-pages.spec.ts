@@ -154,7 +154,7 @@ test("a reference with a single entry is composed, not left alone", async ({
     )
   ).not.toContain("/references/ted-lasso");
   await expect(
-    main.locator(".surface-card-legend", { hasText: "Ledger" })
+    main.locator(".surface-card-legend", { hasText: "Browse" })
   ).toBeVisible();
   // Row two holds no hole at g3: the entry and both cards fill it.
   const hero = await main.locator(".grid-slot-hero").boundingBox();

@@ -323,7 +323,7 @@ export interface Post {
    */
   featuredImage?: (number | null) | Media;
   /**
-   * Cards show about two lines, so put the point in the first 90 characters
+   * Cards show two or three lines, so put the point in the first 90 characters
    */
   description?: string | null;
   /**

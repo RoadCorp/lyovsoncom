@@ -70,7 +70,7 @@ export const Posts: CollectionConfig = {
       admin: {
         position: "sidebar",
         description:
-          "Cards show about two lines, so put the point in the first 90 characters",
+          "Cards show two or three lines, so put the point in the first 90 characters",
       },
     },
     seoField,

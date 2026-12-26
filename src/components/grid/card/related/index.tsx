@@ -9,6 +9,7 @@ import { PostDrillInLink } from "@/components/post-transitions/post-drill-in-lin
 import { PostTransitionBoundary } from "@/components/post-transitions/post-transition-boundary";
 import { cn } from "@/lib/utils";
 import { formatShortDate } from "@/utilities/date";
+import { getPostLabel } from "@/utilities/post-label";
 import type { PostSummary } from "@/utilities/post-summary";
 import { postRoute } from "@/utilities/routes";
 
@@ -70,11 +71,8 @@ export const GridCardRelatedPosts = ({
                 ) : null}
                 <div className="col-start-2 col-end-4 row-start-1 row-end-2 flex flex-col justify-center gap-1 py-2 pe-3.5">
                   <p className="type-eyebrow flex items-center gap-1.5">
-                    <span
-                      className="card-eyebrow"
-                      data-post-type={post.type || "article"}
-                    >
-                      {post.type || "article"}
+                    <span className="card-eyebrow" data-post-type={post.type}>
+                      {getPostLabel(post)}
                     </span>
                     {dateLabel ? (
                       <>

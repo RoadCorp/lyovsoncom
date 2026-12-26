@@ -61,11 +61,6 @@ export const GridCardPostLedger = ({
             return (
               <IntentLink
                 aria-current={isActive ? "page" : undefined}
-                aria-label={
-                  isActive
-                    ? `Showing ${label} (${count}). Click to show all posts`
-                    : `Filter posts by ${label} (${count})`
-                }
                 className={cn(
                   "surface-row ui-interactive group relative flex items-center justify-between gap-3 px-4 py-3",
                   isActive && "activity-seal-panel--active"

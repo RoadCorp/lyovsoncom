@@ -83,10 +83,7 @@ export function GridCardLead({
             {title}
             {dek ? (
               <p
-                className={cn(
-                  "lead-dek tone-muted text-base",
-                  typeset && "max-w-[46ch]"
-                )}
+                className={cn("standfirst lead-dek", typeset && "max-w-[46ch]")}
               >
                 {/* Whole words, so the clamp never ends inside one. */}
                 {typeof dek === "string" ? <ClampWords text={dek} /> : dek}

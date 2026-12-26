@@ -26,6 +26,7 @@ import {
 } from "@/utilities/get-activity";
 import { getLatestPosts, getPostCount } from "@/utilities/get-post";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
+import { getPostLabel } from "@/utilities/post-label";
 import {
   absoluteUrl,
   activitiesRoute,
@@ -100,7 +101,7 @@ async function NowPageContent() {
   const collectionPageSchema = generateCollectionPageSchema({
     name: "Now & Lately",
     description:
-      "A living ledger of what Rafa and Jess Lyóvson have been reading, watching, listening to, playing, and writing lately.",
+      "What Rafa and Jess Lyóvson are reading, watching, playing and writing at the moment, and what they finished lately.",
     url: absoluteUrl(nowRoute()),
     itemCount: schemaItems.length,
     items: schemaItems,
@@ -122,7 +123,7 @@ async function NowPageContent() {
             <p className="type-eyebrow flex items-center gap-2">
               <span className="card-eyebrow">Now</span>
               <Lozenge className="ornament-gilt" size={6} />
-              <span className="tone-muted">Living Ledger</span>
+              <span className="tone-muted">Updated as we go</span>
             </p>
 
             <div className="space-y-3">
@@ -130,9 +131,8 @@ async function NowPageContent() {
                 Now &amp; Lately
               </h1>
               <p className="tone-body text-sm leading-relaxed">
-                An always-current snapshot of what we have been reading,
-                watching, listening to, playing, and publishing across the
-                archive.
+                What we are reading, watching and playing at the moment, and
+                what we finished lately.
               </p>
             </div>
 
@@ -197,11 +197,8 @@ async function NowPageContent() {
                   flush={true}
                 >
                   <p className="type-eyebrow flex items-center gap-2">
-                    <span
-                      className="card-eyebrow"
-                      data-post-type={post.type || "article"}
-                    >
-                      {post.type || "article"}
+                    <span className="card-eyebrow" data-post-type={post.type}>
+                      {getPostLabel(post)}
                     </span>
                     {dateLabel ? (
                       <>
@@ -254,11 +251,11 @@ export const metadata: Metadata = {
   ...buildSeoMetadata({
     title: "Now & Lately",
     description:
-      "A living ledger of what Rafa and Jess Lyóvson have been reading, watching, listening to, playing, and writing lately.",
+      "What Rafa and Jess Lyóvson are reading, watching, playing and writing at the moment, and what they finished lately.",
     canonicalPath: nowRoute(),
     image: {
       url: buildDynamicOgImageUrl({
-        eyebrow: "Living Ledger",
+        eyebrow: "Now",
         title: "Now & Lately",
         meta: "Recent reading, watching, listening, playing & writing",
       }),

@@ -296,9 +296,7 @@ export const GridCardHeroReference = ({
             <ReferenceByline reference={reference} />
             <ReferenceWholes reference={reference} />
             {cleanedDescription ? (
-              <p className="tone-muted line-clamp-3 text-sm">
-                {cleanedDescription}
-              </p>
+              <p className="standfirst line-clamp-3">{cleanedDescription}</p>
             ) : null}
           </div>
           {externalLinks.length > 0 ? (

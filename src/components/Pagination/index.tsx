@@ -1,4 +1,4 @@
-import { ChevronsLeft, ChevronsRight } from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { ViewTransition } from "react";
 import { AppLink } from "@/components/app-link";
 import { GridCard, GridCardSection } from "@/components/grid";
@@ -18,38 +18,29 @@ interface PaginationProps {
   totalPages: number;
 }
 
-const MAX_WINDOW_SIZE = 7;
-const WINDOW_RADIUS = Math.floor(MAX_WINDOW_SIZE / 2);
+const MAX_PAGES_SHOWN = 7;
 
-function buildPageWindow(page: number, totalPages: number): number[] {
-  if (totalPages <= 0) {
-    return [];
+/** Every page up to seven; past that the ends, the current page's
+    neighbours, and a gap wherever pages are left out. */
+function getPageEntries(page: number, totalPages: number): (number | "gap")[] {
+  const pages = Array.from({ length: totalPages }, (_, index) => index + 1);
+  if (totalPages <= MAX_PAGES_SHOWN) {
+    return pages;
   }
-
-  if (totalPages <= MAX_WINDOW_SIZE) {
-    return Array.from({ length: totalPages }, (_, index) => index + 1);
-  }
-
-  let start = Math.max(1, page - WINDOW_RADIUS);
-  let end = start + MAX_WINDOW_SIZE - 1;
-
-  if (end > totalPages) {
-    end = totalPages;
-    start = Math.max(1, end - (MAX_WINDOW_SIZE - 1));
-  }
-
-  const pages: number[] = [];
-  for (let current = start; current <= end; current += 1) {
-    pages.push(current);
-  }
-
-  return pages;
+  const shown = pages.filter(
+    (entry) =>
+      entry === 1 || entry === totalPages || Math.abs(entry - page) <= 1
+  );
+  return shown.flatMap((entry, index) =>
+    index > 0 && entry - shown[index - 1] > 1 ? ["gap", entry] : [entry]
+  );
 }
 
 /**
  * Framed pagination ledger: the page rubric at top, centred buttons for only
- * the pages that exist (no empty wells), and first/last controls beneath a
- * hairline. Content-sized on phones and a full square from g2.
+ * the pages that exist (no empty wells), and Newer and Older beneath a
+ * hairline. Content-sized on phones and a full square from g2, where it
+ * fills the last cell of the listing's rows (POSTS_PER_PAGE).
  */
 export function Pagination({
   className,
@@ -59,7 +50,6 @@ export function Pagination({
   totalItems,
   totalPages,
 }: PaginationProps) {
-  const pages = buildPageWindow(page, totalPages);
   const hasPrev = page > 1;
   const hasNext = page < totalPages;
   const countText =
@@ -101,7 +91,15 @@ export function Pagination({
           <div className="flex flex-1 flex-col items-center justify-center gap-4 py-2">
             <EternityKnot className="ornament-gilt" />
             <div className="pagination-pages">
-              {pages.map((pageNumber) => {
+              {getPageEntries(page, totalPages).map((pageNumber, index) => {
+                if (pageNumber === "gap") {
+                  return (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: a gap has no identity but its place.
+                    <span aria-hidden="true" key={`gap-${index}`}>
+                      …
+                    </span>
+                  );
+                }
                 const isCurrent = pageNumber === page;
 
                 if (isCurrent) {
@@ -132,7 +130,7 @@ export function Pagination({
 
                 return (
                   <AppLink
-                    aria-label={`Go to page ${pageNumber}`}
+                    aria-label={`Page ${pageNumber}`}
                     className="pagination-page surface-row ui-interactive"
                     href={getPageHref(pageNumber)}
                     key={`page-${pageNumber}`}
@@ -155,22 +153,22 @@ export function Pagination({
           <div className="hero-footer flex items-center justify-between gap-3 pt-3">
             {hasPrev ? (
               <AppLink
-                aria-label="Go to first page"
                 className="ui-meta-link type-eyebrow"
-                href={getPageHref(1)}
+                href={getPageHref(page - 1)}
                 prefetch={null}
+                rel="prev"
                 transitionTypes={[transitionTypes.paginationPrev]}
               >
-                <ChevronsLeft aria-hidden="true" className="h-4 w-4" />
-                <span>First</span>
+                <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+                <span>Newer</span>
               </AppLink>
             ) : (
               <span
                 aria-disabled="true"
                 className="tone-muted type-eyebrow inline-flex min-h-6 items-center gap-1.5 opacity-45"
               >
-                <ChevronsLeft aria-hidden="true" className="h-4 w-4" />
-                <span>First</span>
+                <ArrowLeft aria-hidden="true" className="h-4 w-4" />
+                <span>Newer</span>
               </span>
             )}
 
@@ -178,22 +176,22 @@ export function Pagination({
 
             {hasNext ? (
               <AppLink
-                aria-label="Go to last page"
                 className="ui-meta-link type-eyebrow"
-                href={getPageHref(totalPages)}
+                href={getPageHref(page + 1)}
                 prefetch={null}
+                rel="next"
                 transitionTypes={[transitionTypes.paginationNext]}
               >
-                <span>Last</span>
-                <ChevronsRight aria-hidden="true" className="h-4 w-4" />
+                <span>Older</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </AppLink>
             ) : (
               <span
                 aria-disabled="true"
                 className="tone-muted type-eyebrow inline-flex min-h-6 items-center gap-1.5 opacity-45"
               >
-                <span>Last</span>
-                <ChevronsRight aria-hidden="true" className="h-4 w-4" />
+                <span>Older</span>
+                <ArrowRight aria-hidden="true" className="h-4 w-4" />
               </span>
             )}
           </div>

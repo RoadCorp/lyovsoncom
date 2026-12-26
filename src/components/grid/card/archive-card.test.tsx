@@ -81,6 +81,7 @@ const LINK = /<a\b[^>]*>/gu;
 const TAB_STOP = /tabindex="-1"/u;
 const HREF = /href="(?<href>[^"]*)"/u;
 const DEK = /class="card-dek"[^>]*>(?<markup>.*?)<\/p>/u;
+const CARD_EYEBROW = /class="card-eyebrow"[^>]*>(?<text>[^<]*)</u;
 const TAG = /<[^>]+>/gu;
 const EYEBROW_TIME = /<time[^>]*class="[^"]*\btype-eyebrow\b[^"]*"/u;
 
@@ -159,6 +160,22 @@ describe("square archive cards", () => {
       />
     );
     expect(dek(jessOnly.html)).toBe("Bill Bryson · 2003");
+  });
+
+  it("names a post by what the archive does not already say", () => {
+    const eyebrow = (summary: PostSummary) =>
+      renderToStaticMarkup(<GridCardPostFull post={summary} />).match(
+        CARD_EYEBROW
+      )?.groups?.text;
+    expect(eyebrow(post)).toBe("Design");
+    expect(eyebrow({ ...post, type: "review" } as PostSummary)).toBe("review");
+    expect(eyebrow({ ...post, topics: [] } as PostSummary)).toBe("article");
+  });
+
+  it("credits an activity to its people, not as if they wrote it", () => {
+    const { html } = render(cases[1][1]);
+    expect(html.replace(TAG, "")).not.toContain("by Rafa");
+    expect(render(cases[0][1]).html.replace(TAG, "")).toContain("by Rafa");
   });
 
   it("leaves the dek out when there is nothing to say", () => {

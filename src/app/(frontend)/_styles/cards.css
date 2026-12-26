@@ -179,12 +179,22 @@
     display: -webkit-box;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    -webkit-line-clamp: 2;
+    -webkit-line-clamp: 3;
     font-family: var(--font-display);
     font-size: var(--text-base);
     font-style: italic;
     line-height: 1.3;
     color: var(--fg-muted);
+  }
+
+  /* The same italic under a lead's or a page's title, a size up. */
+  .standfirst {
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-style: italic;
+    line-height: 1.4;
+    color: var(--fg-muted);
+    text-wrap: pretty;
   }
 
   /* Keep a person's mono voice intact when applied to their card dek (/about). */

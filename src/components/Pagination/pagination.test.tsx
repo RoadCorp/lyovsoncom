@@ -20,24 +20,32 @@ function linkLabelled(links: string[], label: string) {
 }
 
 describe("Pagination controls", () => {
-  it("pairs double chevrons with the first and last pages", () => {
+  it("leads to the newer and older pages", () => {
     const links = renderLinks(10, 20);
-    const first = linkLabelled(links, "Go to first page");
-    const last = linkLabelled(links, "Go to last page");
+    const newer = links.find((link) => link.includes("Newer"));
+    const older = links.find((link) => link.includes("Older"));
 
-    expect(first).toContain('href="/posts/page/1"');
-    expect(first).toContain("lucide-chevrons-left");
-    expect(last).toContain('href="/posts/page/20"');
-    expect(last).toContain("lucide-chevrons-right");
+    expect(newer).toContain('href="/posts/page/9"');
+    expect(newer).toContain('rel="prev"');
+    expect(older).toContain('href="/posts/page/11"');
+    expect(older).toContain('rel="next"');
   });
 
-  it("disables both ends on their own boundary", () => {
-    expect(
-      linkLabelled(renderLinks(1, 20), "Go to first page")
-    ).toBeUndefined();
-    expect(
-      linkLabelled(renderLinks(20, 20), "Go to last page")
-    ).toBeUndefined();
+  it("offers no newer page on the first and no older one on the last", () => {
+    expect(renderLinks(1, 20).some((link) => link.includes("Newer"))).toBe(
+      false
+    );
+    expect(renderLinks(20, 20).some((link) => link.includes("Older"))).toBe(
+      false
+    );
+  });
+
+  it("keeps the first and last pages in reach of a long archive", () => {
+    const links = renderLinks(10, 20);
+    for (const page of [1, 9, 11, 20]) {
+      expect(linkLabelled(links, `Page ${page}`)).toBeDefined();
+    }
+    expect(linkLabelled(links, "Page 5")).toBeUndefined();
   });
 
   it("leaves no empty bordered wells when totalPages is small and shows a Page X of Y rubric", () => {

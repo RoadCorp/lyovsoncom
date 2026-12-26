@@ -92,12 +92,12 @@ function renderKindLedger({
       aria-label="Filter activities by kind"
       as="nav"
       className={cn("grid-card--phone-auto", className)}
-      frameLabel={isFiltered ? "Ledger · Filtered" : "Ledger"}
+      frameLabel={isFiltered ? "Browse · Filtered" : "Browse"}
     >
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-3">
         <div
           className={cn(
-            "grid gap-1.5",
+            "grid flex-1 auto-rows-fr gap-1.5",
             useTwoColumns ? "grid-cols-2" : "grid-cols-1"
           )}
         >
@@ -113,11 +113,6 @@ function renderKindLedger({
             return (
               <IntentLink
                 aria-current={isActive ? "page" : undefined}
-                aria-label={
-                  isActive
-                    ? `Showing ${meta.pluralLabel} (${count}). Click to show all activities`
-                    : `Filter activities by ${meta.pluralLabel} (${count})`
-                }
                 className={cn(
                   "surface-row ui-interactive group relative flex items-center justify-between gap-1.5 px-2.5 py-2",
                   isActive && "activity-seal-panel--active"
@@ -147,6 +142,9 @@ function renderKindLedger({
                   <span className="tone-heading font-mono text-xs font-semibold tabular-nums">
                     {count}
                   </span>
+                  {isActive ? (
+                    <span className="sr-only">, show all activities</span>
+                  ) : null}
                 </span>
                 <span
                   aria-hidden="true"
@@ -161,26 +159,32 @@ function renderKindLedger({
         {visibleYears.length > 1 || showDirectoryLink ? (
           <div className="hero-footer flex flex-wrap items-center justify-between gap-2 pt-2">
             {visibleYears.length > 1 ? (
-              <div className="flex flex-wrap items-center gap-2">
-                {visibleYears.map(({ count, year }) => {
+              <ul className="flex flex-wrap items-center gap-x-2.5">
+                {visibleYears.map(({ count, year }, index) => {
                   const isYearActive = activeYear === year;
                   return (
-                    <IntentLink
-                      aria-current={isYearActive ? "page" : undefined}
-                      className={cn(
-                        "ui-meta-link type-eyebrow font-mono tabular-nums",
-                        isYearActive && "ornament-gilt font-semibold"
-                      )}
-                      href={isYearActive ? baseHref : activitiesYearRoute(year)}
-                      key={year}
-                      title={`${year} (${count})`}
-                      transitionTypes={[transitionTypes.section]}
-                    >
-                      {year}
-                    </IntentLink>
+                    <li className="flex items-center gap-2.5" key={year}>
+                      {index > 0 ? (
+                        <Lozenge className="ornament-gilt" size={5} />
+                      ) : null}
+                      <IntentLink
+                        aria-current={isYearActive ? "page" : undefined}
+                        className={cn(
+                          "ui-meta-link type-eyebrow tabular-nums",
+                          isYearActive && "ornament-gilt font-semibold"
+                        )}
+                        href={
+                          isYearActive ? baseHref : activitiesYearRoute(year)
+                        }
+                        title={`${year} (${count})`}
+                        transitionTypes={[transitionTypes.section]}
+                      >
+                        <span>{year}</span>
+                      </IntentLink>
+                    </li>
                   );
                 })}
-              </div>
+              </ul>
             ) : (
               <span />
             )}
@@ -191,7 +195,7 @@ function renderKindLedger({
                 href={referencesRoute()}
                 transitionTypes={[transitionTypes.section]}
               >
-                <span>Directory</span>
+                <span>All references</span>
                 <ArrowRight aria-hidden="true" className="h-3 w-3" />
               </IntentLink>
             ) : null}
@@ -235,7 +239,7 @@ export const GridCardActivityLedger = (props: GridCardActivityLedgerProps) => {
         LEDGER_LAYOUTS[visibleTypes.length],
         className
       )}
-      frameLabel={activeType ? "Ledger · Filtered" : "Ledger"}
+      frameLabel={activeType ? "Browse · Filtered" : "Browse"}
     >
       {visibleTypes.map((type) => {
         const Icon = getActivityTypeIcon(type);

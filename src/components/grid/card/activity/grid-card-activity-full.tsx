@@ -223,7 +223,7 @@ export const GridCardActivityFull = ({
 
   return (
     <GridCardCaptioned
-      byline={<CardByline people={people} />}
+      byline={<CardByline byAuthors={false} people={people} />}
       className={className}
       dek={getActivityDek(activity, referenceObj)}
       eyebrow={
