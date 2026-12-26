@@ -801,11 +801,7 @@
     justify-content: center;
     color: var(--fg-heading);
     background: var(--surface-3);
-    border-color: color-mix(
-      in oklab,
-      var(--line-1) 72%,
-      var(--accent-meta) 28%
-    );
+    border-color: color-mix(in oklab, var(--line-1) 72%, var(--accent-ink) 28%);
     border-radius: 999px;
     transition:
       border-color var(--duration-settle) var(--ease-settle),
@@ -1512,14 +1508,14 @@
   }
 
   .surface-alert-info {
-    --ornament-accent: var(--info);
-    --ornament-rail: var(--info);
+    --ornament-accent: var(--accent-ink);
+    --ornament-rail: var(--accent-ink);
     background: linear-gradient(
       135deg,
-      color-mix(in oklab, var(--info) 14%, var(--surface-2)),
-      color-mix(in oklab, var(--surface-1) 92%, var(--info) 8%)
+      color-mix(in oklab, var(--accent-ink) 14%, var(--surface-2)),
+      color-mix(in oklab, var(--surface-1) 92%, var(--accent-ink) 8%)
     );
-    border-color: color-mix(in oklab, var(--line-1) 68%, var(--info) 32%);
+    border-color: color-mix(in oklab, var(--line-1) 68%, var(--accent-ink) 32%);
   }
 
   .surface-alert-success {
@@ -1698,8 +1694,8 @@
     }
   }
 
-  /* Every content image wears one mat: an ink hairline with a 1px paper
-     line inside it, between the hairline and the picture. */
+  /* Every content image wears one mat: an ink hairline with a 1px line of
+     the mat inside it, between the hairline and the picture. */
   .media-frame {
     position: relative;
     overflow: hidden;
@@ -1715,7 +1711,7 @@
     pointer-events: none;
     content: "";
     border-radius: inherit;
-    box-shadow: inset 0 0 0 1px var(--paper);
+    box-shadow: inset 0 0 0 1px var(--surface-3);
   }
 
   .media-frame img,
@@ -2127,8 +2123,8 @@
   .media-overlay {
     background: linear-gradient(
       180deg,
-      color-mix(in oklab, var(--accent-rail) 7%, transparent),
-      color-mix(in oklab, var(--accent-code) 12%, var(--scrim) 22%)
+      color-mix(in oklab, var(--accent-ink) 7%, transparent),
+      color-mix(in oklab, var(--accent-ink) 12%, var(--scrim) 22%)
     );
     opacity: 0;
     transition: opacity var(--duration-settle) var(--ease-settle);
@@ -2147,7 +2143,7 @@
     height: 5rem;
     background: var(--surface-1);
     border: 1px solid
-      color-mix(in oklab, var(--line-1) 70%, var(--accent-code) 30%);
+      color-mix(in oklab, var(--line-1) 70%, var(--accent-ink) 30%);
     border-radius: 999px;
     box-shadow: var(--shadow-surface-strong), var(--shadow-emboss);
     transition:
@@ -2166,8 +2162,8 @@
 
   .media-play-halo {
     box-shadow:
-      0 0 0 1px color-mix(in oklab, var(--accent-code) 12%, transparent),
-      0 0 24px color-mix(in oklab, var(--accent-code) 10%, transparent);
+      0 0 0 1px color-mix(in oklab, var(--accent-ink) 12%, transparent),
+      0 0 24px color-mix(in oklab, var(--accent-ink) 10%, transparent);
     opacity: 0;
     transition: opacity var(--duration-settle) var(--ease-settle);
   }

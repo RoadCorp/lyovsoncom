@@ -30,7 +30,7 @@
   }
 
   .state-info {
-    color: var(--info);
+    color: var(--accent-ink);
   }
 
   .state-success {
