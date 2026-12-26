@@ -8,6 +8,7 @@ import { expect, test } from "@playwright/test";
 
 const NAV = ".site-content > .grid-slot-nav";
 const GAP_TOLERANCE = 1.5;
+const POST_COUNT = /^[1-9]\d* posts?$/u;
 
 test.use({ reducedMotion: "reduce", viewport: { width: 1300, height: 900 } });
 
@@ -94,7 +95,7 @@ test("/topics is an index: a title plate, then every topic with its count", asyn
   expect(counts.length).toBeGreaterThan(1);
   for (const count of counts) {
     expect(count.visible).toBe(true);
-    expect(Number(count.text)).toBeGreaterThan(0);
+    expect(count.text).toMatch(POST_COUNT);
   }
 });
 

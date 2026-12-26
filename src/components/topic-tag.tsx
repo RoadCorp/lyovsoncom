@@ -65,8 +65,6 @@ interface TopicLinkData {
 }
 
 interface TopicTagListProps {
-  /** Used in link labels: "View posts about …". */
-  itemLabel: "posts";
   /** Tags shown before the rest fold into "+N". */
   max?: number;
   topics: TopicLinkData[];
@@ -76,7 +74,6 @@ const DEFAULT_MAX_TOPICS = 3;
 
 /** A row of topic tags, as a hero's or a lead's footer sets them. */
 export function TopicTagList({
-  itemLabel,
   max = DEFAULT_MAX_TOPICS,
   topics,
 }: TopicTagListProps) {
@@ -91,7 +88,6 @@ export function TopicTagList({
     <>
       {visible.map((topic) => (
         <AppLink
-          aria-label={`View ${itemLabel} about ${topic.name}`}
           className="rubric-tag-link shrink-0"
           href={topicRoute(topic.slug)}
           key={topic.id}

@@ -56,7 +56,6 @@ function EntryByline({ activity }: { activity: Activity }) {
         <Fragment key={person.id}>
           {index > 0 ? " and " : null}
           <AppLink
-            aria-label={`View ${person.name || person.username}'s profile`}
             className="card-byline-link font-medium"
             href={lyovsonRoute(person.username)}
             prefetch={false}

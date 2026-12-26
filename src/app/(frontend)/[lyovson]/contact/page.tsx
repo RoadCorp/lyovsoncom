@@ -91,13 +91,13 @@ async function PageContent({ params }: PageProps) {
                     </a>
                   ) : (
                     <a
-                      aria-label={`${name} on ${term} (opens in a new tab)`}
                       className="content-link"
                       href={href}
                       rel="noopener"
                       target="_blank"
                     >
                       {value}
+                      <span className="sr-only"> (opens in a new tab)</span>
                     </a>
                   )}
                 </dd>

@@ -17,8 +17,8 @@
    Mix in Oklab to keep neutral surfaces from picking up intermediate hues. */
 :root {
   /* Type roles. Newsreader sets titles, display and essays; Plex Sans the
-     interface, labels and metadata (Armenian from Noto, which Plex lacks);
-     Plex Mono code. The faces come from fonts.ts. */
+     interface (Armenian from Noto, which Plex lacks); Plex Mono code and the
+     uppercase labels. The faces come from fonts.ts. */
   --font-sans: var(--font-armenian), var(--font-plex-sans);
   /* fonts.ts joins Newsreader's roman and italic into one family by
      declaring its name, so the role names that family first; next/font's
@@ -85,7 +85,6 @@
   --accent-callout: color-mix(in oklab, var(--gold) 68%, var(--burgundy) 32%);
   --accent-success: var(--lichen-green);
   --accent-error: var(--vermilion);
-  --accent-score: var(--gilt);
 
   --syntax-comment: oklch(0.44 0.022 40);
   --syntax-keyword: var(--accent-link);
@@ -201,6 +200,17 @@
     var(--line-1) 80%,
     color-mix(in oklab, var(--ink) 62%, var(--paper)) 20%
   );
+  --ornament-accent-line: color-mix(
+    in oklab,
+    var(--ornament-accent) 55%,
+    transparent
+  );
+  /* The same line inside a card, between its parts. */
+  --ornament-line-soft: color-mix(
+    in oklab,
+    var(--ornament-line) 76%,
+    transparent
+  );
 
   /* Paper grain over the page plane. Monochrome noise, biased light and
      multiplied by day (dark fibres in paper), biased dark and screened by
@@ -292,10 +302,10 @@
      the cards' query container, and below g2 a card is the grid's width. */
   --grid-section-padding: clamp(0.625rem, 2.5cqi, 1.125rem);
   --frame-label-min-width: 5.25rem;
-  --frame-label-padding-inline: 0.8rem;
+  --frame-label-padding-inline: 0.75rem;
   --rubric-tag-min-height: 1.75rem;
   --rubric-tag-padding-block: 0.25rem;
-  --rubric-tag-padding-inline: 0.4rem;
+  --rubric-tag-padding-inline: 0.375rem;
   color-scheme: light;
 }
 
@@ -345,7 +355,6 @@
   --accent-code: color-mix(in oklab, var(--blush) 72%, var(--burgundy) 28%);
   --accent-quote: color-mix(in oklab, var(--blush) 65%, var(--foam) 35%);
   --accent-callout: color-mix(in oklab, var(--gold) 72%, var(--burgundy) 28%);
-  --accent-score: var(--gilt);
   --syntax-comment: oklch(0.77 0.02 45);
 
   --warning: var(--gold);
@@ -684,6 +693,12 @@
   /* Tailwind's transition utilities settle with the site's motion. */
   --default-transition-duration: var(--duration-settle);
   --default-transition-timing-function: var(--ease-settle);
+  /* Corners, each nested one step inside the last: xl a card, lg a block, md
+     a well or row, sm a picture's frame, xs a small control, 2xs a key or
+     chip. A rubric tag is cut square, its corner only eased. */
+  --radius-tag: 2px;
+  --radius-2xs: calc(var(--radius) - 8px);
+  --radius-xs: calc(var(--radius) - 6px);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -770,7 +785,7 @@
   }
 
   a:not(.fill-link, .surface-nav-tile):focus-visible {
-    border-radius: calc(var(--radius) - 6px);
+    border-radius: var(--radius-xs);
   }
 
   /* Browsers reset a button's case; preflight inherits its font and

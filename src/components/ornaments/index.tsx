@@ -165,7 +165,7 @@ export function ActivitySeal({
           {count}
         </span>
       )}
-      <span className="activity-seal-label type-eyebrow leading-none font-bold">
+      <span className="activity-seal-label type-eyebrow leading-none font-semibold">
         {label}
       </span>
       {sublabel ? (

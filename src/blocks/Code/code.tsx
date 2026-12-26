@@ -61,7 +61,7 @@ export function Code({
   return (
     <div className="surface-panel surface-emphasis surface-code relative overflow-hidden pt-2">
       {language && (
-        <div className="surface-chip surface-code-chip absolute top-4 right-15 gap-1.5 rounded px-2.5 py-1 text-xs font-medium">
+        <div className="surface-chip surface-code-chip rounded-2xs absolute top-4 right-15 gap-1.5 px-2.5 py-1 text-xs font-medium">
           <Lozenge className="ornament-gilt" size={6} />
           <span>{language.toUpperCase()}</span>
         </div>

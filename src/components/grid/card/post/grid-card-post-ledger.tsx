@@ -78,7 +78,7 @@ export const GridCardPostLedger = ({
                     )}
                   />
                   <span
-                    className="card-eyebrow type-eyebrow font-bold"
+                    className="card-eyebrow type-eyebrow font-semibold"
                     data-post-type={type}
                   >
                     {label}
