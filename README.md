@@ -41,11 +41,12 @@ mise exec -- pnpm dev
 Payload's development schema push is off unless `PAYLOAD_DB_PUSH=true`. Apply schema changes with migrations, and enable push only on a disposable database. Every Vercel build runs `payload migrate` first: production on the live database, each preview on its own Neon branch `preview/<git-branch>`, a copy of production. Disabling push does not prevent application writes. For public browsing checks against an existing database, the preview commands also enforce read-only database transactions and clear the OpenAI and Resend keys:
 
 ```sh
+# Export the development POSTGRES_URL and PAYLOAD_SECRET before previewing.
 mise exec -- pnpm preview:experience:build
 mise exec -- pnpm preview:experience
 ```
 
-The dev server, built app and read-only preview use `http://127.0.0.1:7300` by default. Use `pnpm dev:https` for HTTPS. Choose a separate worktree and an unused port from 7300–7399 for each concurrent session, for example `PORT=7301 pnpm dev`. Stop with Ctrl-C. For browser checks against another port, set `PLAYWRIGHT_BASE_URL` to the URL printed at startup.
+The dev server, built app and read-only preview use `http://127.0.0.1:7300` by default. Use `pnpm dev:https` for HTTPS. Choose a separate worktree and an unused port from 7300–7399 for each concurrent session, for example `PORT=7301 pnpm dev`. Use the same `PORT` for build and start. Stop with Ctrl-C. For browser checks against another port, set `PLAYWRIGHT_BASE_URL` to the URL printed at startup.
 
 ## Database discovery
 
@@ -74,7 +75,7 @@ mise exec -- pnpm preview:experience:build
 mise exec -- pnpm test:browser
 ```
 
-`pnpm verify` reports the revision and checks the diff, then runs `pnpm check` (lint, route types, TypeScript, dependency audit, knip and unit tests), `pnpm seo:check` and `pnpm build`. Only CI prepares a disposable pgvector database. Local verification expects an existing development schema. `pnpm generate:types` and `pnpm generate:importmap` update Payload's generated files after CMS configuration changes.
+`pnpm verify` reports the revision and checks the diff, then runs `pnpm check` (lint, route types, TypeScript, dependency audit, knip and unit tests), `pnpm seo:check` and a full Next.js build. Only CI prepares a disposable pgvector database. Local verification uses the checked-in Payload files and an existing development schema. CI regenerates the files in its disposable checkout. The deployment still uses `pnpm build`. `pnpm generate:types` and `pnpm generate:importmap` update Payload's generated files after CMS configuration changes.
 
 ## Documentation
 

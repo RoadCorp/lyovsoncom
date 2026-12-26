@@ -10,10 +10,11 @@ if [ "$#" -ne 1 ]; then
   echo "Use PORT to select the site port." >&2
   exit 1
 fi
-scheme=http
+export NEXT_PUBLIC_SERVER_URL="http://127.0.0.1:$port"
 case "$1" in
+  build) exec next build ;;
   dev|start) ;;
-  https) scheme=https; set -- dev --experimental-https ;;
+  https) export NEXT_PUBLIC_SERVER_URL="https://127.0.0.1:$port"; set -- dev --experimental-https ;;
   *) exit 1 ;;
 esac
 # macOS can bind loopback over a wildcard listener and hide a running server.
@@ -21,6 +22,5 @@ if [ "$(uname -s)" = Darwin ] && /usr/sbin/lsof -nP -iTCP:"$port" -sTCP:LISTEN -
   echo "Port $port already has a listener. Choose another PORT." >&2
   exit 1
 fi
-export NEXT_PUBLIC_SERVER_URL="$scheme://127.0.0.1:$port"
 echo "Starting on $NEXT_PUBLIC_SERVER_URL (Ctrl-C to stop)"
 exec next "$@" --hostname 127.0.0.1 --port "$port"

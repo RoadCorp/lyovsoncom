@@ -26,7 +26,7 @@
 
 Use a trusted checkout with `mise exec -- pnpm install --frozen-lockfile`. For a change targeting `master`, export an approved Neon development branch `POSTGRES_URL` with a prepared schema and a non-production `PAYLOAD_SECRET`. Run `pnpm verify`. CI alone prepares its disposable pgvector database before this command. Do not migrate locally.
 
-`pnpm verify` reports the revision, checks the diff, runs `pnpm check`, `pnpm seo:check` and the full `pnpm build`. The database-free `pnpm check` covers lint (including formatting and warnings), route types, TypeScript, audit, knip and Vitest. Run `pnpm test` for one pass or `pnpm test src/utilities/postgres-url.test.ts` for a focused run.
+`pnpm verify` reports the revision, checks the diff, runs `pnpm check`, `pnpm seo:check` and a full Next.js build. The database-free `pnpm check` covers lint (including formatting and warnings), route types, TypeScript, audit, knip and Vitest. Run `pnpm test` for one pass or `pnpm test src/utilities/postgres-url.test.ts` for a focused run.
 
 `pnpm dev`, `pnpm dev:https`, `pnpm start` and the read-only preview bind to loopback. Use separate worktrees and ports for concurrent sessions, for example `PORT=7301 pnpm dev` (7300–7399, default 7300). Stop with Ctrl-C. Follow [test coverage](docs/test-coverage.md) for browser scope and safe preview commands; inspect affected views, themes, keyboard behavior, and narrow layouts.
 

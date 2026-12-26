@@ -25,7 +25,7 @@
     "test:browser": "playwright test",
     "preview:experience:build": "node scripts/public-experience-preview.mjs build",
     "preview:experience": "node scripts/public-experience-preview.mjs start",
-    "verify": ": \"${POSTGRES_URL:?Export an approved development POSTGRES_URL}\" \"${PAYLOAD_SECRET:?Export a non-production PAYLOAD_SECRET}\" && git log -1 --format=rev:%H%nparents:%P && git diff --check HEAD^ -- && pnpm check && pnpm seo:check && cross-env PAYLOAD_DB_PUSH=false OPENAI_API_KEY= RESEND_API_KEY= BLOB_READ_WRITE_TOKEN= pnpm build"
+    "verify": ": \"${POSTGRES_URL:?Export an approved development POSTGRES_URL}\" \"${PAYLOAD_SECRET:?Export a non-production PAYLOAD_SECRET}\" && git log -1 --format=rev:%H%nparents:%P && git diff --check HEAD^ -- && pnpm check && pnpm seo:check && cross-env PAYLOAD_DB_PUSH=false OPENAI_API_KEY= RESEND_API_KEY= BLOB_READ_WRITE_TOKEN= NEXT_TEST_MODE= sh scripts/serve.sh build"
   },
   "dependencies": {
     "@ai-sdk/openai": "^4.0.127",
@@ -68,7 +68,6 @@
     "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "dotenv": "^18.0.10",
     "esbuild": "^0.28.2",
     "knip": "^6.50.0",
     "postcss": "^8.5.34",

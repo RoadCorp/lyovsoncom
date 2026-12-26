@@ -47,4 +47,5 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - name: Prepare disposable pgvector schema
         run: pnpm payload migrate
+      - run: pnpm generate:importmap && pnpm generate:types
       - run: pnpm verify
