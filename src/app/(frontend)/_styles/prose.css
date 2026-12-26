@@ -169,7 +169,7 @@
   }
 
   .toc-link--active {
-    color: var(--accent-link);
+    color: var(--accent-ink);
   }
 
   .dark .toc-link--active {
@@ -545,7 +545,7 @@
     overflow: hidden;
     background: var(--surface-2);
     border: 1px solid
-      color-mix(in oklab, var(--line-1) 76%, var(--accent-quote) 24%);
+      color-mix(in oklab, var(--line-1) 76%, var(--accent-ink) 24%);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-surface), var(--shadow-emboss);
   }
@@ -562,7 +562,7 @@
     color: var(--fg-label);
     background: var(--surface-code);
     border: 1px solid
-      color-mix(in oklab, var(--line-1) 72%, var(--accent-code) 28%);
+      color-mix(in oklab, var(--line-1) 72%, var(--accent-ink) 28%);
     border-radius: var(--radius-xs);
   }
 
@@ -575,7 +575,7 @@
     color: var(--fg-heading);
     background: var(--surface-code);
     border: 1px solid
-      color-mix(in oklab, var(--line-1) 66%, var(--accent-code) 34%);
+      color-mix(in oklab, var(--line-1) 66%, var(--accent-ink) 34%);
     border-radius: var(--radius-md);
     box-shadow: var(--shadow-surface), var(--shadow-emboss);
   }
@@ -625,11 +625,7 @@
 
   .surface-quote {
     background: var(--surface-2);
-    border-color: color-mix(
-      in oklab,
-      var(--line-1) 72%,
-      var(--accent-quote) 28%
-    );
+    border-color: color-mix(in oklab, var(--line-1) 72%, var(--accent-ink) 28%);
   }
 
   /* The opening mark hangs gilt beside the quote's first lines, as the
@@ -749,7 +745,7 @@
   .docs-shell h2 {
     padding-bottom: 0.5rem;
     border-bottom: 1px solid
-      color-mix(in oklab, var(--line-1) 82%, var(--accent-rail) 18%);
+      color-mix(in oklab, var(--line-1) 82%, var(--accent-ink) 18%);
   }
 
   .docs-shell h4 {
@@ -781,11 +777,7 @@
 
   .surface-docs-panel {
     background: var(--surface-well);
-    border-color: color-mix(
-      in oklab,
-      var(--line-1) 76%,
-      var(--accent-link) 24%
-    );
+    border-color: color-mix(in oklab, var(--line-1) 76%, var(--accent-ink) 24%);
   }
 
   .review-note-panel {

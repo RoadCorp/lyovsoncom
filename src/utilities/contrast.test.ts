@@ -24,7 +24,7 @@ const TEXT_ROLES = [
   "--fg-link-visited",
   "--gilt",
   // State messages (.state-*) and activity-type labels are text too.
-  "--info",
+  "--accent-ink",
   "--success",
   "--warning",
   "--destructive",
@@ -241,10 +241,10 @@ describe("burgundy and ivory identity", () => {
 
   // Rafa, 2026-12-01: "make light mode carry more burgundy than it does
   // purple now". Every colour moment of the day theme (the crest band, the
-  // woodcut block, buttons, labels, links, the activity tint and the rail,
-  // meta and quote mixes) must read as burgundy, not near-black: in the band
-  // and at least as saturated as the old aubergine accents were (the old
-  // link mauve, --wave-blue, had chroma 0.075; labels 0.064, buttons 0.042).
+  // woodcut block, buttons, labels, links, the activity tint and the
+  // accents) must read as burgundy, not near-black: in the band and at least
+  // as saturated as the old aubergine accents were (the old link mauve,
+  // --wave-blue, had chroma 0.075; labels 0.064, buttons 0.042).
   const OLD_AUBERGINE_ACCENT_CHROMA = 0.075;
   it.each([
     "--ornament-ink",
@@ -253,9 +253,8 @@ describe("burgundy and ivory identity", () => {
     "--fg-label",
     "--fg-link",
     "--activity-watch",
-    "--accent-rail",
-    "--accent-meta",
-    "--accent-quote",
+    "--accent-ink",
+    "--ornament-accent",
   ])("light %s is a burgundy colour moment", (name) => {
     const [, chroma, hue] = lch(opaque(name, themes.light));
     expect(inBand(hue, BURGUNDY_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
@@ -288,6 +287,18 @@ describe("burgundy and ivory identity", () => {
     const [, , hue] = lch(opaque("--gilt", themes[theme]));
     expect(inBand(hue, GOLD_HUE), `hue ${hue.toFixed(1)}`).toBe(true);
   });
+
+  // A palette name means one colour family in both themes. Night planes are
+  // named by role (--surface-*), so nothing dark is ever called paper.
+  it.each(["light", "dark"] as const)(
+    "%s names hold their meaning",
+    (theme) => {
+      const lightness = (name: string) => opaque(name, themes[theme])[0];
+      expect(lightness("--paper")).toBeGreaterThan(0.85);
+      expect(lightness("--foam")).toBeGreaterThan(0.85);
+      expect(lightness("--ink")).toBeLessThan(0.3);
+    }
+  );
 
   // Errors are vermilion: past burgundy's band and far more saturated, so
   // a red message never reads as a burgundy label.

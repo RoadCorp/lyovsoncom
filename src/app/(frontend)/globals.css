@@ -34,7 +34,9 @@
      the woodcut initial, buttons, labels, links and the accent mixes);
      --blush is its pale rose; --taupe is the earth neutral that bridges
      burgundy and ivory; --gold is the leaf; --vermilion, far brighter than
-     burgundy, is kept for errors. */
+     burgundy, is kept for errors. A name keeps its meaning in both themes:
+     night lifts the colours that must show on wine and leaves paper and ink
+     alone, so its planes are named by role (--surface-*), never as paper. */
   --paper: oklch(0.925 0.015 82);
   --paper-warm: oklch(0.885 0.018 78);
   --foam: oklch(0.97 0.009 86);
@@ -77,25 +79,21 @@
   /* Focus is gilt, the illumination colour, in both themes. */
   --ring: var(--gilt);
 
-  --accent-rail: color-mix(in oklab, var(--burgundy) 80%, var(--ink) 20%);
-  --accent-meta: color-mix(in oklab, var(--burgundy) 82%, var(--blush) 18%);
-  --accent-link: var(--burgundy);
-  --accent-code: color-mix(in oklab, var(--burgundy) 88%, var(--blush) 12%);
-  --accent-quote: color-mix(in oklab, var(--burgundy) 70%, var(--ink) 30%);
+  /* Two accents. --accent-ink is the coloured ink: info messages, code
+     keywords, the current contents link, and the tint in a panel's hairline.
+     --accent-callout is gold warmed with burgundy, for emphasis. */
+  --accent-ink: var(--burgundy);
   --accent-callout: color-mix(in oklab, var(--gold) 68%, var(--burgundy) 32%);
-  --accent-success: var(--lichen-green);
-  --accent-error: var(--vermilion);
 
   --syntax-comment: oklch(0.44 0.022 40);
-  --syntax-keyword: var(--accent-link);
+  --syntax-keyword: var(--accent-ink);
   --syntax-string: var(--success);
   --syntax-number: var(--warning);
-  --syntax-function: var(--accent-link);
+  --syntax-function: var(--accent-ink);
   --syntax-punctuation: var(--fg-body);
 
-  --success: var(--accent-success);
+  --success: var(--lichen-green);
   --warning: oklch(0.46 0.09 76);
-  --info: var(--burgundy);
 
   --surface-1: var(--card);
   --surface-2: var(--paper);
@@ -103,7 +101,7 @@
   --surface-accent: color-mix(
     in oklab,
     var(--surface-2) 90%,
-    var(--accent-rail) 10%
+    var(--accent-ink) 10%
   );
   --surface-emphasis: color-mix(
     in oklab,
@@ -142,9 +140,9 @@
 
   /* Logo images designed for white sit on this mat in both themes. */
   --logo-mat: oklch(0.978 0.006 86);
-  /* Type set on that mat (a match's scoreline): the day's ink in both
-     themes, as the mat is light in both. */
-  --logo-mat-ink: oklch(0.24 0.042 13);
+  /* Type set on that mat (a match's scoreline), which is light in both
+     themes. */
+  --logo-mat-ink: var(--ink);
   /* Pictures' mat (.media-frame): an ink hairline, and the tone pictures
      take on the page (none by day). */
   --media-hairline: color-mix(in oklab, var(--ink) 55%, var(--line-1));
@@ -188,11 +186,7 @@
   --plate-gilt: var(--gold);
   --plate-line: color-mix(in oklab, var(--plate-gilt) 45%, var(--plate));
   --ornament-gilt: var(--gilt);
-  --ornament-accent: color-mix(
-    in oklab,
-    var(--accent-meta) 74%,
-    var(--ink) 26%
-  );
+  --ornament-accent: var(--burgundy);
   /* The lit crest band on its card's hover. */
   --ornament-ink-lit: color-mix(in oklab, var(--burgundy) 70%, var(--gilt));
   --ornament-line: color-mix(
@@ -259,8 +253,8 @@
      hairlines, not a solid diamond, so it is cut deeper: 7:1 on paper. */
   --jewel-mark-lightness: 0.37;
   --jewel-mark-chroma: 0.14;
-  /* Code chips and blocks: the hairline tinted with the code accent. */
-  --line-code: color-mix(in oklab, var(--line-1) 68%, var(--accent-code) 32%);
+  /* Code chips and blocks: the hairline tinted with the accent ink. */
+  --line-code: color-mix(in oklab, var(--line-1) 68%, var(--accent-ink) 32%);
 
   /* Motion: three durations and two easings. Fast is press and small
      feedback, settle is hover and fades, page is view transitions and the
@@ -316,10 +310,7 @@
 }
 
 .dark {
-  --paper: oklch(0.31 0.055 14);
-  --paper-warm: oklch(0.36 0.06 14);
   --foam: oklch(0.925 0.018 84);
-  --ink: oklch(0.47 0.09 14);
   --burgundy: oklch(0.62 0.1 13);
   --blush: oklch(0.82 0.04 22);
   --gold: oklch(0.78 0.1 84);
@@ -332,7 +323,6 @@
   --activity-visit: oklch(0.8 0.04 60);
   --activity-learn: oklch(0.79 0.06 305);
   --vermilion: oklch(0.7 0.16 33);
-  --taupe: oklch(0.62 0.02 50);
 
   --background: oklch(0.18 0.042 14);
   --foreground: var(--foam);
@@ -349,26 +339,22 @@
   --border: oklch(0.37 0.05 16);
   --input: oklch(0.6 0.035 20);
 
-  --accent-rail: color-mix(in oklab, var(--ink) 58%, var(--burgundy) 42%);
-  --accent-meta: color-mix(in oklab, var(--blush) 66%, var(--burgundy) 34%);
-  --accent-link: var(--blush);
-  --accent-code: color-mix(in oklab, var(--blush) 72%, var(--burgundy) 28%);
-  --accent-quote: color-mix(in oklab, var(--blush) 65%, var(--foam) 35%);
+  --accent-ink: var(--blush);
   --accent-callout: color-mix(in oklab, var(--gold) 72%, var(--burgundy) 28%);
   --syntax-comment: oklch(0.77 0.02 45);
 
   --warning: var(--gold);
-  --info: var(--blush);
 
   /* Wine, not near-black: the planes keep burgundy's chroma as they
      darken, so the night theme reads as the palette at a glance. */
   --surface-1: oklch(0.225 0.048 14);
   --surface-2: oklch(0.25 0.05 14);
   --surface-3: oklch(0.285 0.054 14);
+  --surface-code: oklch(0.381 0.056 15);
   --surface-accent: color-mix(
     in oklab,
-    var(--surface-2) 88%,
-    var(--accent-rail) 12%
+    var(--surface-2) 94%,
+    var(--accent-ink) 6%
   );
   --fg-heading: color-mix(in oklab, var(--foam) 94%, var(--burgundy) 6%);
   --fg-body: oklch(0.85 0.016 80);
@@ -382,6 +368,7 @@
      --media-tone in cards.css), bright enough for dark monochrome brand marks
      to read crisply without glaring off the wine. */
   --logo-mat: oklch(0.89 0.012 84);
+  --media-hairline: color-mix(in oklab, var(--burgundy) 22%, var(--line-1));
   /* By night pictures are toned down: white comes to sRGB 0.82, about the
      body text's lightness (--fg-body, oklch 0.84), so a white screenshot
      is no brighter than the words beside it; the slight contrast lift keeps
@@ -452,7 +439,7 @@
     --fg-label: var(--foreground);
     --fg-link: var(--foreground);
     --fg-link-visited: var(--foreground);
-    --accent-link: var(--foreground);
+    --accent-ink: var(--foreground);
     --gilt: var(--foreground);
     --ornament-ink: var(--foreground);
     --ornament-accent: var(--foreground);
@@ -511,7 +498,7 @@
     --fg-label: CanvasText;
     --fg-link: LinkText;
     --fg-link-visited: VisitedText;
-    --accent-link: LinkText;
+    --accent-ink: LinkText;
     --gilt: CanvasText;
     --ornament-ink: CanvasText;
     --ornament-accent: CanvasText;
@@ -567,7 +554,7 @@
     --fg-label: black;
     --fg-link: black;
     --fg-link-visited: black;
-    --accent-link: black;
+    --accent-ink: black;
     --gilt: black;
     --gilt-on-ink: white;
     --gilt-leaf: linear-gradient(black, black);
