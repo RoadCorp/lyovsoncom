@@ -19,7 +19,11 @@ const LISTS: WorkList[] = [
     collection: "posts",
     date: "updatedAt",
     where: {
-      and: [{ _status: { equals: "draft" } }, { title: { exists: true } }],
+      and: [
+        { _status: { equals: "draft" } },
+        { title: { exists: true } },
+        { title: { not_equals: "" } },
+      ],
     },
   },
   {
