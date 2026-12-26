@@ -91,7 +91,7 @@ function renderKindLedger({
     <GridCard
       aria-label="Filter activities by kind"
       as="nav"
-      className={cn("grid-card--phone-auto", className)}
+      className={cn("grid-card--fit", className)}
       frameLabel={isFiltered ? "Browse · Filtered" : "Browse"}
     >
       <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-3">

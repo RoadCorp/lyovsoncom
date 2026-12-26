@@ -143,7 +143,7 @@ export function GridCardProjectHighlights({
           key={highlight.id ?? highlight.label}
         >
           {highlight.live ? (
-            <span className="rubric-tag absolute top-2 right-2">
+            <span className="rubric-tag absolute top-1 right-1">
               Live
               <span className="sr-only">, updated daily</span>
             </span>

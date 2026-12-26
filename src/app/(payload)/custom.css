@@ -319,6 +319,19 @@ pre,
   --lexical-border-color: var(--field-color-border);
 }
 
+/* At exactly 768px, an iPad held upright, Payload's two width checks overlap
+   and take the editor's padding away, so the text touches its border. */
+@media (width: 768px) {
+  .rich-text-lexical {
+    --content-editable-padding-inline-start: var(--spacer-3);
+  }
+
+  .ContentEditable__root {
+    padding-inline: var(--content-editable-padding-inline-start) var(--spacer-3);
+    padding-bottom: var(--spacer-4);
+  }
+}
+
 .nav-group__toggle {
   font-weight: 500;
   letter-spacing: -0.01em;

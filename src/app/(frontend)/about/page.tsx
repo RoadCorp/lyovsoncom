@@ -59,7 +59,7 @@ function PersonAboutCard({ profile }: { profile: PublicProfile }) {
 
   // The legend names the card's role; the heading names the person.
   return (
-    <GridCard className="grid-card--phone-auto" frameLabel="Co-author">
+    <GridCard className="grid-card--fit" frameLabel="Co-author">
       <GridCardSection className="surface-title-stage col-span-full row-span-full flex flex-col items-center justify-between gap-4 text-center">
         <div className="flex flex-1 flex-col items-center justify-center gap-3">
           {avatarMedia?.url ? (
@@ -158,7 +158,7 @@ async function AboutPageContent() {
           <div className="flex flex-col items-center gap-3">
             <MonogramPlate />
             <span className="card-eyebrow type-eyebrow">Family Archive</span>
-            <p className="tone-muted max-w-[26ch] text-xs leading-relaxed">
+            <p className="tone-muted max-w-[26ch] text-sm">
               Rafa &amp; Jess Lyóvson&rsquo;s shared notebook, on a domain of
               its own.
             </p>
@@ -175,7 +175,7 @@ async function AboutPageContent() {
 
             <div className="space-y-3">
               <h1 className="tone-heading text-xl md:text-2xl">Lyóvson.com</h1>
-              <p className="tone-body text-sm leading-relaxed">
+              <p className="tone-body text-base">
                 A shared home for our essays, notes, reviews, studio projects,
                 and the books, films, music, and games we keep coming back to.
               </p>
@@ -200,7 +200,7 @@ async function AboutPageContent() {
       {rafa ? <PersonAboutCard profile={rafa} /> : null}
       {jess ? <PersonAboutCard profile={jess} /> : null}
 
-      <GridCard className="grid-card--phone-auto" frameLabel="Archive">
+      <GridCard className="grid-card--fit" frameLabel="Archive">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4 text-center">
           <div className="flex flex-1 flex-col items-center justify-center gap-3">
             <Tally
@@ -213,7 +213,7 @@ async function AboutPageContent() {
 
             <Lozenge className="ornament-gilt mx-auto block" size={6} />
 
-            <p className="tone-muted max-w-[28ch] text-xs leading-relaxed">
+            <p className="tone-muted max-w-[28ch] text-sm">
               Every post, reading log, and studio case study is archived on our
               own domain, backed by open feeds.
             </p>
@@ -232,11 +232,8 @@ async function AboutPageContent() {
         </GridCardSection>
       </GridCard>
 
-      <GridCard
-        className="grid-card--phone-auto"
-        frameLabel="Syndication & Keys"
-      >
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-4">
+      <GridCard className="grid-card--fit" frameLabel="Syndication & Keys">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-between gap-2.5">
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Feeds &amp; Formats</h2>
             <FeedLinksGrid />
@@ -277,17 +274,14 @@ async function AboutPageContent() {
         </GridCardSection>
       </GridCard>
 
-      <GridCard
-        className="grid-card--phone-auto"
-        frameLabel="Typography & Craft"
-      >
+      <GridCard className="grid-card--fit" frameLabel="Typography & Craft">
         <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-6">
           <div className="space-y-2.5">
             <h2 className="type-eyebrow card-eyebrow">Type Specimen</h2>
             <p className="tone-heading font-serif text-lg font-semibold">
               Newsreader
             </p>
-            <p className="tone-body text-sm">
+            <p className="tone-body text-base">
               Newsreader for titles &amp; essays, IBM Plex Sans for the
               interface
             </p>
@@ -300,7 +294,7 @@ async function AboutPageContent() {
 
           <div className="space-y-1.5">
             <h2 className="type-eyebrow card-eyebrow">Architecture</h2>
-            <p className="tone-muted text-xs leading-relaxed">
+            <p className="tone-muted text-sm">
               Built on a 400px archival card grid with Next.js, Payload CMS,
               Postgres + pgvector semantic search, and self-hosted fonts.
             </p>
@@ -308,8 +302,8 @@ async function AboutPageContent() {
         </GridCardSection>
       </GridCard>
 
-      <GridCard className="grid-card--phone-auto" frameLabel="Credits">
-        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-6">
+      <GridCard className="grid-card--fit" frameLabel="Credits">
+        <GridCardSection className="surface-rail-panel relative col-span-3 row-span-3 flex flex-col justify-center gap-4">
           {/* TMDB's terms require attribution with its notice and logo. */}
           <div className="space-y-3">
             <h2 className="type-eyebrow card-eyebrow">Media Metadata</h2>
@@ -320,7 +314,7 @@ async function AboutPageContent() {
               unoptimized
               width={139}
             />
-            <p className="tone-muted text-sm leading-relaxed">
+            <p className="tone-muted text-sm">
               Film and TV details and posters come from TMDB. This website uses
               TMDB and the TMDB APIs but is not endorsed, certified, or
               otherwise approved by TMDB.
@@ -333,7 +327,7 @@ async function AboutPageContent() {
             <h2 className="type-eyebrow card-eyebrow">
               Catalog Sources &amp; Marks
             </h2>
-            <p className="tone-muted text-xs leading-relaxed">
+            <p className="tone-muted text-sm">
               Books, albums, games, podcasts, and other entries pull metadata
               and artwork from Open Library, MusicBrainz, IGDB, Apple Podcasts,
               and Wikidata/Wikimedia Commons. Cover art, club crests, logos, and

@@ -118,7 +118,7 @@ async function ReferencesDirectoryContent() {
                     >
                       {meta.pluralLabel}
                     </span>
-                    <span className="tone-heading font-mono text-xs font-semibold tabular-nums">
+                    <span className="reference-index-count tone-heading">
                       {docs.length}
                     </span>
                     <span

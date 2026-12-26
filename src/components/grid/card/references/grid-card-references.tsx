@@ -57,16 +57,20 @@ export const GridCardReferences = ({
         const IconComponent = getActivityReferenceIcon(reference.type);
         const typeLabel = REFERENCE_TYPE_LABELS[reference.type] ?? "Reference";
         const referenceTone = getReferenceTone(reference.type);
+        const matchCaption = formatMatchCaption(reference);
         const byline =
-          formatMatchCaption(reference) ??
+          matchCaption ??
           formatPlaceOrEventMeta(reference) ??
           [reference.creator, reference.year].filter(Boolean).join(", ");
         const rowClass = GRID_CARD_ROWS[index];
 
         // What the reference is here: the page's own note on it (a part's
         // place, a member's role), else its summary. The picture's credit
-        // stays with the picture, on the reference's page.
-        const summary = notes?.[reference.id] ?? reference.description;
+        // stays with the picture, on the reference's page. A match's summary
+        // opens with its caption, so the caption alone stands for both.
+        const summary =
+          notes?.[reference.id] ??
+          (matchCaption ? null : reference.description);
 
         const content = (
           <GridCardSection
@@ -89,11 +93,18 @@ export const GridCardReferences = ({
             )}
 
             <div className="col-start-2 col-end-4 row-start-1 row-end-2 flex min-w-0 flex-col justify-center gap-1 py-2 pr-4">
-              <h2 className="ui-drawn-title tone-heading line-clamp-2 text-sm font-medium">
+              <h2 className="ui-drawn-title tone-heading line-clamp-2 text-base/tight font-medium">
                 {reference.title}
               </h2>
               {byline ? (
-                <p className="tone-muted line-clamp-1 text-xs">{byline}</p>
+                <p
+                  className={cn(
+                    "tone-muted text-xs",
+                    summary ? "line-clamp-1" : "line-clamp-2"
+                  )}
+                >
+                  {byline}
+                </p>
               ) : null}
               {summary ? (
                 <p className="reference-row-summary tone-muted line-clamp-1 text-xs">

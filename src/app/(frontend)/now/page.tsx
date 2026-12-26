@@ -130,7 +130,7 @@ async function NowPageContent() {
               <h1 className="tone-heading text-xl md:text-2xl">
                 Now &amp; Lately
               </h1>
-              <p className="tone-body text-sm leading-relaxed">
+              <p className="tone-body text-base">
                 What we are reading, watching and playing at the moment, and
                 what we finished lately.
               </p>

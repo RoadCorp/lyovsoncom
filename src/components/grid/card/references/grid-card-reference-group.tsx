@@ -77,7 +77,7 @@ export function GridCardReferenceGroup({
                   )}
                 </span>
                 <span className="min-w-0">
-                  <span className="ui-drawn-title tone-heading line-clamp-2 font-serif text-sm font-medium">
+                  <span className="ui-drawn-title tone-heading line-clamp-2 font-serif text-base/tight font-medium">
                     {reference.title}
                   </span>
                   {line ? (
