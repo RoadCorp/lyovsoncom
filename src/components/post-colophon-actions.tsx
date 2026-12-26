@@ -44,10 +44,10 @@ function shareLinks(url: string, title: string) {
 const ACTION_CLASS =
   "ui-meta-link inline-flex min-h-6 cursor-pointer items-center gap-1.5 px-1.5 py-0.5";
 const ICON_CLASS = "h-3.5 w-3.5";
-// The row fits one line from a 42rem column; narrower, it wraps, and a
-// lozenge would be left hanging at a line's end, so the actions stand apart
-// on space alone.
-const SEPARATOR_CLASS = "ornament-gilt @max-2xl:hidden";
+// The row fits one line, system sheet included, from a 46rem column. Narrower,
+// it wraps, and a lozenge would be left hanging at a line's end, so the
+// actions stand apart on space alone and Subscribe takes its own line.
+const SEPARATOR_CLASS = "ornament-gilt @max-[46rem]:hidden";
 
 function ShareIcon({ icon }: { icon: "email" | "linkedin" | "x" }) {
   if (icon === "x") {
@@ -71,8 +71,9 @@ function useCanShare() {
 }
 
 /**
- * The end of an article: copy the link, share it (the system sheet where
- * there is one, else X, LinkedIn and email), and a quiet way to subscribe.
+ * The end of an article: copy the link, share it on X, LinkedIn or by email,
+ * or through the system sheet where there is one, and a quiet way to
+ * subscribe.
  */
 export function PostColophonActions({
   className,
@@ -121,32 +122,26 @@ export function PostColophonActions({
   return (
     <div
       className={cn(
-        "post-colophon-actions type-eyebrow mt-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-2 @max-2xl:gap-x-5 print:hidden",
+        "post-colophon-actions type-eyebrow mt-3 flex flex-wrap items-center justify-between gap-x-2.5 gap-y-2 print:hidden",
         className
       )}
     >
-      <button className={ACTION_CLASS} onClick={handleCopy} type="button">
-        {copied ? (
-          <Check aria-hidden="true" className={ICON_CLASS} />
-        ) : (
-          <Link2 aria-hidden="true" className={ICON_CLASS} />
-        )}
-        <span>{copied ? "Link copied" : "Copy link"}</span>
-      </button>
-      <span aria-live="polite" className="sr-only">
-        {copied ? "Post link copied to clipboard." : ""}
-      </span>
+      {/* From the line's start, so the sheet's button, which only the browser
+          can add, takes the free end and moves nothing. */}
+      <div className="flex flex-wrap items-center gap-x-2.5 gap-y-2 @max-[46rem]:basis-full @max-[46rem]:gap-x-5">
+        <button className={ACTION_CLASS} onClick={handleCopy} type="button">
+          {copied ? (
+            <Check aria-hidden="true" className={ICON_CLASS} />
+          ) : (
+            <Link2 aria-hidden="true" className={ICON_CLASS} />
+          )}
+          <span>{copied ? "Link copied" : "Copy link"}</span>
+        </button>
+        <span aria-live="polite" className="sr-only">
+          {copied ? "Post link copied to clipboard." : ""}
+        </span>
 
-      {canShare ? (
-        <>
-          <Lozenge className={SEPARATOR_CLASS} size={6} />
-          <button className={ACTION_CLASS} onClick={handleShare} type="button">
-            <Share2 aria-hidden="true" className={ICON_CLASS} />
-            <span>Share…</span>
-          </button>
-        </>
-      ) : (
-        shareLinks(url, title).map((link) => (
+        {shareLinks(url, title).map((link) => (
           <Fragment key={link.icon}>
             <Lozenge className={SEPARATOR_CLASS} size={6} />
             <a
@@ -162,10 +157,22 @@ export function PostColophonActions({
               )}
             </a>
           </Fragment>
-        ))
-      )}
+        ))}
 
-      <Lozenge className={SEPARATOR_CLASS} size={6} />
+        {canShare ? (
+          <>
+            <Lozenge className={SEPARATOR_CLASS} size={6} />
+            <button
+              className={ACTION_CLASS}
+              onClick={handleShare}
+              type="button"
+            >
+              <Share2 aria-hidden="true" className={ICON_CLASS} />
+              <span>Share…</span>
+            </button>
+          </>
+        ) : null}
+      </div>
 
       <a className={ACTION_CLASS} href={subscribeRoute()}>
         <Rss aria-hidden="true" className="h-3 w-3" />

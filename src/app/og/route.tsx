@@ -8,9 +8,14 @@ import {
   DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
   DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
 } from "@/utilities/seo-metadata";
+import { loadOgPicture } from "./picture";
 
 const CACHE_CONTROL =
   "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800";
+
+/** The picture's square: the card's height within the inner hairline. */
+const PICTURE_SIZE = 538;
+const PICTURE_INSET = (DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT - PICTURE_SIZE) / 2;
 
 interface OgAssets {
   crestDataUri: string;
@@ -60,7 +65,14 @@ function loadOgAssets(): Promise<OgAssets> {
   return cachedAssetsPromise;
 }
 
-function getTitleFontSize(title: string): number {
+function getTitleFontSize(title: string, hasPicture: boolean): number {
+  // Beside a picture the title has half the card's width.
+  if (hasPicture) {
+    if (title.length > 72) {
+      return 38;
+    }
+    return title.length > 42 ? 46 : 56;
+  }
   if (title.length > 72) {
     return 44;
   }
@@ -123,8 +135,14 @@ export async function GET(request: Request) {
     sanitizeOgParam(searchParams.get("meta"), OG_PARAM_LIMITS.meta) ||
     "Rafa & Jess Lyóvson";
 
-  const { crestDataUri, monoFont, serifFont } = await loadOgAssets();
-  const titleFontSize = getTitleFontSize(title);
+  const imageId = searchParams.get("image");
+
+  const [{ crestDataUri, monoFont, serifFont }, picture] = await Promise.all([
+    loadOgAssets(),
+    imageId ? loadOgPicture(imageId, PICTURE_SIZE) : null,
+  ]);
+  const titleFontSize = getTitleFontSize(title, picture !== null);
+  const crestSize = picture ? 96 : 112;
 
   return new ImageResponse(
     <div
@@ -136,7 +154,9 @@ export async function GET(request: Request) {
         backgroundColor: OG_COLOURS.background,
         backgroundImage: `radial-gradient(circle at 22% 18%, ${OG_COLOURS.glowBurgundy}, transparent 56%), radial-gradient(circle at 84% 82%, ${OG_COLOURS.glowGilt}, transparent 52%)`,
         color: OG_COLOURS.text,
-        padding: "56px 68px",
+        padding: picture
+          ? `56px 48px 56px ${PICTURE_INSET + PICTURE_SIZE}px`
+          : "56px 68px",
         fontFamily: "Newsreader",
       }}
     >
@@ -166,10 +186,37 @@ export async function GET(request: Request) {
         }}
       />
 
-      <CornerFlourish left={42} rotate={0} top={42} />
       <CornerFlourish right={42} rotate={90} top={42} />
       <CornerFlourish bottom={42} right={42} rotate={180} />
-      <CornerFlourish bottom={42} left={42} rotate={270} />
+      {picture ? (
+        <div
+          style={{
+            position: "absolute",
+            top: PICTURE_INSET,
+            left: PICTURE_INSET,
+            width: PICTURE_SIZE,
+            height: PICTURE_SIZE,
+            display: "flex",
+            overflow: "hidden",
+            borderRadius: 4,
+          }}
+        >
+          {/* biome-ignore lint/performance/noImgElement: next/og ImageResponse (Satori) requires native <img> elements */}
+          <img
+            alt=""
+            height={PICTURE_SIZE}
+            src={picture.src}
+            style={{
+              objectFit: "cover",
+              objectPosition: picture.focus,
+            }}
+            width={PICTURE_SIZE}
+          />
+        </div>
+      ) : null}
+      {/* Not a fragment: Satori lays one out as a box inside the padding. */}
+      {picture ? null : <CornerFlourish left={42} rotate={0} top={42} />}
+      {picture ? null : <CornerFlourish bottom={42} left={42} rotate={270} />}
 
       <div
         style={{
@@ -227,13 +274,13 @@ export async function GET(request: Request) {
           {/* biome-ignore lint/performance/noImgElement: next/og ImageResponse (Satori) requires native <img> elements */}
           <img
             alt=""
-            height={112}
+            height={crestSize}
             src={crestDataUri}
             style={{
               objectFit: "contain",
               opacity: 0.94,
             }}
-            width={112}
+            width={crestSize}
           />
         </div>
 
@@ -246,7 +293,7 @@ export async function GET(request: Request) {
             flex: 1,
             paddingTop: 12,
             paddingBottom: 12,
-            paddingRight: 28,
+            paddingRight: picture ? 0 : 28,
           }}
         >
           <div
@@ -266,8 +313,11 @@ export async function GET(request: Request) {
         <div
           style={{
             display: "flex",
-            alignItems: "center",
+            // Half a card holds only one of the two on a line.
+            flexDirection: picture ? "column" : "row",
+            alignItems: picture ? "flex-start" : "center",
             justifyContent: "space-between",
+            gap: 10,
             width: "100%",
             paddingTop: 22,
             borderTop: `1px solid ${OG_COLOURS.rule}`,
@@ -301,7 +351,8 @@ export async function GET(request: Request) {
       width: DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
       height: DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
       headers: {
-        "Cache-Control": CACHE_CONTROL,
+        // A card that lost its picture must not outlive the failure.
+        "Cache-Control": imageId && !picture ? "no-store" : CACHE_CONTROL,
       },
       fonts: [
         {

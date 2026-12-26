@@ -45,7 +45,9 @@ import {
 } from "@/utilities/lyovson-person";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import { getPayloadClient } from "@/utilities/payload-client";
+import { getPostLabel } from "@/utilities/post-label";
 import { getPublishedProject } from "@/utilities/public-project";
+import { getRelationId } from "@/utilities/relations";
 import { absoluteUrl, postRoute, postsRoute } from "@/utilities/routes";
 import {
   buildNotFoundMetadata,
@@ -65,7 +67,7 @@ interface Args {
 }
 
 type PostWithLegacyMeta = Post & {
-  meta?: { description?: string; image?: unknown };
+  meta?: { description?: string };
   seo?: {
     title?: string | null;
     description?: string | null;
@@ -86,13 +88,6 @@ function getPostKeywords(post: Post) {
       .filter(Boolean) || [];
 
   return [...new Set(keywords)];
-}
-
-function getPostMetaImage(post: PostWithLegacyMeta) {
-  const postImage = post.seo?.image || post.featuredImage || post.meta?.image;
-  return postImage && typeof postImage === "object"
-    ? (postImage as Media)
-    : null;
 }
 
 function getPostSectionSlug(post: Post) {
@@ -486,9 +481,8 @@ export async function generateMetadata({
     post.description ||
     postWithLegacyMeta.meta?.description ||
     "";
-  const metaImage = getPostMetaImage(postWithLegacyMeta);
-  const imageUrl = metaImage?.url || null;
-  const ogImageAlt = metaImage?.alt || title;
+  const seoImage = postWithLegacyMeta.seo?.image;
+  const chosenImage = typeof seoImage === "object" ? seoImage : null;
   const keywords = getPostKeywords(post);
   const canonicalRoute = postRoute(slug);
   const authorNames =
@@ -498,8 +492,9 @@ export async function generateMetadata({
       .join(" & ") || "Rafa & Jess Lyóvson";
   const publishedLabel = formatShortDate(post.publishedAt);
   const dynamicOgUrl = buildDynamicOgImageUrl({
-    eyebrow: post.type || "article",
+    eyebrow: getPostLabel(post),
     title,
+    imageId: getRelationId(post.featuredImage),
     meta: publishedLabel ? `${authorNames} · ${publishedLabel}` : authorNames,
   });
 
@@ -517,12 +512,12 @@ export async function generateMetadata({
         .filter((username): username is string => Boolean(username))
         .map((username) => absoluteUrl(`/${username}`)) || [],
     creator: getPostTwitterCreator(post),
-    image: imageUrl
+    image: chosenImage?.url
       ? {
-          url: imageUrl,
-          width: metaImage?.width || DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
-          height: metaImage?.height || DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
-          alt: ogImageAlt,
+          url: chosenImage.url,
+          width: chosenImage.width || DEFAULT_OPEN_GRAPH_IMAGE_WIDTH,
+          height: chosenImage.height || DEFAULT_OPEN_GRAPH_IMAGE_HEIGHT,
+          alt: chosenImage.alt || title,
         }
       : {
           url: dynamicOgUrl,

@@ -2012,6 +2012,34 @@
     }
   }
 
+  /* A row is a third of the square card, so a card of one or two references
+     ends under its last row instead of stretching it, and a row grows for a
+     two-line title rather than cutting its lines. */
+  @media (min-width: 744px) {
+    .reference-rows-card {
+      grid-template-rows: repeat(
+          var(--grid-internal-rows),
+          minmax(
+            calc(
+              (
+                var(--grid-card-1x1) -
+                2px -
+                2 *
+                var(--grid-frame-padding) -
+                2 *
+                var(--grid-section-gap)
+              ) /
+              3
+            ),
+            auto
+          )
+        );
+      align-self: start;
+      min-height: 0;
+      aspect-ratio: auto;
+    }
+  }
+
   /* Below g2, reference row cards size to their content so 2-line titles
      and creator lines never slice vertically inside a 108px square row. */
   @media (width < 744px) {

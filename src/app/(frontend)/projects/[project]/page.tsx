@@ -29,6 +29,7 @@ import { resolveHighlights } from "@/utilities/live-metrics";
 import { getLyovsonPersonInput } from "@/utilities/lyovson-person";
 import { buildDynamicOgImageUrl } from "@/utilities/og-image";
 import { getPayloadClient } from "@/utilities/payload-client";
+import { getRelationId } from "@/utilities/relations";
 import {
   absoluteUrl,
   postRoute,
@@ -274,7 +275,11 @@ export async function generateMetadata({
       ? `${project.name} ${isCaseStudy ? "Case Study" : "Project"}`
       : project.name;
   const title = projectWithSeo.seo?.title || defaultTitle;
-  const seoImage = getProjectSeoImage(projectWithSeo);
+  // A case study is shared as its screenshot, uncropped; a series, like its
+  // posts, as the site's card.
+  const seoImage =
+    projectWithSeo.seo?.image || (isCaseStudy ? project.image : null);
+  const chosenImage = typeof seoImage === "object" ? seoImage : null;
   const peopleNames = getCasePeople(project)
     .map((person) => person.name)
     .filter(Boolean)
@@ -282,6 +287,7 @@ export async function generateMetadata({
   const dynamicOgUrl = buildDynamicOgImageUrl({
     eyebrow: isCaseStudy ? "Case Study" : "Project",
     title,
+    imageId: getRelationId(project.image),
     meta:
       [peopleNames || "Lyóvson Studio", project.role]
         .filter(Boolean)
@@ -295,11 +301,11 @@ export async function generateMetadata({
     keywords: isCaseStudy
       ? [project.name, "case study", ...(project.stack ?? []), "Lyóvson"]
       : [project.name, "project", "collection", "posts", "articles", "Lyóvson"],
-    image: seoImage?.url
+    image: chosenImage?.url
       ? {
-          url: absoluteUrl(seoImage.url),
-          width: seoImage.width || undefined,
-          height: seoImage.height || undefined,
+          url: absoluteUrl(chosenImage.url),
+          width: chosenImage.width || undefined,
+          height: chosenImage.height || undefined,
           alt: title,
         }
       : {

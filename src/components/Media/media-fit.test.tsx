@@ -165,6 +165,13 @@ describe("one fit rule for every picture", () => {
     expect(albumCardHtml.match(MAT)).toHaveLength(1);
   });
 
+  it("gives a reference card a row per reference", () => {
+    const html = renderToStaticMarkup(
+      <GridCardReferences references={[reference]} />
+    );
+    expect(html).toContain("--grid-internal-rows:1");
+  });
+
   it("treats person references as pictures and other references as objects", () => {
     const rowsHtml = renderToStaticMarkup(
       <GridCardReferences references={[reference, personReference]} />

@@ -1,3 +1,5 @@
+import type { RelationId } from "./relations";
+
 const MAX_TITLE_LENGTH = 110;
 const MAX_EYEBROW_LENGTH = 48;
 const MAX_META_LENGTH = 96;
@@ -15,17 +17,20 @@ function clampText(value: string | null | undefined, maxLength: number) {
 
 export interface DynamicOgImageInput {
   eyebrow?: string | null;
+  /** The page's picture, by media id, set beside the title. */
+  imageId?: RelationId | null;
   meta?: string | null;
   title: string;
 }
 
 /**
  * Builds a relative URL for the dynamic Open Graph image endpoint (`/og`).
- * Used as a rich typographic fallback when a post, project, or reference
- * has no custom uploaded image.
+ * The share card for every page whose editor hasn't chosen an image: the
+ * title on the site's own ground, beside the page's picture when it has one.
  */
 export function buildDynamicOgImageUrl({
   eyebrow,
+  imageId,
   meta,
   title,
 }: DynamicOgImageInput): string {
@@ -42,6 +47,9 @@ export function buildDynamicOgImageUrl({
   }
   if (safeMeta) {
     params.set("meta", safeMeta);
+  }
+  if (imageId) {
+    params.set("image", String(imageId));
   }
 
   const query = params.toString();

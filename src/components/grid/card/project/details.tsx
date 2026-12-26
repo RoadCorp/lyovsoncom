@@ -236,7 +236,7 @@ export function ProjectCaseStudy({
 }) {
   return (
     <GridCard as="article" className={className} variant="content">
-      <div className="flex flex-col gap-(--grid-section-gap) p-6">
+      <GridCardSection className="flex flex-col gap-(--grid-section-gap)">
         {sections.map((section, index) => (
           <Fragment key={section.id ?? section.heading}>
             {index > 0 ? (
@@ -253,7 +253,7 @@ export function ProjectCaseStudy({
           </Fragment>
         ))}
         <Finis />
-      </div>
+      </GridCardSection>
     </GridCard>
   );
 }

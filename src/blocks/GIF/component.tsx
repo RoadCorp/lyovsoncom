@@ -108,7 +108,7 @@ export function GIFBlock(props: GIFBlockType) {
       <div
         className={cn(
           screenOnlyClass,
-          "gif-block-stage flex justify-center",
+          "flex justify-center",
           hasFooter ? "p-3" : "p-2"
         )}
       >
@@ -136,7 +136,7 @@ export function GIFBlock(props: GIFBlockType) {
         <figcaption
           className={cn(
             screenOnlyClass,
-            "surface-caption flex-col items-start gap-1 sm:px-5 sm:py-3"
+            "surface-caption flex flex-col gap-1 sm:px-5 sm:py-3"
           )}
           dir="auto"
         >
@@ -149,14 +149,16 @@ export function GIFBlock(props: GIFBlockType) {
             />
           )}
           {giphyUrl && (
-            <a
-              className="content-link text-sm"
-              href={giphyUrl}
-              rel="noopener noreferrer"
-              target="_blank"
-            >
-              via GIPHY
-            </a>
+            <p className="surface-caption-text">
+              <a
+                className="content-link"
+                href={giphyUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                via GIPHY
+              </a>
+            </p>
           )}
         </figcaption>
       )}
